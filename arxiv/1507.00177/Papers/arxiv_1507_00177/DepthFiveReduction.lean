@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mrinal Kumar, Ramprasad Saptharishi, "An
    exponential lower bound for homogeneous depth-5 circuits over finite fields",
-   arXiv:1507.00177, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
+   arXiv:1507.00177v1, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,10 +20,10 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Depth reduction to non-homogeneous depth-5 circuits (`lem:depth 5 reduction`)
+# Depth reduction to non-homogeneous depth-5 circuits (Lemma 7.2)
 
-This module proves **Lemma `lem:depth 5 reduction`** (Section 6.5, `main.tex:764-770`) of Kumar and
-Saptharishi (arXiv:1507.00177) unconditionally under standard Lean axioms over every field `F` of
+This module proves **Lemma 7.2** (Section 7.5, `main.tex:764-770`) of Kumar and Saptharishi
+(`arXiv:1507.00177v1`) unconditionally under standard Lean axioms over every field `F` of
 characteristic zero, combining `exists_depthSixCircuit_of_computedWithin` with the GKKS13b-style
 depth-4 to depth-3 reduction and Lagrange field descent from `DepthThreeReduction`.
 -/
@@ -34,13 +34,14 @@ namespace Papers.arxiv_1507_00177
 
 open MvPolynomial Finset Cslib.Circuits.Arithmetic
 
-/-! ### Depth-4 to depth-3 reduction over `F` and `lem:depth 5 reduction` -/
+/-! ### Depth-4 to depth-3 reduction over `F` and Lemma 7.2 -/
 
 section DepthFiveAssembly
 
 /-- **GKKS13b depth-4 to depth-3 reduction over any characteristic-zero field `F`**: reduces every
 middle sum gate `c.midSumPoly e` of a `DepthSixCircuit F (Fin n)` with bounded middle/bottom
-product fan-ins `a, b` (`1 ≤ b`) and sum fan-ins `S_mid, S_bot` to a `DepthThreeRep F (Fin n)`. -/
+product fan-ins `a, b` (`1 ≤ b`) and sum fan-ins `S_mid, S_bot` to a `DepthThreeRep F (Fin n)`
+with term degrees bounded by `a * b * R`. -/
 private theorem exists_depthThree_of_midSumPoly {F : Type*} [Field F] [CharZero F]
     {n a b S_mid S_bot : ℕ} (hb : 1 ≤ b)
     (c : DepthSixCircuit F (Fin n))
@@ -53,7 +54,8 @@ private theorem exists_depthThree_of_midSumPoly {F : Type*} [Field F] [CharZero 
     ∃ D : DepthThreeRep F (Fin n),
       D.polynomial = c.midSumPoly e ∧
       D.numTerms ≤ ((a * b * R + 1) * (2 * b) + 1) *
-        (S_mid * 2 ^ a * ((a + 1) * (a * b * R + 1))) := by
+        (S_mid * 2 ^ a * ((a + 1) * (a * b * R + 1))) ∧
+      ∀ i : Fin D.numTerms, (D.terms i).deg ≤ a * b * R := by
   classical
   intro R
   obtain ⟨p, hp_monic, hp_irr, hp_dvd, hp_deg_pos, hp_deg_le⟩ :=
@@ -328,17 +330,20 @@ private theorem exists_depthThree_of_midSumPoly {F : Type*} [Field F] [CharZero 
     rw [DepthThreeRep.terms_sum]
     exact hDpiece_deg _ _ _
   -- Step 5: Lagrange descent from `K = AdjoinRoot p` back to `F`!
-  obtain ⟨D', hD'_poly, hD'_num, _⟩ :=
+  obtain ⟨D', hD'_poly, hD'_num, hD'_deg⟩ :=
     depthThree_descent_adjoinRoot hp_monic hp_deg_pos (c.midSumPoly e) D_K hDK_poly hDK_deg
-  refine ⟨D', hD'_poly, hD'_num.trans ?_⟩
+  refine ⟨D', hD'_poly, hD'_num.trans ?_, hD'_deg⟩
   exact Nat.mul_le_mul (Nat.add_le_add_right (Nat.mul_le_mul_left _ hp_deg_le) 1) hDK_num
 
-/-- **Lemma `lem:depth 5 reduction`** (`main.tex:764-770`): over every field `F` of characteristic
-zero and any polynomial-size / polynomial-variable exponents (`n ≤ C_n * d ^ c_n`,
-`s ≤ C_s * d ^ c_s`), there exist explicit constants `A, B > 0` such that for every `d ≥ 2` and
-every polynomial `P : MvPolynomial (Fin n) F` of degree `≤ d` with `ComputedWithin P s`, there
-exists a (non-homogeneous) depth-5 ($\Sigma\Pi\Sigma\Pi\Sigma$) circuit `c` computing `P` with
-upper product fan-in `≤ ⌈B * d^(1/3)⌉` and size `≤ exp(A * d^(1/3) * log d)`. -/
+/-- **Lemma 7.2** (`main.tex:764-770`): over every field `F` of characteristic zero and any
+polynomial-size / polynomial-variable exponents (`n ≤ C_n * d ^ c_n`, `s ≤ C_s * d ^ c_s`), there
+exist explicit constants `A, B > 0` such that for every `d ≥ 2` and every polynomial
+`P : MvPolynomial (Fin n) F` of degree `≤ d` with `ComputedWithin P s`, there exists a
+(non-homogeneous) depth-5 ($\Sigma\Pi\Sigma\Pi\Sigma$) circuit `c` computing `P` with
+upper product fan-in `≤ ⌈B * d^(1/3)⌉`, gate size `c.size ≤ exp(A * d^(1/3) * log d)`, every
+bottom-layer product arity `(c.lowerTerm i).deg ≤ exp(A * d^(1/3) * log d)`, and total gate plus
+bottom-layer linear-form arity count `c.size + ∑ i, (c.lowerTerm i).deg ≤ exp(A * d^(1/3) * log d)`.
+-/
 theorem depth_five_reduction_poly (C_n c_n C_s c_s : ℕ) (hCn : 1 ≤ C_n) (hCs : 1 ≤ C_s) :
     ∃ A B : ℝ, 0 < A ∧ 0 < B ∧
       ∀ (F : Type*) [Field F] [CharZero F] {d n s : ℕ} {P : MvPolynomial (Fin n) F},
@@ -350,7 +355,12 @@ theorem depth_five_reduction_poly (C_n c_n C_s c_s : ℕ) (hCn : 1 ≤ C_n) (hCs
         ∃ c : DepthFiveCircuit F (Fin n),
           c.polynomial = P ∧
           c.HasUpperArityLe (Nat.ceil (B * (d : ℝ) ^ ((1 : ℝ) / 3))) ∧
-          (c.size : ℝ) ≤ Real.exp (A * (d : ℝ) ^ ((1 : ℝ) / 3) * Real.log (d : ℝ)) := by
+          (c.size : ℝ) ≤ Real.exp (A * (d : ℝ) ^ ((1 : ℝ) / 3) * Real.log (d : ℝ)) ∧
+          (∀ i : Fin c.lower,
+            ((c.lowerTerm i).deg : ℝ) ≤
+              Real.exp (A * (d : ℝ) ^ ((1 : ℝ) / 3) * Real.log (d : ℝ))) ∧
+          ((c.size + ∑ i : Fin c.lower, (c.lowerTerm i).deg : ℕ) : ℝ) ≤
+            Real.exp (A * (d : ℝ) ^ ((1 : ℝ) / 3) * Real.log (d : ℝ)) := by
   classical
   set E_exp : ℕ := max c_n c_s + 4
   set K_const : ℕ := max C_n C_s + 4
@@ -408,15 +418,25 @@ theorem depth_five_reduction_poly (C_n c_n C_s c_s : ℕ) (hCn : 1 ≤ C_n) (hCs
       ∃ D : DepthThreeRep F (Fin n),
         D.polynomial = c₆.midSumPoly e ∧
         D.numTerms ≤ ((F_max * F_max * R + 1) * (2 * F_max) + 1) *
-          (S_mid * 2 ^ F_max * ((F_max + 1) * (F_max * F_max * R + 1))) :=
+          (S_mid * 2 ^ F_max * ((F_max + 1) * (F_max * F_max * R + 1))) ∧
+        ∀ i : Fin D.numTerms, (D.terms i).deg ≤ F_max * F_max * R :=
     fun e => exists_depthThree_of_midSumPoly hF_pos c₆ hc6_fan.2.1 hc6_fan.1 hmidSumA hbotSumA e
-  choose D hD_poly hD_num using hD_ex
+  choose D hD_poly hD_num hD_deg using hD_ex
   let c₅ : DepthFiveCircuit F (Fin n) := DepthFiveCircuit.ofDepthSix c₆ D
-  refine ⟨c₅, ?_, ?_, ?_⟩
-  · rw [DepthFiveCircuit.ofDepthSix_polynomial c₆ D hD_poly, hc6_poly]
-  · intro u
-    rw [DepthFiveCircuit.ofDepthSix_upperArity]
-    exact (hc6_fan.2.2 u).trans hF_ceil
+  suffices htotal_exp :
+      ((c₅.size + ∑ i : Fin c₅.lower, (c₅.lowerTerm i).deg : ℕ) : ℝ) ≤
+        Real.exp (A * t * Real.log (d : ℝ)) by
+    refine ⟨c₅, ?_, ?_, ?_, ?_, htotal_exp⟩
+    · rw [DepthFiveCircuit.ofDepthSix_polynomial c₆ D hD_poly, hc6_poly]
+    · intro u
+      rw [DepthFiveCircuit.ofDepthSix_upperArity]
+      exact (hc6_fan.2.2 u).trans hF_ceil
+    · exact (Nat.cast_le.mpr (Nat.le_add_right _ _)).trans htotal_exp
+    · intro i
+      have hi : (c₅.lowerTerm i).deg ≤ c₅.size + ∑ j : Fin c₅.lower, (c₅.lowerTerm j).deg :=
+        (Finset.single_le_sum (f := fun j => (c₅.lowerTerm j).deg)
+          (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)).trans (Nat.le_add_left _ _)
+      exact (Nat.cast_le.mpr hi).trans htotal_exp
   · -- Polynomial base bounds `M + 1 ≤ d ^ P_exp` and `n + 1 ≤ d ^ P_exp`.
     have hbase_le : ∀ x : ℕ, x ≤ K_const * d ^ E_exp → ((x : ℕ) : ℝ) ≤ (d : ℝ) ^ P_exp := by
       intro x hx
@@ -637,18 +657,42 @@ theorem depth_five_reduction_poly (C_n c_n C_s c_s : ℕ) (hCn : 1 ≤ C_n) (hCs
               _ ≤ (97 * s₂) * P_exp := Nat.mul_le_mul_right _ (by omega)
     have hmid_le : (c₆.midSum : ℝ) ≤ (d : ℝ) ^ (97 * s₂ * P_exp) :=
       hmidS_d.trans (pow_le_pow_right₀ (by linarith) (Nat.mul_le_mul_right _ (by omega)))
-    have hsize_pow : (c₅.size : ℝ) ≤ (d : ℝ) ^ (2 + 97 * s₂ * P_exp) := by
-      rw [DepthFiveCircuit.ofDepthSix_size, Nat.cast_add, Nat.cast_add]
-      have h3 : (3 : ℝ) ≤ (d : ℝ) ^ 2 := by
-        calc (3 : ℝ) ≤ (2 : ℝ) ^ 2 := by norm_num
+    have hdeg_sum_pow :
+        ((∑ i : Fin c₅.lower, (c₅.lowerTerm i).deg : ℕ) : ℝ) ≤ (d : ℝ) ^ (127 * s₂ * P_exp) := by
+      have hterm_le :
+          ∀ i : Fin c₅.lower, ((c₅.lowerTerm i).deg : ℝ) ≤ (d : ℝ) ^ (30 * s₂ * P_exp) := by
+        intro i
+        have hi1 : (c₅.lowerTerm i).deg ≤ F_max * F_max * R + 1 := by
+          change ((D (finSigmaFinEquiv.symm i).1).terms (finSigmaFinEquiv.symm i).2).deg ≤
+            F_max * F_max * R + 1
+          exact (hD_deg _ _).trans (Nat.le_succ _)
+        exact (Nat.cast_le.mpr hi1).trans hFFR1_d
+      have hlower_eq : c₅.lower = ∑ e : Fin c₆.midSum, (D e).numTerms := rfl
+      calc ((∑ i : Fin c₅.lower, (c₅.lowerTerm i).deg : ℕ) : ℝ)
+          = ∑ i : Fin c₅.lower, ((c₅.lowerTerm i).deg : ℝ) := by push_cast; rfl
+        _ ≤ ∑ _i : Fin c₅.lower, (d : ℝ) ^ (30 * s₂ * P_exp) :=
+            Finset.sum_le_sum fun i _ => hterm_le i
+        _ = (c₅.lower : ℝ) * (d : ℝ) ^ (30 * s₂ * P_exp) := by simp
+        _ ≤ (d : ℝ) ^ (97 * s₂ * P_exp) * (d : ℝ) ^ (30 * s₂ * P_exp) := by
+            rw [hlower_eq]
+            exact mul_le_mul_of_nonneg_right hlower_d (by positivity)
+        _ = (d : ℝ) ^ (127 * s₂ * P_exp) := by rw [← pow_add]; ring_nf
+    have hpow_mono : (d : ℝ) ^ (97 * s₂ * P_exp) ≤ (d : ℝ) ^ (127 * s₂ * P_exp) :=
+      pow_le_pow_right₀ (by linarith) (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega)))
+    have htotal_pow :
+        ((c₅.size + ∑ i : Fin c₅.lower, (c₅.lowerTerm i).deg : ℕ) : ℝ) ≤
+          (d : ℝ) ^ (2 + 127 * s₂ * P_exp) := by
+      rw [Nat.cast_add, DepthFiveCircuit.ofDepthSix_size, Nat.cast_add, Nat.cast_add]
+      have h4 : (4 : ℝ) ≤ (d : ℝ) ^ 2 := by
+        calc (4 : ℝ) = (2 : ℝ) ^ 2 := by norm_num
           _ ≤ (d : ℝ) ^ 2 := pow_le_pow_left₀ (by norm_num) hd_ge2 2
       calc ((∑ e : Fin c₆.midSum, (D e).numTerms : ℕ) : ℝ) + (c₆.midSum : ℝ) +
-              (c₆.upperProd : ℝ)
-          ≤ 3 * (d : ℝ) ^ (97 * s₂ * P_exp) := by linarith
-        _ ≤ (d : ℝ) ^ 2 * (d : ℝ) ^ (97 * s₂ * P_exp) :=
-            mul_le_mul_of_nonneg_right h3 (by positivity)
-        _ = (d : ℝ) ^ (2 + 97 * s₂ * P_exp) := (pow_add _ _ _).symm
-    refine hsize_pow.trans ?_
+              (c₆.upperProd : ℝ) + ((∑ i : Fin c₅.lower, (c₅.lowerTerm i).deg : ℕ) : ℝ)
+          ≤ 4 * (d : ℝ) ^ (127 * s₂ * P_exp) := by linarith
+        _ ≤ (d : ℝ) ^ 2 * (d : ℝ) ^ (127 * s₂ * P_exp) :=
+            mul_le_mul_of_nonneg_right h4 (by positivity)
+        _ = (d : ℝ) ^ (2 + 127 * s₂ * P_exp) := (pow_add _ _ _).symm
+    refine htotal_pow.trans ?_
     conv_lhs => rw [← Real.exp_log hd_pos, ← Real.exp_nat_mul]
     apply Real.exp_le_exp.mpr
     refine mul_le_mul_of_nonneg_right ?_ hlogd_pos.le
@@ -656,7 +700,7 @@ theorem depth_five_reduction_poly (C_n c_n C_s c_s : ℕ) (hCn : 1 ≤ C_n) (hCs
     have hmul : (s₂ : ℝ) * (P_exp : ℝ) ≤ t * (P_exp : ℝ) :=
       mul_le_mul_of_nonneg_right hs₂_le (by positivity)
     have h1 : (2 : ℝ) ≤ 200 * 4 * t := by linarith
-    have h2 : 97 * ((s₂ : ℝ) * (P_exp : ℝ)) ≤ 200 * ((P_exp : ℝ) * t) := by
+    have h2 : 127 * ((s₂ : ℝ) * (P_exp : ℝ)) ≤ 200 * ((P_exp : ℝ) * t) := by
       have hnn : 0 ≤ t * (P_exp : ℝ) := by positivity
       linarith
     linarith

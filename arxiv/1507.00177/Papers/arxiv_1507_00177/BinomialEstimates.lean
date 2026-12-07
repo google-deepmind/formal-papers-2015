@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mrinal Kumar, Ramprasad Saptharishi, "An
    exponential lower bound for homogeneous depth-5 circuits over finite fields",
-   arXiv:1507.00177, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
+   arXiv:1507.00177v1, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -31,10 +31,10 @@ import Mathlib.Tactic.Ring
 # Combinatorial and binomial estimates for shifted partial derivative bounds
 
 This module proves the elementary combinatorial inequalities used in Section 5 and Appendix A of
-Kumar and Saptharishi (arXiv:1507.00177):
-* Stronger Inclusion--Exclusion (`lem:str-inc-exc`, `cor:inc-exc-str`) via Cauchy--Schwarz,
+Kumar and Saptharishi (`arXiv:1507.00177v1`):
+* Stronger Inclusion--Exclusion (Lemma A.2 and Corollary A.3) via Cauchy--Schwarz,
 * Exponential-factorial ratio bounds `exp (-2 r^2 / N) ≤ N! / ((N - r)! * N^r) ≤ 1`,
-* Explicit non-asymptotic and asymptotic binomial ratio bounds (`lem:binom-approx`),
+* Explicit non-asymptotic and asymptotic binomial ratio bounds (Lemma A.6),
 * Standard binomial upper bounds `Nat.choose n k ≤ (exp 1 * n / k) ^ k` and partial sums
   $\sum_{j=0}^t \binom{n}{j} \le (t + 1) \binom{n}{t}$ for $t \le n / 2$.
 -/
@@ -45,7 +45,7 @@ namespace Papers.arxiv_1507_00177
 
 open Finset Real
 
-/-! ### Stronger Inclusion--Exclusion (`lem:str-inc-exc` and `cor:inc-exc-str`) -/
+/-! ### Stronger Inclusion--Exclusion (Lemma A.2 and Corollary A.3) -/
 
 section InclusionExclusion
 
@@ -104,7 +104,7 @@ theorem sq_sum_card_le_card_biUnion_mul (I : Finset ι) (A : ι → Finset α) :
   rw [hS1S2R, hS1R]
   exact hcs
 
-/-- **Lemma `lem:str-inc-exc`** (Stronger Inclusion--Exclusion): if `λ ≥ 1` and
+/-- **Lemma A.2** (`main.tex:872-881`, Stronger Inclusion--Exclusion): if `λ ≥ 1` and
 `∑_{i ≠ j} |A_i ∩ A_j| ≤ λ * ∑_i |A_i|`, then `|⋃_i A_i| ≥ (1 / (4 * λ)) * ∑_i |A_i|`. -/
 theorem card_biUnion_ge_of_pairwise_le (I : Finset ι) (A : ι → Finset α) {lam : ℝ}
     (hlam : 1 ≤ lam)
@@ -128,7 +128,7 @@ theorem card_biUnion_ge_of_pairwise_le (I : Finset ι) (A : ι → Finset α) {l
       _ = (4 * lam * ((I.biUnion A).card : ℝ)) * S1 := by ring
   exact le_of_mul_le_mul_right hmul' hpos
 
-/-- **Corollary `cor:inc-exc-str`**: for any finite family of sets with `S₁ = ∑_i |A_i|` and
+/-- **Corollary A.3** (`main.tex:882-888`): for any finite family of sets with `S₁ = ∑_i |A_i|` and
 `S₂ = ∑_{i ≠ j} |A_i ∩ A_j|`, we have `|⋃_i A_i| ≥ (S₁ / 4) * min 1 (S₁ / S₂)` (and when `S₂ = 0`,
 `|⋃_i A_i| ≥ S₁ / 4` directly from `S₁² ≤ |⋃ A_i| * (S₁ + S₂)`). -/
 theorem card_biUnion_ge_min (I : Finset ι) (A : ι → Finset α)
@@ -160,8 +160,9 @@ theorem card_biUnion_ge_min (I : Finset ι) (A : ι → Finset α)
     calc S1 / 4 * (S1 / S2) = S1 ^ 2 / (4 * S2) := by ring
       _ ≤ ((I.biUnion A).card : ℝ) := (div_le_iff₀ h4S2).mpr (by linarith)
 
-/-- Division-free form of `cor:inc-exc-str`: for any finite family of sets with `S₁ = ∑_i |A_i|`
-and `S₂ = ∑_{i ≠ j} |A_i ∩ A_j|`, if `S₁ > 0` then `S₁² / (S₁ + S₂) ≤ |⋃_i A_i|`. -/
+/-- Division-free form of Corollary A.3 (`main.tex:882-888`): for any finite family of sets with
+`S₁ = ∑_i |A_i|` and `S₂ = ∑_{i ≠ j} |A_i ∩ A_j|`, if `S₁ > 0` then
+`S₁² / (S₁ + S₂) ≤ |⋃_i A_i|`. -/
 theorem sq_div_add_le_card_biUnion (I : Finset ι) (A : ι → Finset α)
     (hS1 : 0 < ((∑ i ∈ I, (A i).card : ℕ) : ℝ)) :
     ((∑ i ∈ I, (A i).card : ℕ) : ℝ) ^ 2 /
@@ -370,11 +371,11 @@ theorem factorial_zpow_ratio_bounds {N : ℕ} {r : ℤ} (hN : 0 < N) (hr : 2 * r
 
 end ExpFactorial
 
-/-! ### Explicit binomial ratio approximation (`lem:binom-approx`) -/
+/-! ### Explicit binomial ratio approximation (Lemma A.6) -/
 
 section BinomApprox
 
-/-- **Explicit non-asymptotic Lemma `lem:binom-approx`**:
+/-- **Explicit non-asymptotic Lemma A.6** (`main.tex:944-950`):
 Let `n, l : ℕ` with `l ≤ n` and `a, b : ℤ` with `2 * |a| ≤ n`, `2 * |b| ≤ l`, and
 `2 * |a - b| ≤ n - l`. Let `n' = (n - a).toNat`, `l' = (l - b).toNat`.
 Then the binomial ratio $\binom{n - a}{\ell - b} / \binom{n}{\ell}$ is sandwiched tightly around
@@ -542,7 +543,7 @@ theorem one_sub_pow_mul_one_add_pow_bounds {ε : ℝ} {a b : ℤ} (hε0 : 0 ≤ 
       rw [show (2 * (s : ℝ) * ε ^ 2) = -(-2 * (s : ℝ) * ε ^ 2) by ring, Real.exp_neg]
       exact inv_anti₀ (Real.exp_pos _) hpow
 
-/-- **Full Lemma `lem:binom-approx`** with explicit `±1` rounding slack on `l ≈ (n/2)(1 - ε)`.
+/-- **Lemma A.6** (`main.tex:944-950`) with explicit `±1` rounding slack on `l ≈ (n/2)(1 - ε)`.
 When `|l - (n/2)(1 - ε)| ≤ 1`, `0 ≤ ε ≤ 1/4`, `n ≥ 16`, and `2 * |a|, 2 * |b|, 2 * |a - b|` are
 bounded appropriately, the ratio `choose (n - a) (l - b) / choose n l` is bounded above and below
 by `2^(-a) * (1 + ε)^(a - 2b)` up to explicit exponential factors. -/

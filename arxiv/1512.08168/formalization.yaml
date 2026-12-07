@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv_1512_08168"
-  description: "Lean 4 formalization of \"Quick Brown Fox in Formal Languages\" (arXiv:1512.08168v1)."
+  description: "Lean 4 formalization of \"Quick Brown Fox in Formal Languages\" (arXiv:1512.08168v5)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -13,17 +13,17 @@ sources:
   - title: "Quick Brown Fox in Formal Languages"
     authors:
       - "Kazuhiro Inaba"
-    id: "arxiv:1512.08168v1"
+    id: "arxiv:1512.08168v5"
     type: "article"
     relationship: "formalizes"
     license: "CC0-1.0"
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
     author_endorsement: "not-contacted"
     year: 2015
-    url: "https://arxiv.org/abs/1512.08168v1"
+    url: "https://arxiv.org/abs/1512.08168v5"
     source_category: "arxiv"
     arxiv: "1512.08168"
-    arxiv_version: "v1"
+    arxiv_version: "v5"
     language: "en"
     note: "arXiv open-access under CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/)."
 

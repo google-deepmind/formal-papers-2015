@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gerardo Ariznabarreta, Manuel Mañas,
    "Linear spectral transformations for multivariate orthogonal polynomials and multispectral
-   Toda hierarchies", arXiv:1511.09129 (v1), https://arxiv.org/abs/1511.09129. Public domain
+   Toda hierarchies", arXiv:1511.09129 (v5), https://arxiv.org/abs/1511.09129. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -15,7 +15,7 @@ import Mathlib.RingTheory.Polynomial.UniqueFactorization
 /-!
 # Multivariate Linear Spectral Transformations and the Christoffel–Geronimus–Uvarov Formula
 Formalizes Section 3 (§3 intro and Subsections 3.1–3.2, `\label{S:3}`, lines 1221–1605; Defs.
-3.1–3.5, Props. 3.1–3.9, Thm. 3.1) of Gerardo Ariznabarreta and Manuel Mañas (`arXiv:1511.09129v1`)
+3.1–3.5, Props. 3.1–3.9, Thm. 3.1) of Gerardo Ariznabarreta and Manuel Mañas (`arXiv:1511.09129v5`)
 under standard Lean axioms: linear spectral transformations `Q₂ û = Q₁ u`, UFD factorization,
 Borel rational and multipolar hypersurface jet functionals, `(m₁, m₂)`-banded resolvents `ω₁, ω₂`,
 Jacobi factorizations, connection formulas, poised sets, and all five multivariate CGU formulas.
@@ -25,7 +25,7 @@ Jacobi factorizations, connection formulas, poised sets, and all five multivaria
   `cgu_choleskyH_mul_evalSpectral_reduced` proves both the general form and the zero-block form
   under `1 ≤ m₁ + m₂`.
 * In Theorem 3.1, fifth display (`\label{the:linear_spectral}`, `main.tex`, line 1524,
-  `arXiv:1511.09129v1`), the bottom-right block on row `[k + m_1]` is written `R_{[k],[k]}` rather
+  `arXiv:1511.09129v5`), the bottom-right block on row `[k + m_1]` is written `R_{[k],[k]}` rather
   than `R_{[k + m_1],[k]}` (cf. lines 1487, 1597, and Thm. 4.2, line 2543); `cgu_choleskyH_reduced`
   proves the repaired formula with `geronimusR u uCheck (k + m₁) k` (see `README.md`). -/
 @[expose] public section

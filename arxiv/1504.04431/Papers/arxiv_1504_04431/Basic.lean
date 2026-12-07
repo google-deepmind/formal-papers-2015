@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Le Anh Vu, Ha Van Hieu, Nguyen Anh Tuan,
    Cao Tran Tu Hai, Nguyen Thi Mong Tuyen, "Classification of Real Solvable Lie Algebras Whose
    Simply Connected Lie Groups Have Only Zero or Maximal Dimensional Coadjoint Orbits",
-   arXiv:1504.04431 (v1), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
+   arXiv:1504.04431 (v2), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -93,7 +93,7 @@ standard Lean axioms on top of the Kirillov--Kostant--Souriau and coadjoint-stab
 
 ## Formalization notes
 
-* Remarks 2.7, 2.11, and 4.4 of `arXiv:1504.04431v1` state that every real Lie algebra of
+* Remarks 2.7, 2.11, and 4.4 of `arXiv:1504.04431v2` state that every real Lie algebra of
   dimension $n \le 3$ is an $\mathrm{MD}$-algebra without reiterating solvability. Because
   Definition 2.5 requires solvability, `isMDAlgebra_of_finrank_le_three` explicitly carries
   `[LieAlgebra.IsSolvable L]` (excluding non-solvable 3-dimensional simple Lie algebras), while

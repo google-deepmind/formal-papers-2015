@@ -33,7 +33,7 @@ non-vacuity check for Theorem 2.6 under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` lines 146–154, 194–230, 240–282 (`arXiv:1502.01824v1`):
+- `main.tex` lines 146–154, 194–230, 240–282 (`arXiv:1502.01824v2`):
   - Proposition 2.4 squeezing branch (lines 146–154, 194–230):
     `path_squeeze_plus_n_counterexample_forall`, `not_path_squeeze_plus_n_three`,
     `not_path_squeeze_plus_n`.

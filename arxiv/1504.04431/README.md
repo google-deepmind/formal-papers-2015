@@ -1,19 +1,21 @@
 # Classification of Real Solvable Lie Algebras Whose Simply Connected Lie Groups Have Only Zero or Maximal Dimensional Coadjoint Orbits
 
-Lean 4 (`v4.36.0`) formalization of `arXiv:1504.04431v1` under standard Lean axioms
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`) formalization of `arXiv:1504.04431v2` under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
 The items below record statement discrepancies and clarified hypotheses noted in the compiled LaTeX
-source of `arXiv:1504.04431v1` (*Classification of Real Solvable Lie Algebras Whose Simply
+source of `arXiv:1504.04431v2` (*Classification of Real Solvable Lie Algebras Whose Simply
 Connected Lie Groups Have Only Zero or Maximal Dimensional Coadjoint Orbits* by Le Anh Vu, Ha Van
 Hieu, Nguyen Anh Tuan, Cao Tran Tu Hai, and Nguyen Thi Mong Tuyen, 2015), together with the formal
 counterexamples and amended statements proved in this Lean 4 formalization.
 
 1. **Five missing $\mathrm{GL}_4(\mathbb{R})$ proportional-similarity classes in Section 3.2
    (Proposition 3.4)**:
-   - **Source location**: `arXiv:1504.04431v1`, `main.tex` Section 3.2 (Proposition 3.4, lines
+   - **Source location**: `arXiv:1504.04431v2`, `main.tex` Section 3.2 (Proposition 3.4, lines
      367--441).
    - **Note**: Proposition 3.4 states that every $5$-dimensional $\mathrm{MD}(5, 4)$-algebra
      is isomorphic to one of the $14$ families modeled by `CodimOneAbelianMD B` with `B` in
@@ -54,7 +56,7 @@ counterexamples and amended statements proved in this Lean 4 formalization.
 
 2. **Section 3.2 (Proposition 3.3 / $\mathrm{MD}(5, 1)$) omitting the decomposable case
    $\mathfrak{h}_3 \oplus \mathbb{R}^2$**:
-   - **Source location**: `arXiv:1504.04431v1`, `main.tex` Section 3.2 (Proposition 3.3, lines
+   - **Source location**: `arXiv:1504.04431v2`, `main.tex` Section 3.2 (Proposition 3.3, lines
      357--363).
    - **Note**: Theorem 4.1 proves that every $\mathrm{MD}(*, 1)$-algebra is isomorphic to
      either $\mathfrak{h}_{2m + 1} \oplus \mathbb{R}^k$ or $\mathrm{aff}(\mathbb{R}) \oplus
@@ -74,7 +76,7 @@ counterexamples and amended statements proved in this Lean 4 formalization.
      `Papers/arxiv_1504_04431/DerivedDimOne.lean`.
 
 3. **Section 3.3 (Remark 3.6(ii)) vs. Proposition 3.5(i)**:
-   - **Source location**: `arXiv:1504.04431v1`, `main.tex` Section 3.3 (Proposition 3.5 and Remark
+   - **Source location**: `arXiv:1504.04431v2`, `main.tex` Section 3.3 (Proposition 3.5 and Remark
      3.6(ii), lines 451--473).
    - **Note**: Remark 3.6(ii) states that $\mathrm{aff}(\mathbb{R})$, $\mathfrak{h}_3$,
      $\mathfrak{h}_3 \oplus \mathbb{R}$, $\mathrm{aff}(\mathbb{R}) \oplus \mathbb{R}^2$, and
@@ -94,7 +96,7 @@ counterexamples and amended statements proved in this Lean 4 formalization.
 
 4. **Section 5.1--5.2 (Proposition 5.3 on $\mathcal{G}_{2m + 1}$ for $m \ge 3$, and the
    $2k = n = 4$ boundary in Definition 5.1)**:
-   - **Source location**: `arXiv:1504.04431v1`, `main.tex` Section 5.1--5.2 (Definition 5.1, line
+   - **Source location**: `arXiv:1504.04431v2`, `main.tex` Section 5.1--5.2 (Definition 5.1, line
      964; Section 5.2, line 975; Definition of $\mathcal{G}_{2m+1}$ and Proposition 5.3, lines
      983--996).
    - **Note**: Proposition 5.3 states that for every integer $m \ge 2$, $\mathcal{G}_{2m+1}$
@@ -118,7 +120,7 @@ counterexamples and amended statements proved in this Lean 4 formalization.
 
 5. **Solvability hypothesis for $3$-dimensional $\mathrm{MD}$-algebras in Section 2.2 (Remark 2.7),
    Section 2.3 (Remark 2.11), and Section 4.1 (Remark 4.4)**:
-   - **Source location**: `arXiv:1504.04431v1`, `main.tex` Section 2.2 (Definition 2.5, lines
+   - **Source location**: `arXiv:1504.04431v2`, `main.tex` Section 2.2 (Definition 2.5, lines
      173--175; Remark 2.7, lines 183--185), Section 2.3 (Remark 2.11, lines 218--220), and
      Section 4.1 (Remark 4.4, lines 518--520).
    - **Note**: Remarks 2.7, 2.11, and 4.4 state that every real Lie algebra of dimension $n \le 3$
@@ -136,7 +138,7 @@ counterexamples and amended statements proved in this Lean 4 formalization.
 - **Title**: *Classification of Real Solvable Lie Algebras Whose Simply Connected Lie Groups Have Only Zero or Maximal Dimensional Coadjoint Orbits*
 - **Author(s)**: Le Anh Vu, Ha Van Hieu, Nguyen Anh Tuan, Cao Tran Tu Hai, Nguyen Thi Mong Tuyen
 - **Copyright**: Copyright © 2015 Le Anh Vu, Ha Van Hieu, Nguyen Anh Tuan, Cao Tran Tu Hai, Nguyen Thi Mong Tuyen (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1504.04431 (`arXiv:1504.04431v1`); arXiv math.RA (2015)
+- **Source**: https://arxiv.org/abs/1504.04431 (`arXiv:1504.04431v2`); arXiv math.RA (2015)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -144,7 +146,7 @@ counterexamples and amended statements proved in this Lean 4 formalization.
 ## Scope & Overview
 
 This formalization covers all definitions, propositions, theorems, lemmas, and corollaries of
-`arXiv:1504.04431v1`, proved under standard Lean axioms:
+`arXiv:1504.04431v2`, proved under standard Lean axioms:
 
 - **Section 2 (Preliminaries, Kirillov's method, $\mathrm{MD}$-algebras and $\mathrm{MD}$-groups)**:
   coadjoint orbit dimension `coadjointOrbitDim`, maximal orbit dimension `maxCoadjointOrbitDim`,

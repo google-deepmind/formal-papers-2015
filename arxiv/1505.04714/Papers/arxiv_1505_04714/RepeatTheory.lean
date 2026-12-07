@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ian Taylor, "Alan M. Turing: The
-   Applications of Probability to Cryptography", arXiv:1505.04714 (v1),
+   Applications of Probability to Cryptography", arXiv:1505.04714 (v2),
    https://arxiv.org/abs/1505.04714. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -18,7 +18,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Order
 # Theory of Repeats
 
 Formalizes Chapter 2, Section 2.3 of Alan M. Turing's *The Applications of Probability to
-Cryptography* (`arXiv:1505.04714v1`), covering:
+Cryptography* (`arXiv:1505.04714v2`), covering:
 
 1. The index of coincidence `∑ α, P α ^ 2` and its Cauchy–Schwarz / variance lower bound `1 / |ι|`
    with equality characterization (and `1 / 26` on `ZMod 26`).

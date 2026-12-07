@@ -23,7 +23,7 @@ public import Papers.arxiv_1512_04658.NonEquispacedWidth
 
 High-probability and expected global risk bounds for the concave LSE on non-equispaced
 quasi-uniform designs in Sabyasachi Chatterjee, *"An Improved Global Risk Bound in Concave
-Regression"* ([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658), Remark 3.2):
+Regression"* ([arXiv:1512.04658v3](https://arxiv.org/abs/1512.04658), Remark 3.2):
 
 1. `bellec_nonEquispacedLseOrthogonal_prob_gt`,
    `measureReal_norm_starProjection_affineDesignSubspace_gt_le`, and
@@ -42,7 +42,7 @@ Regression"* ([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658), Remark 3.2
 
 ## Source correspondence
 
-Anchored to `conv7.tex` (`arXiv:1512.04658v1`, Remark 3.2, lines 454--456). The headline
+Anchored to `conv7.tex` (`arXiv:1512.04658v3`, Remark 3.2, lines 454--456). The headline
 high-probability risk bounds hold with the exact `2 + 17 * v` linear factor; the auxiliary
 `\chi^2_2` tail bound `measureReal_norm_starProjection_affineDesignSubspace_gt_le` uses the
 Laurent–Massart / Hsu–Kakade–Zhang `x ^ 2 / 8` term (see `README.md`).

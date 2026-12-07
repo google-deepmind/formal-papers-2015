@@ -1,5 +1,7 @@
 # `arXiv:1504.05801v1` — Symmetric Identities for $q$-Euler Polynomials under $S_n$
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Dmitry V. Dolgy, Dae San Kim, and Taekyun Kim, *Some identities of symmetry for $q$-Euler polynomials under the symmetric group of degree $n$ arising from fermionic $p$-adic $q$-integrals on $\mathbb{Z}_p$* (`arXiv:1504.05801v1`), organized under `namespace Papers.arxiv_1504_05801` across seven Lean 4 modules.
 
 All results are proved in Lean under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), zero `sorry`s, and zero additional axioms. Nine source display discrepancies in `main.tex` are amended in the main theorems and paired with compiling $3$-adic counterexamples on $\mathbb{C}_3$ ($q = 4$) across [`Counterexamples.lean`](Papers/arxiv_1504_05801/Counterexamples.lean), [`IntegralCounterexamples.lean`](Papers/arxiv_1504_05801/IntegralCounterexamples.lean), and [`PolynomialCounterexamples.lean`](Papers/arxiv_1504_05801/PolynomialCounterexamples.lean); see `## Formalization Notes` for full details.

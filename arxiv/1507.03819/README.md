@@ -1,5 +1,7 @@
 # Computing the Similarity Between Moving Curves (`arXiv:1507.03819`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Computing the Similarity Between Moving Curves* by Kevin Buchin, Tim Ophelders, and Bettina Speckmann (`arXiv:1507.03819`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry` and zero extra axioms.
 
 All compiled definitions, lemmas, theorems, corollaries, and remarks of `main.tex` are formalized inside `namespace Papers.arxiv_1507_03819` and exported via [`Papers/arxiv-1507.03819.lean`](Papers/arxiv_1507_03819/). Two minor source discrepancies (`lem:matchIfD` and Section 3.1 Remark 2) are accompanied by compiling counterexamples under standard Lean axioms and sharp repairs proving all downstream theorems unconditionally; see [Formalization Notes](#formalization-notes).

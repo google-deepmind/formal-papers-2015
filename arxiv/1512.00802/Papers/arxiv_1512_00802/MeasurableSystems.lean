@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,18 +19,18 @@ public import Papers.arxiv_1512_00802.WiringDepProd
 /-!
 # Open Measurable Dynamical Systems and Symmetric Monoidal Wiring Functor
 
-Formalizes Section 2.2 (`sec:MDS`) and the measurable-system definitions, preparation lemma,
+Formalizes Section 2.2 and the measurable-system definitions, preparation lemma,
 parallel composition, wiring, and symmetric monoidal functor from Chapters 4 and 5 of David I.
 Spivak, *The steady states of coupled dynamical systems compose according to matrix arithmetic*
-(`arXiv:1512.00802v1`), proved under standard Lean axioms.
+(`arXiv:1512.00802v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
 - `CSMeasCat`, `CSMeasHom`, `instCategoryCSMeasCat`, `csMeasCarrier`, `csMeasBoxIn`, `csMeasBoxOut`
 - `countablySeparated_of_secondCountable_t2`, `countablySeparated_prod`, `countablySeparated_pi`,
   `measurableSet_singleton_of_countablySeparated`, `measurableSet_diagonal_of_countablySeparated`,
-  `measurableSet_fixedPoints_of_countablySeparated` (`prop:csms`)
-- `measurableSet_readout_eq_and_update_fixed` (`lemma:prep`)
+  `measurableSet_fixedPoints_of_countablySeparated` (Proposition 2.12)
+- `measurableSet_readout_eq_and_update_fixed` (Lemma 4.30)
 - `MeasurableSystem`, `MeasurableSystem.steadyStateSet`,
   `MeasurableSystem.measurableSet_steadyStateSet`, `MeasurableSystem.steadyStateMeasure`
 - `MeasurableSystem.unit`, `MeasurableSystem.par`, `MeasurableSystem.wire`,
@@ -41,13 +41,13 @@ Spivak, *The steady states of coupled dynamical systems compose according to mat
 
 ## Source correspondence
 
-- `\label{def:measurable_spaces}` (`DS--Invariant.tex:658-666`): `CSMeasCat`, `CSMeasHom`.
-- `\label{prop:csms}` (`DS--Invariant.tex:670-690`): parts (1)-(5) in Section 1.
-- `\label{def:MDS}`, `\label{def:MS_box}` (`DS--Invariant.tex:692-710`, `1701-1714`):
+- Definition 2.11 (`DS--Invariant.tex:658-666`): `CSMeasCat`, `CSMeasHom`.
+- Proposition 2.12 (`DS--Invariant.tex:670-690`): parts (1)-(5) in Section 1.
+- Definition 2.13, Definition 4.2 (`DS--Invariant.tex:692-710`, `1701-1714`):
   `MeasurableSystem`, `MeasurableSystem.ofSingle`, `boxOfCountable`.
-- `\label{rem:MDS_parallel}`, `\label{def:MS_wiring}`, `\label{thm:MS_sym_mon_func}`
+- Remark 4.7, Definition 4.13, Theorem 4.14
   (`DS--Invariant.tex:1775-1779`, `1867-1891`): `unit`, `par`, `wire`, `MSQuot`, `MSFunctor`.
-- `\label{lemma:prep}` and steady-state measure (`DS--Invariant.tex:2244-2268`):
+- Lemma 4.30 and steady-state measure (`DS--Invariant.tex:2244-2268`):
   `measurableSet_readout_eq_and_update_fixed`, `steadyStateSet`, `steadyStateMeasure`.
 
 ## Formalization notes
@@ -63,10 +63,10 @@ open CategoryTheory CategoryTheory.MonoidalCategory MeasureTheory
 
 universe u v w
 
-/-! ### 1. Properties of Countably-Separated Measurable Spaces (`prop:csms`, `lemma:prep`) -/
+/-! ### 1. Properties of Countably-Separated Measurable Spaces (Proposition 2.12) -/
 
-/-- Part (1) of `prop:csms`: every second-countable Hausdorff topological space with its Borel
-σ-algebra is a countably-separated measurable space. -/
+/-- Proposition 2.12 (1): every second-countable Hausdorff topological space
+with its Borel σ-algebra is a countably-separated measurable space. -/
 theorem countablySeparated_of_secondCountable_t2 (T : Type u)
     [TopologicalSpace T] [T2Space T] [SecondCountableTopology T]
     [MeasurableSpace T] [BorelSpace T] :
@@ -80,7 +80,8 @@ theorem countablySeparated_of_secondCountable_t2 (T : Type u)
   obtain ⟨W, hWb, hxW, hWU⟩ := hb_basis.isOpen_iff.mp hU x hxU
   exact Set.disjoint_left.mp hUV (hWU ((hxy W hWb).mp hxW)) hyV
 
-/-- Part (2a) of `prop:csms`: binary product of countably-separated measurable spaces. -/
+/-- Proposition 2.12 (2a): binary product of
+countably-separated measurable spaces. -/
 theorem countablySeparated_prod (α : Type u) (β : Type v)
     [MeasurableSpace α] [MeasurableSpace β]
     [hα : MeasurableSpace.CountablySeparated α] [hβ : MeasurableSpace.CountablySeparated β] :
@@ -98,7 +99,8 @@ theorem countablySeparated_prod (α : Type u) (β : Type v)
     · exact hS x.1 trivial y.1 trivial fun s hs ↦ hxy _ (Or.inl ⟨s, hs, rfl⟩)
     · exact hT x.2 trivial y.2 trivial fun t ht ↦ hxy _ (Or.inr ⟨t, ht, rfl⟩)
 
-/-- Part (2b) of `prop:csms`: countable dependent product of countably-separated spaces. -/
+/-- Proposition 2.12 (2b): countable dependent product of countably-separated
+spaces. -/
 theorem countablySeparated_pi {ι : Type u} [Countable ι] (α : ι → Type v)
     [∀ i, MeasurableSpace (α i)] [hα : ∀ i, MeasurableSpace.CountablySeparated (α i)] :
     MeasurableSpace.CountablySeparated (∀ i : ι, α i) := by
@@ -132,7 +134,8 @@ theorem countablySeparated_of_subsingleton (α : Type u) [Subsingleton α] [Meas
   rw [MeasurableSpace.countablySeparated_def]
   exact ⟨⟨∅, Set.countable_empty, fun _ h ↦ False.elim h, fun _ _ _ _ _ ↦ Subsingleton.elim _ _⟩⟩
 
-/-- Part (3) of `prop:csms`: singletons `{x}` are measurable in a countably-separated space. -/
+/-- Proposition 2.12 (3): singletons `{x}` are measurable in a
+countably-separated space. -/
 theorem measurableSet_singleton_of_countablySeparated {X : Type u}
     [MeasurableSpace X] [MeasurableSpace.CountablySeparated X] (x : X) :
     MeasurableSet ({x} : Set X) := by
@@ -140,7 +143,8 @@ theorem measurableSet_singleton_of_countablySeparated {X : Type u}
     MeasurableSpace.measurableSingletonClass_of_countablySeparated
   exact MeasurableSet.singleton x
 
-/-- Part (4) of `prop:csms`: the diagonal `Set.diagonal X` is measurable in `X × X`. -/
+/-- Proposition 2.12 (4): the diagonal
+`Set.diagonal X` is measurable in `X × X`. -/
 theorem measurableSet_diagonal_of_countablySeparated (X : Type u)
     [MeasurableSpace X] [hX : MeasurableSpace.CountablySeparated X] :
     MeasurableSet (Set.diagonal X) := by
@@ -170,16 +174,16 @@ theorem measurableSet_eq_of_countablySeparated {A X : Type*}
     MeasurableSet {a : A | f a = g a} :=
   (hf.prodMk hg) (measurableSet_diagonal_of_countablySeparated X)
 
-/-- Part (5) of `prop:csms`: the fixed-point set `{x | f x = x}` of a measurable self-map is
-measurable. -/
+/-- Proposition 2.12 (5): the fixed-point set `{x | f x = x}` of a
+measurable self-map is measurable. -/
 theorem measurableSet_fixedPoints_of_countablySeparated {X : Type u}
     [MeasurableSpace X] [MeasurableSpace.CountablySeparated X]
     {f : X → X} (hf : Measurable f) :
     MeasurableSet {x : X | f x = x} :=
   measurableSet_eq_of_countablySeparated hf measurable_id
 
-/-- Lemma (`lemma:prep`): for measurable `f : A × B → B` and `g : B → C` with `B`, `C` countably
-separated, `{b | g b = c ∧ f (a, b) = b}` is measurable. -/
+/-- Lemma 4.30: for measurable `f : A × B → B` and `g : B → C` with `B`,
+`C` countably separated, `{b | g b = c ∧ f (a, b) = b}` is measurable. -/
 theorem measurableSet_readout_eq_and_update_fixed {A B C : Type*}
     [MeasurableSpace A] [MeasurableSpace B] [MeasurableSpace C]
     [MeasurableSpace.CountablySeparated B] [MeasurableSpace.CountablySeparated C]
@@ -189,9 +193,10 @@ theorem measurableSet_readout_eq_and_update_fixed {A B C : Type*}
     (measurableSet_fixedPoints_of_countablySeparated
       (hf.comp (measurable_const.prodMk measurable_id)))
 
-/-! ### 2. Category `CSMeasCat` and Box Product Helpers (`def:measurable_spaces`) -/
+/-! ### 2. Category `CSMeasCat` and Box Product Helpers (Definition 2.11) -/
 
-/-- An object of the category `CSMeasCat` of countably-separated measurable spaces. -/
+/-- An object of the category `CSMeasCat` of countably-separated measurable spaces
+(Definition 2.11). -/
 structure CSMeasCat : Type (w + 1) where
   /-- The underlying carrier type. -/
   carrier : Type w
@@ -227,7 +232,7 @@ structure CSMeasHom (A B : CSMeasCat.{w}) where
   /-- Proof that `toFun` is measurable. -/
   measurable_toFun : Measurable toFun
 
-/-- Category structure on `CSMeasCat` (`def:measurable_spaces`). -/
+/-- Category structure on `CSMeasCat` (Definition 2.11). -/
 instance instCategoryCSMeasCat : Category CSMeasCat.{w} where
   Hom := CSMeasHom
   id A := ⟨id, measurable_id⟩
@@ -277,7 +282,8 @@ instance instCountablySeparatedCSMeasPort (P : TypedFinSet CSMeasCat.{w})
     MeasurableSpace.CountablySeparated ((P.map csMeasCarrier).typeOf p) :=
   (P.typeOf ((TypedFinSet.mapPortEquiv csMeasCarrier P).symm p)).countablySeparated
 
-/-- Part (2c) of `prop:csms`: `TypeProd (P.map csMeasCarrier)` is countably separated. -/
+/-- Proposition 2.12 (2c): `TypeProd (P.map csMeasCarrier)` is countably
+separated. -/
 instance instCountablySeparatedCSMeasTypeProd (P : TypedFinSet CSMeasCat.{w}) :
     MeasurableSpace.CountablySeparated (TypeProd (P.map csMeasCarrier)) :=
   countablySeparated_pi (fun p : (P.map csMeasCarrier).ports ↦ (P.map csMeasCarrier).typeOf p)
@@ -588,13 +594,13 @@ lemma csMeasVoutp_par {X₁ Y₁ X₂ Y₂ : Box CSMeasCat.{w}} (φ₁ : X₁ �
 
 end CSMeasBoxEquivs
 
-/-! ### 3. Open Measurable Dynamical Systems (`def:MDS`, `def:MS_box`) -/
+/-! ### 3. Open Measurable Dynamical Systems (Definitions 2.13, 4.2) -/
 
 /-- An open measurable dynamical system `(S, μ, readout, update)` inhabiting a `CSMeasCat`-box `X`
-(`def:MDS`, `def:MS_box`).
+(Definitions 2.13, 4.2).
 
 We include `[MeasureTheory.SFinite measure]` so that `Measure.prod` in parallel composition
-(`rem:MDS_parallel`) is well-defined, associative (`Measure.prodAssoc_prod`), symmetric
+(Remark 4.7) is well-defined, associative (`Measure.prodAssoc_prod`), symmetric
 (`Measure.prod_swap`), and unital with respect to `Measure.dirac PUnit.unit`
 (`Measure.dirac_prod`, `Measure.prod_dirac`). -/
 structure MeasurableSystem (X : Box CSMeasCat.{w}) where
@@ -641,7 +647,8 @@ private lemma mk_eq_mk {X : Box CSMeasCat.{w}} {S : Type w}
       @MeasurableSystem.mk X S m cs μ sf r₂ hr₂ u₂ hu₂ := by
   subst hr; subst hu; rfl
 
-/-- Construct a measurable system on the single-port box `Box.ofSingle A B`. -/
+/-- Construct a measurable system on the single-port box `Box.ofSingle A B`
+(Definition 2.13). -/
 @[expose] def ofSingle {A B : CSMeasCat.{w}} (S : Type w)
     [MeasurableSpace S] [MeasurableSpace.CountablySeparated S]
     (μ : Measure S) [SFinite μ]
@@ -666,10 +673,9 @@ def steadyStateSet {X : Box CSMeasCat.{w}} (F : MeasurableSystem X)
 @[simp]
 lemma mem_steadyStateSet {X : Box CSMeasCat.{w}} (F : MeasurableSystem X)
     (a : csMeasBoxIn X) (b : csMeasBoxOut X) (s : F.State) :
-    s ∈ F.steadyStateSet a b ↔ F.readout s = b ∧ F.update (a, s) = s :=
-  Iff.rfl
+    s ∈ F.steadyStateSet a b ↔ F.readout s = b ∧ F.update (a, s) = s := by rfl
 
-/-- By `lemma:prep`, the `(a, b)`-steady-state set of a measurable system is measurable. -/
+/-- By Lemma 4.30, the `(a, b)`-steady-state set of a measurable system is measurable. -/
 theorem measurableSet_steadyStateSet {X : Box CSMeasCat.{w}} (F : MeasurableSystem X)
     (a : csMeasBoxIn X) (b : csMeasBoxOut X) :
     MeasurableSet (F.steadyStateSet a b) :=
@@ -693,7 +699,7 @@ lemma steadyStateMeasure_def {X : Box CSMeasCat.{w}} (F : MeasurableSystem X)
   inp := ⟨X.inp.ports, fun p ↦ @CSMeasCat.ofCountable (X.inp.typeOf p) (hIn p)⟩
   outp := ⟨X.outp.ports, fun q ↦ @CSMeasCat.ofCountable (X.outp.typeOf q) (hOut q)⟩
 
-/-- Remark (`DS--Invariant.tex:706-710`): a countable discrete topological space is Hausdorff,
+/-- Remark 2.14 (`DS--Invariant.tex:706-710`): a countable discrete topological space is Hausdorff,
 second-countable, and its Borel σ-algebra is `⊤`. -/
 theorem discreteTopology_countable_borel (α : Type w) [Countable α] :
     @T2Space α ⊥ ∧ @SecondCountableTopology α ⊥ ∧ @BorelSpace α ⊥ ⊤ := by
@@ -704,12 +710,13 @@ theorem discreteTopology_countable_borel (α : Type w) [Countable α] :
   exact ⟨le_antisymm
     (fun s _ ↦ MeasurableSpace.measurableSet_generateFrom (isOpen_discrete s)) le_top⟩
 
-/-! ### 5. Unit, Parallel Composition, and Wiring (`rem:MDS_parallel`, `def:MS_wiring`) -/
+/-! ### 5. Unit, Parallel Composition, and Wiring (Remark 4.7) -/
 
 private lemma closed_outVal_eq (x y : csMeasBoxOut (Box.closed CSMeasCat.{w})) : x = y :=
   funext fun e ↦ Empty.elim e
 
-/-- Trivial measurable system on the closed box `□`, with state space `PUnit` and Dirac measure. -/
+/-- Trivial measurable system on the closed box `□`, with state space `PUnit` and Dirac measure
+(Remark 4.7). -/
 @[expose] noncomputable def unit : MeasurableSystem (Box.closed CSMeasCat.{w}) where
   State := PUnit.{w + 1}
   countablySeparated := countablySeparated_of_subsingleton PUnit.{w + 1}
@@ -728,7 +735,7 @@ private lemma closed_outVal_eq (x y : csMeasBoxOut (Box.closed CSMeasCat.{w})) :
 @[simp] lemma unit_measure : (unit.{w}).measure = Measure.dirac PUnit.unit := by rfl
 
 /-- Parallel composition `F₁ ⊠ F₂` of measurable systems using `Measure.prod`
-(`rem:MDS_parallel`). -/
+(Remark 4.7). -/
 @[expose] noncomputable def par {X₁ X₂ : Box CSMeasCat.{w}}
     (F₁ : MeasurableSystem X₁) (F₂ : MeasurableSystem X₂) :
     MeasurableSystem (X₁.par X₂) where
@@ -769,7 +776,7 @@ private lemma closed_outVal_eq (x y : csMeasBoxOut (Box.closed CSMeasCat.{w})) :
         F₂.update ((csMeasParInEquiv X₁ X₂ p.1).2, p.2.2)) := by rfl
 
 /-- Wiring application `MS(φ)(F)` of `φ : X ⟶ Y` to `F : MeasurableSystem X`
-(`def:MS_wiring`). -/
+(Definition 4.13, Eq. (19)). -/
 @[expose] def wire {X Y : Box CSMeasCat.{w}} (φ : X ⟶ Y) (F : MeasurableSystem X) :
     MeasurableSystem Y where
   State := F.State
@@ -803,13 +810,14 @@ theorem wire_id {X : Box CSMeasCat.{w}} (F : MeasurableSystem X) : F.wire (𝟙 
     refine mk_eq_mk (funext fun s ↦ by simp) (funext fun ⟨a, s⟩ ↦ by simp)
 
 /-- Strict composition law for wiring measurable systems:
-`(F.wire φ).wire ψ = F.wire (φ ≫ ψ)`. -/
+`(F.wire φ).wire ψ = F.wire (φ ≫ ψ)` (Theorem 4.14). -/
 theorem wire_comp {X Y Z : Box CSMeasCat.{w}} (φ : X ⟶ Y) (ψ : Y ⟶ Z) (F : MeasurableSystem X) :
     (F.wire φ).wire ψ = F.wire (φ ≫ ψ) := by
   dsimp only [wire]
   exact mk_eq_mk (funext fun s ↦ by simp) (funext fun ⟨z, s⟩ ↦ by simp)
 
-/-- Strict parallel compatibility for wiring measurable systems. -/
+/-- Strict parallel compatibility for wiring measurable systems
+(Theorem 4.14). -/
 theorem wire_par {X₁ Y₁ X₂ Y₂ : Box CSMeasCat.{w}} (φ₁ : X₁ ⟶ Y₁) (φ₂ : X₂ ⟶ Y₂)
     (F₁ : MeasurableSystem X₁) (F₂ : MeasurableSystem X₂) :
     (F₁.par F₂).wire (WiringDiagram.par φ₁ φ₂) = (F₁.wire φ₁).par (F₂.wire φ₂) := by
@@ -821,7 +829,7 @@ theorem wire_par {X₁ Y₁ X₂ Y₂ : Box CSMeasCat.{w}} (φ₁ : X₁ ⟶ Y�
     obtain ⟨⟨y₁, y₂⟩, rfl⟩ := (csMeasParInEquiv Y₁ Y₂).symm.surjective y
     simp only [csMeasVinp_par, MeasurableEquiv.apply_symm_apply]
 
-/-! ### 6. Isomorphisms and Coherence (`thm:MS_sym_mon_func`) -/
+/-! ### 6. Isomorphisms and Coherence (Theorem 4.14) -/
 
 /-- An isomorphism between measurable systems on `X` is a measure-preserving measurable equivalence
 of state spaces commuting with readout and update. -/
@@ -1090,7 +1098,7 @@ def isoBraiding {X Y : Box CSMeasCat.{w}}
 
 end MeasurableSystem
 
-/-! ### 7. Quotient by Isomorphism and Symmetric Monoidal Functor `MS` (`thm:MS_sym_mon_func`) -/
+/-! ### 7. Quotient by Isomorphism and Symmetric Monoidal Functor `MS` (Theorem 4.14) -/
 
 /-- The type of isomorphism classes of open measurable dynamical systems on a `CSMeasCat`-box. -/
 @[expose] def MSQuot (X : Box CSMeasCat.{w}) : Type (w + 1) :=
@@ -1178,7 +1186,8 @@ lemma steadyStateMeasure_mk {X : Box CSMeasCat.{w}} (F : MeasurableSystem X)
 
 end MSQuot
 
-/-- The functor `MS : Box CSMeasCat ⥤ Type (w + 1)` (`thm:MS_sym_mon_func`). -/
+/-- The functor `MS : Box CSMeasCat ⥤ Type (w + 1)`
+(Theorem 4.14). -/
 @[expose] def MSFunctor : Box CSMeasCat.{w} ⥤ Type (w + 1) where
   obj := MSQuot
   map φ := ↾MSQuot.wire φ
@@ -1190,7 +1199,7 @@ end MSQuot
 @[simp] lemma MSFunctor_map {X Y : Box CSMeasCat.{w}} (φ : X ⟶ Y) :
     (MSFunctor.{w}).map φ = ↾MSQuot.wire φ := by rfl
 
-/-- Lax monoidal structure on `MSFunctor` (`thm:MS_sym_mon_func`). -/
+/-- Lax monoidal structure on `MSFunctor` (Theorem 4.14). -/
 noncomputable instance instLaxMonoidalMSFunctor : (MSFunctor.{w}).LaxMonoidal where
   ε := ↾fun _ : PUnit.{w + 2} ↦ MSQuot.unit
   μ X Y := ↾fun p : MSQuot X × MSQuot Y ↦ MSQuot.par p.1 p.2
@@ -1219,7 +1228,8 @@ noncomputable instance instLaxMonoidalMSFunctor : (MSFunctor.{w}).LaxMonoidal wh
     refine MSQuot.ind (fun F ↦ ?_) q
     exact (MSQuot.sound (MeasurableSystem.isoRightUnit F)).symm
 
-/-- Lax braided (symmetric monoidal) structure on `MSFunctor` (`thm:MS_sym_mon_func`). -/
+/-- Lax braided (symmetric monoidal) structure on `MSFunctor`
+(Theorem 4.14). -/
 noncomputable instance instLaxBraidedMSFunctor : (MSFunctor.{w}).LaxBraided where
   braided X Y := by
     ext ⟨q₁, q₂⟩

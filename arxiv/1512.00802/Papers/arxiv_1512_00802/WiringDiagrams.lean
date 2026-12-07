@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_1512_00802.TypedFinSet
 # The Symmetric Monoidal Category of Wiring Diagrams
 
 Formalizes Section 3.3 of David I. Spivak, *The steady states of coupled dynamical systems compose
-according to matrix arithmetic* (`arXiv:1512.00802v1`):
+according to matrix arithmetic* (`arXiv:1512.00802v2`):
 
 1. **Boxes** (`Box`, `Box.closed`, `Box.par`, `Box.map`): pairs `(inp, outp)` of `C`-typed finite
    sets, with closed box `□`, parallel sum `⊞`, and pushforward along maps `C → D`.
@@ -30,17 +30,17 @@ according to matrix arithmetic* (`arXiv:1512.00802v1`):
 
 ## Main declarations
 
-- `Papers.«arxiv-1512.00802».Box`, `Papers.«arxiv-1512.00802».WiringDiagram`
-- `Papers.«arxiv-1512.00802».instCategoryBox`, `Papers.«arxiv-1512.00802».instMonoidalCategoryBox`
-- `Papers.«arxiv-1512.00802».instSymmetricCategoryBox`
-- `Papers.«arxiv-1512.00802».Box.mapFunctor`
-- `Papers.«arxiv-1512.00802».Box.instLaxMonoidalMapFunctor`
-- `Papers.«arxiv-1512.00802».Box.instLaxBraidedMapFunctor`
+- `Papers.arxiv_1512_00802.Box`, `Papers.arxiv_1512_00802.WiringDiagram`
+- `Papers.arxiv_1512_00802.instCategoryBox`, `Papers.arxiv_1512_00802.instMonoidalCategoryBox`
+- `Papers.arxiv_1512_00802.instSymmetricCategoryBox`
+- `Papers.arxiv_1512_00802.Box.mapFunctor`
+- `Papers.arxiv_1512_00802.Box.instLaxMonoidalMapFunctor`
+- `Papers.arxiv_1512_00802.Box.instLaxBraidedMapFunctor`
 
 ## Source correspondence
 
-- `\label{def:box}` (`DS--Invariant.tex:1434-1447`): `Box`, `Box.closed`, `Box.par`.
-- `\label{def:wiring_diagram}`, `\label{def:comp_in_W}` (`DS--Invariant.tex:1457-1473`,
+- Definition 3.6 (`DS--Invariant.tex:1434-1447`): `Box`, `Box.closed`, `Box.par`.
+- Definition 3.8, Definition 3.10 (`DS--Invariant.tex:1457-1473`,
   `1626-1655`): `WiringDiagram`, `instCategoryBox`, `instMonoidalCategoryBox`,
   `instSymmetricCategoryBox`.
 
@@ -57,10 +57,10 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v w
 
-/-! ### 1. Boxes (`def:box`) -/
+/-! ### 1. Boxes (Definition 3.6) -/
 
 /-- A `C`-box `X = (X.inp, X.outp)` is an ordered pair of `C`-typed finite sets of input and
-output ports. -/
+output ports (Definition 3.6). -/
 structure Box (C : Type u) where
   /-- Input typed finite set. -/
   inp : TypedFinSet C
@@ -71,12 +71,12 @@ namespace Box
 
 variable {C : Type u} {D : Type v}
 
-/-- The closed box `□ = (0, 0)`. -/
+/-- The closed box `□ = (0, 0)` (Definition 3.6). -/
 abbrev closed (C : Type u) : Box C where
   inp := TypedFinSet.empty C
   outp := TypedFinSet.empty C
 
-/-- Parallel composition `X₁ ⊞ X₂` of two boxes. -/
+/-- Parallel composition `X₁ ⊞ X₂` of two boxes (Definition 3.6). -/
 abbrev par (X₁ X₂ : Box C) : Box C where
   inp := X₁.inp.sum X₂.inp
   outp := X₁.outp.sum X₂.outp
@@ -151,10 +151,10 @@ lemma parOutEquiv_symm_inrPort (X₁ X₂ : Box (Type w)) (x₁ : X₁.outVal) (
 
 end Box
 
-/-! ### 2. Wiring Diagrams and Category `W_C` (`def:wiring_diagram`, `def:comp_in_W`) -/
+/-! ### 2. Wiring Diagrams and Category `W_C` (Definitions 3.8, 3.10) -/
 
 /-- A wiring diagram `φ : X ⟶ Y` consists of typed functions `inMap : X.inp ⟶ Y.inp + X.outp`
-and `outMap : Y.outp ⟶ X.outp`. -/
+and `outMap : Y.outp ⟶ X.outp` (Definition 3.8, Eq. (14)). -/
 @[ext]
 structure WiringDiagram {C : Type u} (X Y : Box C) where
   /-- Assignment of each inner input port to either an outer input or an inner output. -/
@@ -162,7 +162,7 @@ structure WiringDiagram {C : Type u} (X Y : Box C) where
   /-- Assignment of each outer output port to an inner output port. -/
   outMap : Y.outp ⟶ X.outp
 
-/-- Category `W_C` of `C`-boxes and wiring diagrams (`def:comp_in_W`). -/
+/-- Category `W_C` of `C`-boxes and wiring diagrams (Definition 3.10). -/
 instance instCategoryBox {C : Type u} : Category (Box C) where
   Hom := WiringDiagram
   id X :=
@@ -284,7 +284,7 @@ lemma inHom_comp {X Y Z : Box C} (φ : X ⟶ Y) (ψ : Y ⟶ Z) :
         (TypedFinSetHom.inr Z.inp X.outp) := by rfl
 
 /-- Agreement of wiring diagram composition with the categorical composition diagram in
-`def:comp_in_W`. -/
+Definition 3.10. -/
 lemma inHom_comp_eq_diagram {X Y Z : Box C} (φ : X ⟶ Y) (ψ : Y ⟶ Z) :
     inHom (φ ≫ ψ) =
       inHom φ ≫
@@ -547,7 +547,7 @@ end WiringDiagram
 
 /-! ### 3. Symmetric Monoidal Structure on `Box C` -/
 
-/-- Monoidal structure data `(□, ⊞)` on `Box C` (`def:box` and `def:comp_in_W`). -/
+/-- Monoidal structure data `(□, ⊞)` on `Box C` (Definitions 3.6, 3.10). -/
 instance instMonoidalCategoryStructBox {C : Type u} :
     MonoidalCategoryStruct (Box C) where
   tensorObj := Box.par
@@ -605,7 +605,7 @@ private lemma sumPort_cases {C : Type u} {P Q : TypedFinSet C} (x : (P.sum Q).po
     (motive := fun x ↦ (∃ p, x = TypedFinSet.inlPort p) ∨ (∃ q, x = TypedFinSet.inrPort q))
     (fun p ↦ Or.inl ⟨p, rfl⟩) (fun q ↦ Or.inr ⟨q, rfl⟩) x
 
-/-- Monoidal category `(□, ⊞)` on `Box C` (`def:comp_in_W`). -/
+/-- Monoidal category `(□, ⊞)` on `Box C` (Definition 3.10). -/
 instance instMonoidalCategoryBox {C : Type u} : MonoidalCategory (Box C) :=
   MonoidalCategory.ofTensorHom
     (id_tensorHom_id := WiringDiagram.par_id_id)
@@ -673,7 +673,8 @@ instance instMonoidalCategoryBox {C : Type u} : MonoidalCategory (Box C) :=
       · ext x
         exact sumCases_eq (fun _ ↦ by simp) (fun _ ↦ by simp) x)
 
-/-- Symmetric braiding `β_ X Y : X ⊞ Y ≅ Y ⊞ X` on `Box C` (`def:comp_in_W`). -/
+/-- Symmetric braiding `β_ X Y : X ⊞ Y ≅ Y ⊞ X` on `Box C`
+(Definition 3.10). -/
 instance instSymmetricCategoryBox {C : Type u} : SymmetricCategory (Box C) where
   braiding := WiringDiagram.boxBraiding
   braiding_naturality_right X {Y Z} f := by

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mrinal Kumar, Ramprasad Saptharishi, "An
    exponential lower bound for homogeneous depth-5 circuits over finite fields",
-   arXiv:1507.00177, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
+   arXiv:1507.00177v1, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -11,7 +11,6 @@ module
 -/
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Papers.arxiv_1507_00177.BinomialEstimates
 public import Papers.arxiv_1507_00177.NisanWigdersonDerivatives
 
 import Mathlib.Algebra.BigOperators.Field
@@ -21,22 +20,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Papers.arxiv_1507_00177.BinomialEstimates
 
 /-!
 # Quantitative complexity-measure lower bound for Nisan--Wigderson polynomials
 
-This module formalizes Section 4 and the quantitative core of Appendix A of Kumar and Saptharishi
-(arXiv:1507.00177):
-* Lemma `lem:T_2-for-NW` (`nw_T2_bound`) and Lemma `lem:T3-bound` (`nw_T3_pair_bound`).
-* Lemma `lem:KS-tight-bound`: compiling counterexample showing `k = 0` fails the Goldilocks
-  constraint `m^k ≥ (1 + ε)^(2(d - k))` (`lem_ks_tight_bound_k_zero_counterexample`), repaired
-  parameter existence for `k = Θ(√d)` (`exists_goldilocksParams_of_k`), and the explicit lower
-  bounds on $\Gamma^{\mathrm{PSD}}_{k,\ell}(\mathrm{NW}_{d,m,e})$ (`projectedShiftedPartials_nw_ge`)
-  and $\mathrm{rank}(C_{k,\ell}(\mathrm{NW}_{d,m,e}))$ (`rank_coeffMatrix_nw_ge`).
-* Lemmas `lem:rank bound for nw` and `lem:complexity bound for nw`
-  (`exists_subset_evalShiftedPartialMeasure_nw_ge`): combining the coefficient-matrix rank bound
-  with `exists_subset_rank_evalMatrix_ge` and `rank_mul_ge` to lower bound
-  $\mathrm{rank}(\Lambda(\mathrm{NW})) = \Gamma_{k,\ell,S}(\mathrm{NW})$.
+This module formalizes Section 5 and the quantitative core of Appendix A of Kumar and Saptharishi
+(`arXiv:1507.00177v1`):
+* Lemma A.7 (`nw_T2_bound`) and Lemma A.10 (`nw_T3_pair_bound`).
+* Lemma 5.3: compiling counterexample showing `k = 0` fails the Goldilocks constraint
+  `m^k ≥ (1 + ε)^(2(d - k))` (`lem_ks_tight_bound_k_zero_counterexample`), repaired parameter
+  existence for `k = Θ(√d)` (`exists_goldilocksParams_of_k`), and the explicit lower bounds on
+  $\Gamma^{\mathrm{PSD}}_{k,\ell}(\mathrm{NW}_{d,m,e})$ (`projectedShiftedPartials_nw_ge`) and
+  $\mathrm{rank}(C_{k,\ell}(\mathrm{NW}_{d,m,e}))$ (`rank_coeffMatrix_nw_ge`).
+* Lemmas 5.8 and 5.9 (`exists_subset_evalShiftedPartialMeasure_nw_ge`): combining the
+  coefficient-matrix rank bound with `exists_subset_rank_evalMatrix_ge` and `rank_mul_ge` to
+  lower bound $\mathrm{rank}(\Lambda(\mathrm{NW})) = \Gamma_{k,\ell,S}(\mathrm{NW})$.
 -/
 
 public section
@@ -188,7 +187,7 @@ private theorem goldilocks_binom_bounds (p : GoldilocksParams) {a b : ℤ}
     refine mul_le_mul_of_nonneg_right ?_ hchoose_pos.le
     exact mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr herr_le) hideal_pos.le
 
-/-- **Lemma `lem:T_2-for-NW`**: for `nwPoly K ι p.e` with `GoldilocksParams p` and `a`,
+/-- **Lemma A.7** (`main.tex:977-982`): for `nwPoly K ι p.e` with `GoldilocksParams p` and `a`,
 `∑_{β ≠ β'} |S(β) ∩ S(β')| ≤ exp 5 * m^(2(e-k)) * ((1+ε)/2)^(2(d-k)) * choose n l`. -/
 theorem nw_T2_bound [Field K] [Field E] [Fintype E] [DecidableEq E]
     (p : GoldilocksParams) (hmE : Fintype.card E = p.m) (ι : Fin p.d ↪ E) (a : Fin p.k → E) :
@@ -436,7 +435,7 @@ theorem nw_T2_bound [Field K] [Field E] [Fintype E] [DecidableEq E]
           _ = Real.exp 5 * (p.m : ℝ) ^ (2 * (p.e - p.k)) *
                 ((1 + p.eps) / 2) ^ (2 * (p.d - p.k)) * ((n.choose p.l : ℕ) : ℝ) := by rw [h41]
 
-/-- **Lemma `lem:T3-bound`** (fixed pair of derivatives `(a, a')`):
+/-- **Lemma A.10** (`main.tex:1055-1060`, fixed pair of derivatives `(a, a')`):
 `∑_{β ∈ ∂_a NW, β' ∈ ∂_{a'} NW, (a,β) ≠ (a',β')} |A(a,β) ∩ A(a',β')| ≤
   exp (6 + 2 * d * ε^2) * (m^(e-k) / 2^(d-k))^2 * choose n l`. -/
 theorem nw_T3_pair_bound [Field K] [Field E] [Fintype E] [DecidableEq E] {α : Type*}
@@ -804,18 +803,18 @@ theorem nw_T3_pair_bound [Field K] [Field E] [Fintype E] [DecidableEq E] {α : T
         exact mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_right hexp_const (by positivity)) (Nat.cast_nonneg _)
 
-/-- **Counterexample to the literal `k = O(√d)` quantifier in Lemma `lem:KS-tight-bound`**
-(`main.tex:480, 804`): taking `k = 0` (which satisfies `k = O(√d)`) makes `m^0 = 1 < (1 + ε)^(2d)`
-for every `d ≥ 1`, `m : ℕ`, and `ε > 0`, so the constraint $m^k \ge (1 + \epsilon)^{2(d-k)}$ has no
-solution at `k = 0`. -/
+/-- **Counterexample to the literal `k = O(√d)` quantifier in Lemma 5.3**
+(`main.tex:479-489`, `main.tex:804-813`): taking `k = 0` (which satisfies `k = O(√d)`) makes
+`m^0 = 1 < (1 + ε)^(2d)` for every `d ≥ 1`, `m : ℕ`, and `ε > 0`, so the constraint
+$m^k \ge (1 + \epsilon)^{2(d-k)}$ has no solution at `k = 0`. -/
 theorem lem_ks_tight_bound_k_zero_counterexample {d m : ℕ} (hd : 1 ≤ d) {ε : ℝ} (hε : 0 < ε) :
     ((m : ℝ) ^ (0 : ℕ)) < (1 + ε) ^ (2 * (d - 0)) := by
   simp only [pow_zero, Nat.sub_zero]
   have h1 : (1 : ℝ) < 1 + ε := by linarith
   exact one_lt_pow₀ h1 (by omega)
 
-/-- **Repaired parameter existence for Lemma `lem:KS-tight-bound`**: for any `d ≥ 16`, `m ≥ d^2`,
-and `k` in the `Θ(√d)` regime (`1 ≤ k`, `2 * k * log m ≤ d - k`,
+/-- **Repaired parameter existence for Lemma 5.3** (`main.tex:479-489`, `main.tex:804-813`): for
+any `d ≥ 16`, `m ≥ d^2`, and `k` in the `Θ(√d)` regime (`1 ≤ k`, `2 * k * log m ≤ d - k`,
 `(3 * k + 1) * log m ≤ (d - k) * log (8/5)`), there exist `e, l, ε` forming a valid
 `GoldilocksParams` with `slack = m` and `ε = k * log m / (2 * (d - k))`. -/
 theorem exists_goldilocksParams_of_k {d m k : ℕ} (hd : 16 ≤ d) (hdm : d ^ 2 ≤ m)
@@ -915,8 +914,8 @@ theorem exists_goldilocksParams_of_k {d m k : ℕ} (hd : 16 ≤ d) (hdm : d ^ 2 
       exact hmr_le.trans (le_mul_of_one_le_left (by positivity) hm_gt1.le)
   }, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Explicit Lemma `lem:KS-tight-bound` (projected shifted partial derivatives)**:
-for any `GoldilocksParams p` and any field `K`,
+/-- **Explicit Lemma 5.3** (`main.tex:479-489`, `main.tex:804-813`, projected shifted partial
+derivatives): for any `GoldilocksParams p` and any field `K`,
 `Γ^{PSD}_{k,ℓ}(NW_{d,m,e}) ≥ choose n (l + d - k) / (16 * exp(36 + 4 * d * ε^2) * slack^6)`. -/
 theorem projectedShiftedPartials_nw_ge [Field K] [Field E] [Fintype E]
     (p : GoldilocksParams) (hmE : Fintype.card E = p.m) (ι : Fin p.d ↪ E) :
@@ -1299,7 +1298,7 @@ theorem projectedShiftedPartials_nw_ge [Field K] [Field E] [Fintype E]
         rw [← hexp36]; field_simp
     _ ≤ (projectedShiftedPartialsMeasure p.k p.l (nwPoly K ι p.e) : ℝ) := hmain_vs_l
 
-/-- **Lemma `lem:KS-tight-bound` (coefficient matrix rank)**: for any translate `center`,
+/-- **Lemma 5.3** (`main.tex:479-489`, coefficient matrix rank): for any translate `center`,
 `rank (C_{k,ℓ}(NW_{d,m,e})) ≥ choose n (l + d - k) / (16 * exp(36 + 4 * d * ε^2) * slack^6)`. -/
 theorem rank_coeffMatrix_nw_ge [Field K] [Field E] [Fintype E]
     (p : GoldilocksParams) (hmE : Fintype.card E = p.m) (ι : Fin p.d ↪ E)
@@ -1312,11 +1311,12 @@ theorem rank_coeffMatrix_nw_ge [Field K] [Field E] [Fintype E]
   exact_mod_cast projectedShiftedPartialsMeasure_le_rank_coeffMatrix center
     (isHomogeneous_nwPoly K ι p.e)
 
-/-- **Lemmas `lem:rank bound for nw` and `lem:complexity bound for nw`**:
-for any finite field `K`, any bad set `E_bad` of size at most `δ * |K^n|` where
+/-- **Lemma 5.8** (`main.tex:553-560`) and **Lemma 5.9** (`main.tex:579-585`): for any finite
+field `K`, any bad set `E_bad` of size at most `δ * |K^n|` where
 `δ * (n + 1) ≤ 1 / (32 * exp(36 + 4 * d * ε^2) * slack^6)`, and `2 * (l + (d - k)) ≤ n`,
 there exist a translate `center` and a set `S ⊆ (center + H_{≤ l+d-k}) \ E_bad` such that
-`rank (Λ(NW)) = Γ_{k,ℓ,S}(NW) ≥ choose n (l + d - k) / (32 * exp(36 + 4 * d * ε^2) * slack^6)`. -/
+`rank (Λ(NW)) = Γ_{k,ℓ,S}(NW) ≥ choose n (l + d - k) / (32 * exp(36 + 4 * d * ε^2) * slack^6)`.
+-/
 theorem exists_subset_evalShiftedPartialMeasure_nw_ge [Field K] [Fintype K] [Field E] [Fintype E]
     [DecidableEq E] (p : GoldilocksParams) (hmE : Fintype.card E = p.m)
     (ι : Fin p.d ↪ E) (E_bad : Finset ((Fin p.d × E) → K)) {δ : ℝ}

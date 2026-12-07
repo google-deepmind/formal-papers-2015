@@ -22,7 +22,7 @@ import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 # Left-Invariant Ricci Flows, Quotient Descent, Frame Transitions, and Koszul Ricci Formula
 
 Lie-algebraic and frame-transformation infrastructure for Songbo Hou, *Quasi-convergence of the
-Ricci flow on locally homogeneous closed 4-manifolds* (`arXiv:1501.00793v1`), proved in Lean with
+Ricci flow on locally homogeneous closed 4-manifolds* (`arXiv:1501.00793v2`), proved in Lean with
 standard Lean axioms:
 
 1. **Left-invariant Ricci flow & covering/quotient descent**: two-way equivalence between smooth

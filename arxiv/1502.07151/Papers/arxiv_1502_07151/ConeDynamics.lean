@@ -37,7 +37,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 # Quantum Dynamics and Infinite Bound-State Tower on a Cone (Section 5.2)
 
 This module formalizes Section 5.2 (`cone-rev2.tex:751-849`) of Silva, Ulhoa, Andrade,
-Filgueiras, and Amorin (`arXiv:1502.07151v1`), analyzing a particle on a cone (`0 < α < 1`)
+Filgueiras, and Amorin (`arXiv:1502.07151v2`), analyzing a particle on a cone (`0 < α < 1`)
 in the attractive inverse-square regime `λ² < 0` (`(m + φ)² < (1 - α²) / 4`):
 
 1. **Operator sign & deficiency analysis (`:753-783`)**:

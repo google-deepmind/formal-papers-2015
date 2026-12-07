@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1504.01964v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 No statement discrepancies were found in `robust-lamw-approx.tex` (`arXiv:1504.01964v1`, submitted April 8, 2015). All formalizable mathematical statements, identities, derivative formulas, asymptotic behaviors, and algorithmic error bounds in the paper hold unconditionally as stated and are formalized under standard Lean axioms in `Papers/arxiv_1504_01964/`.

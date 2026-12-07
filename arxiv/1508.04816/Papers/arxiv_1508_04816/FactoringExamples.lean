@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Richard Tanburn, Emile Okada,
    Nikesh S. Dattani, "Reducing multi-qubit interactions in adiabatic quantum computation.
    Part 1: The "deduc-reduc" method and its application to quantum factorization of numbers",
-   arXiv:1508.04816 (v1), https://arxiv.org/abs/1508.04816. Public domain dedication under
+   arXiv:1508.04816 (v2), https://arxiv.org/abs/1508.04816. Public domain dedication under
    CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties
    (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See README.md.
@@ -19,7 +19,7 @@ import Mathlib.Tactic.NormNum
 
 This module formalizes the three benchmark integer factorizations, exact binary factor
 representations, factor bit lengths, and product bit-length bounds from Section II.B
-(Tables I–II) of Tanburn–Okada–Dattani (`arXiv:1508.04816v1`), under standard Lean axioms.
+(Tables I–II) of Tanburn–Okada–Dattani (`arXiv:1508.04816v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ representations, factor bit lengths, and product bit-length bounds from Section 
 
 ## Formalization notes
 
-- Section II.B, Table I (`main.tex:434-435`, `arXiv:1508.04816v1`) lists the binary length of the
+- Section II.B, Table I (`main.tex:434-435`, `arXiv:1508.04816v2`) lists the binary length of the
   product as `40` for Example 1 (`455937533473`) and `60` for Example 2 (`292951160076082381`).
   In fact, `2 ^ 38 ≤ 455937533473 < 2 ^ 39` (39 bits, verified by
   `example1Product_digits_length_ne_40`) and `2 ^ 58 ≤ 292951160076082381 < 2 ^ 59` (59 bits,

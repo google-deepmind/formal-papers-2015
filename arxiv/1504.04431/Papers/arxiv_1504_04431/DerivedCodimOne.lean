@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Le Anh Vu, Ha Van Hieu, Nguyen Anh Tuan,
    Cao Tran Tu Hai, Nguyen Thi Mong Tuyen, "Classification of Real Solvable Lie Algebras Whose
    Simply Connected Lie Groups Have Only Zero or Maximal Dimensional Coadjoint Orbits",
-   arXiv:1504.04431 (v1), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
+   arXiv:1504.04431 (v2), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no

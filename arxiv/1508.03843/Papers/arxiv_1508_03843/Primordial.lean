@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marko A. Rodriguez, "The Gremlin Graph
-   Traversal Machine and Language", arXiv:1508.03843, https://arxiv.org/abs/1508.03843, DOI:
+   Traversal Machine and Language", arXiv:1508.03843v1, https://arxiv.org/abs/1508.03843v1, DOI:
    https://doi.org/10.1145/2815072.2815073. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -18,7 +18,7 @@ public import Papers.arxiv_1508_03843.Defs
 # Primordial Graph Traversal Machine (`MADG ↪ MDG ↪ DG ↪ UG`, `main.tex:654-660`)
 
 This module formalizes Section 6.5 of Marko A. Rodriguez, *The Gremlin Graph Traversal Machine
-and Language* (`arXiv:1508.03843`, `main.tex:654-660`):
+and Language* (`arXiv:1508.03843v1`, `main.tex:654-660`):
 
 * `MADG ↪ MDG` (`madgToMdg`, `madgToMdg_injective`): Hartig (2014) edge reification and
   property-key edge encoding from multi-relational attributed digraphs to multi-relational
@@ -351,8 +351,8 @@ theorem madgToUg_injective {V E L K P : Type*} {code : MDGRel L K → List Bool}
   dgToUg_injective.comp ((mdgToDg_injective hcode).comp madgToMdg_injective)
 
 /-- Concrete non-degenerate witness for `madgToUg_injective`: two distinct `MADG`s over `Bool`
-vertices with parallel edges, a self-loop, an isolated vertex, and properties map to distinct
-`SimpleGraph`s displaying the exact asymmetric degree-2/3/1 arrow gadget topology. -/
+vertices with parallel edges and vertex/edge properties map to distinct `SimpleGraph`s displaying
+the exact asymmetric degree-2/3/1 arrow gadget topology. -/
 theorem primordial_encoding_witness :
     let code : MDGRel Bool Bool → List Bool
       | .edgeSrc => [false]

@@ -35,7 +35,7 @@ Mathematics* **13** (2015), 273–282), under standard Lean axioms (`propext`, `
 
 ## Main declarations
 
-All declarations live in `namespace Papers.«arxiv-1502.01287»`:
+All declarations live in `namespace Papers.arxiv_1502_01287`:
 
 - **Isoperimetric bound on $\Gamma_G$**: `noncommutingIsoConst`, `noncommutingIsoConst_pos`,
   `ne_univ_iff_vertexMeasure_le_sub_minDegree`, `card_edgeBoundaryFinset_noncommutingGraph_ge`,
@@ -55,7 +55,7 @@ All declarations live in `namespace Papers.«arxiv-1502.01287»`:
 - `main.tex` (`arXiv:1502.01287v1`):
   - Section 2, Lemma 2.4 (line 138, $\nu_3$ vs. $\nu_2$):
     `relIsoDim_three_quaternionGroup_two`, `relIsoDim_three_ne_two_quaternionGroup_two`.
-  - Section 2, Theorem 2.6 (lines 150–157): `noncommutingIsoConst`,
+  - Section 2, Theorem 2.6 (`main.tex:150–157`): `noncommutingIsoConst`,
     `card_edgeBoundaryFinset_noncommutingGraph_ge`, `isoperimetric_noncommutingGraph`,
     `isoperimetric_noncommutingGraph_of_vertexMeasure_le`.
   - Section 2, Example 2.7 (lines 161–164, $Q_8$ planarity, regularity, $\nu_2 = 4$, and constant
@@ -66,7 +66,7 @@ All declarations live in `namespace Papers.«arxiv-1502.01287»`:
 
 ## Implementation notes
 
-See `Papers/arxiv-1502.01287/README.md` (`## Formalization Notes`) for full discussion:
+See `README.md` (`## Formalization Notes`) for full discussion:
 
 1. **Lemma 2.4 (line 138)**: Because strict geodesic balls $B_\xi(r) = \{\rho_\xi < r\}$ include
    distance-$2$ vertices at $r = 3$ but not at $r = 2$, on $Q_8$ one has $\nu_3 = 1 \ne 4 = \nu_2$
@@ -146,9 +146,8 @@ private lemma exists_crossing_edge_of_walk {V : Type*} [Fintype V] [DecidableEq 
     exact if hw₂ : w₂ ∈ Ω then ih hw₂ hv
       else ⟨s(w₁, w₂), SimpleGraph.sym2_mem_edgeBoundaryFinset_iff.mpr ⟨hadj, Or.inl ⟨hu, hw₂⟩⟩⟩
 
-/-- **First main result — isoperimetric inequality for the noncommuting graph** (combinatorial
-form): for every finite non-commutative group $G$ and every proper subset
-$\Omega \subsetneq G \setminus Z(G)$,
+/-- **Theorem 2.6** (`main.tex:150–157`, label: `spec1`, combinatorial form): for every finite
+non-commutative group $G$ and every proper subset $\Omega \subsetneq G \setminus Z(G)$,
 $c(G) (\sum_{x \in \Omega} \deg(x))^{1 - 1 / \nu_2} \le |\partial \Omega|$. -/
 theorem card_edgeBoundaryFinset_noncommutingGraph_ge {G : Type*} [Group G] [Fintype G]
     [DecidableEq G] (hG : ¬ IsMulCommutative G) (Ω : Finset (Group.Noncentral G))
@@ -222,8 +221,8 @@ theorem card_edgeBoundaryFinset_noncommutingGraph_ge {G : Type*} [Group G] [Fint
         _ = (4 : ℝ) ^ (ν + 3) * ν * Real.exp (2 * ν) := by ring
     exact hconst_lt_one.trans hcard_ge_one
 
-/-- **First main result — isoperimetric inequality for the noncommuting graph** (measure form): for
-every finite non-commutative group $G$ and every proper subset $\Omega \subsetneq G \setminus Z(G)$,
+/-- **Theorem 2.6** (`main.tex:150–157`, label: `spec1`, measure form): for every finite
+non-commutative group $G$ and every proper subset $\Omega \subsetneq G \setminus Z(G)$,
 $c(G) \mu(\Omega)^{1 - 1 / \nu_2} \le \sigma(\partial \Omega)$. -/
 theorem isoperimetric_noncommutingGraph {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     (hG : ¬ IsMulCommutative G) (Ω : Finset (Group.Noncentral G)) (hΩ : Ω ≠ Finset.univ) :
@@ -301,8 +300,9 @@ private lemma not_isMulCommutative_quaternionGroup_two :
     ¬ IsMulCommutative (QuaternionGroup 2) :=
   Group.nonempty_noncentral_iff.mp ⟨q8I⟩
 
-/-- **Planarity of $\Gamma_{Q_8}$**: the $6$-vertex, $4$-regular octahedral noncommuting graph of
-`QuaternionGroup 2` ($Q_8$) is Wagner planar (neither $K_5$ nor $K_{3, 3}$ is a graph minor). -/
+/-- **Example 2.7** (`main.tex:161–164`, planarity of $\Gamma_{Q_8}$): the $6$-vertex, $4$-regular
+octahedral noncommuting graph of `QuaternionGroup 2` ($Q_8$) is Wagner planar (neither $K_5$ nor
+$K_{3, 3}$ is a graph minor). -/
 theorem isWagnerPlanar_noncommutingGraph_quaternionGroup_two :
     (Group.noncommutingGraph (QuaternionGroup 2)).IsWagnerPlanar := by
   classical
@@ -569,8 +569,8 @@ theorem not_isoperimetric_quaternionGroup_two_univ :
   refine ⟨hsum, by simp [SimpleGraph.edgeBoundaryFinset_univ], ?_⟩
   rw [SimpleGraph.edgeBoundaryFinset_univ, Finset.card_empty, Nat.cast_zero]; positivity
 
-/-- Explicit isoperimetric inequality on $Q_8$: every proper subset
-$\Omega \subsetneq Q_8 \setminus Z(Q_8)$ satisfies
+/-- **Example 2.7** (`main.tex:161–164`, explicit isoperimetric inequality on $Q_8$): every proper
+subset $\Omega \subsetneq Q_8 \setminus Z(Q_8)$ satisfies
 $\frac{4^{3 / 4}}{4^8 e^8} (\sum_{x \in \Omega} \deg(x))^{3 / 4} \le |\partial \Omega|$. -/
 theorem isoperimetric_quaternionGroup_two (Ω : Finset (Group.Noncentral (QuaternionGroup 2)))
     (hΩ : Ω ≠ Finset.univ) :

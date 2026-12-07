@@ -43,16 +43,16 @@ bounds on the noncommuting graph"*, `arXiv:1502.01287v1` (*Central European Jour
 
 ## Main declarations
 
-All declarations live in `namespace Papers.«arxiv-1502.01287»`:
+All declarations live in `namespace Papers.arxiv_1502_01287`:
 
 - **Section 1 — Hamiltonicity, edge boundaries, and Green's formulas**:
   `isHamiltonian_noncommutingGraph`, `card_edgeBoundaryFinset_eq_edgeBoundaryMeasure`,
   `vertexMeasure_noncommutingGraph`, `edgeBoundaryMeasure_noncommutingGraph`,
   `green_divergence_of_locallyFinite`, `summable_green_lhs`, `summable_green_rhs`,
   `green_integration_by_parts_of_finite_support`.
-- **Section 2 — Property $P(1, 1, 1)$ and invariants of $\Gamma_G$**: `noncommutingWeight`,
-  `isGraphWeight_noncommutingWeight`, `isLocallyFiniteWeight_noncommutingWeight`,
-  `isGraphWeight_noncommutingWeight_of_finite`,
+- **Section 2 — Property $P(1, 1, 1)$ and invariants of $\Gamma_G$**: `HasPropertyP`,
+  `noncommutingWeight`, `isGraphWeight_noncommutingWeight`,
+  `isLocallyFiniteWeight_noncommutingWeight`, `isGraphWeight_noncommutingWeight_of_finite`,
   `isLocallyFiniteWeight_noncommutingWeight_of_finite`, `noncommutingRelIsoDimTwo`,
   `noncommutingMinDegree`, `exists_degree_eq_noncommutingMinDegree`,
   `noncommutingRelIsoDimTwo_eq_minDegree`, `three_le_noncommutingMinDegree`,
@@ -72,13 +72,15 @@ All declarations live in `namespace Papers.«arxiv-1502.01287»`:
     `edgeBoundaryMeasure_noncommutingGraph`.
   - Section 1, lines 79–82 (Green divergence and symmetric integration-by-parts identities):
     `green_divergence_of_locallyFinite`, `green_integration_by_parts_of_finite_support`.
-  - Section 2, Definition 2.1, Lemma 2.4, Corollary 2.5: `hasPropertyP_noncommutingGraph`,
-    `one_le_mul_noncommutingRelIsoDimTwo`, `noncommutingRelIsoDimTwo_eq_minDegree`.
-  - Section 2, Theorem 2.2 (lines 111–114): `weighted_isoperimetric_of_hasPropertyP`.
+  - Section 2, Definition 2.1 (`main.tex:96–107`): `HasPropertyP`.
+  - Section 2, Theorem 2.2 (`main.tex:111–114`): `weighted_isoperimetric_of_hasPropertyP`.
+  - Section 2, Lemma 2.4 (`main.tex:130–138`): `hasPropertyP_noncommutingGraph`.
+  - Section 2, Corollary 2.5 (`main.tex:142–146`): `one_le_mul_noncommutingRelIsoDimTwo`,
+    `noncommutingRelIsoDimTwo_eq_minDegree`.
 
 ## Implementation notes
 
-See `Papers/arxiv-1502.01287/README.md` (`## Formalization Notes`) for full discussion:
+See `README.md` (`## Formalization Notes`) for full discussion:
 
 1. **Definition 2.1(i) (line 98) and Lemma 2.4 proof (lines 134–135)**: Definition 2.1(i) omits the
    adjacency restriction $x \sim y$ in $|\nabla_{x y} \rho_\xi| \le 1$, and Lemma 2.4's proof treats
@@ -337,6 +339,12 @@ end GreenFormulas
 
 section NoncommutingWeightAndPropertyP
 
+/-- **Definition 2.1** (`main.tex:96–107`, label: `p`): Chung–Grigor'yan–Yau curvature-dimension
+Property $P(\delta, \iota, R_0)$ on a weighted graph $(X, b)$. -/
+abbrev HasPropertyP {X : Type*} (b : X → X → ℝ) (hb : WeightedGraph.IsGraphWeight b)
+    (δ ι R₀ : ℝ) : Prop :=
+  WeightedGraph.HasPropertyP b hb δ ι R₀
+
 /-- The canonical $\{0, 1\}$-valued edge weight on the noncommuting graph $\Gamma_G$ of a group $G$,
 assigning weight $1$ to noncommuting pairs of noncentral elements and $0$ to commuting pairs. -/
 noncomputable def noncommutingWeight (G : Type*) [Group G] :
@@ -463,7 +471,8 @@ theorem exists_degree_eq_noncommutingMinDegree {G : Type*} [Group G]
   have hx₀' : (Group.noncommutingGraph G).degree x₀ = sInf S := hx₀
   exact Nat.cast_le.mpr (hx₀' ▸ hle)
 
-/-- For every non-commutative group $G$ with locally finite noncommuting graph, $\nu_2 = \omega$. -/
+/-- **Corollary 2.5** (`main.tex:142–146`, label: `c:1`, dimension identification): for every
+non-commutative group $G$ with locally finite noncommuting graph, $\nu_2 = \omega$. -/
 theorem noncommutingRelIsoDimTwo_eq_minDegree {G : Type*} [Group G]
     [(Group.noncommutingGraph G).LocallyFinite] (hG : ¬ IsMulCommutative G) :
     noncommutingRelIsoDimTwo G = noncommutingMinDegree G := by
@@ -484,9 +493,10 @@ theorem three_le_noncommutingRelIsoDimTwo {G : Type*} [Group G] [Finite G]
     3 ≤ noncommutingRelIsoDimTwo G := by
   rw [noncommutingRelIsoDimTwo_eq_minDegree hG]; exact three_le_noncommutingMinDegree hG
 
-/-- **Property $P(1, 1, 1)$ for the noncommuting graph**: for every non-commutative group $G$ with
-locally finite noncommuting graph $\Gamma_G$, `noncommutingWeight G` satisfies Property
-$P(1, 1, 1)$, witnessed by $q_\xi(x) = d_{\Gamma_G}(\xi, x)$ on $B_1(\xi) = \{\xi\}$. -/
+/-- **Lemma 2.4** (`main.tex:130–138`, label: `l:1`, Property $P(1, 1, 1)$ for the noncommuting
+graph): for every non-commutative group $G$ with locally finite noncommuting graph $\Gamma_G$,
+`noncommutingWeight G` satisfies Property $P(1, 1, 1)$, witnessed by
+$q_\xi(x) = d_{\Gamma_G}(\xi, x)$ on $B_1(\xi) = \{\xi\}$. -/
 theorem hasPropertyP_noncommutingGraph {G : Type*} [Group G]
     [(Group.noncommutingGraph G).LocallyFinite] (hG : ¬ IsMulCommutative G) :
     WeightedGraph.HasPropertyP (noncommutingWeight G) (isGraphWeight_noncommutingWeight G)
@@ -574,10 +584,11 @@ end NoncommutingWeightAndPropertyP
 
 section WeightedIsoperimetry
 
-/-- **Small-volume weighted subset isoperimetric inequality**: on a locally finite weighted graph
-$(X, b)$ satisfying Property $P(\delta, \iota, R_0)$ (so $n := \delta \nu_{R_0 + 1} \ge 1$) with
-$\omega = \inf_{x \in X} \mu_x$ and $\omega' = \inf_{x \sim y} b(x, y)$, every nonempty finite
-subset $\Omega \subseteq X$ below `subsetIsoThreshold` satisfies
+/-- **Theorem 2.2** (`main.tex:111–114`, label: `iso1`, small-volume weighted subset isoperimetric
+inequality): on a locally finite weighted graph $(X, b)$ satisfying Property $P(\delta, \iota, R_0)$
+(so $n := \delta \nu_{R_0 + 1} \ge 1$) with $\omega = \inf_{x \in X} \mu_x$ and
+$\omega' = \inf_{x \sim y} b(x, y)$, every nonempty finite subset $\Omega \subseteq X$ below
+`subsetIsoThreshold` satisfies
 $\frac{\omega' \omega^{1 / n - 1}}{4^{n + 3} \nu_{R_0 + 1} \iota e^{2 n}} \mu(\Omega)^{1 - 1 / n}
 \le \sigma(\partial \Omega)$. -/
 theorem weighted_isoperimetric_of_hasPropertyP {X : Type*} {b : X → X → ℝ}
@@ -631,9 +642,10 @@ private lemma relIsoDim_two_completeGraph_fin3 :
       fun hq ↦ ⟨0, by simp [hq, degree_completeGraph_fin3 0]⟩⟩
   rw [hset, csInf_singleton]
 
-/-- **Necessity of the small-volume restriction**: on the unweighted complete graph $K_3$
-(`⊤ : SimpleGraph (Fin 3)`), Property $P(1, 1, 1)$ holds with $\omega = 2$, $\omega' = 1$, and
-$n = \nu_2 = 2$, yet at $\Omega = \mathrm{Fin}\,3$ one has
+/-- **Counterexample for Theorem 2.2** (`main.tex:111–114`, necessity of the small-volume
+restriction): on the unweighted complete graph $K_3$ (`⊤ : SimpleGraph (Fin 3)`), Property
+$P(1, 1, 1)$ holds with $\omega = 2$, $\omega' = 1$, and $n = \nu_2 = 2$, yet at
+$\Omega = \mathrm{Fin}\,3$ one has
 $\sigma(\partial \Omega) = 0 < c_{\mathrm{printed}} \mu(\Omega)^{1 - 1 / n}$. -/
 theorem not_unrestricted_iso1_completeGraph_fin3 :
     let G : SimpleGraph (Fin 3) := ⊤
@@ -680,9 +692,10 @@ theorem not_unrestricted_iso1_completeGraph_fin3 :
   rw [hσ, hω, hω', hν, one_mul]
   exact mul_pos (div_pos (by positivity) (by positivity)) (Real.rpow_pos_of_pos hμ _)
 
-/-- **Necessity of the scale-homogeneous exponent $\omega^{1 / n - 1}$**: on $K_3$ with constant
-edge weight $\lambda = 10^6$, Property $P(1, 1, 1)$ holds and $\Omega = \{0\}$ lies below
-`subsetIsoThreshold`, yet the inhomogeneous numerator $\omega' \omega^{1 / (n - 1)}$ violates
+/-- **Counterexample for Theorem 2.2** (`main.tex:111–114`, necessity of the scale-homogeneous
+exponent $\omega^{1 / n - 1}$): on $K_3$ with constant edge weight $\lambda = 10^6$, Property
+$P(1, 1, 1)$ holds and $\Omega = \{0\}$ lies below `subsetIsoThreshold`, yet the inhomogeneous
+numerator $\omega' \omega^{1 / (n - 1)}$ violates
 $c_{\mathrm{printed}} \mu(\{0\})^{1 - 1 / n} \le \sigma(\partial \{0\})$. -/
 theorem not_printed_exponent_iso1_scaled_completeGraph_fin3 :
     let G : SimpleGraph (Fin 3) := ⊤

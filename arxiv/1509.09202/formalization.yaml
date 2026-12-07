@@ -23,9 +23,9 @@ sources:
     url: "https://arxiv.org/abs/1509.09202"
     source_category: "arxiv"
     arxiv: "1509.09202"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2015-09-30"
-    updated_date: "2015-09-30"
+    updated_date: "2015-10-18"
 
 classification:
   arxiv:

@@ -20,50 +20,76 @@ import Mathlib.Tactic.Ring
 # Adaptive Jammer Search-Space Dynamics and Identification Lower Bound
 
 This module formalizes the adaptive `(1 / m, 1 / m)`-jammer search space `S*_t`, lucky and unlucky
-step recurrences, the closed-form search-space cardinality `(m - 1) ^ B * m ^ (t' - t)`, the
-`t'`-slot active-sequence identification lower bound under `w + 1 ≤ (m - 1) ^ t'`, tightness at
-`t = t'`, and the `(3, 3 ^ 2, 3)` coalition-overflow example.
+step recurrences, the generalized Lemma 4.8 cardinality `μ * (m - 1) ^ B * m ^ (t' - t)` for
+`OA_μ(k, v, m, t')` (`main.tex:828-836`), the index-`1` MDS specialization (Corollary 4.9,
+`main.tex:848-854`) including its binary `m = 2` boundary
+(`counterexample_corollary2_binary_unlucky`), the multi-user identification lower bound
+(`jammer_cannot_identify_active_lt_strength`), and the `(3, 3 ^ 2, 3)` coalition-overflow
+example from v1.
 
 ## Main declarations
 
 * `Papers.arxiv_1508_02570.jammerSearchSpace`, `Papers.arxiv_1508_02570.unluckyCount`,
+  `Papers.arxiv_1508_02570.card_jammerSearchSpace_eq_of_isOrthogonalArray`,
   `Papers.arxiv_1508_02570.card_jammerSearchSpace_eq`:
   adaptive `(1 / m, 1 / m)`-jammer search space, unlucky-slot counter `B`, and closed-form
-  cardinality `(m - 1) ^ B * m ^ (t' - t)` for `t ≤ t'`.
-* `Papers.arxiv_1508_02570.card_jammerSearchSpace_succ_mul_of_lucky`,
+  cardinality `μ * (m - 1) ^ B * m ^ (t' - t)` for `OA_μ(k, v, m, t')` (Lemma 4.8,
+  `main.tex:828-836`), together with the MDS specialization `μ = 1`.
+* `Papers.arxiv_1508_02570.card_jammerSearchSpace_succ_mul_of_lucky_oa`,
+  `Papers.arxiv_1508_02570.card_jammerSearchSpace_succ_mul_and_inter_of_unlucky_oa`,
+  `Papers.arxiv_1508_02570.card_jammerSearchSpace_succ_mul_of_lucky`,
   `Papers.arxiv_1508_02570.card_jammerSearchSpace_succ_mul_and_inter_of_unlucky`,
   `Papers.arxiv_1508_02570.card_jammerSearchSpace_eq_one_of_unluckyCount_eq_zero`,
   `Papers.arxiv_1508_02570.card_jammerSearchSpace_and_subset_of_unluckyCount_eq_strength`,
-  `Papers.arxiv_1508_02570.one_lt_card_jammerSearchSpace_strength_of_unluckyCount_pos`:
-  lucky (`1 / m`) and unlucky (`(m - 1) / m`) step recurrences and terminal `t = t'` regimes
-  `B = 0`, `B = t'`, and `0 < B`.
+  `Papers.arxiv_1508_02570.one_lt_card_jammerSearchSpace_strength_of_unluckyCount_pos`,
+  `Papers.arxiv_1508_02570.counterexample_corollary2_binary_unlucky`:
+  lucky (`1 / m`) and unlucky (`(m - 1) / m`) step recurrences (`main.tex:817-826`), terminal
+  `t = t'` regimes `B = 0`, `B = t'`, and `0 < B` (Corollary 4.9, `main.tex:848-854`), and binary
+  `m = 2` boundary counterexample.
 * `Papers.arxiv_1508_02570.jammerSearchSpace_gt_one_of_lt_strength`,
   `Papers.arxiv_1508_02570.jammer_cannot_identify_active_lt_strength`,
   `Papers.arxiv_1508_02570.jammerSearchSpace_singleton_eq_self`:
-  the `t'`-slot active-sequence identification lower bound when `w + 1 ≤ (m - 1) ^ t'` and
-  tightness at `t = t'`.
+  active-sequence identification lower bound under `w + 1 ≤ (m - 1) ^ t'` and single-user
+  tightness at `t = t'` (`main.tex:848-854`).
 * `Papers.arxiv_1508_02570.unluckyExampleFHS`,
   `Papers.arxiv_1508_02570.unluckyExampleActive`,
   `Papers.arxiv_1508_02570.isFHSCode_unluckyExampleFHS`,
   `Papers.arxiv_1508_02570.card_jammerSearchSpace_unluckyExample_three_slots`,
   `Papers.arxiv_1508_02570.jammerSearchSpace_unluckyExample_identifies_in_one_slot`:
-  explicit `(3, 3 ^ 2, 3; 2)`-MDS scheme witnessing search-space sizes `9, 6, 4` and 1-slot
+  explicit `(3, 3 ^ 2, 3; 2)`-MDS scheme from v1 witnessing search-space sizes `9, 6, 4` and 1-slot
   coalition identification when `w + 1 = 6 > (3 - 1) ^ 2`.
 
 ## Source correspondence
 
 * Mwawi M. Nyirenda, Siaw-Lynn Ng, and Keith M. Martin, *A Combinatorial Model of Interference
-  in Frequency Hopping Schemes*, `arXiv:1508.02570v1`
-  (`archive.tex`, lines 402–443, Section 4.3 `\label{jptycfc}`):
-  * Lines 402–425 (Theorem 4.9 `\label{lwrbd}`): adaptive jammer search space `S*_t`, lucky vs.
-    unlucky steps, `(m - 1) ^ B * m ^ (t' - t)` formula, cases `B = 0`, `B = t'`, `0 < B < t'`,
-    and the `t'`-slot lower bound under `w + 1 ≤ (m - 1) ^ t'`.
-  * Lines 427–443 (Example 4.10 `\label{unluckyfaster}`): `(3, 3 ^ 2, 3)` example with `9, 6, 4`
-    unlucky search spaces and 1-slot identification at `w + 1 = 6`.
+  in Frequency Hopping Schemes*, `arXiv:1508.02570v1` (`main.tex`, lines 805–867, Section 4.1):
+  * Lines 805–836 (`main.tex:805-836`, Lemma 4.8): adaptive `(1 / m, 1 / m)`-jammer search space
+    `S*_t` for an `OA_μ(k, v, m, t')` with one active sequence, lucky vs. unlucky steps, and
+    `|S*_t| = μ * (m - 1) ^ B * m ^ (t' - t)`.
+  * Lines 841–854 (`main.tex:841-854`, Corollary 4.9): index-`1` MDS specialization `μ = 1`
+    identifying a single active sequence in `t'` slots when all-lucky, and taking `> t'` slots
+    when `0 < B` (for `3 ≤ m`).
+  * Lines 856–867 (`main.tex:856-867`): discussion of why the single-user search-space narrowing
+    rule does not apply directly for multiple active sequences, motivating the partial-descendant
+    model formalized in `Papers.arxiv_1508_02570.PartialDescendants`.
 
 ## Formalization notes
 
-None.
+* **Single-user scope of `jammerSearchSpace`**: `jammerSearchSpace` narrows to `{X | X s = c s}` on
+  lucky slots (`active.card = 1`, Lemma 4.8 and Corollary 4.9, `main.tex:828-854`). As remarked at
+  `main.tex:856-867`, for multiple active sequences (`2 ≤ active.card`) a lucky slot cannot rule out
+  active sequences not matching `c s`. The multi-user lower bound
+  `jammer_cannot_identify_active_lt_strength` does not rely on that narrowing rule: it proves
+  directly that for any `(w + 1)`-subset of size `≤ (m - 1) ^ t'` and any `t < t'`, distinct
+  valid `(w + 1)`-coalitions produce identical active/inactive channel observations on slots `< t`.
+* **Binary boundary `m = 2` in Corollary 4.9 (`main.tex:848-854`)**: Corollary 4.9 states without
+  explicitly requiring `m ≥ 3` that if a jammer is not lucky all the time (`0 < B`) then
+  identification takes more than `t'` slots. When `m = 2`, `(m - 1) ^ B = 1 ^ B = 1`, so even an
+  unlucky slot leaves only one candidate and identifies `{X}` in `t'` slots;
+  `one_lt_card_jammerSearchSpace_strength_of_unluckyCount_pos` makes `3 ≤ m` explicit and
+  `counterexample_corollary2_binary_unlucky` witnesses the `m = 2` case.
+* `unluckyExampleFHS`, `unluckyExampleActive`, and the `(3, 3 ^ 2, 3)` overflow theorems originate
+  in the earlier `v1` preprint revision and are retained here.
 
 ## Axiom footprint
 
@@ -271,18 +297,14 @@ theorem unluckyCount_succ_of_unlucky {v : ℕ} {F : Type*} [DecidableEq F]
     simp
   rw [hins, Finset.card_insert_of_notMem hnot_mem]
 
-private lemma card_cylinder_avoid_hit
-    {v m t' : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
-    {S : Finset (Fin v → F)}
-    (hS : IsFHSCode v (m ^ t') m (v - t' + 1) S)
-    (hm : 2 ≤ m) (ht1 : 1 ≤ t') (ht : t' ≤ v)
+private lemma card_cylinder_avoid_hit_of_isOrthogonalArray
+    {v m t' μ : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
+    {S : Finset (Fin v → F)} (hOA : S.IsOrthogonalArray t' μ)
+    (hm_card : Fintype.card F = m) (ht : t' ≤ v)
     (U L : Finset (Fin v)) (hdisj : Disjoint U L) (hcard : (U ∪ L).card ≤ t')
     (c : Fin v → F) :
     (S.filter fun X ↦ (∀ s ∈ U, X s ≠ c s) ∧ (∀ s ∈ L, X s = c s)).card =
-      (m - 1) ^ U.card * m ^ (t' - (U ∪ L).card) := by
-  have hm_card : Fintype.card F = m := hS.isFHS.card_alphabet
-  have hOA : S.IsOrthogonalArray t' 1 :=
-    (isOrthogonalArray_one_iff_isFHSCode_mds hm_card hm ht1 ht).mpr hS
+      μ * (m - 1) ^ U.card * m ^ (t' - (U ∪ L).card) := by
   let Q : Finset (Fin v) := U ∪ L
   let g : Q → Finset F := fun s ↦
     if s.1 ∈ U then Finset.univ.erase (c s.1) else {c s.1}
@@ -326,19 +348,33 @@ private lemma card_cylinder_avoid_hit
         exact ⟨⟨s, Finset.mem_union_left L hsU⟩,
           Finset.mem_filter.mpr ⟨Finset.mem_univ _, hsU⟩, rfl⟩
     exact hbij
-  rw [hflt, hOA.card_filter_restrict_mem Q hcard (by simpa using ht) E, hE_card, hm_card, one_mul]
+  rw [hflt, hOA.card_filter_restrict_mem Q hcard (by simpa using ht) E, hE_card, hm_card]
 
-/-- Closed-form search-space cardinality for an adaptive `(1 / m, 1 / m)`-jammer against a
-`(v, m ^ t', m; v - t' + 1)`-MDS code: for every `t ≤ t'`,
-`|S*_t| = (m - 1) ^ B * m ^ (t' - t)` where `B = unluckyCount active c t`. -/
-theorem card_jammerSearchSpace_eq
+private lemma card_cylinder_avoid_hit
     {v m t' : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
     {S : Finset (Fin v → F)}
     (hS : IsFHSCode v (m ^ t') m (v - t' + 1) S)
     (hm : 2 ≤ m) (ht1 : 1 ≤ t') (ht : t' ≤ v)
+    (U L : Finset (Fin v)) (hdisj : Disjoint U L) (hcard : (U ∪ L).card ≤ t')
+    (c : Fin v → F) :
+    (S.filter fun X ↦ (∀ s ∈ U, X s ≠ c s) ∧ (∀ s ∈ L, X s = c s)).card =
+      (m - 1) ^ U.card * m ^ (t' - (U ∪ L).card) := by
+  have hm_card : Fintype.card F = m := hS.isFHS.card_alphabet
+  have hOA : S.IsOrthogonalArray t' 1 :=
+    (isOrthogonalArray_one_iff_isFHSCode_mds hm_card hm ht1 ht).mpr hS
+  simpa using card_cylinder_avoid_hit_of_isOrthogonalArray hOA hm_card ht U L hdisj hcard c
+
+/-- Lemma 4.8 (`main.tex:828-836`): closed-form search-space cardinality for an adaptive
+`(1 / m, 1 / m)`-jammer against an orthogonal array `OA_μ(k, v, m, t')` with one active sequence:
+for every `t ≤ t'`, `|S*_t| = μ * (m - 1) ^ B * m ^ (t' - t)` where `B = unluckyCount active c t`.
+-/
+theorem card_jammerSearchSpace_eq_of_isOrthogonalArray
+    {v m t' μ : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
+    {S : Finset (Fin v → F)} (hOA : S.IsOrthogonalArray t' μ)
+    (hm_card : Fintype.card F = m) (ht : t' ≤ v)
     (active : Finset (Fin v → F)) (c : Fin v → F) {t : ℕ} (ht_le : t ≤ t') :
     (jammerSearchSpace S active c t).card =
-      (m - 1) ^ unluckyCount active c t * m ^ (t' - t) := by
+      μ * (m - 1) ^ unluckyCount active c t * m ^ (t' - t) := by
   let U : Finset (Fin v) :=
     (Finset.univ : Finset (Fin v)).filter fun s ↦ s.1 < t ∧ ¬ ∃ Y ∈ active, Y s = c s
   let L : Finset (Fin v) :=
@@ -373,11 +409,47 @@ theorem card_jammerSearchSpace_eq
         exact ⟨fun _ ↦ hex, fun _ ↦ hL s hsL⟩
       · have hsU : s ∈ U := Finset.mem_filter.mpr ⟨Finset.mem_univ s, hslt, hex⟩
         exact ⟨fun hXc ↦ (hU s hsU hXc).elim, fun h' ↦ (hex h').elim⟩
-  rw [hset, card_cylinder_avoid_hit hS hm ht1 ht U L hdisj (by omega) c, hUL_card]
+  rw [hset, card_cylinder_avoid_hit_of_isOrthogonalArray hOA hm_card ht U L hdisj (by omega) c,
+    hUL_card]
   rfl
 
-/-- Lucky jammer step (`s < t'`): eavesdropping on an active channel shrinks the search space by
-an exact factor of `1 / m`. -/
+/-- Index-`1` MDS specialization of Lemma 4.8 (`main.tex:828-836, 841-843`): closed-form
+search-space cardinality for an adaptive `(1 / m, 1 / m)`-jammer against a
+`(v, m ^ t', m; v - t' + 1)`-MDS code: for every `t ≤ t'`, `|S*_t| = (m - 1) ^ B * m ^ (t' - t)`
+where `B = unluckyCount active c t`. -/
+theorem card_jammerSearchSpace_eq
+    {v m t' : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
+    {S : Finset (Fin v → F)}
+    (hS : IsFHSCode v (m ^ t') m (v - t' + 1) S)
+    (hm : 2 ≤ m) (ht1 : 1 ≤ t') (ht : t' ≤ v)
+    (active : Finset (Fin v → F)) (c : Fin v → F) {t : ℕ} (ht_le : t ≤ t') :
+    (jammerSearchSpace S active c t).card =
+      (m - 1) ^ unluckyCount active c t * m ^ (t' - t) := by
+  have hm_card : Fintype.card F = m := hS.isFHS.card_alphabet
+  have hOA : S.IsOrthogonalArray t' 1 :=
+    (isOrthogonalArray_one_iff_isFHSCode_mds hm_card hm ht1 ht).mpr hS
+  simpa using card_jammerSearchSpace_eq_of_isOrthogonalArray hOA hm_card ht active c ht_le
+
+/-- Lucky jammer step (`s < t'`) for an `OA_μ(k, v, m, t')` (`main.tex:817-820`): eavesdropping on
+an active channel shrinks the search space by an exact factor of `1 / m`. -/
+theorem card_jammerSearchSpace_succ_mul_of_lucky_oa
+    {v m t' μ : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
+    {S : Finset (Fin v → F)} (hOA : S.IsOrthogonalArray t' μ)
+    (hm_card : Fintype.card F = m) (ht : t' ≤ v)
+    (active : Finset (Fin v → F)) (c : Fin v → F) {s : ℕ} (hs : s < t')
+    (hlucky : ∃ Y ∈ active, Y ⟨s, by omega⟩ = c ⟨s, by omega⟩) :
+    (jammerSearchSpace S active c (s + 1)).card * m =
+      (jammerSearchSpace S active c s).card := by
+  rw [card_jammerSearchSpace_eq_of_isOrthogonalArray (t := s + 1) hOA hm_card ht active c
+      (by omega),
+    card_jammerSearchSpace_eq_of_isOrthogonalArray (t := s) hOA hm_card ht active c (by omega),
+    unluckyCount_succ_of_lucky active c (by omega) hlucky]
+  have hexp : t' - s = t' - (s + 1) + 1 := by omega
+  rw [hexp, pow_succ]
+  ring
+
+/-- Lucky jammer step (`s < t'`) for a `(v, m ^ t', m; v - t' + 1)`-MDS code (`main.tex:817-820`):
+eavesdropping on an active channel shrinks the search space by an exact factor of `1 / m`. -/
 theorem card_jammerSearchSpace_succ_mul_of_lucky
     {v m t' : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
     {S : Finset (Fin v → F)}
@@ -387,13 +459,11 @@ theorem card_jammerSearchSpace_succ_mul_of_lucky
     (hlucky : ∃ Y ∈ active, Y ⟨s, by omega⟩ = c ⟨s, by omega⟩) :
     (jammerSearchSpace S active c (s + 1)).card * m =
       (jammerSearchSpace S active c s).card := by
-  have ht1 : 1 ≤ t' := by omega
-  rw [card_jammerSearchSpace_eq (t := s + 1) hS hm ht1 ht active c (by omega),
-    card_jammerSearchSpace_eq (t := s) hS hm ht1 ht active c (by omega),
-    unluckyCount_succ_of_lucky active c (by omega) hlucky]
-  have hexp : t' - s = t' - (s + 1) + 1 := by omega
-  rw [hexp, pow_succ]
-  ring
+  have hm_card : Fintype.card F = m := hS.isFHS.card_alphabet
+  have hOA : S.IsOrthogonalArray t' 1 :=
+    (isOrthogonalArray_one_iff_isFHSCode_mds hm_card hm (by omega) ht).mpr hS
+  exact card_jammerSearchSpace_succ_mul_of_lucky_oa hOA hm_card ht active c hs
+    hlucky
 
 /-- On any unlucky slot `s < v`, only inactive sequences are discarded from the search space, so
 `active ∩ S*_{s + 1} = active ∩ S*_s`. -/
@@ -408,8 +478,31 @@ theorem active_inter_jammerSearchSpace_succ_of_unlucky {v : ℕ} {F : Type*} [De
   exact ⟨fun ⟨hXa, hXs, _⟩ ↦ ⟨hXa, hXs⟩,
     fun ⟨hXa, hXs⟩ ↦ ⟨hXa, hXs, fun hXc ↦ hunlucky ⟨X, hXa, hXc⟩⟩⟩
 
-/-- Unlucky jammer step (`s < t'`): eavesdropping on an inactive channel shrinks the search space
-by a factor of `(m - 1) / m` while preserving all active sequences in the search space. -/
+/-- Unlucky jammer step (`s < t'`) for an `OA_μ(k, v, m, t')` (`main.tex:821-826`): eavesdropping on
+an inactive channel shrinks the search space by a factor of `(m - 1) / m` while preserving all
+active sequences in the search space. -/
+theorem card_jammerSearchSpace_succ_mul_and_inter_of_unlucky_oa
+    {v m t' μ : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
+    {S : Finset (Fin v → F)} (hOA : S.IsOrthogonalArray t' μ)
+    (hm_card : Fintype.card F = m) (ht : t' ≤ v)
+    (active : Finset (Fin v → F)) (c : Fin v → F) {s : ℕ} (hs : s < t')
+    (hunlucky : ¬ ∃ Y ∈ active, Y ⟨s, by omega⟩ = c ⟨s, by omega⟩) :
+    (jammerSearchSpace S active c (s + 1)).card * m =
+        (m - 1) * (jammerSearchSpace S active c s).card ∧
+      active ∩ jammerSearchSpace S active c (s + 1) =
+        active ∩ jammerSearchSpace S active c s := by
+  refine ⟨?_, active_inter_jammerSearchSpace_succ_of_unlucky S active c (by omega) hunlucky⟩
+  rw [card_jammerSearchSpace_eq_of_isOrthogonalArray (t := s + 1) hOA hm_card ht active c
+      (by omega),
+    card_jammerSearchSpace_eq_of_isOrthogonalArray (t := s) hOA hm_card ht active c (by omega),
+    unluckyCount_succ_of_unlucky active c (by omega) hunlucky]
+  have hexp : t' - s = t' - (s + 1) + 1 := by omega
+  rw [hexp, pow_succ, pow_succ]
+  ring
+
+/-- Unlucky jammer step (`s < t'`) for a `(v, m ^ t', m; v - t' + 1)`-MDS code
+(`main.tex:821-826`): eavesdropping on an inactive channel shrinks the search space by a factor of
+`(m - 1) / m` while preserving all active sequences in the search space. -/
 theorem card_jammerSearchSpace_succ_mul_and_inter_of_unlucky
     {v m t' : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
     {S : Finset (Fin v → F)}
@@ -421,14 +514,11 @@ theorem card_jammerSearchSpace_succ_mul_and_inter_of_unlucky
         (m - 1) * (jammerSearchSpace S active c s).card ∧
       active ∩ jammerSearchSpace S active c (s + 1) =
         active ∩ jammerSearchSpace S active c s := by
-  refine ⟨?_, active_inter_jammerSearchSpace_succ_of_unlucky S active c (by omega) hunlucky⟩
-  have ht1 : 1 ≤ t' := by omega
-  rw [card_jammerSearchSpace_eq (t := s + 1) hS hm ht1 ht active c (by omega),
-    card_jammerSearchSpace_eq (t := s) hS hm ht1 ht active c (by omega),
-    unluckyCount_succ_of_unlucky active c (by omega) hunlucky]
-  have hexp : t' - s = t' - (s + 1) + 1 := by omega
-  rw [hexp, pow_succ, pow_succ]
-  ring
+  have hm_card : Fintype.card F = m := hS.isFHS.card_alphabet
+  have hOA : S.IsOrthogonalArray t' 1 :=
+    (isOrthogonalArray_one_iff_isFHSCode_mds hm_card hm (by omega) ht).mpr hS
+  exact card_jammerSearchSpace_succ_mul_and_inter_of_unlucky_oa hOA hm_card ht
+    active c hs hunlucky
 
 /-- Whenever `unluckyCount active c t = t` (`t ≤ v`) and `active ⊆ S`, every active sequence
 remains in `jammerSearchSpace S active c t` because only inactive sequences were discarded. -/
@@ -455,8 +545,9 @@ theorem active_subset_jammerSearchSpace_of_unluckyCount_eq
   have hnot : ¬ ∃ Y ∈ active, Y s = c s := (Finset.mem_filter.mp hs_mem).2.2
   exact ⟨fun hXc ↦ (hnot ⟨X, hXa, hXc⟩).elim, fun hex ↦ (hnot hex).elim⟩
 
-/-- Terminal search-space regime `B = 0` at `t = t'`: if the jammer is lucky on all `t'` slots,
-its search space at `t'` has cardinality `1`. -/
+/-- Corollary 4.9 (`main.tex:848-854`), terminal all-lucky regime `B = 0` at `t = t'`: in an
+`OA₁(m ^ t', v, m, t')` (`(v, m ^ t', m; v - t' + 1)`-MDS scheme), if the jammer is lucky on all
+`t'` slots then its search space at `t'` has cardinality `1`. -/
 theorem card_jammerSearchSpace_eq_one_of_unluckyCount_eq_zero
     {v m t' : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
     {S : Finset (Fin v → F)}
@@ -483,8 +574,9 @@ theorem card_jammerSearchSpace_and_subset_of_unluckyCount_eq_strength
   rw [card_jammerSearchSpace_eq hS hm ht1 ht active c le_rfl, hB]
   simp
 
-/-- Intermediate search-space regime `0 < B` at `t = t'` (`3 ≤ m`): any nonzero number of unlucky
-slots leaves `(m - 1) ^ B > 1` candidate sequences in `S*_{t'}`. -/
+/-- Corollary 4.9 (`main.tex:848-854`), unlucky-slot regime `0 < B` at `t = t'` (`3 ≤ m`): any
+nonzero number of unlucky slots leaves `(m - 1) ^ B > 1` candidate sequences in `S*_{t'}`, forcing
+identification to take more than `t'` time slots. -/
 theorem one_lt_card_jammerSearchSpace_strength_of_unluckyCount_pos
     {v m t' : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
     {S : Finset (Fin v → F)}
@@ -503,6 +595,44 @@ theorem one_lt_card_jammerSearchSpace_strength_of_unluckyCount_pos
     1 < 2 := by omega
     _ ≤ m - 1 := by omega
     _ ≤ (m - 1) ^ unluckyCount active c t' := Nat.le_self_pow (by omega) (m - 1)
+
+/-- Binary alphabet boundary (`m = 2`) for Corollary 4.9 (`main.tex:848-854`): in the
+`(2, 2 ^ 1, 2; 2)`-MDS repetition code `S = {![0, 0], ![1, 1]}` (`OA₁(2, 2, 2, 1)`), with a single
+active sequence `![0, 0]`, listening on the inactive channel `1` at slot `0` gives `B = 1 > 0`
+unlucky slots yet uniquely identifies `{![0, 0]}` in `t' = 1` slot. -/
+theorem counterexample_corollary2_binary_unlucky :
+    let S : Finset (Fin 2 → Fin 2) := {![0, 0], ![1, 1]}
+    let active : Finset (Fin 2 → Fin 2) := {![0, 0]}
+    let c : Fin 2 → Fin 2 := ![1, 0]
+    S.IsOrthogonalArray 1 1 ∧
+      IsFHSCode 2 (2 ^ 1) 2 (2 - 1 + 1) S ∧
+      0 < unluckyCount active c 1 ∧
+      jammerSearchSpace S active c 1 = active := by
+  intro S active c
+  have hcard : S.card = 2 := by decide
+  have hd : (S : Set (Fin 2 → Fin 2)).hammingMinDist = 2 := by
+    apply le_antisymm
+    · simpa using Set.hammingMinDist_le_card (C := (S : Set (Fin 2 → Fin 2)))
+    · have hnt : (S : Set (Fin 2 → Fin 2)).Nontrivial :=
+        ⟨![0, 0], by simp [S], ![1, 1], by simp [S], by decide⟩
+      rw [Set.le_hammingMinDist_iff hnt]
+      intro x hx y hy hxy
+      rcases Finset.mem_insert.mp hx with rfl | hx1 <;>
+        rcases Finset.mem_insert.mp hy with rfl | hy1
+      · exact absurd rfl hxy
+      · rw [Finset.mem_singleton.mp hy1]
+        decide
+      · rw [Finset.mem_singleton.mp hx1]
+        decide
+      · rw [Finset.mem_singleton.mp hx1, Finset.mem_singleton.mp hy1] at hxy
+        exact absurd rfl hxy
+  have hcode : IsFHSCode 2 (2 ^ 1) 2 (2 - 1 + 1) S := by
+    rw [isFHSCode_iff, isFHS_iff]
+    exact ⟨⟨by simp, by simpa using hcard⟩, by simpa using hd⟩
+  have hoa : S.IsOrthogonalArray 1 1 :=
+    (isOrthogonalArray_one_iff_isFHSCode_mds (by simp) (by decide) (by decide)
+      (by decide)).mpr hcode
+  exact ⟨hoa, hcode, by decide, by decide⟩
 
 private lemma two_le_of_add_one_le_pred_pow {w m t' : ℕ} (ht1 : 1 ≤ t')
     (hw_bd : w + 1 ≤ (m - 1) ^ t') : 2 ≤ m := by
@@ -661,9 +791,9 @@ theorem jammer_cannot_identify_active_lt_strength
         · exact (hex ⟨Y, Finset.erase_subset X active hYer, hYs⟩).elim
   · exact ⟨active, hact_sub, hact_card, hX, fun _ _ ↦ Iff.rfl⟩
 
-/-- Tightness of the `t'`-slot lower bound at `t = t'`: for a single active sequence `X ∈ S`
-(`w = 0`, satisfying `0 + 1 ≤ (m - 1) ^ t'`), an all-lucky trajectory following `X` uniquely
-identifies `{X}` after exactly `t'` time slots. -/
+/-- Corollary 4.9 (`main.tex:848-854`), all-lucky identification in `t'` slots: for a single active
+sequence `X ∈ S` (`w = 0`, satisfying `0 + 1 ≤ (m - 1) ^ t'`), an all-lucky trajectory following `X`
+uniquely identifies `{X}` after exactly `t'` time slots. -/
 theorem jammerSearchSpace_singleton_eq_self
     {v m t' : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
     {S : Finset (Fin v → F)}

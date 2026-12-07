@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Carrier definitions and deterministic geometric infrastructure for the sequence formulation of
 univariate concave regression in Sabyasachi Chatterjee, *"An Improved Global Risk Bound in Concave
-Regression"* ([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658)):
+Regression"* ([arXiv:1512.04658v3](https://arxiv.org/abs/1512.04658)):
 
 1. **Concave sequence cone and symmetry**: the polyhedral second-difference cone `concaveCone n`,
    its characterization via evaluations of globally concave functions on equispaced grids, discrete
@@ -70,7 +70,7 @@ Regression"* ([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658)):
 
 ## Source correspondence
 
-Anchored to `conv7.tex` (`arXiv:1512.04658v1`):
+Anchored to `conv7.tex` (`arXiv:1512.04658v3`):
 - Section 1 (`conv7.tex` lines 290--316): `concaveCone`, `mem_concaveCone_iff_exists_concaveOn`,
   `lse`, `mseRisk`, `onesVec`, `indexVec`, `affineSeqSubspace`.
 - Section 2 (`conv7.tex` lines 324, 356--358): `vecRange`, `gaussSupSet`, `gaussSupFun`.

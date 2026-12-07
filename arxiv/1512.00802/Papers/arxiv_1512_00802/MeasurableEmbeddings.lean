@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,14 +18,14 @@ public import Papers.arxiv_1512_00802.MeasurableSteadyStates
 # Measurable Embeddings of Discrete Systems and Continuous Euler Approximation
 
 Formalizes the two measurable-system embedding remarks from David I. Spivak, *The steady states of
-coupled dynamical systems compose according to matrix arithmetic* (`arXiv:1512.00802v1`), proved
+coupled dynamical systems compose according to matrix arithmetic* (`arXiv:1512.00802v2`), proved
 under standard Lean axioms:
 
-1. **Countable discrete systems as measurable systems** (Remark, `DS--Invariant.tex:706-710`):
+1. **Countable discrete systems as measurable systems** (Remark 2.14, `DS--Invariant.tex:706-710`):
    `DiscreteSystem.toMeasurableSystem` equips a countable-port, countable-state `DiscreteSystem`
    with the discrete σ-algebra `⊤` and counting measure `Measure.count`, preserving steady-state
    measures (`steadyStateMeasure_toMeasurableSystem`) and wiring (`toMeasurableSystemWireIso`).
-2. **Euler `ε`-approximation into `MS`** (Remark, `DS--Invariant.tex:2180-2184`):
+2. **Euler `ε`-approximation into `MS`** (Remark 4.27, `DS--Invariant.tex:2180-2184`):
    `eucToCSMeas` sends each Euclidean space `ℝⁿ` to its Borel countably-separated measurable space;
    `ContinuousSystem.eulerApproxMS` pairs Euler `ε`-approximation with Lebesgue `volume`;
    `ContinuousSystem.IsometricIso`, `CSIsoQuot`, and `CSIsoFunctor` quotient continuous systems by
@@ -35,26 +35,26 @@ under standard Lean axioms:
 
 ## Main declarations
 
-- `Papers.«arxiv-1512.00802».DiscreteSystem.toMeasurableSystem`
-- `Papers.«arxiv-1512.00802».DiscreteSystem.steadyStateMeasure_toMeasurableSystem`
-- `Papers.«arxiv-1512.00802».wiringDiagramOfCountable`
-- `Papers.«arxiv-1512.00802».DiscreteSystem.toMeasurableSystemWireIso`
-- `Papers.«arxiv-1512.00802».eucToCSMeas`
-- `Papers.«arxiv-1512.00802».ContinuousSystem.eulerApproxMS`
-- `Papers.«arxiv-1512.00802».ContinuousSystem.eulerApproxMS_steadyStateSet`
-- `Papers.«arxiv-1512.00802».ContinuousSystem.eulerApproxMSWireIso`
-- `Papers.«arxiv-1512.00802».ContinuousSystem.IsometricIso`
-- `Papers.«arxiv-1512.00802».CSIsoQuot`, `Papers.«arxiv-1512.00802».CSIsoFunctor`
-- `Papers.«arxiv-1512.00802».appxMSMap`, `Papers.«arxiv-1512.00802».appxMSNatTrans`
-- `Papers.«arxiv-1512.00802».instIsMonoidalAppxMSNatTrans`
-- `Papers.«arxiv-1512.00802».eulerApproxMS_scaling_not_measurePreserving`
+- `Papers.arxiv_1512_00802.DiscreteSystem.toMeasurableSystem`
+- `Papers.arxiv_1512_00802.DiscreteSystem.steadyStateMeasure_toMeasurableSystem`
+- `Papers.arxiv_1512_00802.wiringDiagramOfCountable`
+- `Papers.arxiv_1512_00802.DiscreteSystem.toMeasurableSystemWireIso`
+- `Papers.arxiv_1512_00802.eucToCSMeas`
+- `Papers.arxiv_1512_00802.ContinuousSystem.eulerApproxMS`
+- `Papers.arxiv_1512_00802.ContinuousSystem.eulerApproxMS_steadyStateSet`
+- `Papers.arxiv_1512_00802.ContinuousSystem.eulerApproxMSWireIso`
+- `Papers.arxiv_1512_00802.ContinuousSystem.IsometricIso`
+- `Papers.arxiv_1512_00802.CSIsoQuot`, `Papers.arxiv_1512_00802.CSIsoFunctor`
+- `Papers.arxiv_1512_00802.appxMSMap`, `Papers.arxiv_1512_00802.appxMSNatTrans`
+- `Papers.arxiv_1512_00802.instIsMonoidalAppxMSNatTrans`
+- `Papers.arxiv_1512_00802.eulerApproxMS_scaling_not_measurePreserving`
 
 ## Source correspondence
 
-- Remark (`DS--Invariant.tex:706-710`): `DiscreteSystem.toMeasurableSystem`,
+- Remark 2.14 (`DS--Invariant.tex:706-710`): `DiscreteSystem.toMeasurableSystem`,
   `steadyStateMeasure_toMeasurableSystem`, `wiringDiagramOfCountable`,
   `DiscreteSystem.toMeasurableSystemWireIso`.
-- Remark (`DS--Invariant.tex:2180-2184`): `eucToCSMeas`, `ContinuousSystem.eulerApproxMS`,
+- Remark 4.27 (`DS--Invariant.tex:2180-2184`): `eucToCSMeas`, `ContinuousSystem.eulerApproxMS`,
   `eulerApproxMS_steadyStateSet`, `ContinuousSystem.IsometricIso`, `CSIsoFunctor`,
   `appxMSNatTrans`, `instIsMonoidalAppxMSNatTrans`.
 
@@ -64,8 +64,8 @@ Because `ContinuousSystem.Iso` in `ContinuousSystems.lean` allows arbitrary line
 `≃ₗ[ℝ]`, a non-isometric scaling `s ↦ 2 • s` preserves `ContinuousSystem.Iso` while rescaling
 Lebesgue `volume` by `2⁻¹` (`eulerApproxMS_scaling_not_measurePreserving`). Restricting
 symmetries to linear isometries (`ContinuousSystem.IsometricIso` / `CSIsoFunctor`, matching the
-oriented Euclidean volume form in Remark `L2180-2184`) yields the monoidal natural transformation
-`appxMSNatTrans : CSIsoFunctor ⟶ Box.mapFunctor eucToCSMeas ⋙ MSFunctor`.
+oriented Euclidean volume form in Remark 4.27, `DS--Invariant.tex:2180-2184`) yields the monoidal
+natural transformation `appxMSNatTrans : CSIsoFunctor ⟶ Box.mapFunctor eucToCSMeas ⋙ MSFunctor`.
 -/
 
 public section
@@ -88,7 +88,7 @@ lemma csMeas_ofCountable_congr {α β : Type w} (hα : Countable α) (hβ : Coun
 
 /-- Lift a countable-port, countable-state discrete dynamical system to a measurable dynamical
 system via the discrete σ-algebra `⊤` and counting measure `Measure.count`
-(Remark, `DS--Invariant.tex:706-710`). -/
+(Remark 2.14, `DS--Invariant.tex:706-710`). -/
 @[expose] noncomputable def DiscreteSystem.toMeasurableSystem {X : Box (Type w)}
     (hIn : ∀ p : X.inp.ports, Countable (X.inp.typeOf p))
     (hOut : ∀ q : X.outp.ports, Countable (X.outp.typeOf q))
@@ -149,7 +149,7 @@ lemma DiscreteSystem.toMeasurableSystem_steadyStateSet {X : Box (Type w)}
   exact (@DiscreteSystem.mem_steadyStateSet X F a' b' s).symm
 
 /-- The steady-state measure of `F.toMeasurableSystem` equals the `ENNReal` cardinality of
-the discrete steady-state set (Remark, `DS--Invariant.tex:706-710`). -/
+the discrete steady-state set (Remark 2.14, `DS--Invariant.tex:706-710`). -/
 theorem DiscreteSystem.steadyStateMeasure_toMeasurableSystem {X : Box (Type w)}
     (hIn : ∀ p : X.inp.ports, Countable (X.inp.typeOf p))
     (hOut : ∀ q : X.outp.ports, Countable (X.outp.typeOf q))
@@ -285,7 +285,7 @@ private lemma csMeasVinp_ofCountable {X Y : Box (Type w)}
       (vinp_apply_inrPort φ y x p' hq.symm ht).symm
 
 /-- Embedding countable discrete systems into `MeasurableSystem` commutes with wiring up to
-`MeasurableSystem.Iso` (Remark, `DS--Invariant.tex:706-710`). -/
+`MeasurableSystem.Iso` (Remark 2.14, `DS--Invariant.tex:706-710`). -/
 noncomputable def DiscreteSystem.toMeasurableSystemWireIso {X Y : Box (Type w)}
     (hInX : ∀ p : X.inp.ports, Countable (X.inp.typeOf p))
     (hOutX : ∀ q : X.outp.ports, Countable (X.outp.typeOf q))
@@ -324,7 +324,7 @@ end DiscreteToMeasurable
 section ContinuousToMeasurable
 
 /-- Underlying countably-separated Borel measurable space functor `U : Euc → CSMeas`
-(Remark, `DS--Invariant.tex:2180-2184`). -/
+(Remark 4.27, `DS--Invariant.tex:2180-2184`). -/
 @[expose] def eucToCSMeas (E : EucObj) : CSMeasCat.{0} :=
   @CSMeasCat.of (eucCarrier E) inferInstance
     (countablySeparated_of_secondCountable_t2 (eucCarrier E))
@@ -410,8 +410,7 @@ Euclidean Lebesgue measure `volume` (`DS--Invariant.tex:2180-2184`). -/
 
 @[simp] lemma ContinuousSystem.eulerApproxMS_readout {X : Box EucObj} (ε : ℝ)
     (F : ContinuousSystem X) (s : (F.eulerApproxMS ε).State) :
-    (F.eulerApproxMS ε).readout s = eucToCsMeasBoxOut (F.readout (s : eucCarrier F.State)) := by
-  rfl
+    (F.eulerApproxMS ε).readout s = eucToCsMeasBoxOut (F.readout (s : eucCarrier F.State)) := by rfl
 
 lemma ContinuousSystem.eulerApproxMS_update {X : Box EucObj} (ε : ℝ)
     (F : ContinuousSystem X) (p : csMeasBoxIn (X.map eucToCSMeas) × (F.eulerApproxMS ε).State) :
@@ -1284,7 +1283,7 @@ private noncomputable def eulerApproxMSParIso {X₁ X₂ : Box EucObj} (ε : ℝ
       hvin.symm
 
 /-- Euler `ε`-approximation map `CSIsoQuot X → MSQuot (X.map eucToCSMeas)`
-(Remark, `DS--Invariant.tex:2180-2184`). -/
+(Remark 4.27, `DS--Invariant.tex:2180-2184`). -/
 @[expose] noncomputable def appxMSMap (ε : ℝ) {X : Box EucObj} :
     CSIsoQuot X → MSQuot (X.map eucToCSMeas) :=
   CSIsoQuot.lift (fun F ↦ MSQuot.mk (F.eulerApproxMS ε))
@@ -1315,7 +1314,7 @@ private lemma msQuot_unit_eq_local : MSQuot.unit.{0} = MSQuot.mk MeasurableSyste
 
 /-- Natural transformation `Appx_ε : CSIsoFunctor ⟶ Box.mapFunctor eucToCSMeas ⋙ MSFunctor`
 sending each continuous system (up to linear isometry) to its measurable Euler `ε`-approximation
-equipped with Lebesgue `volume` (Remark, `DS--Invariant.tex:2180-2184`). -/
+equipped with Lebesgue `volume` (Remark 4.27, `DS--Invariant.tex:2180-2184`). -/
 @[expose] noncomputable def appxMSNatTrans (ε : ℝ) :
     CSIsoFunctor ⟶ Box.mapFunctor eucToCSMeas ⋙ MSFunctor.{0} where
   app _ := ↾fun q : ULift.{1} (CSIsoQuot _) ↦ appxMSMap ε q.down
@@ -1334,8 +1333,8 @@ lemma appxMSNatTrans_app_mk (ε : ℝ) {X : Box EucObj} (F : ContinuousSystem X)
     (appxMSNatTrans ε).app X (ULift.up (CSIsoQuot.mk F)) = MSQuot.mk (F.eulerApproxMS ε) :=
   appxMSMap_mk ε F
 
-/-- Remark (`DS--Invariant.tex:2180-2184`): `appxMSNatTrans ε : CSIsoFunctor ⟶ MSFunctor` is a
-monoidal natural transformation for every `ε : ℝ`. -/
+/-- Remark 4.27 (`DS--Invariant.tex:2180-2184`): `appxMSNatTrans ε : CSIsoFunctor ⟶ MSFunctor` is
+a monoidal natural transformation for every `ε : ℝ`. -/
 noncomputable instance instIsMonoidalAppxMSNatTrans (ε : ℝ) :
     NatTrans.IsMonoidal (appxMSNatTrans ε) where
   unit := by

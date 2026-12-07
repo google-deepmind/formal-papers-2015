@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,14 +22,12 @@ public import Papers.arxiv_1512_00802.SliceSetMatrices
 public import Papers.arxiv_1512_00802.LinearStabilityBase
 
 /-!
-# Steady-State Linearization and Linear Stability (`sec:linear_stability`)
+# Steady-State Linearization and Linear Stability (Section 4.4.4)
 
-Formalizes Section 4.4.4 (`sec:linear_stability`: `ex:one_matrix_not_enough`,
-`def:stst_linearization`, `Example` L2501-2532, and `Theorem (StLin)` L2534-2553) of David I.
+Formalizes Section 4.4.4 (Examples 4.42, 4.46, Definition 4.45, and Theorem 4.47) of David I.
 Spivak, *The steady states of coupled dynamical systems compose according to matrix arithmetic*
-(`arXiv:1512.00802v1`), building on `LinearStabilityBase` (which formalizes Sections 4.4.2
-`cor:CS_steady_state` and 4.4.3 `thm:steady_states_matrix_sets`), proved under standard Lean
-axioms:
+(`arXiv:1512.00802v2`), building on `LinearStabilityBase` (which formalizes Sections 4.4.2
+Corollary 4.33 and 4.4.3 Theorem 4.40), proved under standard Lean axioms:
 
 1. **Steady-state linearization** (`ContinuousSystem.linearizationAt`,
    `ContinuousSystem.ststLinearization`, `stLinMap`, `stLinNatTrans`,
@@ -43,7 +41,7 @@ axioms:
 
 - `ContinuousSystem.linearizationAt`, `ContinuousSystem.ststLinearization`
 - `ContinuousSystem.Iso.linearizationIso`, `ContinuousSystem.Iso.ststLinearizationIso`
-- `ContinuousSystem.linearizationAt_wire`, `ContinuousSystem.linearizationAt_par`
+- `ContinuousSystem.linearizationAt_wire`, `ContinuousSystem.linearizationAtPar`
 - `stLinMap`, `stLinNatTrans`, `instIsMonoidalStLinNatTrans`, `stLinMap_forget`
 - `boxExX`, `boxExY`, `feedbackExWD`, `sysExX`, `sysExY`
 - `mem_steadyStateSet_sysExX`, `mem_steadyStateSet_sysExY`, `sysExX_linearizationAt_*`,
@@ -51,14 +49,13 @@ axioms:
 
 ## Source correspondence
 
-- `\label{cor:CS_steady_state}` (`DS--Invariant.tex:2283-2293`): via `LinearStabilityBase`.
-- `\label{thm:steady_states_matrix_sets}` (`DS--Invariant.tex:2360-2378`): via
-  `LinearStabilityBase`.
-- `\label{ex:one_matrix_not_enough}` (`DS--Invariant.tex:2431-2459`), `Example` (`2501-2532`):
+- Corollary 4.33 (`DS--Invariant.tex:2283-2293`): via `LinearStabilityBase`.
+- Theorem 4.40 (`DS--Invariant.tex:2360-2378`): via `LinearStabilityBase`.
+- Example 4.42 (`DS--Invariant.tex:2431-2459`), Example 4.46 (`2501-2532`):
   `boxExX`, `boxExY`, `feedbackExWD`, `sysExX`, `sysExY` and linearization theorems.
-- `\label{def:stst_linearization}` (`DS--Invariant.tex:2490-2499`):
+- Definition 4.45 (`DS--Invariant.tex:2490-2499`):
   `ContinuousSystem.linearizationAt`, `ContinuousSystem.ststLinearization`.
-- `Theorem (StLin)` (`DS--Invariant.tex:2534-2553`): `stLinNatTrans`, `instIsMonoidalStLinNatTrans`.
+- Theorem 4.47 (`DS--Invariant.tex:2534-2553`): `stLinNatTrans`, `instIsMonoidalStLinNatTrans`.
 
 ## Formalization notes
 
@@ -72,13 +69,13 @@ namespace Papers.arxiv_1512_00802
 open CategoryTheory CategoryTheory.MonoidalCategory
 open scoped ContDiff
 
-/-! ### 1. Steady-State Linearization Functoriality and Monoidality (`def:stst_linearization`,
-  `StLin`) -/
+/-! ### 1. Steady-State Linearization Functoriality and Monoidality (Definition 4.45,
+  Theorem 4.47) -/
 
 namespace ContinuousSystem
 
 /-- Local linearization `(S, ∂_{in} dyn(i, s₀), ∂_S dyn(i, s₀), ∂_S rdt(s₀))` of `F` at `(i, s₀)`
-(`def:stst_linearization`, `eqn:derivatives`). -/
+(Definition 4.45, Eq. (29)). -/
 @[expose] noncomputable def linearizationAt {X : Box EucObj} (F : ContinuousSystem X)
     (i : eucBoxIn X) (s₀ : eucCarrier F.State) : LinearSystem (X.map eucToLin) where
   State := eucToLin F.State
@@ -110,7 +107,7 @@ namespace ContinuousSystem
       fderiv ℝ F.readout s₀ (eucToLinCarrierEquiv F.State v) := by rfl
 
 /-- Steady-state linearization `StLin(F) : SliceSetMatrix eucCarrier (mapFunctor eucToLin ⋙ LS) X`
-(`def:stst_linearization`). -/
+(Definition 4.45, Eq. (29)). -/
 @[expose] noncomputable def ststLinearization {X : Box EucObj} (F : ContinuousSystem X) :
     SliceSetMatrix eucCarrier (Box.mapFunctor eucToLin ⋙ LSFunctor.{0}) X where
   sets := F.steadyStateMatrix
@@ -688,7 +685,7 @@ private lemma linearizationAt_par_outMap {X₁ X₂ : Box EucObj}
   exact hL.trans (hM1.trans (hM2.symm.trans hR.symm))
 
 /-- Parallel composition commutes with local linearization up to `LinearSystem.Iso`. -/
-noncomputable def linearizationAt_par {X₁ X₂ : Box EucObj}
+noncomputable def linearizationAtPar {X₁ X₂ : Box EucObj}
     (F₁ : ContinuousSystem X₁) (F₂ : ContinuousSystem X₂)
     (i : eucBoxIn (X₁.par X₂)) (s₁ : eucCarrier F₁.State) (s₂ : eucCarrier F₂.State) :
     LinearSystem.Iso
@@ -797,7 +794,7 @@ private lemma ststLinearizationParIso_assign_eq {X₁ X₂ : Box EucObj}
         (LSQuot.par (LSQuot.mk (F₁.linearizationAt (eucParInCLE X₁ X₂ i).1 s.1.1))
           (LSQuot.mk (F₂.linearizationAt (eucParInCLE X₁ X₂ i).2 s.2.1))) := by
     rw [LSQuot.par_mk, LSQuot.wire_mk]
-    exact (LSQuot.mk_eq_iff.mpr ⟨linearizationAt_par F₁ F₂ i s.1.1 s.2.1⟩).symm
+    exact (LSQuot.mk_eq_iff.mpr ⟨linearizationAtPar F₁ F₂ i s.1.1 s.2.1⟩).symm
   exact hL.trans (hQ.trans hR.symm)
 
 /-- Parallel composition commutes with `ststLinearization` up to `SliceSetMatrix.Iso`. -/
@@ -811,7 +808,7 @@ noncomputable def ststLinearizationParIso {X₁ X₂ : Box EucObj}
 end ContinuousSystem
 
 /-- Steady-state linearization map `CSQuot X → MatSQQuot eucCarrier (mapFunctor eucToLin ⋙ LS) X`
-(`def:stst_linearization`). -/
+(Definition 4.45, Eq. (29)). -/
 noncomputable def stLinMap {X : Box EucObj} :
     CSQuot X → MatSQQuot eucCarrier (Box.mapFunctor eucToLin ⋙ LSFunctor.{0}) X :=
   CSQuot.lift (fun F ↦ MatSQQuot.mk F.ststLinearization)
@@ -823,7 +820,7 @@ noncomputable def stLinMap {X : Box EucObj} :
 
 /-- Natural transformation
 `StLin : CSFunctor ⟶ MatSQFunctor eucCarrier (Box.mapFunctor eucToLin ⋙ LSFunctor)`
-(`Theorem (StLin)`, `DS--Invariant.tex:2534-2553`). -/
+(Theorem 4.47, `DS--Invariant.tex:2534-2553`). -/
 noncomputable def stLinNatTrans :
     CSFunctor ⟶ MatSQFunctor eucCarrier (Box.mapFunctor eucToLin ⋙ LSFunctor.{0}) where
   app _ := ↾fun q ↦ stLinMap q.down
@@ -838,7 +835,7 @@ noncomputable def stLinNatTrans :
 @[simp] lemma stLinNatTrans_app (X : Box EucObj) :
     stLinNatTrans.app X = ↾fun q : ULift.{1} (CSQuot X) ↦ stLinMap q.down := by rfl
 
-/-- Theorem (`Theorem (StLin)`, `DS--Invariant.tex:2534-2553`):
+/-- Theorem 4.47 (`DS--Invariant.tex:2534-2553`):
 `stLinNatTrans` is a monoidal natural transformation of wiring-diagram algebras. -/
 noncomputable instance instIsMonoidalStLinNatTrans : NatTrans.IsMonoidal stLinNatTrans where
   unit := by
@@ -865,7 +862,7 @@ theorem stLinMap_forget {X : Box EucObj} (q : CSQuot X) :
   obtain ⟨F, rfl⟩ := CSQuot.exists_mk q
   rw [stLinMap_mk, MatSQQuot.forget_mk, ststSetCSMap_mk]; rfl
 
-/-! ### 2. Feedback Stability Example (`ex:one_matrix_not_enough`,
+/-! ### 2. Feedback Stability Example (Examples 4.42, 4.46,
   `DS--Invariant.tex:2431-2459`, `2501-2532`) -/
 
 /-- One-dimensional Euclidean space `ℝ¹` as an object of `EucObj`. -/
@@ -885,10 +882,10 @@ abbrev oneR : TypedFinSet EucObj := TypedFinSet.ofSingle eucR1
 /-- Two `ℝ¹`-typed ports (`inlPort` is `B₁`, `inrPort` is `A`). -/
 abbrev twoR : TypedFinSet EucObj := oneR.sum oneR
 
-/-- Box `X` from `ex:one_matrix_not_enough` (`2` inputs `B₁, A`, `1` output `B₂`). -/
+/-- Box `X` from Example 4.42 (`2` inputs `B₁, A`, `1` output `B₂`). -/
 abbrev boxExX : Box EucObj := ⟨twoR, oneR⟩
 
-/-- Box `Y` from `ex:one_matrix_not_enough` (`1` input `A`, `1` output `B`). -/
+/-- Box `Y` from Example 4.42 (`1` input `A`, `1` output `B`). -/
 abbrev boxExY : Box EucObj := Box.ofSingle eucR1 eucR1
 
 /-- Feedback input port `B₁` of `boxExX`. -/
@@ -900,7 +897,7 @@ abbrev exPortA : (twoR.map eucCarrier).ports :=
   TypedFinSet.mapPortEquiv eucCarrier twoR (TypedFinSet.inrPort (TypedFinSet.singlePort eucR1))
 
 /-- Feedback wiring diagram `φ : X ⟶ Y` feeding `B₂` into `B₁` and passing `A` and `B`
-(`dia:wd_for_conway`). -/
+(Eq. (28)). -/
 @[expose] def feedbackExWD : boxExX ⟶ boxExY :=
   WiringDiagram.mkHom
     (TypedFinSetHom.of
@@ -935,20 +932,23 @@ private noncomputable def exALM : eucBoxIn boxExX →ₗ[ℝ] eucCarrier eucR1 w
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- Input continuous linear map `exXInCLM` for `sysExX` (`ex:one_matrix_not_enough`). -/
+/-- Input continuous linear map `exXInCLM` for `sysExX`
+(Example 4.42). -/
 noncomputable def exXInCLM : eucBoxIn boxExX →L[ℝ] eucCarrier eucR1 :=
   ((-3 : ℝ) • exB1LM + exALM).toContinuousLinearMap
 
-/-- State-update continuous linear map `exXMidCLM` for `sysExX` (`ex:one_matrix_not_enough`). -/
+/-- State-update continuous linear map `exXMidCLM` for `sysExX`
+(Example 4.42). -/
 noncomputable def exXMidCLM : eucCarrier eucR1 →L[ℝ] eucCarrier eucR1 :=
   (2 : ℝ) • ContinuousLinearMap.id ℝ (eucCarrier eucR1)
 
-/-- Readout continuous linear map `exXOutCLM` for `sysExX` (`ex:one_matrix_not_enough`). -/
+/-- Readout continuous linear map `exXOutCLM` for `sysExX`
+(Example 4.42). -/
 noncomputable def exXOutCLM : eucCarrier eucR1 →L[ℝ] eucBoxOut boxExX :=
   (eucSingleOutCLE eucR1 eucR1).symm.toContinuousLinearMap
 
 /-- Continuous dynamical system `F ∈ CS(X)` with dynamics `ẋ = 2x - 3b₁ + a` and readout `b₂ = x`
-(`ex:one_matrix_not_enough`). -/
+(Example 4.42). -/
 noncomputable abbrev sysExX : ContinuousSystem boxExX where
   State := eucR1
   readout s := exXOutCLM s
@@ -1121,7 +1121,7 @@ theorem sysExX_linearizationAt_inMap (i : eucBoxIn boxExX) (s₀ : eucCarrier eu
   rw [h0, hf, exXInCLM_apply]
 
 /-- Before feedback, the state linearization of `sysExX` is `(2)`, with positive eigenvalue `2 > 0`
-(`ex:one_matrix_not_enough`). -/
+(Example 4.42). -/
 theorem sysExX_linearizationAt_midMap (i : eucBoxIn boxExX) (s₀ : eucCarrier eucR1)
     (v : eucToLin eucR1) :
     (sysExX.linearizationAt i s₀).midMap v = (2 : ℝ) • v := by
@@ -1318,7 +1318,7 @@ theorem sysExY_linearizationAt_matrices (i : eucBoxIn boxExY) (s₀ : eucCarrier
       (wireDerivOut_feedbackExWD ((sysExX.linearizationAt i' s₀).outMap v))).trans
       (sysExX_linearizationAt_outMap i' s₀ v)
 
-/-- Compositionality of `StLin` on `ex:one_matrix_not_enough`:
+/-- Compositionality of `StLin` on Example 4.42:
 `stLinMap (CSQuot.mk sysExY) = MatSQQuot.wire feedbackExWD (stLinMap (CSQuot.mk sysExX))`. -/
 theorem stLinMap_sysExY_eq_wire :
     stLinMap (CSQuot.mk sysExY) = MatSQQuot.wire feedbackExWD (stLinMap (CSQuot.mk sysExX)) := by

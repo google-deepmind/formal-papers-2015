@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1501.05266"
-  description: "Lean 4 formalization of \"A Sum-of-Squares approach to the Stability and Control of Interconnected Systems using Vector Lyapunov Functions\" (arXiv:1501.05266v1)."
+  description: "Lean 4 formalization of \"A Sum-of-Squares approach to the Stability and Control of Interconnected Systems using Vector Lyapunov Functions\" (arXiv:1501.05266v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -14,17 +14,17 @@ sources:
     authors:
       - "Soumya Kundu"
       - "Marian Anghel"
-    id: "https://arxiv.org/abs/1501.05266v1"
+    id: "https://arxiv.org/abs/1501.05266v2"
     type: "article"
     relationship: "formalizes"
     license: "CC-PDDC"
     license_url: "https://creativecommons.org/licenses/publicdomain/"
     author_endorsement: "not-contacted"
     year: 2015
-    url: "https://arxiv.org/abs/1501.05266v1"
+    url: "https://arxiv.org/abs/1501.05266v2"
     source_category: "arxiv"
     arxiv: "1501.05266"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2015-01-21"
     updated_date: "2015-01-21"
 

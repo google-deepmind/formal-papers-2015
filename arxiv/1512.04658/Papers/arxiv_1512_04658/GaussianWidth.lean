@@ -24,7 +24,7 @@ import Papers.arxiv_1512_04658.TruncationPeeling
 
 Localized Gaussian supremum bounds for monotone and general discrete concave sequences in
 Sabyasachi Chatterjee, *"An Improved Global Risk Bound in Concave Regression"*
-([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658)):
+([arXiv:1512.04658v3](https://arxiv.org/abs/1512.04658)):
 
 1. **Fixed-mode localized Gaussian supremum for monotone concave sequences** (Lemma 3.5 and
    Remark 3.3): combining the truncation residual bound (`t ^ 2 / 8`) with Dudley chaining on
@@ -55,7 +55,7 @@ Sabyasachi Chatterjee, *"An Improved Global Risk Bound in Concave Regression"*
 
 ## Source correspondence
 
-Anchored to `conv7.tex` (`arXiv:1512.04658v1`):
+Anchored to `conv7.tex` (`arXiv:1512.04658v3`):
 - Subsection 3.1: Proposition 3.1 (lines 404--409) and localization radius `s` (line 433).
 - Subsection 3.2: Lemma 3.5 (lines 541--546), Remark 3.3 (lines 553--555), Lemma 3.6
   (lines 790--817; linear-in-`σ` form matching line 814 and Proposition 3.1 documented in

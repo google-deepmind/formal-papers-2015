@@ -37,7 +37,7 @@ of the competition graph of a finite Jaco graph under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` lines 43–78 (`arXiv:1502.01824v1`):
+- `main.tex` lines 43–78 (`arXiv:1502.01824v2`):
   - Section 1.1 (lines 53–56): `competitionGraph`, `competitionGraph_adj_iff_not_disjoint`.
   - Section 1.2 (lines 57–60): `jacoUpper`, `jacoInDeg`, `jacoInfDigraph`, `jacoDigraph`,
     `jacoInfDigraph_consecutive_tails`, `jacoDigraph_consecutive_tails`, `jacoDigraph_degree_le`.

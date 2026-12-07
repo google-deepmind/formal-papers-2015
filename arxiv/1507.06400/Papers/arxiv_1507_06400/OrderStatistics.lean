@@ -60,7 +60,7 @@ distribution functions, pushforward laws, and Lebesgue densities.
 
 ## Source correspondence
 
-* Section 4, Eqs. (13)–(16) of `OGE-G.tex` (`arXiv:1507.06400v1`).
+* Section 4, Eqs. (13)–(16) of `OGE-G.tex` (`arXiv:1507.06400v3`).
 -/
 
 public section

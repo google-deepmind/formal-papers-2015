@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Johan Kok, Naduvath Sudev, Chithra Sudev,
-   "On the Curling Number of Certain Graphs", arXiv:1506.00813 (v1),
+   "On the Curling Number of Certain Graphs", arXiv:1506.00813 (v2),
    https://arxiv.org/abs/1506.00813. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Tactic
 
 This module formalizes the foundational sequence-level and graph-level curling invariants studied
 in Johan Kok, Naduvath Sudev, and Chithra Sudev, *On the Curling Number of Certain Graphs*
-(`arXiv:1506.00813v1`), under standard Lean axioms.
+(`arXiv:1506.00813v2`), under standard Lean axioms.
 
 ## Main declarations
 

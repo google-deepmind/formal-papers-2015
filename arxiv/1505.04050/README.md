@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1505.04050v1` — *$(C_\alpha,C_\beta)$-admissible functions in quasi-pseudometric type spaces*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete, `sorry`-free Lean 4 (`v4.36.0`, `module` system) formalization of Yaé Ulrich Gaba's paper *$(C_\alpha,C_\beta)$-admissible functions in quasi-pseudometric type spaces*, built over `Mathlib` and the reusable quasi-pseudometric type library `PaperLib.Topology.MetricSpace.QuasiPseudometricType`.
 
 ## Formalization Notes

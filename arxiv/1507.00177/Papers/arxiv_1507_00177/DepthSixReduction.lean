@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mrinal Kumar, Ramprasad Saptharishi, "An
    exponential lower bound for homogeneous depth-5 circuits over finite fields",
-   arXiv:1507.00177, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
+   arXiv:1507.00177v1, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,16 +20,16 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Depth reduction to homogeneous depth-6 circuits (`lem:depth 6 reduction`)
+# Depth reduction to homogeneous depth-6 circuits (Lemma 7.1)
 
-This module proves **Lemma `lem:depth 6 reduction`** (Section 6.5, `main.tex:749-755`) of Kumar and
-Saptharishi (arXiv:1507.00177) unconditionally under standard Lean axioms over every commutative
-semiring `K`:
+This module proves **Lemma 7.1** (Section 7.5, `main.tex:749-755`) of Kumar and Saptharishi
+(`arXiv:1507.00177v1`) unconditionally under standard Lean axioms over every commutative semiring
+`K`:
 * `exists_homDag_of_computedWithin`: Strassen homogenization of any `ComputedWithin P s` into a
   `HomDag` of size `s * (d + 1) ^ 2` computing every homogeneous component `r ≤ d`.
-* `exists_depthSixCircuit_of_computedWithin` and `depth_six_reduction_poly`:
-  **Lemma `lem:depth 6 reduction`**, giving a homogeneous depth-6 circuit of size
-  `exp(O(d^(1/3) log d))` and all product fan-ins `O(d^(1/3))`.
+* `exists_depthSixCircuit_of_computedWithin` and `depth_six_reduction_poly`: **Lemma 7.1**,
+  giving a homogeneous depth-6 circuit of size `exp(O(d^(1/3) log d))` and all product fan-ins
+  `O(d^(1/3))`.
 -/
 
 public section
@@ -647,7 +647,7 @@ theorem exists_homDag_of_computedWithin {P : MvPolynomial σ K} {s : ℕ}
 
 end StrassenHomogenization
 
-/-! ### Bounded-degree monomial expansion and `lem:depth 6 reduction` -/
+/-! ### Bounded-degree monomial expansion and Lemma 7.1 -/
 
 section DepthSixAssembly
 
@@ -1073,13 +1073,13 @@ theorem exists_depthSixCircuit_of_computedWithin {K : Type*} [CommSemiring K] {n
   exact ⟨c, hpoly_eq, hfanin, hhomLe, hhomExact, hbotTot_le, hA_le, hbotT_le, hmidTot_le, hA_le,
     hmidT_le, htopTot_le⟩
 
-/-- **Lemma `lem:depth 6 reduction`** (`main.tex:749-755`): for any polynomial-size / polynomial-
-variable exponents (`n ≤ C_n * d ^ c_n`, `s ≤ C_s * d ^ c_s`), there exist explicit constants
-`A, B > 0` such that for every commutative semiring `K`, every `d ≥ 2`, and every polynomial
-`P : MvPolynomial (Fin n) K` of degree `≤ d` with `ComputedWithin P s`, there exists a depth-6
-circuit `c` computing `P` (strictly homogeneous `c.IsHomogeneous d` whenever `P.IsHomogeneous d`,
-and `c.IsHomogeneousLe d` in general) satisfying `c.size ≤ exp(A * d^(1/3) * log d)` and all
-product fan-ins `≤ ⌈B * d^(1/3)⌉`. -/
+/-- **Lemma 7.1** (`main.tex:749-755`): for any polynomial-size / polynomial-variable exponents
+(`n ≤ C_n * d ^ c_n`, `s ≤ C_s * d ^ c_s`), there exist explicit constants `A, B > 0` such that for
+every commutative semiring `K`, every `d ≥ 2`, and every polynomial `P : MvPolynomial (Fin n) K` of
+degree `≤ d` with `ComputedWithin P s`, there exists a depth-6 circuit `c` computing `P` (strictly
+homogeneous `c.IsHomogeneous d` whenever `P.IsHomogeneous d`, and `c.IsHomogeneousLe d` in
+general) satisfying `c.size ≤ exp(A * d^(1/3) * log d)` and all product fan-ins
+`≤ ⌈B * d^(1/3)⌉`. -/
 theorem depth_six_reduction_poly (C_n c_n C_s c_s : ℕ) (hCn : 1 ≤ C_n) (hCs : 1 ≤ C_s) :
     ∃ A B : ℝ, 0 < A ∧ 0 < B ∧
       ∀ (K : Type*) [CommSemiring K] {d n s : ℕ} {P : MvPolynomial (Fin n) K},

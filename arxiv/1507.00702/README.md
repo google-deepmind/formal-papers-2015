@@ -1,5 +1,7 @@
 # Centralized and Distributed Newton Methods for Network Optimization and Extensions
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Dimitri P. Bertsekas, *Centralized and Distributed Newton Methods for Network Optimization and Extensions* (`arXiv:1507.00702v1`), verified with zero `sorry`s under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

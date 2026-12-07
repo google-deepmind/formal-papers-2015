@@ -1,5 +1,7 @@
 # Using Duality in Circuit Complexity (`arXiv:1510.04849`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of *Using Duality in Circuit Complexity* by Silke Czarnetzki and Andreas Krebs (`arXiv:1510.04849`), proved strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms.
 
 All compiled definitions, lemmas, theorems, and corollaries of `paper_long.tex` (Sections 2–8) are formalized under `namespace Papers.arxiv_1510_04849` across 12 Lean 4 modules under `Papers/arxiv_1510_04849/` (with `Papers/arxiv_1510_04849/Completeness.lean` transitively re-exporting the full development). Seven compiled statements require mild side hypotheses or sharpened formulations relative to the literal preprint wording; each is documented in [Formalization Notes](#formalization-notes) with a public compiling counterexample theorem (proved strictly under standard Lean axioms) together with the sharp repaired theorem and all downstream proofs.

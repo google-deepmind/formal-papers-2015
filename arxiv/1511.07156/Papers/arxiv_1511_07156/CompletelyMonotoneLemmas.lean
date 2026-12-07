@@ -31,7 +31,7 @@ import TauCeti.MeasureTheory.Integral.RpowLaplace
 
 This module formalizes the monotonicity definitions and foundational analytic lemmas from
 Sections 1 and 2 of Khaled Mehrez, *"Logarithmically completely monotontic functions related the
-$q-$gamma and the $q-$digamma functions with applications"* (`arXiv:1511.07156v1`), proved under
+$q-$gamma and the $q-$digamma functions with applications"* (`arXiv:1511.07156v2`), proved under
 standard Lean axioms.
 
 ## Main declarations
@@ -78,7 +78,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-* Section 1 (`main.tex`, `arXiv:1511.07156v1`, lines 115–129, 544):
+* Section 1 (`main.tex`, `arXiv:1511.07156v2`, lines 115–129, 544):
   - Complete monotonicity, Eq. (7) (lines 115–117):
     `completelyMonotoneOn_open_iff`, `completelyMonotoneOn_Ioi_iff_isCompletelyMonotoneOnIoi`.
   - Strict complete monotonicity (line 120):
@@ -92,7 +92,7 @@ standard Lean axioms.
     `LogCompletelyMonotoneOn.rpow_mul_rpow_ge`.
   - Berg's theorem that every logarithmically completely monotonic function is completely monotonic
     (line 544): `LogCompletelyMonotoneOn.completelyMonotoneOn`.
-* Section 2 (`main.tex`, `arXiv:1511.07156v1`, lines 150–179):
+* Section 2 (`main.tex`, `arXiv:1511.07156v2`, lines 150–179):
   - Lemma 1 (line 150): `strictAntiOn_pow_mul_abs_polygamma`,
     `antitoneOn_rpow_mul_abs_polygamma_iff`.
   - Lemma 2 (lines 154–161): `monotoneOn_div_sub_endpoints_of_deriv_div`,

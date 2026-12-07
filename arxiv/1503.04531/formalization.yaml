@@ -22,7 +22,8 @@ sources:
     year: 2015
     url: "https://arxiv.org/abs/1503.04531"
     source_category: "arxiv"
-    arxiv: "1503.04531v1"
+    arxiv: "1503.04531"
+    arxiv_version: "v1"
     submitted_date: "2015-03-16"
     venue: "Markov Processes and Related Fields, 2015, v. 21, No. 2, pp. 381-412"
 

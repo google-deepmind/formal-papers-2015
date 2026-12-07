@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1510.02762v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of C. Durán and D. Otero, *"The projective symplectic geometry of higher order variational problems: minimality conditions"* (`arXiv:1510.02762v1`, `math.SG`, 2015-10-09; `main.tex` lines 1–1150, up to `\end{document}`).
 
 All formalizable compiled definitions, constructions, lemmas, propositions, and theorems in Sections 2–4 of the paper are proved inside `namespace Papers.arxiv_1510_02762` with zero `sorry`s, strictly **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) and no external axiomatized theorems.

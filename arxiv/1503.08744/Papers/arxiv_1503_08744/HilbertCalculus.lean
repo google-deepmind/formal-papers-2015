@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted from: Floris van Doorn, "Propositional Calculus in Coq",
-   arXiv:1503.08744 (v1), https://arxiv.org/abs/1503.08744.
+   arXiv:1503.08744 (v2), https://arxiv.org/abs/1503.08744.
    Copyright (c) 2015 Floris van Doorn, licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/,
    https://creativecommons.org/licenses/by/3.0/legalcode), provided without
@@ -21,7 +21,7 @@ Formalization of the nine-axiom Hilbert-style propositional calculus (`AxiomH`, 
 deduction theorem, its bidirectional equivalence with context-sharing classical natural deduction
 (`Nc`), and a bridge to `PaperLib.ClassicIntProvable` from
 `PaperLib.Logic.Intuitionistic.Lindenbaum`, following Floris van Doorn's *Propositional Calculus
-in Coq* (`arXiv:1503.08744v1`, Section 4.1 and `d_hilbert_calculus`).
+in Coq* (`arXiv:1503.08744v2`, Section 4.1 and `d_hilbert_calculus`).
 
 ## Main declarations
 

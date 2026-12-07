@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alan M. Turing (typeset by Ian Taylor),
-   "Paper On Statistics Of Repetitions", arXiv:1505.04715 (v1),
+   "Paper On Statistics Of Repetitions", arXiv:1505.04715 (v2),
    https://arxiv.org/abs/1505.04715. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 # Bayesian Fit Odds and Hatted Wrong-Comparison Ratios
 
 This module formalizes the opening Bayesian formulation and hatted wrong-comparison calculation of
-Alan M. Turing's *Paper on Statistics of Repetitions* (`arXiv:1505.04715v1`), proved under standard
+Alan M. Turing's *Paper on Statistics of Repetitions* (`arXiv:1505.04715v2`), proved under standard
 Lean axioms:
 
 * Odds `odds p = p / (1 - p)` and Bayes' rule in odds form, both for finite universes of message
@@ -39,7 +39,7 @@ Lean axioms:
   over the 26-letter alphabet `Fin 26`, together with invariance under uniform additive
   encipherment keys in `ZMod 26`.
 * Disproofs of the two typesetting errors in the printed wrong-comparison ratio formula of
-  `arXiv:1505.04715v1`, together with the sharp repaired formula `(1 / 26)^R * (25 / 26)^(L - R)`.
+  `arXiv:1505.04715v2`, together with the sharp repaired formula `(1 / 26)^R * (25 / 26)^(L - R)`.
 -/
 
 public section
@@ -478,7 +478,7 @@ theorem hatted_encipher_wrong_ratio_zmod26 {L : ℕ} (p₁ p₂ : Fin L → ZMod
 
 /-! ## Counterexamples to the Printed Wrong-Comparison Formula -/
 
-/-- The formula literally printed in `arXiv:1505.04715v1` for the wrong-comparison ratio,
+/-- The formula literally printed in `arXiv:1505.04715v2` for the wrong-comparison ratio,
 `(L / 26)^R * (25 / 26!)^(L - R)`, containing two typesetting errors relative to the true
 expression `(1 / 26)^R * (25 / 26)^(L - R)`. -/
 noncomputable def printedWrongRatio (L R : ℕ) : ℝ :=

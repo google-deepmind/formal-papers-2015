@@ -19,7 +19,7 @@ public import Papers.arxiv_1512_04658.Defs
 
 Metric entropy bounds and concentration/chaining ingredients for Sabyasachi Chatterjee,
 *"An Improved Global Risk Bound in Concave Regression"*
-([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658)):
+([arXiv:1512.04658v3](https://arxiv.org/abs/1512.04658)):
 
 1. **Continuous Euclidean chaining and Gaussian concentration** (Theorem 3.1 and Theorem 3.2):
    Dudley's entropy integral upper bound for expected Gaussian inner-product suprema and Gaussian
@@ -47,7 +47,7 @@ Metric entropy bounds and concentration/chaining ingredients for Sabyasachi Chat
 
 ## Source correspondence
 
-Anchored to `conv7.tex` (`arXiv:1512.04658v1`):
+Anchored to `conv7.tex` (`arXiv:1512.04658v3`):
 - Subsection 3.2: Theorem 3.1 (lines 463--470), Theorem 3.2 (lines 473--478; upper-tail inequality
   direction clarified in `README.md`), Lemma 3.2 (lines 481--486), Lemma 3.3 (lines 489--513), and
   Lemma 3.4 (lines 521--530).

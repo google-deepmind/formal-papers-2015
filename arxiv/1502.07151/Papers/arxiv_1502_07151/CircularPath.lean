@@ -34,7 +34,7 @@ import TauCeti.Analysis.Fourier.AddCircle
 # Particle Describing a Circular Path in an Aharonov--Bohm Conical Geometry
 
 This module formalizes Section 4 (Eqs. (29)–(33)) of Silva, Ulhoa, Andrade, Filgueiras, and
-Amorin (`arXiv:1502.07151v1`), analyzing a spinless charged particle constrained to a circle of
+Amorin (`arXiv:1502.07151v2`), analyzing a spinless charged particle constrained to a circle of
 radius `R` on a cone or anti-cone in the presence of an Aharonov--Bohm flux tube.
 
 ## Main Definitions

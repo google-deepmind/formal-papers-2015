@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1512.00802"
-  description: "Lean 4 formalization of \"The steady states of coupled dynamical systems compose according to matrix arithmetic\" (arXiv:1512.00802v1)."
+  description: "Lean 4 formalization of \"The steady states of coupled dynamical systems compose according to matrix arithmetic\" (arXiv:1512.00802v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -12,17 +12,17 @@ sources:
   - title: "The steady states of coupled dynamical systems compose according to matrix arithmetic"
     authors:
       - "David I. Spivak"
-    id: "https://arxiv.org/abs/1512.00802v1"
+    id: "https://arxiv.org/abs/1512.00802v2"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2015
-    url: "https://arxiv.org/abs/1512.00802v1"
+    url: "https://arxiv.org/abs/1512.00802v2"
     source_category: "arxiv"
     arxiv: "1512.00802"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2015-12-02"
     updated_date: "2016-02-23"
     venue: "arXiv math.DS (2015)"
@@ -47,9 +47,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

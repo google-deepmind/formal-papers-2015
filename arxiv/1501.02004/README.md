@@ -1,5 +1,7 @@
 # Error Bounds and Analysis of POD Model Reduction Methods Using Snapshots from the Solution and the Time Derivatives
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical results in Tanya Kostova, Geoffrey Oxberry, Kyle Chand, and William Arrighi, *Error bounds and analysis of proper orthogonal decomposition model reduction methods using snapshots from the solution and the time derivatives* (`arXiv:1501.02004v1`).
 
 ## Formalization Notes

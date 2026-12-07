@@ -1,5 +1,7 @@
 # Approximation by Complex Baskakov–Szász–Durrmeyer Operators in Compact Disks
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sorin G. Gal and Vijay Gupta, *"Approximation by Complex Baskakov–Szász–Durrmeyer Operators in Compact Disks"*, [`arXiv:1506.07010v1`](https://arxiv.org/abs/1506.07010) (submitted 2015-06-15; *Anal. Theory Appl.*, Vol. 31, No. 2 (2015), pp. 207–220).
 
 ## Formalization Notes

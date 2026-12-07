@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted from: Floris van Doorn, "Propositional Calculus in Coq",
-   arXiv:1503.08744 (v1), https://arxiv.org/abs/1503.08744.
+   arXiv:1503.08744 (v2), https://arxiv.org/abs/1503.08744.
    Copyright (c) 2015 Floris van Doorn, licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/,
    https://creativecommons.org/licenses/by/3.0/legalcode), provided without
@@ -20,7 +20,7 @@ public import Papers.arxiv_1503_08744.Basic
 Formalization of Gentzen's classical sequent calculus with list-splitting connective rules and
 `Cut` (`G`), structural weakening (`weakL`, `weakR`), and bidirectional equivalence with classical
 natural deduction (`Nc`) from Floris van Doorn's *Propositional Calculus in Coq*
-(`arXiv:1503.08744v1`, Section 4.2 and `e_sequent_calculus`).
+(`arXiv:1503.08744v2`, Section 4.2 and `e_sequent_calculus`).
 
 ## Main declarations
 

@@ -23,9 +23,9 @@ sources:
     url: "https://arxiv.org/abs/1511.07156"
     source_category: "arxiv"
     arxiv: "1511.07156"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2015-11-23"
-    updated_date: "2015-11-23"
+    updated_date: "2015-12-17"
 
 classification:
   arxiv:

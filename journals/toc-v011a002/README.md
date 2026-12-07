@@ -1,5 +1,7 @@
 # The Complexity of Parity Graph Homomorphism: An Initial Investigation
 
+> This formalization is of the published version of the paper (DOI `10.4086/toc.2015.v011a002`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 (`v4.36.0`) formalization of John Faben and Mark Jerrum,
 *The Complexity of Parity Graph Homomorphism: An Initial Investigation* (Theory of Computing,
 2015, `doi:10.4086/toc.2015.v011a002`), proving every theorem, lemma, corollary, and example of

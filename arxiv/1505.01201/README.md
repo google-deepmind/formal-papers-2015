@@ -1,5 +1,7 @@
 # The Signed Random-to-Top Operator on Tensor Space (`arXiv:1505.01201v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Darij Grinberg, *The signed random-to-top operator on tensor space (draft)* (`arXiv:1505.01201v2`, revised August 28, 2016), inside `namespace Papers.arxiv_1505_01201` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Scope & Main Results

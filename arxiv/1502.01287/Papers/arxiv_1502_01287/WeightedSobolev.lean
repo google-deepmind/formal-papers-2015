@@ -35,7 +35,7 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 ## Main declarations
 
-All declarations live in `namespace Papers.«arxiv-1502.01287»`:
+All declarations live in `namespace Papers.arxiv_1502_01287`:
 
 - **Cutoff and Sobolev constant in $(\flat)$**: `paperSobolevCutoff`,
   `sobolevCutoff_le_paperSobolevCutoff`, `paperSobolevConst`, `paperSobolevConst_pos`.
@@ -49,14 +49,14 @@ All declarations live in `namespace Papers.«arxiv-1502.01287»`:
 ## Source correspondence
 
 - `main.tex` (`arXiv:1502.01287v1`):
-  - Section 2, Theorem 2.3 (lines 118–125): `paperSobolevCutoff`, `paperSobolevConst`,
+  - Section 2, Theorem 2.3 (`main.tex:118–125`): `paperSobolevCutoff`, `paperSobolevConst`,
     `weighted_lp_sobolev_of_isoperimetry`, `unweighted_rhs_lp_sobolev_of_isoperimetry`.
   - Section 2, Corollary 2.8 (lines 168–169): `noncommutingGraph_lp_sobolev`,
     `noncommutingGraph_lp_sobolev_unweighted_rhs`.
 
 ## Implementation notes
 
-See `Papers/arxiv-1502.01287/README.md` (`## Formalization Notes`) for full discussion:
+See `README.md` (`## Formalization Notes`) for full discussion:
 
 1. **Theorem 2.3 (lines 118–125)**:
    - Universal small-volume subset isoperimetry for all finite $\Omega \subseteq V$ with
@@ -150,12 +150,13 @@ theorem paperSobolevConst_pos {n p : ℝ} (hn : 1 < n) (hp1 : 1 ≤ p) (hpn : p 
   have hnp : 0 < n - p := sub_pos.mpr hpn
   exact div_pos (mul_pos hp_pos hn1) (mul_pos hnp (Real.rpow_pos_of_pos two_pos _))
 
-/-- **Weighted $\ell^p$-Sobolev inequality from small-volume subset isoperimetry**: on any locally
-summable weighted graph $(X, b)$ with $c > 0$, $v_0 > 0$, $1 \le p < n$, and $n > 1$, if every
-finite vertex subset $\Omega \subseteq X$ of measure $\mu(\Omega) \le v_0$ satisfies
-$\sigma(\partial\Omega) \ge c\,\mu(\Omega)^{1 - 1/n}$, then every finitely supported function
-$f : X \to_0 \mathbb{R}$ satisfies the weighted $\ell^p$-Sobolev inequality $(\flat)$ with explicit
-constant `paperSobolevConst n p` and cutoff `paperSobolevCutoff b v₀ n f.support`. -/
+/-- **Theorem 2.3** (`main.tex:118–125`, label: `sob1`, weighted $\ell^p$-Sobolev inequality from
+small-volume subset isoperimetry): on any locally summable weighted graph $(X, b)$ with $c > 0$,
+$v_0 > 0$, $1 \le p < n$, and $n > 1$, if every finite vertex subset $\Omega \subseteq X$ of measure
+$\mu(\Omega) \le v_0$ satisfies $\sigma(\partial\Omega) \ge c\,\mu(\Omega)^{1 - 1/n}$, then every
+finitely supported function $f : X \to_0 \mathbb{R}$ satisfies the weighted $\ell^p$-Sobolev
+inequality $(\flat)$ with explicit constant `paperSobolevConst n p` and cutoff
+`paperSobolevCutoff b v₀ n f.support`. -/
 theorem weighted_lp_sobolev_of_isoperimetry {b : X → X → ℝ} (hb : WeightedGraph.IsGraphWeight b)
     {c v₀ n p : ℝ} (hc : 0 < c) (hv₀ : 0 < v₀) (hn : 1 < n) (hp1 : 1 ≤ p) (hpn : p < n)
     (hiso : ∀ Ω : Finset X, WeightedGraph.vertexMeasure b Ω ≤ v₀ →
@@ -213,9 +214,10 @@ theorem weighted_lp_sobolev_of_isoperimetry {b : X → X → ℝ} (hb : Weighted
   rw [add_div, hlhs, hrhs1] at hdiv
   exact hdiv.trans (add_le_add_right hrhs2 _)
 
-/-- **Unweighted-RHS $\ell^p$-Sobolev inequality $(\flat)$ under $\deg_b(x) \ge 1$**: when every
-vertex has weighted degree at least $1$, the weighted $\ell^{np/(n-p)}$ norm dominates the
-unweighted $\ell^{np/(n-p)}$ norm, yielding the literal unweighted lower bound of $(\flat)$. -/
+/-- **Theorem 2.3** (`main.tex:118–125`, label: `sob1`, unweighted-RHS $\ell^p$-Sobolev inequality
+$(\flat)$ under $\deg_b(x) \ge 1$): when every vertex has weighted degree at least $1$, the weighted
+$\ell^{np/(n-p)}$ norm dominates the unweighted $\ell^{np/(n-p)}$ norm, yielding the literal
+unweighted lower bound of $(\flat)$. -/
 theorem unweighted_rhs_lp_sobolev_of_isoperimetry {b : X → X → ℝ}
     (hb : WeightedGraph.IsGraphWeight b) {c v₀ n p : ℝ} (hc : 0 < c) (hv₀ : 0 < v₀)
     (hn : 1 < n) (hp1 : 1 ≤ p) (hpn : p < n)
@@ -498,12 +500,12 @@ theorem proper_subset_of_vertexMeasure_le_one_add {G : Type*} [Group G] [Fintype
     exact_mod_cast Group.three_le_degree_noncommutingGraph z
   linarith
 
-/-- **Weighted $\ell^p$-Sobolev inequality on $\Gamma_G$ for proper subsets**: for every finite
-non-commutative group $G$, every proper subset $\Omega \subsetneq G \setminus Z(G)$, every
-$1 \le p < \nu_2$, and every $f : \mathrm{Noncentral}\,G \to_0 \mathbb{R}$, the weighted
-$\ell^p$-Sobolev inequality holds with threshold
-$v_0 = 1 + \sum_{x \in \Omega} \deg_{\Gamma_G}(x)$, dimension $n = \nu_2$, and isoperimetric
-constant `noncommutingIsoConst G`. -/
+/-- **Corollary 2.8** (`main.tex:168–169`, weighted $\ell^p$-Sobolev inequality on $\Gamma_G$ for
+proper subsets): for every finite non-commutative group $G$, every proper subset
+$\Omega \subsetneq G \setminus Z(G)$, every $1 \le p < \nu_2$, and every
+$f : \mathrm{Noncentral}\,G \to_0 \mathbb{R}$, the weighted $\ell^p$-Sobolev inequality holds with
+threshold $v_0 = 1 + \sum_{x \in \Omega} \deg_{\Gamma_G}(x)$, dimension $n = \nu_2$, and
+isoperimetric constant `noncommutingIsoConst G`. -/
 theorem noncommutingGraph_lp_sobolev {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     (hG : ¬ IsMulCommutative G) {Ω : Finset (Group.Noncentral G)} (hΩ : Ω ≠ Finset.univ)
     {p : ℝ} (hp1 : 1 ≤ p) (hp_lt : p < noncommutingRelIsoDimTwo G)
@@ -530,10 +532,10 @@ theorem noncommutingGraph_lp_sobolev {G : Type*} [Group G] [Fintype G] [Decidabl
     (fun S hS ↦ isoperimetric_noncommutingGraph hG S
       (proper_subset_of_vertexMeasure_le_one_add hΩ hS)) f
 
-/-- **Literal unweighted-RHS $\ell^p$-Sobolev inequality $(\flat)$ on $\Gamma_G$ for proper
-subsets**: since every vertex in $\Gamma_G$ has degree at least $3 \ge 1$, the literal inequality
-$(\flat)$ holds for every finite non-commutative group $G$, proper subset
-$\Omega \subsetneq G \setminus Z(G)$, and $1 \le p < \nu_2$ with
+/-- **Corollary 2.8** (`main.tex:168–169`, literal unweighted-RHS $\ell^p$-Sobolev inequality
+$(\flat)$ on $\Gamma_G$ for proper subsets): since every vertex in $\Gamma_G$ has degree at least
+$3 \ge 1$, the literal inequality $(\flat)$ holds for every finite non-commutative group $G$, proper
+subset $\Omega \subsetneq G \setminus Z(G)$, and $1 \le p < \nu_2$ with
 $v_0 = 1 + \sum_{x \in \Omega} \deg_{\Gamma_G}(x)$. -/
 theorem noncommutingGraph_lp_sobolev_unweighted_rhs {G : Type*} [Group G] [Fintype G]
     [DecidableEq G] (hG : ¬ IsMulCommutative G) {Ω : Finset (Group.Noncentral G)}

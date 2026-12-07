@@ -1,5 +1,7 @@
 # On the Second Largest Distance Eigenvalue of a Graph (`arXiv:1504.04225v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of the paper by Ruifang Liu, Jie Xue, and Litao Guo proving that every
 connected finite simple graph $G$ with second largest distance eigenvalue
 $\lambda_2(D(G)) \le \frac{17 - \sqrt{329}}{2}$ is determined by its distance spectrum.

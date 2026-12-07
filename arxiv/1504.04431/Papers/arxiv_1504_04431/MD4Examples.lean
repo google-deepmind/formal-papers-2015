@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Le Anh Vu, Ha Van Hieu, Nguyen Anh Tuan,
    Cao Tran Tu Hai, Nguyen Thi Mong Tuyen, "Classification of Real Solvable Lie Algebras Whose
    Simply Connected Lie Groups Have Only Zero or Maximal Dimensional Coadjoint Orbits",
-   arXiv:1504.04431 (v1), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
+   arXiv:1504.04431 (v2), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -61,7 +61,7 @@ Proposition 5.3) of `arXiv:1504.04431`:
 
 ## Formalization notes
 
-* In `arXiv:1504.04431v1`, §5.2 Proposition 5.3 (`main.tex` lines 994--996) claims that
+* In `arXiv:1504.04431v2`, §5.2 Proposition 5.3 (`main.tex` lines 994--996) claims that
   $\mathcal{G}_{2m + 1}$ is an indecomposable $(2m + 1)$-dimensional $\mathrm{MD}^4$-algebra for
   every $m \ge 2$. While this holds for $m = 2$ ($\mathcal{G}_5$, proved in
   `isMD2knAlgebra_md4OddFamily_two`), it is false for every $m \ge 3$: the linear functional

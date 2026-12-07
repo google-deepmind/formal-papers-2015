@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shamik Ghosh, Raibatak Sen Gupta, and M. K. Sen,
 "An introduction to coding sequences of graphs", arXiv:1505.04602 (2015-05-18),
-https://arxiv.org/abs/1505.04602v1. Copyright © 2015 Shamik Ghosh, Raibatak Sen Gupta, and M. K.
+https://arxiv.org/abs/1505.04602v4. Copyright © 2015 Shamik Ghosh, Raibatak Sen Gupta, and M. K.
 Sen.
 Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/ (legalcode:
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 # Coding Sequences of Simple Graphs: Core Definitions and Incidence Bridge
 
 Foundational definitions and structural lemmas for Shamik Ghosh, Raibatak Sen Gupta, and
-M. K. Sen, *An introduction to coding sequences of graphs* (`arXiv:1505.04602v1`), formalized
+M. K. Sen, *An introduction to coding sequences of graphs* (`arXiv:1505.04602v4`), formalized
 in Lean 4 under standard Lean axioms.
 
 Given an $n$-vertex simple undirected graph $G = (V, E)$ and a vertex labeling $l : V \simeq

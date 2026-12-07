@@ -22,7 +22,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 Formalization of Sections 2–3 (plus shared 4-dimensional diagonal-metric and asymptotic helpers)
 of Songbo Hou, *Quasi-convergence of the Ricci flow on locally homogeneous closed 4-manifolds*
-(`arXiv:1501.00793v1`), proved in Lean with standard Lean axioms:
+(`arXiv:1501.00793v2`), proved in Lean with standard Lean axioms:
 
 1. **Class A1 (`U1[1,1,1]`, Section 2)**: vanishing Ricci curvature, trivial constant Ricci flow on
    `GroupA1`, ODE uniqueness (`eq_ricciFlowWeightsA1_of_ode`), and `0`-parameter quasi-convergence

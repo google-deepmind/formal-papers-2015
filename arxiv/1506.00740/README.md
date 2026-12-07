@@ -1,11 +1,13 @@
-# Formalization of `arXiv:1506.00740v1`: Asymmetric Lee Distance Codes for DNA-Based Storage
+# Formalization of `arXiv:1506.00740v5`: Asymmetric Lee Distance Codes for DNA-Based Storage
+
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Asymmetric Lee Distance Codes for DNA-Based Storage*
 - **Author(s)**: Ryan Gabrys, Han Mao Kiah, Olgica Milenkovic
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/1506.00740 (`arXiv:1506.00740v1`); arXiv cs.IT (2015)
+- **Source**: https://arxiv.org/abs/1506.00740 (`arXiv:1506.00740v5`); arXiv cs.IT (2015)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -15,7 +17,7 @@
 ## Scope & Axiom Status
 
 This package formalizes the mathematical definitions, bounds, constructions, and examples of
-`ALD-Olgica.tex` (`arXiv:1506.00740v1`) in Lean 4 inside `namespace Papers.arxiv_1506_00740`,
+`ALD-Olgica.tex` (`arXiv:1506.00740v5`) in Lean 4 inside `namespace Papers.arxiv_1506_00740`,
 organized across eight modules under `Papers/arxiv_1506_00740/`.
 
 - **Axioms**: Every declaration is proved under standard Lean axioms (`propext`,
@@ -121,7 +123,7 @@ organized across eight modules under `Papers/arxiv_1506_00740/`.
 ## Formalization Notes
 
 Seven compiled mathematical discrepancies were identified against `ALD-Olgica.tex`
-(`arXiv:1506.00740v1`) and are documented below. Six items (Entries 1–5 and 7) are locally
+(`arXiv:1506.00740v5`) and are documented below. Six items (Entries 1–5 and 7) are locally
 repairable, with both an explicit counterexample to the literal text and a sharp repaired theorem
 proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Entry 6 (the
 unnumbered Section 6 quaternary $d \geq 9$ comparison at `ALD-Olgica.tex:1385`) is a universal

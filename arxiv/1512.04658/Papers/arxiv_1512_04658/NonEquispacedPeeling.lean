@@ -24,7 +24,7 @@ import Papers.arxiv_1512_04658.TruncationPeeling
 Two-sided sequence truncation into three-piece non-equispaced concave cones and dyadic excursion
 peeling over `modeNonEquispacedConcaveCone` in Sabyasachi Chatterjee, *"An Improved Global Risk
 Bound in Concave Regression"*
-([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658), Remark 3.2):
+([arXiv:1512.04658v3](https://arxiv.org/abs/1512.04658), Remark 3.2):
 
 1. `truncatedCandidateSetNonEquispaced`, boundedness, diameter `≤ 2 * t`, and midpoint-centering
    inclusion into `boundedThreePieceNonEquispacedConcaveCone`.
@@ -35,7 +35,7 @@ Bound in Concave Regression"*
 
 ## Source correspondence
 
-Anchored to `conv7.tex` (`arXiv:1512.04658v1`, Remark 3.2, line 455, extending Subsection 3.2
+Anchored to `conv7.tex` (`arXiv:1512.04658v3`, Remark 3.2, line 455, extending Subsection 3.2
 truncation peeling).
 -/
 

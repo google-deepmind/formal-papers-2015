@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Mathlib.Data.Fintype.Sum
 # Typed Finite Sets and Dependent Products
 
 Formalizes Section 3.2 of David I. Spivak, *The steady states of coupled dynamical systems compose
-according to matrix arithmetic* (`arXiv:1512.00802v1`):
+according to matrix arithmetic* (`arXiv:1512.00802v2`):
 
 1. **Typed finite sets** (`TypedFinSet`, `TypedFinSetHom`): for any type `C` of port types,
    objects `(P, τ)` with finite port type `P` and typing `τ : P → C`, type-preserving morphisms
@@ -34,20 +34,20 @@ according to matrix arithmetic* (`arXiv:1512.00802v1`):
 
 ## Main declarations
 
-- `Papers.«arxiv-1512.00802».TypedFinSet`
-- `Papers.«arxiv-1512.00802».TypedFinSetHom`
-- `Papers.«arxiv-1512.00802».depProdObj`, `Papers.«arxiv-1512.00802».depProdFunctor`
-- `Papers.«arxiv-1512.00802».depProdSumIso`, `Papers.«arxiv-1512.00802».depProdSumIso_natural`
-- `Papers.«arxiv-1512.00802».TypeProd`, `Papers.«arxiv-1512.00802».typeProdMap`
-- `Papers.«arxiv-1512.00802».depProdIsoTypeProd`
+- `Papers.arxiv_1512_00802.TypedFinSet`
+- `Papers.arxiv_1512_00802.TypedFinSetHom`
+- `Papers.arxiv_1512_00802.depProdObj`, `Papers.arxiv_1512_00802.depProdFunctor`
+- `Papers.arxiv_1512_00802.depProdSumIso`, `Papers.arxiv_1512_00802.depProdSumIso_natural`
+- `Papers.arxiv_1512_00802.TypeProd`, `Papers.arxiv_1512_00802.typeProdMap`
+- `Papers.arxiv_1512_00802.depProdIsoTypeProd`
 
 ## Source correspondence
 
-- `\label{def:TFS}` (`DS--Invariant.tex:1309-1328`): `TypedFinSet`, `TypedFinSetHom`, `empty`,
+- Definition 3.1 (`DS--Invariant.tex:1309-1328`): `TypedFinSet`, `TypedFinSetHom`, `empty`,
   `sum`, `ofVec`, `ofSingle`.
-- `\label{def:depprod}`, `\label{eqn:dprod_formula}` (`DS--Invariant.tex:1395-1415`):
+- Definition 3.3, Eq. (13) (`DS--Invariant.tex:1395-1415`):
   `depProdObj`, `depProdHom`, `depProdFunctor`, `TypeProd`, `typeProdMap`.
-- `\label{lemma:dep_prod}` (`DS--Invariant.tex:1417-1422`): `depProdZeroIso`, `depProdSumIso`,
+- Lemma 3.4 (`DS--Invariant.tex:1417-1422`): `depProdZeroIso`, `depProdSumIso`,
   `depProdSumIso_natural`.
 
 ## Formalization notes
@@ -63,10 +63,10 @@ open CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
-/-! ### 1. Typed Finite Sets (`def:TFS`) -/
+/-! ### 1. Typed Finite Sets (Definition 3.1) -/
 
 /-- A `C`-typed finite set `(P, τ)` consists of a finite set `ports` of port indices together
-with a type assignment `typeOf : ports → C`. -/
+with a type assignment `typeOf : ports → C` (Definition 3.1). -/
 structure TypedFinSet (C : Type u) where
   /-- The underlying finite type of ports. -/
   ports : Type
@@ -219,14 +219,15 @@ lemma map_typeOf_symm (F : C → D) (P : TypedFinSet C) (p : (P.map F).ports) :
 end TypedFinSet
 
 /-- A morphism `γ : P ⟶ Q` of `C`-typed finite sets is a map `P.ports → Q.ports` preserving
-port types (`Q.typeOf (toFun p) = P.typeOf p`). -/
+port types (`Q.typeOf (toFun p) = P.typeOf p`) (Definition 3.1). -/
 structure TypedFinSetHom {C : Type u} (P Q : TypedFinSet C) where
   /-- The underlying map on ports. -/
   toFun : P.ports → Q.ports
   /-- Type preservation for every port. -/
   type_eq : ∀ p : P.ports, Q.typeOf (toFun p) = P.typeOf p
 
-/-- Category structure on `C`-typed finite sets and type-preserving port maps (`def:TFS`). -/
+/-- Category structure on `C`-typed finite sets and type-preserving port maps
+(Definition 3.1). -/
 instance instCategoryTypedFinSet {C : Type u} : Category (TypedFinSet C) where
   Hom := TypedFinSetHom
   id P := ⟨id, fun _ ↦ rfl⟩
@@ -408,11 +409,13 @@ def emptySum (P : TypedFinSet C) : (TypedFinSet.empty C).sum P ≅ P where
 
 @[simp]
 lemma emptySum_hom_inr (P : TypedFinSet C) (p : P.ports) :
-    (emptySum P).hom (TypedFinSet.inrPort p) = p := by simp [emptySum]
+    (emptySum P).hom (TypedFinSet.inrPort p) = p := by
+  exact (by simp [emptySum] : (emptySum P).hom (TypedFinSet.inrPort p) = p)
 
 @[simp]
 lemma emptySum_inv_apply (P : TypedFinSet C) (p : P.ports) :
-    (emptySum P).inv p = TypedFinSet.inrPort p := by simp [emptySum]
+    (emptySum P).inv p = TypedFinSet.inrPort p := by
+  exact (by simp [emptySum] : (emptySum P).inv p = TypedFinSet.inrPort p)
 
 /-- Right unit isomorphism `P + 0 ≅ P` of typed finite sets. -/
 def sumEmpty (P : TypedFinSet C) : P.sum (TypedFinSet.empty C) ≅ P where
@@ -423,11 +426,13 @@ def sumEmpty (P : TypedFinSet C) : P.sum (TypedFinSet.empty C) ≅ P where
 
 @[simp]
 lemma sumEmpty_hom_inl (P : TypedFinSet C) (p : P.ports) :
-    (sumEmpty P).hom (TypedFinSet.inlPort p) = p := by simp [sumEmpty]
+    (sumEmpty P).hom (TypedFinSet.inlPort p) = p := by
+  exact (by simp [sumEmpty] : (sumEmpty P).hom (TypedFinSet.inlPort p) = p)
 
 @[simp]
 lemma sumEmpty_inv_apply (P : TypedFinSet C) (p : P.ports) :
-    (sumEmpty P).inv p = TypedFinSet.inlPort p := by simp [sumEmpty]
+    (sumEmpty P).inv p = TypedFinSet.inlPort p := by
+  exact (by simp [sumEmpty] : (sumEmpty P).inv p = TypedFinSet.inlPort p)
 
 /-- Symmetry (swap) isomorphism `P + Q ≅ Q + P` of typed finite sets. -/
 def sumComm (P Q : TypedFinSet C) : P.sum Q ≅ Q.sum P where
@@ -535,13 +540,14 @@ lemma mapSumIso_inv_inrPort (F : C → D) (P Q : TypedFinSet C) (q : Q.ports) :
 
 end TypedFinSetHom
 
-/-! ### 2. Dependent Product Functor (`def:depprod`, `lemma:dep_prod`) -/
+/-! ### 2. Dependent Product Functor (Definition 3.3) -/
 
 section CategoricalDepProd
 
 variable {C : Type u} [Category.{v} C] [HasFiniteProducts C]
 
-/-- The dependent product object `∏_{p ∈ P} τ(p)` in a finite-product category `C`. -/
+/-- The dependent product object `∏_{p ∈ P} τ(p)` in a finite-product category `C`
+(Definition 3.3). -/
 noncomputable abbrev depProdObj (P : TypedFinSet C) : C :=
   ∏ᶜ P.typeOf
 
@@ -585,7 +591,8 @@ lemma depProdHom_comp {P Q R : TypedFinSet C} (γ : P ⟶ Q) (δ : Q ⟶ R) :
 
 end CategoricalDepProd
 
-/-- The contravariant dependent product functor `(TypedFinSet C)ᵒᵖ ⥤ C` (`def:depprod`). -/
+/-- The contravariant dependent product functor `(TypedFinSet C)ᵒᵖ ⥤ C`
+(Definition 3.3, Eq. (13)). -/
 noncomputable def depProdFunctor (C : Type u) [Category.{v} C] [HasFiniteProducts C] :
     (TypedFinSet C)ᵒᵖ ⥤ C where
   obj P := depProdObj P.unop
@@ -614,8 +621,8 @@ private noncomputable def depProdSumInvFun (P₁ P₂ : TypedFinSet C) :
     (fun p₁ ↦ prod.fst ≫ Pi.π P₁.typeOf p₁)
     (fun p₂ ↦ prod.snd ≫ Pi.π P₂.typeOf p₂)
 
-/-- Lemma (`lemma:dep_prod`): dependent product sends coproducts in `TFS_C` to binary products
-in `C`, giving `dProd(P₁ + P₂) ≅ dProd(P₁) × dProd(P₂)`. -/
+/-- Dependent product sends coproducts in `TFS_C` to binary products in `C`, giving
+`dProd(P₁ + P₂) ≅ dProd(P₁) × dProd(P₂)` (Lemma 3.4). -/
 noncomputable def depProdSumIso (P₁ P₂ : TypedFinSet C) :
     depProdObj (P₁.sum P₂) ≅ depProdObj P₁ ⨯ depProdObj P₂ where
   hom := prod.lift
@@ -720,8 +727,7 @@ lemma typeProdMap_apply_of_eq {P Q : TypedFinSet (Type w)} (γ : P ⟶ Q) (x : T
 
 @[simp]
 lemma typeProdMap_id (P : TypedFinSet (Type w)) (x : TypeProd P) :
-    typeProdMap (𝟙 P) x = x := by
-  rfl
+    typeProdMap (𝟙 P) x = x := by rfl
 
 @[simp]
 lemma typeProdMap_comp {P Q R : TypedFinSet (Type w)} (γ : P ⟶ Q) (δ : Q ⟶ R)

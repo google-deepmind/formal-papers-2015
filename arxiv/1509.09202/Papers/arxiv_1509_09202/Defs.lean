@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Xiankun Ren, "Periodic measures are dense in
 invariant measures for residually finite amenable group actions with specification",
-arXiv:1509.09202 (v1), https://arxiv.org/abs/1509.09202. Original paper copyright (c) 2015
+arXiv:1509.09202 (v2), https://arxiv.org/abs/1509.09202. Original paper copyright (c) 2015
 Xiankun Ren, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Section 5).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -37,7 +37,7 @@ import Mathlib.Topology.Instances.Discrete
 
 Foundational dynamical, group-theoretic, and algebraic carriers for Xiankun Ren, *"Periodic
 measures are dense in invariant measures for residually finite amenable group actions with
-specification"* (`arXiv:1509.09202v1`):
+specification"* (`arXiv:1509.09202v2`):
 
 1. **Invariant, ergodic, and periodic probability measures**: $G$-invariant probability measures
    $\mathcal{M}(X, G)$ (`invariantProbMeasures`, `InvariantProbMeasure`), weak-$^*$ closedness,
@@ -80,7 +80,7 @@ specification"* (`arXiv:1509.09202v1`):
 
 ## Source correspondence
 
-Corresponds to `arXiv:1509.09202v1`: Section 1 (`invariantProbMeasures`, `InvariantProbMeasure`,
+Corresponds to `arXiv:1509.09202v2`: Section 1 (`invariantProbMeasures`, `InvariantProbMeasure`,
 `ergodicProbMeasures`, `ergodicInvariantProbMeasures`, `IsGroupPeriodicPoint`,
 `periodicOrbitProbMeasure`, `periodicProbMeasures`, `periodicInvariantProbMeasures`); Section 2.1
 (`IsLeftFolnerSeq`, `IsEpsDisjoint`, `AlphaCovers`, `EpsQuasiTiles`); Section 2.2
@@ -91,7 +91,7 @@ Corresponds to `arXiv:1509.09202v1`: Section 1 (`invariantProbMeasures`, `Invari
 
 ## Formalization notes
 
-Minor typographical slips in `arXiv:1509.09202v1` Section 2.1 are normalized in the definitions:
+Minor typographical slips in `arXiv:1509.09202v2` Section 2.1 are normalized in the definitions:
 $\alpha$-covering supplies cardinality bars in $|A \cap \bigcup_{i=1}^k A_i| / |A| \ge \alpha$
 (`AlphaCovers`); condition (2) of $\varepsilon$-quasi-tiling uses pairwise disjointness
 $A_i C_i \cap A_j C_j = \emptyset$ rather than $\neq \emptyset$ (`EpsQuasiTiles`); and pairwise

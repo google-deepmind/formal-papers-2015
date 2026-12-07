@@ -1,5 +1,7 @@
 # Adaptivity Helps for Testing Juntas
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.CCC.2015.264`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Rocco A. Servedio, Li-Yang Tan, and John Wright, *"Adaptivity Helps for Testing Juntas"* (LIPIcs CCC 2015, `doi:10.4230/LIPIcs.CCC.2015.264`).
 
 ## Source & Attribution

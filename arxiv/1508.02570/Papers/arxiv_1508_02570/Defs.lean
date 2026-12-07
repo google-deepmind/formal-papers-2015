@@ -20,33 +20,51 @@ import Mathlib.Data.Fintype.BigOperators
 # Core Definitions: Frequency Hopping Schemes and Pairwise Periodic Correlation
 
 This module formalizes frequency hopping sequences, `(v, k, m)`-frequency hopping schemes,
-`(v, k, m; d)`-codes, and periodic pairwise Hamming auto- and cross-correlation measures.
+`(v, k, m; d)`-codes, periodic pairwise Hamming auto- and cross-correlation measures, and the
+distance-correlation relation of Lemma 4.1 (`main.tex:607-615`).
 
 ## Main declarations
 
 * `Papers.arxiv_1508_02570.FHSeq`, `Papers.arxiv_1508_02570.IsFHS`,
   `Papers.arxiv_1508_02570.IsFHS.one_le_alphabet_of_pos`,
   `Papers.arxiv_1508_02570.IsFHSCode`: frequency hopping sequences of length `v` over a finite
-  frequency library `F`, `(v, k, m)`-frequency hopping schemes, nonemptiness of the alphabet when
-  `1 ≤ v` and `1 ≤ k`, and `(v, k, m; d)`-codes.
+  frequency library `F` (Definition 2.1, `main.tex:125-129`), `(v, k, m)`-frequency hopping
+  schemes (Definition 2.2, `main.tex:133-138`), nonemptiness of the alphabet when `1 ≤ v` and
+  `1 ≤ k`, and `(v, k, m; d)`-codes (`main.tex:617-621`).
 * `Papers.arxiv_1508_02570.periodicShift`, `Papers.arxiv_1508_02570.periodicShiftEquiv`,
   `Papers.arxiv_1508_02570.periodicHammingCorr`, `Papers.arxiv_1508_02570.periodicAutoCorr`,
   `Papers.arxiv_1508_02570.maxAutoCorr`, `Papers.arxiv_1508_02570.maxCrossCorr`,
   `Papers.arxiv_1508_02570.maxPairCorr`, `Papers.arxiv_1508_02570.maxSetAutoCorr`,
   `Papers.arxiv_1508_02570.maxSetCrossCorr`, `Papers.arxiv_1508_02570.maxSetCorr`: cyclic time
-  shifts and periodic pairwise Hamming correlation measures for sequences, pairs, and schemes.
+  shifts and periodic pairwise Hamming correlation measures for sequences, pairs, and schemes
+  (Section 2.2, Equations (1) and (3), `main.tex:156-212`).
+* `Papers.arxiv_1508_02570.hammingDist_eq_length_sub_periodicHammingCorr_zero`,
+  `Papers.arxiv_1508_02570.length_sub_maxCrossCorr_le_hammingDist`,
+  `Papers.arxiv_1508_02570.length_sub_maxSetCrossCorr_le_hammingMinDist`,
+  `Papers.arxiv_1508_02570.counterexample_lemma6_pair_minDist`: Hamming distance and zero-delay
+  correlation identity and minimum-distance bounds (Lemma 4.1, `main.tex:607-615`).
 
 ## Source correspondence
 
 * Mwawi M. Nyirenda, Siaw-Lynn Ng, and Keith M. Martin, *A Combinatorial Model of Interference
-  in Frequency Hopping Schemes*, `arXiv:1508.02570v1`
-  (`archive.tex`, lines 85–159 and line 315): Section 2.1
-  (Definitions 2.1–2.2), Section 2.2 correlation definitions (Equation (1) and `H(X)`, `H(X, Y)`,
-  `M(X, Y)`, `H_a(S)`, `H_c(S)`, `H_m(S)`), and Section 4 `(v, k, m; d)`-code notation (line 315).
+  in Frequency Hopping Schemes*, `arXiv:1508.02570v1` (`main.tex`):
+  * Section 2.1 (`main.tex:121-142`): Definition 2.1 (`main.tex:125-129`) and Definition 2.2
+    (`main.tex:133-138`).
+  * Section 2.2 (`main.tex:152-212`): Equation (1) (`main.tex:157`), `H(X)`, `H(X, Y)`,
+    `M(X, Y)` (`main.tex:171-187`), `H_a(S)`, `H_c(S)`, and Equation (3) `H_m(S)`
+    (`main.tex:199-212`).
+  * Section 4 (`main.tex:601-621`): Lemma 4.1 (`main.tex:607-615`) and `(v, k, m; d)`-code
+    notation (`main.tex:617-621`).
 
 ## Formalization notes
 
-None.
+* Lemma 4.1 (`main.tex:607-615`) states `d_H(X, Y) = v - H_{XY}(0)` and writes
+  `d_S = min_{X, Y ∈ S} {d_H(X, Y)} ≥ v - H(X, Y)`. Literally omitting `X ≠ Y` in the minimum
+  forces `d_S = 0` and bounding the scheme minimum distance `d_S` by a single pair's `H(X, Y)`
+  fails whenever `S` has a closer distinct pair (`counterexample_lemma6_pair_minDist`). The sharp
+  pairwise bound `v - maxCrossCorr X Y ≤ hammingDist X Y` and scheme bound
+  `v - maxSetCrossCorr S ≤ hammingMinDist S` (for `2 ≤ S.card`) are proved alongside
+  `hammingDist_eq_length_sub_periodicHammingCorr_zero`.
 
 ## Axiom footprint
 
@@ -59,11 +77,13 @@ namespace Papers.arxiv_1508_02570
 
 /-! ### Preliminaries: Frequency Hopping Sequences, Schemes, and Codes -/
 
-/-- A frequency hopping sequence of length `v` over a frequency library `F`. -/
+/-- Definition 2.1 (`main.tex:125-129`): a frequency hopping sequence of length `v` over a
+frequency library `F`. -/
 abbrev FHSeq (v : ℕ) (F : Type*) := Fin v → F
 
-/-- Predicate asserting that `S` is a `(v, k, m)`-frequency hopping scheme: a finite set of `k`
-frequency hopping sequences of length `v` over a finite alphabet `F` of cardinality `m`. -/
+/-- Definition 2.2 (`main.tex:133-138`): predicate asserting that `S` is a `(v, k, m)`-frequency
+hopping scheme, i.e., a finite set of `k` frequency hopping sequences of length `v` over a finite
+alphabet `F` of cardinality `m`. -/
 def IsFHS (v k m : ℕ) {F : Type*} [Fintype F] (S : Finset (Fin v → F)) : Prop :=
   Fintype.card F = m ∧ S.card = k
 
@@ -91,8 +111,8 @@ theorem IsFHS.one_le_alphabet_of_pos {v k m : ℕ} {F : Type*} [Fintype F]
   rw [← h.card_alphabet]
   exact hpos
 
-/-- Predicate asserting that `S` is a `(v, k, m; d)`-code: a `(v, k, m)`-frequency hopping scheme
-whose minimum pairwise Hamming distance equals `d`. -/
+/-- Section 4 (`main.tex:617-621`): predicate asserting that `S` is a `(v, k, m; d)`-code, i.e., a
+`(v, k, m)`-frequency hopping scheme whose minimum pairwise Hamming distance equals `d`. -/
 def IsFHSCode (v k m d : ℕ) {F : Type*} [Fintype F] [DecidableEq F]
     (S : Finset (Fin v → F)) : Prop :=
   IsFHS v k m S ∧ (S : Set (Fin v → F)).hammingMinDist = d
@@ -197,7 +217,8 @@ private lemma card_eq_add_hammingDist {v : ℕ} {F : Type*} [DecidableEq F] (X Y
   rw [hcongr]
   simp
 
-/-- Periodic Hamming correlation between `X` and `Y` at relative time delay `τ`. -/
+/-- Section 2.2, Equation (1) (`main.tex:156-164`): periodic Hamming correlation `H_{XY}(τ)`
+between `X` and `Y` at relative time delay `τ`. -/
 def periodicHammingCorr {v : ℕ} {F : Type*} [DecidableEq F] (X Y : Fin v → F) (τ : ℕ) : ℕ :=
   (Finset.univ.filter fun i : Fin v ↦ X i = Y (periodicShift τ i)).card
 
@@ -251,7 +272,8 @@ theorem periodicAutoCorr_le_length {v : ℕ} {F : Type*} [DecidableEq F]
     (X : Fin v → F) (τ : ℕ) : periodicAutoCorr X τ ≤ v :=
   periodicHammingCorr_le_length X X τ
 
-/-- Maximum out-of-phase periodic Hamming auto-correlation of `X` over delays `1 ≤ τ < v`. -/
+/-- Section 2.2 (`main.tex:171-175`): maximum out-of-phase periodic Hamming auto-correlation
+`H(X)` of `X` over delays `1 ≤ τ < v`. -/
 def maxAutoCorr {v : ℕ} {F : Type*} [DecidableEq F] (X : Fin v → F) : ℕ :=
   (Finset.Ico 1 v).sup (periodicAutoCorr X)
 
@@ -274,7 +296,8 @@ theorem maxAutoCorr_le_length {v : ℕ} {F : Type*} [DecidableEq F] (X : Fin v �
     maxAutoCorr X ≤ v :=
   (maxAutoCorr_le_iff X).mpr fun τ _ _ ↦ periodicAutoCorr_le_length X τ
 
-/-- Maximum periodic Hamming cross-correlation between `X` and `Y` over delays `0 ≤ τ < v`. -/
+/-- Section 2.2 (`main.tex:177-181`): maximum periodic Hamming cross-correlation `H(X, Y)` between
+`X` and `Y` over delays `0 ≤ τ < v`. -/
 def maxCrossCorr {v : ℕ} {F : Type*} [DecidableEq F] (X Y : Fin v → F) : ℕ :=
   (Finset.range v).sup (periodicHammingCorr X Y)
 
@@ -325,7 +348,8 @@ theorem maxCrossCorr_comm {v : ℕ} {F : Type*} [DecidableEq F] (X Y : Fin v →
     rw [heq]
     exact periodicHammingCorr_le_maxCrossCorr B A hτ'
 
-/-- Combined maximum pairwise correlation `max (max (H(X)) (H(Y))) (H(X, Y))` of `X` and `Y`. -/
+/-- Section 2.2 (`main.tex:183-187`): combined maximum pairwise correlation
+`M(X, Y) = max {H(X), H(Y), H(X, Y)}` of `X` and `Y`. -/
 def maxPairCorr {v : ℕ} {F : Type*} [DecidableEq F] (X Y : Fin v → F) : ℕ :=
   max (max (maxAutoCorr X) (maxAutoCorr Y)) (maxCrossCorr X Y)
 
@@ -353,7 +377,8 @@ theorem maxPairCorr_le_iff {v : ℕ} {F : Type*} [DecidableEq F]
     maxPairCorr X Y ≤ b ↔ maxAutoCorr X ≤ b ∧ maxAutoCorr Y ≤ b ∧ maxCrossCorr X Y ≤ b := by
   rw [maxPairCorr_def, max_le_iff, max_le_iff, and_assoc]
 
-/-- Maximum periodic Hamming auto-correlation across all sequences in `S`. -/
+/-- Section 2.2 (`main.tex:199-203`): maximum periodic Hamming auto-correlation `H_a(S)` across
+all sequences in `S`. -/
 def maxSetAutoCorr {v : ℕ} {F : Type*} [DecidableEq F] (S : Finset (Fin v → F)) : ℕ :=
   S.sup maxAutoCorr
 
@@ -382,7 +407,8 @@ theorem maxSetAutoCorr_le_iff {v : ℕ} {F : Type*} [DecidableEq F]
     maxSetAutoCorr S ≤ b ↔ ∀ X ∈ S, maxAutoCorr X ≤ b := by
   simp [maxSetAutoCorr, Finset.sup_le_iff]
 
-/-- Maximum periodic Hamming cross-correlation across all distinct pairs in `S`. -/
+/-- Section 2.2 (`main.tex:199-207`): maximum periodic Hamming cross-correlation `H_c(S)` across
+all distinct pairs in `S`. -/
 def maxSetCrossCorr {v : ℕ} {F : Type*} [DecidableEq F] (S : Finset (Fin v → F)) : ℕ :=
   S.offDiag.sup fun p ↦ maxCrossCorr p.1 p.2
 
@@ -419,7 +445,8 @@ theorem maxSetCrossCorr_le_iff {v : ℕ} {F : Type*} [DecidableEq F]
     rcases Finset.mem_offDiag.mp hp with ⟨hX, hY, hXY⟩
     exact h X hX Y hY hXY
 
-/-- Maximum periodic Hamming correlation of a set `S`, combining auto- and cross-correlation. -/
+/-- Section 2.2, Equation (3) (`main.tex:209-212`): maximum periodic Hamming correlation `H_m(S)`
+of a set `S`, combining auto- and cross-correlation. -/
 def maxSetCorr {v : ℕ} {F : Type*} [DecidableEq F] (S : Finset (Fin v → F)) : ℕ :=
   max (maxSetAutoCorr S) (maxSetCrossCorr S)
 
@@ -490,5 +517,63 @@ theorem maxSetCorr_pair_of_ne {v : ℕ} {F : Type*} [DecidableEq F]
         exact maxCrossCorr_le_maxPairCorr X Y
       · exact (hAB ((Finset.mem_singleton.mp hAY).trans (Finset.mem_singleton.mp hBY).symm)).elim
   · exact maxPairCorr_le_maxSetCorr (by simp) (by simp) hXY
+
+/-! ### Hamming Distance and Minimum-Distance Correlation Relation (Lemma 4.1) -/
+
+/-- Lemma 4.1, part 1 (`main.tex:607-609`): Hamming distance between any two sequences `X, Y` of
+length `v` equals `v - H_{XY}(0)`. -/
+theorem hammingDist_eq_length_sub_periodicHammingCorr_zero {v : ℕ} {F : Type*} [DecidableEq F]
+    (X Y : Fin v → F) :
+    hammingDist X Y = v - periodicHammingCorr X Y 0 := by
+  have hle : periodicHammingCorr X Y 0 ≤ v := periodicHammingCorr_le_length X Y 0
+  rw [periodicHammingCorr_zero]
+  have hd : hammingDist X Y ≤ v := by
+    calc
+      hammingDist X Y ≤ (Finset.univ : Finset (Fin v)).card := Finset.card_filter_le _ _
+      _ = v := by simp
+  omega
+
+/-- Pairwise Hamming-distance lower bound in terms of maximum cross-correlation:
+`v - H(X, Y) ≤ d_H(X, Y)` (`main.tex:610-614`). -/
+theorem length_sub_maxCrossCorr_le_hammingDist {v : ℕ} {F : Type*} [DecidableEq F]
+    (X Y : Fin v → F) :
+    v - maxCrossCorr X Y ≤ hammingDist X Y := by
+  rcases Nat.eq_zero_or_pos v with rfl | hv
+  · simp
+  · rw [hammingDist_eq_length_sub_periodicHammingCorr_zero]
+    exact Nat.sub_le_sub_left (periodicHammingCorr_le_maxCrossCorr X Y hv) v
+
+/-- Lemma 4.1, repaired scheme minimum-distance bound (`main.tex:610-614`): for any scheme `S`
+with `2 ≤ S.card`, `v - H_c(S) ≤ d_S`. -/
+theorem length_sub_maxSetCrossCorr_le_hammingMinDist {v : ℕ} {F : Type*} [DecidableEq F]
+    {S : Finset (Fin v → F)} (hS : 2 ≤ S.card) :
+    v - maxSetCrossCorr S ≤ (S : Set (Fin v → F)).hammingMinDist := by
+  have hnt : (S : Set (Fin v → F)).Nontrivial := by
+    obtain ⟨X, hX, Y, hY, hXY⟩ := Finset.one_lt_card.mp (by omega : 1 < S.card)
+    exact ⟨X, hX, Y, hY, hXY⟩
+  rw [Set.le_hammingMinDist_iff hnt]
+  intro X hX Y hY hXY
+  have hle : maxCrossCorr X Y ≤ maxSetCrossCorr S :=
+    maxCrossCorr_le_maxSetCrossCorr hX hY hXY
+  exact le_trans (Nat.sub_le_sub_left hle v) (length_sub_maxCrossCorr_le_hammingDist X Y)
+
+/-- Counterexample showing that the literal pair-specific inequality `d_S ≥ v - H(X, Y)` in
+Lemma 4.1 (`main.tex:611-614`) fails when `X, Y ∈ S` have low cross-correlation while another
+distinct pair in `S` is closer: in `{![0, 0], ![0, 1], ![1, 1]} ⊆ Fin 2 → Fin 2`, `X = ![0, 0]`
+and `Y = ![1, 1]` satisfy `H(X, Y) = 0` (`2 - H(X, Y) = 2`), yet `d_S = 1`. -/
+theorem counterexample_lemma6_pair_minDist :
+    let S : Finset (Fin 2 → Fin 2) := {![0, 0], ![0, 1], ![1, 1]}
+    let X : Fin 2 → Fin 2 := ![0, 0]
+    let Y : Fin 2 → Fin 2 := ![1, 1]
+    X ∈ S ∧ Y ∈ S ∧ X ≠ Y ∧
+      (S : Set (Fin 2 → Fin 2)).hammingMinDist < 2 - maxCrossCorr X Y := by
+  intro S X Y
+  refine ⟨by simp [S, X], by simp [S, Y], by decide, ?_⟩
+  have hmax : maxCrossCorr X Y = 0 := by decide
+  have hle : (S : Set (Fin 2 → Fin 2)).hammingMinDist ≤
+      hammingDist (X : Fin 2 → Fin 2) ![0, 1] :=
+    Set.hammingMinDist_le (by simp [S, X]) (by simp [S]) (by decide)
+  have hdist : hammingDist (X : Fin 2 → Fin 2) ![0, 1] = 1 := by decide
+  omega
 
 end Papers.arxiv_1508_02570

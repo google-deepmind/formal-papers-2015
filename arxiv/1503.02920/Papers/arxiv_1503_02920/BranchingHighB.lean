@@ -292,13 +292,15 @@ theorem lemma_br12 {F : CNF ℕ} (hF : IsIrreducible F) (hb1 : NoBRule1 F) (hb2 
     (hzc1 : z ∈ c₁) (hzc2 : z ∈ c₂) (hy1 : y₁ ∈ c₁) (hy1_ne : y₁ ≠ z)
     (hy2 : y₂ ∈ c₂) (hy2_ne : y₂ ≠ z) (hc3 : c₃ ∈ F) (hy1_3 : y₁ ∈ c₃) (hy2n_3 : y₂.negate ∈ c₃)
     (k : ℕ) :
-    ∃ bs vec, ValidBranching F k bs vec ∧ NotInferior vec [3, 2] := by
+    ∃ bs, bRule12Step F k = some bs ∧ ChildrenBounded F bs ∧
+      ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2] := by
   cases h : bRule12Step F k with
   | none =>
     exact absurd hy2n_3 (bRule12Step_none_spec h z hz c₁ c₂ rest hperm hzc1 hzc2
       y₁ hy1 hy1_ne y₂ hy2 hy2_ne c₃ hc3 hy1_3)
   | some bs =>
-    exact ⟨bs, [3, 2], (bRule12Step_sound hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb11 h).2, le_rfl⟩
+    obtain ⟨hcb, hvb⟩ := bRule12Step_sound hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb11 h
+    exact ⟨bs, rfl, hcb, hvb, le_rfl⟩
 
 /-! ### B-Rule 13 (Lemma `br13`) and elimination of all `(2, 2)`-literals -/
 
@@ -395,7 +397,7 @@ private theorem union_twoTwo_neg_ge_three_perm3 {F rest : CNF ℕ} {c₁ c₂ c�
 /-- Half-step soundness for B-Rule 13: for any `(2, 2)`-literal `z` in an irreducible formula
 without B-Rules 1–12, `bRule13Half F k z` succeeds and produces `bs` with a sub-vector `v`
 such that `charSum v (ρ(3, 2)) ≤ charSum [6, 1] (ρ(3, 2))` covering all `z = 1` assignments. -/
-private theorem bRule13Half_sound {F : CNF ℕ} {k : ℕ} {z : Literal ℕ}
+theorem bRule13Half_sound {F : CNF ℕ} {k : ℕ} {z : Literal ℕ}
     (hF : IsIrreducible F) (hb1 : NoBRule1 F) (hb2 : NoBRule2 F) (hb3 : NoBRule3 F)
     (hb5 : NoBRule5 F) (hb6 : NoBRule6 F) (hb7 : NoBRule7 F) (hb8 : NoBRule8 F)
     (hb10 : NoBRule10 F) (hb11 : NoBRule11 F) (hb12 : NoBRule12 F)
@@ -404,6 +406,7 @@ private theorem bRule13Half_sound {F : CNF ℕ} {k : ℕ} {z : Literal ℕ}
       bRule13Half F k z = some bs ∧
       ChildrenBounded F bs ∧
       ValidBranchVec v ∧
+      (v = [1] ∨ v = [6, 1] ∨ v = [4, 2] ∨ v = [3, 3] ∨ v = [5, 6, 3]) ∧
       charSum v (branchingRoot [3, 2]) ≤ charSum [6, 1] (branchingRoot [3, 2]) ∧
       ((∃ σ, Literal.eval σ z = true ∧ k ≤ satCount σ F) →
         ∃ b ∈ bs, YesInstance b.1 b.2) ∧
@@ -608,11 +611,12 @@ private theorem bRule13Half_sound {F : CNF ℕ} {k : ℕ} {z : Literal ℕ}
              | none => [(F₁, k₁)]) = bs1 ∧
         ChildrenBounded F bs1 ∧
         ValidBranchVec v₁ ∧
+        (v₁ = [1] ∨ v₁ = [6, 1] ∨ v₁ = [4, 2] ∨ v₁ = [3, 3] ∨ v₁ = [5, 6, 3]) ∧
         charSum v₁ (branchingRoot [3, 2]) ≤ charSum [6, 1] (branchingRoot [3, 2]) ∧
         (YesInstance F₁ k₁ ↔ ∃ b ∈ bs1, YesInstance b.1 b.2) ∧
         List.Forall₂ (fun b dd => b.2 ≤ k - dd) bs1 (v₁.map (· + 4)) := by
     by_cases hk0 : k₁ = 0
-    · refine ⟨[(F₁, 0)], [1], by simp [hk0], ?_, ⟨by simp, by simp⟩,
+    · refine ⟨[(F₁, 0)], [1], by simp [hk0], ?_, ⟨by simp, by simp⟩, Or.inl rfl,
         charSum_le_six_one_at_three_two (Or.inl rfl), ?_,
         .cons (by dsimp only; omega) .nil⟩
       · intro b hb; simp only [List.mem_cons, List.not_mem_nil, or_false] at hb; subst hb
@@ -624,7 +628,7 @@ private theorem bRule13Half_sound {F : CNF ℕ} {k : ℕ} {z : Literal ℕ}
         dsimp only
         rcases p with ⟨F', k'⟩
         obtain ⟨hwf', hiff', hlt', hlen', hsub'⟩ := reduceR1to6Step_sound hF1_wf hred
-        refine ⟨[(F', k')], [1], rfl, ?_, ⟨by simp, by simp⟩,
+        refine ⟨[(F', k')], [1], rfl, ?_, ⟨by simp, by simp⟩, Or.inl rfl,
           charSum_le_six_one_at_three_two (Or.inl rfl), ?_,
           .cons (by dsimp only; omega) .nil⟩
         · intro b hb; simp only [List.mem_cons, List.not_mem_nil, or_false] at hb; subst hb
@@ -699,14 +703,14 @@ private theorem bRule13Half_sound {F : CNF ℕ} {k : ℕ} {z : Literal ℕ}
           exfalso; exact bRule2Step_none_spec hF1_irred hb2s z₁.1 hz1_deg3
         | some bs2 =>
           dsimp only
-          obtain ⟨hcb2, v₁, _, hvb2, _, _, hcs2⟩ := bRule2Step_sound hF1_irred hF1_nb1 hb2s
-          refine ⟨bs2, v₁, rfl, fun b hb => ?_, hvb2.1, hcs2, hvb2.2.1,
+          obtain ⟨hcb2, v₁, hv1_fam, hvb2, _, _, hcs2⟩ := bRule2Step_sound hF1_irred hF1_nb1 hb2s
+          refine ⟨bs2, v₁, rfl, fun b hb => ?_, hvb2.1, hv1_fam, hcs2, hvb2.2.1,
             forall₂_shift4 hk1_le hvb2.2.2⟩
           obtain ⟨hwfb, hlenb, hvarsb⟩ := hcb2 b hb
           exact ⟨hwfb, hlenb.trans hF1_len, fun v hv => hF1_vars v (hvarsb v hv)⟩
-  obtain ⟨bs1, v₁, hbs1_eq, hcb1, hv1_valid, hv1_cs, hbs1_iff, hbs1_drop⟩ := hbs1_spec
+  obtain ⟨bs1, v₁, hbs1_eq, hcb1, hv1_valid, hv1_fam, hv1_cs, hbs1_iff, hbs1_drop⟩ := hbs1_spec
   set b2 : CNF ℕ × ℕ := (assignLits F lits2, k - satByLits F lits2)
-  refine ⟨bs1 ++ [b2], v₁, ?_, ?_, hv1_valid, hv1_cs, ?_, ?_, ?_⟩
+  refine ⟨bs1 ++ [b2], v₁, ?_, ?_, hv1_valid, hv1_fam, hv1_cs, ?_, ?_, ?_⟩
   · unfold bRule13Half
     rw [he1]; dsimp only; rw [he2]; dsimp only
     rw [hy1_def, hed]; dsimp only
@@ -804,6 +808,8 @@ theorem bRule13Step_sound {F : CNF ℕ} {k : ℕ} {bs : List (CNF ℕ × ℕ)}
     (h : bRule13Step F k = some bs) :
     ChildrenBounded F bs ∧
     ∃ vec, ValidBranching F k bs vec ∧
+      NotInferior vec [10, 10, 6, 6, 5, 5] ∧
+      NotInferior [10, 10, 6, 6, 5, 5] [3, 2] ∧
       charSum vec (branchingRoot [3, 2]) < 1 ∧ NotInferior vec [3, 2] := by
   unfold bRule13Step at h
   cases hf : findLit F (fun z => decide (litOcc F z = 2 ∧ litOcc F z.negate = 2)) with
@@ -814,9 +820,9 @@ theorem bRule13Step_sound {F : CNF ℕ} {k : ℕ} {bs : List (CNF ℕ × ℕ)}
     simp only [decide_eq_true_eq] at hpz
     have hz : IsIJLiteral F z 2 2 := hpz
     have hzn : IsIJLiteral F z.negate 2 2 := ⟨hz.2, by rw [negate_negate]; exact hz.1⟩
-    obtain ⟨bs1, v₁, h1eq, hcb1, hv1_val, hv1_cs, h1_comp, h1_snd, h1_drop⟩ :=
+    obtain ⟨bs1, v₁, h1eq, hcb1, hv1_val, hv1_fam, hv1_cs, h1_comp, h1_snd, h1_drop⟩ :=
       bRule13Half_sound (k := k) hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb10 hb11 hb12 hz
-    obtain ⟨bs2, v₂, h2eq, hcb2, hv2_val, hv2_cs, h2_comp, h2_snd, h2_drop⟩ :=
+    obtain ⟨bs2, v₂, h2eq, hcb2, hv2_val, hv2_fam, hv2_cs, h2_comp, h2_snd, h2_drop⟩ :=
       bRule13Half_sound (k := k) hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb10 hb11 hb12 hzn
     rw [h1eq, h2eq] at h; simp only [Option.some.injEq] at h; subst h
     set vec := (v₁.map (· + 4)) ++ [6] ++ (v₂.map (· + 4)) ++ [6]
@@ -825,13 +831,22 @@ theorem bRule13Step_sound {F : CNF ℕ} {k : ℕ} {bs : List (CNF ℕ × ℕ)}
       simp only [vec, List.mem_append, List.mem_map, List.mem_cons,
         List.not_mem_nil, or_false] at hd
       rcases hd with ((⟨a, _, rfl⟩ | rfl) | ⟨a, _, rfl⟩) | rfl <;> omega
+    have hni_sorted : NotInferior vec [10, 10, 6, 6, 5, 5] := by
+      rw [notInferior_iff]
+      have hr0 : 0 < branchingRoot [10, 10, 6, 6, 5, 5] :=
+        lt_of_lt_of_le zero_lt_one (one_le_branchingRoot [10, 10, 6, 6, 5, 5])
+      exact (branchingRoot_le_iff hvec_valid hr0).mpr
+        (charSum_br13_combine_sorted (charSum_le_six_one_at_br13_sorted hv1_fam)
+          (charSum_le_six_one_at_br13_sorted hv2_fam))
+    have hni_mid : NotInferior [10, 10, 6, 6, 5, 5] [3, 2] := by
+      rw [notInferior_iff]; exact branchingRoot_br13_sorted_lt_three_two.le
     have hcs_lt : charSum vec (branchingRoot [3, 2]) < 1 := charSum_br13_combine hv1_cs hv2_cs
     have hni : NotInferior vec [3, 2] := by
       rw [notInferior_iff]
       have hr0 : 0 < branchingRoot [3, 2] :=
         lt_of_lt_of_le zero_lt_one (one_le_branchingRoot [3, 2])
       exact ((branchingRoot_lt_iff hvec_valid hr0).mpr hcs_lt).le
-    refine ⟨fun b hb => ?_, vec, ⟨hvec_valid, ?_, ?_⟩, hcs_lt, hni⟩
+    refine ⟨fun b hb => ?_, vec, ⟨hvec_valid, ?_, ?_⟩, hni_sorted, hni_mid, hcs_lt, hni⟩
     · rcases List.mem_append.mp hb with h1 | h2
       · exact hcb1 b h1
       · exact hcb2 b h2
@@ -866,27 +881,31 @@ theorem bRule13Step_none_spec {F : CNF ℕ} {k : ℕ}
     obtain ⟨_, hpz⟩ := findLit_eq_some hf
     simp only [decide_eq_true_eq] at hpz
     have hzn : IsIJLiteral F z.negate 2 2 := ⟨hpz.2, by rw [negate_negate]; exact hpz.1⟩
-    obtain ⟨_, _, h1, _, _, _, _, _, _⟩ :=
+    obtain ⟨_, _, h1, _, _, _, _, _, _, _⟩ :=
       bRule13Half_sound (k := k) hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb10 hb11 hb12 hpz
-    obtain ⟨_, _, h2, _, _, _, _, _, _⟩ :=
+    obtain ⟨_, _, h2, _, _, _, _, _, _, _⟩ :=
       bRule13Half_sound (k := k) hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb10 hb11 hb12 hzn
     rw [h1, h2] at h; cases h
 
 /-- **Lemma `br13` (B-Rule 13)**: Any `(2, 2)`-literal in an irreducible formula `F` without
-B-Rules 1–12 admits a branching whose complexity is strictly below `ρ(3, 2)` (not inferior to the
-`(10, 5, 6, 10, 5, 6)`-branching). -/
+B-Rules 1–12 admits a branching not inferior to the `(10, 10, 6, 6, 5, 5)`-branching, which is
+not inferior to the `(3, 2)`-branching. -/
 theorem lemma_br13 {F : CNF ℕ} (hF : IsIrreducible F) (hb1 : NoBRule1 F) (hb2 : NoBRule2 F)
     (hb3 : NoBRule3 F) (hb5 : NoBRule5 F) (hb6 : NoBRule6 F) (hb7 : NoBRule7 F)
     (hb8 : NoBRule8 F) (hb10 : NoBRule10 F) (hb11 : NoBRule11 F) (hb12 : NoBRule12 F)
     {z : Literal ℕ} (hz : IsIJLiteral F z 2 2) (k : ℕ) :
-    ∃ bs vec, ValidBranching F k bs vec ∧ NotInferior vec [3, 2] := by
+    ∃ bs vec, bRule13Step F k = some bs ∧ ChildrenBounded F bs ∧
+      ValidBranching F k bs vec ∧
+      NotInferior vec [10, 10, 6, 6, 5, 5] ∧
+      NotInferior [10, 10, 6, 6, 5, 5] [3, 2] ∧
+      NotInferior vec [3, 2] := by
   cases h : bRule13Step F k with
   | none =>
     exact absurd hz (bRule13Step_none_spec hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb10 hb11 hb12 h z)
   | some bs =>
-    obtain ⟨_, vec, hvb, _, hni⟩ :=
+    obtain ⟨hcb, vec, hvb, hni_sorted, hni_mid, _, hni32⟩ :=
       bRule13Step_sound hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb10 hb11 hb12 h
-    exact ⟨bs, vec, hvb, hni⟩
+    exact ⟨bs, vec, rfl, hcb, hvb, hni_sorted, hni_mid, hni32⟩
 
 /-! ### B-Rule 14 (Lemma `br14`) and elimination of all 3-clauses -/
 
@@ -1137,11 +1156,13 @@ B-Rules 1–4 and 13 admits a `(5, 4, 3)`-branching, which is not inferior to `(
 theorem lemma_br14 {F : CNF ℕ} (hF : IsR1to6Irreducible F) (hb1 : NoBRule1 F) (hb2 : NoBRule2 F)
     (hb3 : NoBRule3 F) (hb4 : NoBRule4 F) (hb13 : NoBRule13 F)
     {c : Clause ℕ} (hc : c ∈ F) (hlen : c.length = 3) (k : ℕ) :
-    ∃ bs vec, ValidBranching F k bs vec ∧ NotInferior vec [3, 2] := by
+    ∃ bs, bRule14Step F k = some bs ∧ ChildrenBounded F bs ∧
+      ValidBranching F k bs [5, 4, 3] ∧ NotInferior [5, 4, 3] [3, 2] := by
   cases h : bRule14Step F k with
   | none => exact absurd hlen (bRule14Step_none_spec h c hc)
   | some bs =>
-    refine ⟨bs, [5, 4, 3], (bRule14Step_sound hF hb1 hb2 hb3 hb4 hb13 h).2, ?_⟩
+    obtain ⟨hcb, hvb⟩ := bRule14Step_sound hF hb1 hb2 hb3 hb4 hb13 h
+    refine ⟨bs, rfl, hcb, hvb, ?_⟩
     rw [notInferior_iff, branchingRoot_five_four_three]
 
 /-! ### Unified branching step `branchStep` (B-Rules 1–14) -/
@@ -1274,7 +1295,7 @@ theorem branchStep_sound {F : CNF ℕ} {k : ℕ} {bs : List (CNF ℕ × ℕ)}
                           cases h13 : bRule13Step F k with
                           | some bs13 =>
                             rw [h13, orElse_some] at h; simp only [Option.some.injEq] at h; subst h
-                            obtain ⟨hcb, vec, hvb, hlt, _⟩ :=
+                            obtain ⟨hcb, vec, hvb, _, _, hlt, _⟩ :=
                               bRule13Step_sound hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb10 hb11 hb12 h13
                             exact ⟨hcb, vec, hvb, hlt.le⟩
                           | none =>

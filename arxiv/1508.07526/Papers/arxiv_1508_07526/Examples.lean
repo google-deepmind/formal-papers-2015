@@ -25,7 +25,7 @@ import Papers.arxiv_1508_07526.RingChain
 /-!
 # Concrete Examples, Joint Non-Vacuity, and Discrepancy Counterexamples
 
-Instantiates the four constructions of Zhou (`arXiv:1508.07526v1`) on concrete 4-critical planar
+Instantiates the four constructions of Zhou (`arXiv:1508.07526v2`) on concrete 4-critical planar
 base graphs (`K₄ = ⊤ : SimpleGraph (Fin 4)` and `W₅ = SimpleGraph.wheelGraph 5`) and exhibits
 genuine-carrier counterexamples for the four compiled source discrepancies documented under
 `## Formalization Notes` in `Papers/arxiv-1508.07526/README.md`.
@@ -48,7 +48,7 @@ genuine-carrier counterexamples for the four compiled source discrepancies docum
 ## Formalization notes witnesses
 
 - Disproof witnesses corresponding to lines 52, 242--255, 503, 511, and 513 of
-  `arXiv:1508.07526v1`: `erratum1_literal_ringJoin3_colorable3`,
+  `arXiv:1508.07526v2`: `erratum1_literal_ringJoin3_colorable3`,
   `erratum1_literal_ringJoin3_not_critical`, `erratum2_ringJoinCycle_zero_colorable3`,
   `erratum2_ringJoinCycle_zero_not_critical`, `erratum3_joinG4_u3v3_clash`,
   `erratum4_joinG4_u2u3_clash`, and `erratum4_joinG4_other_clash`.
@@ -116,11 +116,11 @@ theorem example4_k4_w5_joinG4 :
 
 end ConcreteExamples
 
-/-! ### 2. Counterexamples for compiled source discrepancies (`arXiv:1508.07526v1`) -/
+/-! ### 2. Counterexamples for compiled source discrepancies (`arXiv:1508.07526v2`) -/
 
 section DiscrepancyCounterexamples
 
-/-- Under the literal identification `v₁ = w₁` of line 52 in `arXiv:1508.07526v1`, applying the
+/-- Under the literal identification `v₁ = w₁` of line 52 in `arXiv:1508.07526v2`, applying the
 operation to three copies of `K₄` produces a 3-colorable graph. -/
 theorem erratum1_literal_ringJoin3_colorable3 :
     let K4 : SimpleGraph (Fin 4) := ⊤
@@ -225,7 +225,7 @@ theorem erratum2_ringJoinCycle_zero_not_critical :
   intro hcrit
   exact (isEdgeChromaticCritical_four_iff.mp hcrit).1 erratum2_ringJoinCycle_zero_colorable3
 
-/-- Counterexample for line 503 of `arXiv:1508.07526v1` (`e = u₃v₃` in Construction 4): the stated
+/-- Counterexample for line 503 of `arXiv:1508.07526v2` (`e = u₃v₃` in Construction 4): the stated
 3-colorings `(0, 0, 1)` on `G₁ - u₁u₂` and `(0, 0, 1)` on `G₂ - v₁v₂` (1-based `(1, 1, 2)`) match on
 the surviving edge `u₁v₁` in `g₄(K₄, K₄) - u₃v₃`. -/
 theorem erratum3_joinG4_u3v3_clash :
@@ -245,7 +245,7 @@ theorem erratum3_joinG4_u3v3_clash :
   rw [deleteEdges_adj, Set.mem_singleton_iff, joinG4_adj_inl_inr]
   exact ⟨Or.inl ⟨rfl, rfl⟩, by simp⟩
 
-/-- Counterexample for line 511 of `arXiv:1508.07526v1` (`e = u₂u₃` in Construction 4): the stated
+/-- Counterexample for line 511 of `arXiv:1508.07526v2` (`e = u₂u₃` in Construction 4): the stated
 3-colorings `(1, 0, 0)` on `G₁ - u₂u₃` (1-based `(2, 1, 1)`) and `(0, 0, 1)` on `G₂ - v₁v₂`
 (1-based `(1, 1, 2)`) match on the surviving edge `u₃v₂` in `g₄(K₄, K₄) - u₂u₃`. -/
 theorem erratum4_joinG4_u2u3_clash :
@@ -268,7 +268,7 @@ theorem erratum4_joinG4_u2u3_clash :
   rw [deleteEdges_adj, Set.mem_singleton_iff, joinG4_adj_inl_inr]
   exact ⟨Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)), by simp⟩
 
-/-- Counterexample for line 513 of `arXiv:1508.07526v1` (`e ≠ u₂u₃` in Construction 4): for
+/-- Counterexample for line 513 of `arXiv:1508.07526v2` (`e ≠ u₂u₃` in Construction 4): for
 `e = u₁u₃` in `K₄`, the stated 3-colorings `(0, 1, 0)` on `G₁ - u₁u₃` and `(0, 0, 1)` on
 `G₂ - v₁v₂` (1-based `(1, 2, 1)` and `(1, 1, 2)`) clash on both `u₁v₁` and `u₂v₃`. -/
 theorem erratum4_joinG4_other_clash :

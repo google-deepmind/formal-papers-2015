@@ -22,7 +22,7 @@ import PaperLib.Statistics.Nonparametric.ConvexProjection
 Deterministic cone geometry, quasi-uniform design invariance, evaluation characterization, and
 orthogonal lineality decomposition for non-equispaced concave regression in Sabyasachi Chatterjee,
 *"An Improved Global Risk Bound in Concave Regression"*
-([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658), Remark 3.2):
+([arXiv:1512.04658v3](https://arxiv.org/abs/1512.04658), Remark 3.2):
 
 1. **Quasi-uniform designs (`IsQuasiUniformDesign`)**: `0 < h_lo ≤ x_{i+1} - x_i ≤ κ * h_lo` with
    `1 ≤ κ`, preserved identically under contiguous sub-designs `subdesign` and coordinate-reversed
@@ -38,7 +38,7 @@ orthogonal lineality decomposition for non-equispaced concave regression in Saby
 
 ## Source correspondence
 
-Anchored to `conv7.tex` (`arXiv:1512.04658v1`, Remark 3.2, lines 454--456).
+Anchored to `conv7.tex` (`arXiv:1512.04658v3`, Remark 3.2, lines 454--456).
 -/
 
 public section

@@ -145,7 +145,7 @@ theorem joinG4_def (G₁ : SimpleGraph V₁) (G₂ : SimpleGraph V₂) (u₁ u�
            s(Sum.inl u₃, Sum.inr v₂),
            s(Sum.inl u₃, Sum.inr v₃)}) := rfl
 
-/-- Literal vertex-identification relation from line 52 of `arXiv:1508.07526v1` identifying
+/-- Literal vertex-identification relation from line 52 of `arXiv:1508.07526v2` identifying
 `u₁ = w₃`, `u₃ = v₁`, and `v₁ = w₁` (instead of `v₃ = w₁`). -/
 inductive RingJoin3LiteralStep (u₁ u₃ : V₁) (v₁ : V₂) (w₁ w₃ : V₃) :
     Option (V₁ ⊕ V₂ ⊕ V₃) → Option (V₁ ⊕ V₂ ⊕ V₃) → Prop
@@ -162,7 +162,7 @@ inductive RingJoin3LiteralStep (u₁ u₃ : V₁) (v₁ : V₂) (w₁ w₃ : V�
 abbrev RingJoin3LiteralVertex (u₁ u₃ : V₁) (v₁ : V₂) (w₁ w₃ : V₃) : Type _ :=
   Quotient (ringJoin3LiteralSetoid u₁ u₃ v₁ w₁ w₃)
 
-/-- Literal Construction 1 graph (`v₁ = w₁` as written at line 52 of `arXiv:1508.07526v1`). -/
+/-- Literal Construction 1 graph (`v₁ = w₁` as written at line 52 of `arXiv:1508.07526v2`). -/
 @[expose] def ringJoin3Literal (G₁ : SimpleGraph V₁) (G₂ : SimpleGraph V₂) (G₃ : SimpleGraph V₃)
     (u₁ u₂ u₃ : V₁) (v₁ v₂ v₃ : V₂) (w₁ w₂ w₃ : V₃) :
     SimpleGraph (RingJoin3LiteralVertex u₁ u₃ v₁ w₁ w₃) :=

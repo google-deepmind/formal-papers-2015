@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mrinal Kumar, Ramprasad Saptharishi, "An
    exponential lower bound for homogeneous depth-5 circuits over finite fields",
-   arXiv:1507.00177, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
+   arXiv:1507.00177v1, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -28,9 +28,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Depth-3 algebraic reduction tools over characteristic zero
 
-This module proves **Lemma `lem:depth 5 reduction`** (Section 6.5, `main.tex:764-770`) of Kumar and
-Saptharishi (arXiv:1507.00177) unconditionally under standard Lean axioms over every field `F` of
-characteristic zero:
+This module provides the depth-3 algebraic reduction tools supporting **Lemma 7.2** (Section 7.5,
+`main.tex:764-770`) of Kumar and Saptharishi (`arXiv:1507.00177v1`) unconditionally under standard
+Lean axioms over every field `F` of characteristic zero:
 * `DepthThreeRep` and `DepthFiveCircuit.ofDepthSix`: plugs depth-3 ($\Sigma\Pi\Sigma$) circuits for
   every middle sum gate of a `DepthSixCircuit` back into the upper two layers, yielding a
   `DepthFiveCircuit` with identical upper product fan-in.
@@ -38,14 +38,15 @@ characteristic zero:
   average of `2 ^ a` powers of degree `a`.
 * `sum_pow_eq_finDiff_coeff_prod`: finite-difference extraction of `(∑ u, Y u) ^ a` from products
   `∏ u, (1 + t * Y u) ^ N`.
-* `exists_depthThree_of_midSumPoly`: GKKS13b-style depth-4 to depth-3 reduction for bounded-product-
-  fan-in $\Sigma\Pi^{[a]}\Sigma\Pi^{[b]}$ circuits over any characteristic-zero field `F`, obtained
-  by adjoining a `(2 * b)`-th primitive root of unity `AdjoinRoot p` (`p ∣ Φ_{2b}`), factoring
-  `1 ± (s * L) ^ b`, extracting `[s ^ (a * b)]` via Lagrange interpolation, and descending back to
-  `F` via Lagrange interpolation over the base field.
-* `depth_five_reduction_poly`: **Lemma `lem:depth 5 reduction`**, yielding a depth-5 circuit of
-  size `exp(O(d^(1/3) log d))` and upper product fan-in `O(d^(1/3))` for any degree-`d` polynomial
-  in `poly(d)` variables computed by a `poly(d)`-size arithmetic circuit over `F`.
+* `exists_depthThree_of_midSumPoly` (in `DepthFiveReduction.lean`): GKKS13b-style depth-4 to
+  depth-3 reduction for bounded-product-fan-in $\Sigma\Pi^{[a]}\Sigma\Pi^{[b]}$ circuits over any
+  characteristic-zero field `F`, obtained by adjoining a `(2 * b)`-th primitive root of unity
+  `AdjoinRoot p` (`p ∣ Φ_{2b}`), factoring `1 ± (s * L) ^ b`, extracting `[s ^ (a * b)]` via
+  Lagrange interpolation, and descending back to `F` via Lagrange interpolation over the base
+  field.
+* `depth_five_reduction_poly` (in `DepthFiveReduction.lean`): **Lemma 7.2**, yielding a depth-5
+  circuit of size `exp(O(d^(1/3) log d))` and upper product fan-in `O(d^(1/3))` for any degree-`d`
+  polynomial in `poly(d)` variables computed by a `poly(d)`-size arithmetic circuit over `F`.
 -/
 
 public section
@@ -83,7 +84,9 @@ structure DepthThreeRep (K σ : Type*) where
 
 theorem DepthThreeRep.polynomial_scale [CommSemiring K] [Fintype σ] (c : K)
     (D : DepthThreeRep K σ) : (D.scale c).polynomial = C c * D.polynomial := by
-  simp only [DepthThreeRep.polynomial, DepthThreeRep.scale, Finset.mul_sum]
+  change (∑ i : Fin D.numTerms, C (c * D.coeff i) * (D.terms i).polynomial) =
+    C c * ∑ i : Fin D.numTerms, C (D.coeff i) * (D.terms i).polynomial
+  rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_mul, mul_assoc]
 
@@ -200,7 +203,8 @@ def affineSmul [Mul K] (c : K) (L : AffineForm K σ) : AffineForm K σ where
 
 theorem affineSmul_polynomial [CommSemiring K] [Fintype σ] (c : K) (L : AffineForm K σ) :
     (affineSmul c L).polynomial = C c * L.polynomial := by
-  simp only [affineSmul, AffineForm.polynomial_eq_sum, mul_add, Finset.mul_sum, map_mul, mul_assoc]
+  rw [AffineForm.polynomial_eq_sum, L.polynomial_eq_sum]
+  simp only [affineSmul, mul_add, Finset.mul_sum, map_mul, mul_assoc]
 
 /-- Finite sum `∑ i ∈ s, L i` of affine linear forms. -/
 def affineSum {ι : Type*} [AddCommMonoid K] (s : Finset ι) (L : ι → AffineForm K σ) :
@@ -235,7 +239,8 @@ theorem affineAdd_polynomial [CommSemiring K] [Fintype σ] (L₁ L₂ : AffineFo
 theorem affineMap_polynomial {K' : Type*} [CommSemiring K] [CommSemiring K'] [Fintype σ]
     (f : K →+* K') (L : AffineForm K σ) :
     (affineMap f L).polynomial = MvPolynomial.map f L.polynomial := by
-  simp only [affineMap, AffineForm.polynomial_eq_sum, map_add, map_sum, map_mul, map_C, map_X]
+  rw [AffineForm.polynomial_eq_sum, L.polynomial_eq_sum]
+  simp only [affineMap, map_add, map_sum, map_mul, map_C, map_X]
 
 end DepthThreeAndPlug
 

@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Johan Kok, Susanth C., Sunny Joseph
-   Kalayathankal, "A Study on Linear Jaco Graphs", arXiv:1506.06538 (v2),
-   https://arxiv.org/abs/1506.06538v2. Original paper copyright (c) 2015 the author(s), licensed
+   Kalayathankal, "A Study on Linear Jaco Graphs", arXiv:1506.06538 (v1),
+   https://arxiv.org/abs/1506.06538v1. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -19,7 +19,7 @@ import Mathlib.Order.Interval.Finset.Nat
 # Arc Counting, Unit-Slope Shift Laws, and Bettina's Theorem for Linear Jaco Graphs
 
 This module formalizes Section 3 of Kok, Susanth, and Kalayathankal, *A Study on Linear Jaco
-Graphs* (`arXiv:1506.06538v2`, `Linear_Function_Jaco__V2.tex`), deriving general edge and arc
+Graphs* (`arXiv:1506.06538v1`, `Linear_Function_Jaco__V2.tex`), deriving general edge and arc
 summation formulas for `finiteJacoGraph` and `finiteJacoDigraph`, proving Proposition 3.1,
 repaired Theorem 3.2, Corollary 3.3, unit-slope Lemma 3.4, Corollary 3.5, repaired Lemma 3.6,
 Bettina's Theorem (Theorem 3.7) connecting `rootJacoOutDeg 1 0` to Zeckendorf representations,
@@ -60,7 +60,7 @@ published statement discrepancies in Section 3.
 
 ## Source correspondence
 
-- `Linear_Function_Jaco__V2.tex` (`arXiv:1506.06538v2`), Section 3:
+- `Linear_Function_Jaco__V2.tex` (`arXiv:1506.06538v1`), Section 3:
   - **Proposition 3.1**: `prop31_card_edgeFinset_le`, `prop31_arcCount_le`,
     `prop31_card_edgeFinset_zero`, `prop31_arcCount_zero`.
   - **Theorem 3.2**: `erratum_thm32_counterexample`, `thm32_repaired`, `thm32_saturated_rootOutDeg`,
@@ -78,15 +78,15 @@ published statement discrepancies in Section 3.
 ## Formalization Notes
 
 See `Papers/arxiv-1506.06538/README.md` (`## Formalization Notes`) for full discussion.
-1. Theorem 3.2 (`arXiv:1506.06538v2`, lines 193–202) replaces the prime Jaconian index
+1. Theorem 3.2 (`arXiv:1506.06538v1`, lines 193–202) replaces the prime Jaconian index
    `p = (primeJaconian m c n hn).1 + 1` with `k = (finiteJacoGraph m 0 n).maxDegree` and uses the
    infinite-graph out-degrees `rootJacoOutDeg` rather than the finite out-degrees
    `finiteJacoOutDeg`. Both fail in general (witnessed at `m = 2, n = 3` and `m = 2, n = 2` as
    well as `m = 1, n = 1`); the literal formula holds when `m = 1, c = 0, 2 ≤ n`.
-2. Lemma 3.6 (`arXiv:1506.06538v2`, line 234) writes `d^+(v_{i + d^+(v_{i + d^+(v_{i-1})})}) = i`
+2. Lemma 3.6 (`arXiv:1506.06538v1`, line 234) writes `d^+(v_{i + d^+(v_{i + d^+(v_{i-1})})}) = i`
    with an extra nested `i + d^+(...)` instead of `d^+(v_{i + d^+(v_{i-1})}) = i`. At `i = 3`,
    the nested expression evaluates to `4 ≠ 3`, while the repaired identity holds for all `1 ≤ i`.
-3. Theorem 3.8 (`arXiv:1506.06538v2`, lines 256–264) misstates both the vertex count
+3. Theorem 3.8 (`arXiv:1506.06538v1`, lines 256–264) misstates both the vertex count
    (`f(f(1)+1)+1` vs extra `+1` in line 257, and `m^2 + m(c+1) + 2` omitting `+ c` in line 258)
    and the Hope clique order (`f(f(1)+1) - f(1)` missing `+ 1` in line 257, and
    `m^2 + m(c-1) - c + 2` in line 258 instead of `m^2 + m*c + 1`), failing already at

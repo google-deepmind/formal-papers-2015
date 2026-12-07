@@ -1,5 +1,7 @@
 # Quantum Lower Bound for Graph Collision Implies Lower Bound for Triangle Detection
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Kaspars Balodis and Jānis Iraids, *"Quantum Lower Bound for Graph
 Collision Implies Lower Bound for Triangle Detection"* (`arXiv:1507.03885`), verified completely
 and unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -9,7 +11,7 @@ and unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `
 - **Title**: *Quantum Lower Bound for Graph Collision Implies Lower Bound for Triangle Detection*
 - **Author(s)**: Kaspars Balodis, Jānis Iraids
 - **Copyright**: Copyright © 2015 Kaspars Balodis, Jānis Iraids (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1507.03885 (`arXiv:1507.03885`)
+- **Source**: https://arxiv.org/abs/1507.03885 (`arXiv:1507.03885v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

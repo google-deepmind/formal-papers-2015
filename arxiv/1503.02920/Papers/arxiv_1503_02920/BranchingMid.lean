@@ -194,10 +194,13 @@ theorem bRule3Step_none_spec {F : CNF ℕ} {k : ℕ} (h : bRule3Step F k = none)
 `z = y₁ = ⋯ = yₕ = 0` is not inferior to the `(3, 2)`-branching. -/
 theorem lemma_br3 {F : CNF ℕ} (hF : IsR1to6Irreducible F) {z : Literal ℕ}
     (h3 : 3 ≤ litOcc F z) (h1 : litOcc F z.negate = 1) (hnu : [z.negate] ∉ F) (k : ℕ) :
-    ∃ bs vec, ValidBranching F k bs vec ∧ NotInferior vec [3, 2] := by
+    ∃ bs, bRule3Step F k = some bs ∧ ChildrenBounded F bs ∧
+      ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2] := by
   cases h : bRule3Step F k with
   | none => exact absurd (bRule3Step_none_spec h z h3 h1) hnu
-  | some bs => exact ⟨bs, [3, 2], (bRule3Step_sound hF h).2, le_rfl⟩
+  | some bs =>
+    obtain ⟨hcb, hvb⟩ := bRule3Step_sound hF h
+    exact ⟨bs, rfl, hcb, hvb, le_rfl⟩
 
 /-- After R1–R6 and B1–B3, any literal `w` occurring in a `2⁺`-clause is either a `(3, 1)`- or
 `(4, 1)`-singleton, or a `(2, 2)`-literal (never a `(1, 3)`- or `(1, 4)`-literal). -/
@@ -390,10 +393,13 @@ the `(3, 2)`-branching. -/
 theorem lemma_br4 {F : CNF ℕ} (hF : IsR1to6Irreducible F) {z : Literal ℕ}
     (h3 : 3 ≤ litOcc F z) (h1 : litOcc F z.negate = 1) {c : Clause ℕ} (hc : c ∈ F)
     (hzc : z ∈ c) (hlen : c.length = 2) (k : ℕ) :
-    ∃ bs vec, ValidBranching F k bs vec ∧ NotInferior vec [3, 2] := by
+    ∃ bs, bRule4Step F k = some bs ∧ ChildrenBounded F bs ∧
+      ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2] := by
   cases h : bRule4Step F k with
   | none => exact absurd hlen (bRule4Step_none_spec h z h3 h1 c hc hzc)
-  | some bs => exact ⟨bs, [3, 2], (bRule4Step_sound hF h).2, le_rfl⟩
+  | some bs =>
+    obtain ⟨hcb, hvb⟩ := bRule4Step_sound hF h
+    exact ⟨bs, rfl, hcb, hvb, le_rfl⟩
 
 /-- After R-Rule 2 and B-Rule 4, every `(i, 1)`-literal (`i ≥ 3`) only appears in `3⁺`-clauses. -/
 theorem singleton_clause_ge_three {F : CNF ℕ} (hF : IsR1to6Irreducible F) (hb4 : NoBRule4 F)
@@ -644,12 +650,15 @@ theorem lemma_br5 {F : CNF ℕ} (hF : IsR1to6Irreducible F) {z y₁ y₂ : Liter
     (hperm : F.Perm (c₁ :: c₂ :: rest)) (hzc1 : z ∈ c₁) (hzc2 : z ∈ c₂)
     (hy1 : y₁ ∈ c₁) (hy2 : y₂ ∈ c₂) (hy1_ne : y₁ ≠ z) (hvar : y₁.1 = y₂.1)
     (hdeg4 : varDeg F y₁.1 = 4) (k : ℕ) :
-    ∃ bs vec, ValidBranching F k bs vec ∧ NotInferior vec [3, 2] := by
+    ∃ bs, bRule5Step F k = some bs ∧ ChildrenBounded F bs ∧
+      ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2] := by
   cases h : bRule5Step F k with
   | none =>
     exact absurd hdeg4 (bRule5Step_none_spec hF h z hz c₁ c₂ rest hperm hzc1 hzc2 y₁ hy1 y₂ hy2
       hy1_ne hvar)
-  | some bs => exact ⟨bs, [3, 2], (bRule5Step_sound hF h).2, le_rfl⟩
+  | some bs =>
+    obtain ⟨hcb, hvb⟩ := bRule5Step_sound hF h
+    exact ⟨bs, rfl, hcb, hvb, le_rfl⟩
 
 /-! ### B-Rule 6 (Lemma `br6`) -/
 
@@ -835,11 +844,13 @@ theorem lemma_br6 {F : CNF ℕ} (hF : IsIrreducible F) (hb1 : NoBRule1 F) (hb2 :
     (hb5 : NoBRule5 F) {z y : Literal ℕ} {c₁ c₂ : Clause ℕ} {rest : CNF ℕ}
     (hz : IsIJLiteral F z 2 2) (hperm : F.Perm (c₁ :: c₂ :: rest)) (hzc1 : z ∈ c₁)
     (hzc2 : z ∈ c₂) (hy1 : y ∈ c₁) (hy_ne : y ≠ z) (hy2 : y ∈ c₂) (k : ℕ) :
-    ∃ bs vec, ValidBranching F k bs vec ∧ NotInferior vec [3, 2] := by
+    ∃ bs, bRule6Step F k = some bs ∧ ChildrenBounded F bs ∧
+      ValidBranching F k bs [5, 1] ∧ NotInferior [5, 1] [3, 2] := by
   cases h : bRule6Step F k with
   | none => exact absurd hy2 (bRule6Step_none_spec h z hz c₁ c₂ rest hperm hzc1 hzc2 y hy1 hy_ne)
   | some bs =>
-    refine ⟨bs, [5, 1], (bRule6Step_sound hF hb1 hb2 hb5 h).2, ?_⟩
+    obtain ⟨hcb, hvb⟩ := bRule6Step_sound hF hb1 hb2 hb5 h
+    refine ⟨bs, rfl, hcb, hvb, ?_⟩
     rw [notInferior_iff, branchingRoot_five_one]
 
 

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gerardo Ariznabarreta, Manuel Mañas,
    "Linear spectral transformations for multivariate orthogonal polynomials and multispectral
-   Toda hierarchies", arXiv:1511.09129 (v1), https://arxiv.org/abs/1511.09129. Public domain
+   Toda hierarchies", arXiv:1511.09129 (v5), https://arxiv.org/abs/1511.09129. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -19,7 +19,7 @@ public import Papers.arxiv_1511_09129.SpectralJacobi
 
 This module formalizes Subsection 4.1 and the Gauss–Borel flow foundations of Subsection 4.2 of
 Gerardo Ariznabarreta and Manuel Mañas, *Linear spectral transformations for multivariate orthogonal
-polynomials and multispectral Toda hierarchies* (`arXiv:1511.09129v1`), under standard Lean
+polynomials and multispectral Toda hierarchies* (`arXiv:1511.09129v5`), under standard Lean
 axioms; downstream wave, smoothness, Sato–Wilson, Baker, evolution, KP, reduction, spectral, and
 bilinear theorems live in `TodaWave` through `TodaBilinear`.
 

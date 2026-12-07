@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michael E. Beyer, "Minimizing the CDF Path
    Length: A Novel Perspective on Uniformity and Uncertainty of Bounded Distributions",
-   arXiv:1508.01146 (v1), https://arxiv.org/abs/1508.01146. Original paper copyright (c) 2015
+   arXiv:1508.01146 (v2), https://arxiv.org/abs/1508.01146. Original paper copyright (c) 2015
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -46,7 +46,7 @@ length `L[f]` and uniformity index `U(f)` on bounded intervals `[a, b]` (`a < b`
 
 ## Source correspondence
 
-* `SPDLaTeX.tex` (`arXiv:1508.01146v1`):
+* `SPDLaTeX.tex` (`arXiv:1508.01146v2`):
   - Section 2 (`sec:unif`, Definition: Uniformity Index, `SPDLaTeX.tex:101-125`):
     `strictConvexOn_sqrt_one_add_sq`–`uniformityIndex_lt_iff_cdfPathLength_gt`.
   - Section 5.1 (`Uniform (m=0)`, `SPDLaTeX.tex:224-225`):

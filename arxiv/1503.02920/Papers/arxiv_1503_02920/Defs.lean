@@ -1148,6 +1148,94 @@ theorem charSum_br13_combine {v₁ v₂ : List ℕ}
   have hpos4 : 0 ≤ r⁻¹ ^ 4 := by positivity
   nlinarith
 
+theorem validBranchVec_br13_sorted : ValidBranchVec [10, 10, 6, 6, 5, 5] := ⟨by simp, by simp⟩
+
+theorem lt_branchingRoot_br13_sorted : (1.32 : ℝ) < branchingRoot [10, 10, 6, 6, 5, 5] := by
+  by_contra hnot
+  push Not at hnot
+  have hle := (branchingRoot_le_iff validBranchVec_br13_sorted (by norm_num)).mp hnot
+  rw [charSum_eq_sum_inv_pow [10, 10, 6, 6, 5, 5] (by norm_num)] at hle
+  norm_num at hle
+
+theorem branchingRoot_br13_sorted_lt : branchingRoot [10, 10, 6, 6, 5, 5] < 1.321 := by
+  rw [branchingRoot_lt_iff validBranchVec_br13_sorted (by norm_num),
+    charSum_eq_sum_inv_pow [10, 10, 6, 6, 5, 5] (by norm_num)]
+  norm_num
+
+theorem branchingRoot_br13_sorted_lt_three_two :
+    branchingRoot [10, 10, 6, 6, 5, 5] < branchingRoot [3, 2] :=
+  branchingRoot_br13_sorted_lt.trans (by linarith [lt_branchingRoot_three_two])
+
+/-- Every vector in the B-Rule 2 family (`[1]`, `[6, 1]`, `[4, 2]`, `[3, 3]`, `[5, 6, 3]`)
+satisfies `charSum v r ≤ charSum [6, 1] r` at `r = ρ(10, 10, 6, 6, 5, 5)`. -/
+theorem charSum_le_six_one_at_br13_sorted {v : List ℕ}
+    (hv : v = [1] ∨ v = [6, 1] ∨ v = [4, 2] ∨ v = [3, 3] ∨ v = [5, 6, 3]) :
+    charSum v (branchingRoot [10, 10, 6, 6, 5, 5]) ≤
+      charSum [6, 1] (branchingRoot [10, 10, 6, 6, 5, 5]) := by
+  set r := branchingRoot [10, 10, 6, 6, 5, 5]
+  have hr1 : 1 ≤ r := one_le_branchingRoot [10, 10, 6, 6, 5, 5]
+  have hr0 : 0 < r := by linarith
+  have hgt : (1.32 : ℝ) < r := lt_branchingRoot_br13_sorted
+  have hlt : r < 1.321 := branchingRoot_br13_sorted_lt
+  rcases hv with rfl | rfl | rfl | rfl | rfl
+  · rw [charSum_eq_sum_inv_pow [1] hr0.le, charSum_eq_sum_inv_pow [6, 1] hr0.le]
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+    have : 0 ≤ r⁻¹ ^ 6 := by positivity
+    linarith
+  · exact le_rfl
+  · have h1 : charSum [4, 2] r ≤ charSum [4, 2] 1.32 := charSum_antitone [4, 2] (by norm_num) hgt.le
+    have h2 : charSum [6, 1] 1.321 ≤ charSum [6, 1] r := charSum_antitone [6, 1] hr0 hlt.le
+    have hnum : charSum [4, 2] 1.32 ≤ charSum [6, 1] 1.321 := by
+      rw [charSum_eq_sum_inv_pow [4, 2] (by norm_num), charSum_eq_sum_inv_pow [6, 1] (by norm_num)]
+      norm_num
+    linarith
+  · have h1 : charSum [3, 3] r ≤ charSum [3, 3] 1.32 := charSum_antitone [3, 3] (by norm_num) hgt.le
+    have h2 : charSum [6, 1] 1.321 ≤ charSum [6, 1] r := charSum_antitone [6, 1] hr0 hlt.le
+    have hnum : charSum [3, 3] 1.32 ≤ charSum [6, 1] 1.321 := by
+      rw [charSum_eq_sum_inv_pow [3, 3] (by norm_num), charSum_eq_sum_inv_pow [6, 1] (by norm_num)]
+      norm_num
+    linarith
+  · have h1 : charSum [5, 6, 3] r ≤ charSum [5, 6, 3] 1.32 :=
+      charSum_antitone [5, 6, 3] (by norm_num) hgt.le
+    have h2 : charSum [6, 1] 1.321 ≤ charSum [6, 1] r := charSum_antitone [6, 1] hr0 hlt.le
+    have hnum : charSum [5, 6, 3] 1.32 ≤ charSum [6, 1] 1.321 := by
+      rw [charSum_eq_sum_inv_pow [5, 6, 3] (by norm_num),
+        charSum_eq_sum_inv_pow [6, 1] (by norm_num)]
+      norm_num
+    linarith
+
+/-- Combining two B-Rule 2 sub-branchings (shifted by `+ 4`) with two `6`-drop branches yields
+a branching whose complexity is bounded by `ρ(10, 10, 6, 6, 5, 5)`. -/
+theorem charSum_br13_combine_sorted {v₁ v₂ : List ℕ}
+    (hv₁ : charSum v₁ (branchingRoot [10, 10, 6, 6, 5, 5]) ≤
+      charSum [6, 1] (branchingRoot [10, 10, 6, 6, 5, 5]))
+    (hv₂ : charSum v₂ (branchingRoot [10, 10, 6, 6, 5, 5]) ≤
+      charSum [6, 1] (branchingRoot [10, 10, 6, 6, 5, 5])) :
+    charSum ((v₁.map (· + 4)) ++ [6] ++ (v₂.map (· + 4)) ++ [6])
+      (branchingRoot [10, 10, 6, 6, 5, 5]) ≤ 1 := by
+  set r := branchingRoot [10, 10, 6, 6, 5, 5]
+  have hr0 : 0 < r := lt_of_lt_of_le zero_lt_one (one_le_branchingRoot [10, 10, 6, 6, 5, 5])
+  have hshift (v : List ℕ) : charSum (v.map (· + 4)) r = r⁻¹ ^ 4 * charSum v r := by
+    rw [charSum_eq_sum_inv_pow (v.map (· + 4)) hr0.le, charSum_eq_sum_inv_pow v hr0.le,
+      ← List.sum_map_mul_left, List.map_map]
+    congr 1
+    refine List.map_congr_left fun d _ => ?_
+    simp only [Function.comp_def, pow_add, mul_comm]
+  have hbr13 : charSum [10, 10, 6, 6, 5, 5] r = 1 :=
+    charSum_branchingRoot validBranchVec_br13_sorted
+  have hbr13_eq : charSum [10, 10, 6, 6, 5, 5] r =
+      r⁻¹ ^ 4 * charSum [6, 1] r + r⁻¹ ^ 6 + (r⁻¹ ^ 4 * charSum [6, 1] r + r⁻¹ ^ 6) := by
+    rw [charSum_eq_sum_inv_pow [10, 10, 6, 6, 5, 5] hr0.le,
+      charSum_eq_sum_inv_pow [6, 1] hr0.le]
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+    ring
+  rw [charSum_append, charSum_append, charSum_append, hshift v₁, hshift v₂]
+  have h6 : charSum [6] r = r⁻¹ ^ 6 := by
+    rw [charSum_eq_sum_inv_pow [6] hr0.le]; simp
+  rw [h6]
+  have hpos4 : 0 ≤ r⁻¹ ^ 4 := by positivity
+  nlinarith
+
 /-- Sound branching predicate: `(F, k)` is a Yes-instance iff at least one child `(Fᵢ, kᵢ)` is,
 and each child drops the parameter by at least the corresponding positive entry `dᵢ` of `vec`
 (in truncated natural-number subtraction, `kᵢ ≤ k - dᵢ`). -/

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,21 +18,21 @@ public import Papers.arxiv_1512_00802.MeasurableSteadyStates
 import Mathlib.Analysis.Real.Cardinality
 
 /-!
-# Verified Source Discrepancies and Counterexamples (`arXiv:1512.00802v1`)
+# Verified Source Discrepancies and Counterexamples (`arXiv:1512.00802v2`)
 
 Formalizes standard-Lean-axioms counterexamples, refutations, and standing-hypothesis non-vacuity
-witnesses for verified discrepancies in `DS--Invariant.tex` (`arXiv:1512.00802v1`):
+witnesses for verified discrepancies in `DS--Invariant.tex` (`arXiv:1512.00802v2`):
 
-1. **Note 1 (`cor:stst_compositional_MS`, `L2270-2279`)**: `Stst : MS ⟶ Mat` fails on an
+1. **Note 1 (Corollary 4.32, `L2270-2279`)**: `Stst : MS ⟶ Mat` fails on an
    uncountable output fiber (`cor_stst_compositional_MS_uncountable_counterexample`).
 2. **Note 2 (`L658-666`, `1775-1779`, `1876-1891`)**: Without `SFinite`, `Measure.count` on
    `ℝ` breaks Fubini symmetry and product uniqueness (`count_real_not_sfinite`,
    `non_sfinite_prod_measure_asymmetry`, `non_sfinite_prod_measure_non_uniqueness`).
-3. **Note 3 (`ex:series_DS_matrix`, `L1258-1259`)**: Counts `(1, 0; 4, 0)` refute the
+3. **Note 3 (Example 2.29, `L1258-1259`)**: Counts `(1, 0; 4, 0)` refute the
    transposed prose at `L1259` (`ex_series_DS_matrix_counts_not_transposed`).
-4. **Note 4 (`StLin` example, `L2511`)**: `G.steadyStateSet 0 1 = ∅`, refuting the prose
+4. **Note 4 (Example 4.46, `L2511`)**: `G.steadyStateSet 0 1 = ∅`, refuting the prose
    omitting `s = b` (`stlin_example_N_omits_readout`).
-5. **Note 5 (`sec:extended_example`, `L2698`, `2735`, `2749`)**: `333333`, `z` vs `x`, and
+5. **Note 5 (Section 4.5, `L2698`, `2735`, `2749`)**: `333333`, `z` vs `x`, and
    `'a111223p'` (`extended_example_*`).
 -/
 
@@ -42,9 +42,9 @@ namespace Papers.arxiv_1512_00802
 
 open CategoryTheory MeasureTheory
 
-/-! ### 1. Note 1: Uncountable Output-Fiber Counterexample (`cor:stst_compositional_MS`) -/
+/-! ### 1. Note 1: Uncountable Output-Fiber Counterexample (Corollary 4.32) -/
 
-/-- Source box `X = (∅, ⟨ℝ⟩)` in `Box CSMeasCat.{0}` for `cor:stst_compositional_MS`. -/
+/-- Source box `X = (∅, ⟨ℝ⟩)` in `Box CSMeasCat.{0}` for Corollary 4.32. -/
 @[expose] def uncountableFiberBoxX : Box CSMeasCat.{0} :=
   ⟨TypedFinSet.empty CSMeasCat.{0}, TypedFinSet.ofSingle (CSMeasCat.of ℝ)⟩
 
@@ -75,7 +75,7 @@ private lemma csMeasSingleReal_symm_inj {x y : ℝ}
   exact ((csMeasSingleEquiv (CSMeasCat.of ℝ)).apply_symm_apply _).symm.trans
     (h1.trans ((csMeasSingleEquiv (CSMeasCat.of ℝ)).apply_symm_apply _))
 
-/-- Note 1 (`cor:stst_compositional_MS`, `DS--Invariant.tex:2270-2279`):
+/-- Note 1 (Corollary 4.32, `DS--Invariant.tex:2270-2279`):
 on `uncountableFiberBoxX = (∅, ⟨ℝ⟩) ⟶ □` with `F = uncountableFiberMS`, wiring yields entry
 `volume Set.univ = ⊤`, whereas matrix wiring sums `volume {k} = 0` over all `k : ℝ` to give `0`. -/
 theorem cor_stst_compositional_MS_uncountable_counterexample :
@@ -146,7 +146,7 @@ theorem nonvacuity_cor_stst_compositional_MS :
 /-! ### 2. Note 2: Non-`SFinite` Product Measure Asymmetry (`L658, 1777, 1889`) -/
 
 /-- Counting measure on `ℝ` is not `SFinite`, showing that countably-separated measure spaces
-(`def:measurable_spaces`) include spaces outside Mathlib's `SFinite` product-measure domain. -/
+(Definition 2.11) include spaces outside Mathlib's `SFinite` product-measure domain. -/
 theorem count_real_not_sfinite : ¬ SFinite (Measure.count : Measure ℝ) := by
   intro _
   have hcount : Set.Countable {x : ℝ | 0 < (Measure.count : Measure ℝ) {x}} :=
@@ -156,19 +156,15 @@ theorem count_real_not_sfinite : ¬ SFinite (Measure.count : Measure ℝ) := by
   exact Cardinal.not_countable_real hcount
 
 /-- Note 2 (`DS--Invariant.tex:658-666`, `1775-1779`, `1876-1891`):
-without an `SFinite` restriction, `Measure.count` on `ℝ` violates Fubini / swap symmetry on
-`Set.diagonal ℝ` and `Set.Icc 0 1 ×ˢ Set.univ`. -/
+without an `SFinite` restriction, `Measure.count` on `ℝ` violates Tonelli/Fubini
+iterated-integral symmetry on `Set.diagonal ℝ` (`0 ≠ ⊤`). -/
 theorem non_sfinite_prod_measure_asymmetry :
     ¬ SFinite (Measure.count : Measure ℝ) ∧
     (Measure.count.prod (volume : Measure ℝ)) (Set.diagonal ℝ) = 0 ∧
     (∫⁻ x : ℝ, (volume : Measure ℝ) (Prod.mk x ⁻¹' Set.diagonal ℝ) ∂Measure.count) = 0 ∧
     (∫⁻ x : ℝ, Measure.count (Prod.mk x ⁻¹' Set.diagonal ℝ) ∂(volume : Measure ℝ)) = ⊤ ∧
-    (Measure.map Prod.swap (Measure.count.prod (volume : Measure ℝ)))
-        (Set.Icc (0 : ℝ) 1 ×ˢ (Set.univ : Set ℝ)) = ⊤ ∧
-    ((volume : Measure ℝ).prod (Measure.count : Measure ℝ))
-        (Set.Icc (0 : ℝ) 1 ×ˢ (Set.univ : Set ℝ)) = 0 ∧
-    Measure.map Prod.swap (Measure.count.prod (volume : Measure ℝ)) ≠
-      (volume : Measure ℝ).prod (Measure.count : Measure ℝ) := by
+    (∫⁻ x : ℝ, (volume : Measure ℝ) (Prod.mk x ⁻¹' Set.diagonal ℝ) ∂Measure.count) ≠
+      (∫⁻ x : ℝ, Measure.count (Prod.mk x ⁻¹' Set.diagonal ℝ) ∂(volume : Measure ℝ)) := by
   have hns : ¬ SFinite (Measure.count : Measure ℝ) := count_real_not_sfinite
   have hdiag_meas : MeasurableSet (Set.diagonal ℝ) :=
     measurableSet_diagonal_of_countablySeparated ℝ
@@ -182,19 +178,7 @@ theorem non_sfinite_prod_measure_asymmetry :
   have hint2 :
       (∫⁻ x : ℝ, Measure.count (Prod.mk x ⁻¹' Set.diagonal ℝ) ∂(volume : Measure ℝ)) = ⊤ := by
     simp_rw [hpre, Measure.count_singleton]; rw [lintegral_one, Real.volume_univ]
-  have hzero : (volume : Measure ℝ).prod (Measure.count : Measure ℝ) = 0 :=
-    Measure.prod_eq_zero_of_not_sfinite hns
-  have hrect :
-      (Measure.map Prod.swap (Measure.count.prod (volume : Measure ℝ)))
-          (Set.Icc (0 : ℝ) 1 ×ˢ (Set.univ : Set ℝ)) = ⊤ := by
-    rw [Measure.map_apply measurable_swap ((measurableSet_Icc (a := (0 : ℝ)) (b := 1)).prod
-      MeasurableSet.univ), Set.preimage_swap_prod, Measure.prod_prod, Measure.count_univ,
-      ENat.card_eq_top_of_infinite, ENat.toENNReal_top, Real.volume_Icc]; norm_num
-  have hrect0 : ((volume : Measure ℝ).prod (Measure.count : Measure ℝ))
-      (Set.Icc (0 : ℝ) 1 ×ˢ (Set.univ : Set ℝ)) = 0 := by rw [hzero]; rfl
-  refine ⟨hns, hprod1, hint1, hint2, hrect, hrect0, fun h ↦ ?_⟩
-  have h' := congrArg (fun μ : Measure (ℝ × ℝ) ↦ μ (Set.Icc (0 : ℝ) 1 ×ˢ Set.univ)) h
-  rw [hrect, hrect0] at h'; exact ENNReal.top_ne_zero h'
+  exact ⟨hns, hprod1, hint1, hint2, by rw [hint1, hint2]; exact ENNReal.zero_ne_top⟩
 
 /-- Two genuine measures on `ℝ × ℝ` that agree with `volume A * Measure.count B` on all
 measurable rectangles `A ×ˢ B` yet disagree on `Set.diagonal ℝ` (`0` vs `⊤`). -/
@@ -239,37 +223,37 @@ theorem non_sfinite_prod_measure_non_uniqueness :
   have h' := congrArg (fun μ : Measure (ℝ × ℝ) ↦ μ (Set.diagonal ℝ)) h
   rw [hρ₁d, hρ₂d] at h'; exact ENNReal.zero_ne_top h'
 
-/-! ### 3. Note 3: Transposed Prose in `ex:series_DS_matrix` (`DS--Invariant.tex:1258-1259`) -/
+/-! ### 3. Note 3: Transposed Prose in Example 2.29 (`DS--Invariant.tex:1258-1259`) -/
 
-/-- State space `{1, 2, 3, 4}` of the first discrete system in `ex:discrete_system`. -/
+/-- State space `{1, 2, 3, 4}` of the first discrete system in Example 2.5. -/
 inductive SeriesNoteState1 : Type | s1 | s2 | s3 | s4 deriving DecidableEq, Repr
 /-- Output alphabet `{Red, Green, Blue}` of the first discrete system. -/
 inductive SeriesNoteColor : Type | red | green | blue deriving DecidableEq, Repr
-/-- State space `{p, q, r}` of the second discrete system in `eqn:second_box_DS`. -/
+/-- State space `{p, q, r}` of the second discrete system in Eq. (9). -/
 inductive SeriesNoteState2 : Type | p | q | r deriving DecidableEq, Repr
 /-- Output alphabet `{Up, Down}` of the second discrete system. -/
 inductive SeriesNoteUpDown : Type | up | down deriving DecidableEq, Repr
 
-/-- Readout function of `F₁` (`ex:discrete_system`, `DS--Invariant.tex:445-456`). -/
+/-- Readout function of `F₁` (Example 2.5, `DS--Invariant.tex:445-456`). -/
 @[expose] def seriesNoteReadout1 : SeriesNoteState1 → SeriesNoteColor
   | .s1 => .blue | .s2 => .red | .s3 => .green | .s4 => .blue
-/-- Update function of `F₁` (`ex:discrete_system`, `DS--Invariant.tex:445-456`). -/
+/-- Update function of `F₁` (Example 2.5, `DS--Invariant.tex:445-456`). -/
 @[expose] def seriesNoteUpdate1 : Bool × SeriesNoteState1 → SeriesNoteState1
   | (true, .s1) => .s2 | (false, .s1) => .s1 | (true, .s2) => .s2 | (false, .s2) => .s3
   | (true, .s3) => .s4 | (false, .s3) => .s4 | (true, .s4) => .s1 | (false, .s4) => .s4
-/-- Readout function of `F₂` (`eqn:second_box_DS`, `DS--Invariant.tex:1151-1164`). -/
+/-- Readout function of `F₂` (Eq. (9), `DS--Invariant.tex:1151-1164`). -/
 @[expose] def seriesNoteReadout2 : SeriesNoteState2 → SeriesNoteUpDown
   | .p => .up | .q => .down | .r => .up
-/-- Update function of `F₂` (`eqn:second_box_DS`, `DS--Invariant.tex:1151-1164`). -/
+/-- Update function of `F₂` (Eq. (9), `DS--Invariant.tex:1151-1164`). -/
 @[expose] def seriesNoteUpdate2 : SeriesNoteColor × SeriesNoteState2 → SeriesNoteState2
   | (.red, .p) => .p | (.blue, .p) => .p | (.green, .p) => .q
   | (.red, .q) => .p | (.blue, .q) => .r | (.green, .q) => .q
   | (.red, .r) => .q | (.blue, .r) => .r | (.green, .r) => .p
 
-/-- First system `F₁` in `ex:series_DS_matrix`. -/
+/-- First system `F₁` in Example 2.29. -/
 @[expose] def seriesNoteSys1 : DiscreteSystem (Box.ofSingle Bool SeriesNoteColor) :=
   DiscreteSystem.ofSingle SeriesNoteState1 seriesNoteReadout1 seriesNoteUpdate1
-/-- Second system `F₂` in `ex:series_DS_matrix`. -/
+/-- Second system `F₂` in Example 2.29. -/
 @[expose] def seriesNoteSys2 :
     DiscreteSystem (Box.ofSingle SeriesNoteColor SeriesNoteUpDown) :=
   DiscreteSystem.ofSingle SeriesNoteState2 seriesNoteReadout2 seriesNoteUpdate2
@@ -307,7 +291,7 @@ private lemma seriesNoteComposite_steadyStateSet_eq (a : Bool) (c : SeriesNoteUp
     fun ⟨m, hm₁, hm₂⟩ ↦ ⟨(typeProdSingleEquiv SeriesNoteColor).symm m,
       by simpa using hm₁, by simpa using hm₂⟩⟩
 
-/-- Note 3 (`ex:series_DS_matrix`, `DS--Invariant.tex:1258-1259`):
+/-- Note 3 (Example 2.29, `DS--Invariant.tex:1258-1259`):
 the serial composite `seriesNoteComposite` has steady-state counts `(T, Up) = 1`,
 `(T, Down) = 0`, `(F, Up) = 4`, `(F, Down) = 0`, refuting the transposed prose claim at `L1259`
 that 4 steady states output `'Down'` and that input `'F'` has 0 steady states. -/
@@ -368,7 +352,7 @@ theorem ex_series_DS_matrix_counts_not_transposed :
       ((congrArg Set.encard hFD).trans Set.encard_empty)
   exact ⟨cTU, cTD, cFU, cFD, by rw [cTD]; decide, by rw [cFU]; decide⟩
 
-/-! ### 4. Note 4: `StLin` Example Readout Omission (`DS--Invariant.tex:2511`) -/
+/-! ### 4. Note 4: Example 4.46 Readout Omission (`DS--Invariant.tex:2511`) -/
 
 /-- Interconnected continuous system `G` (`ẋ = -x + a`, `b = x`) on `Box.ofSingle ⟨1⟩ ⟨1⟩` from
 `DS--Invariant.tex:2455, 2511`. -/
@@ -377,7 +361,7 @@ theorem ex_series_DS_matrix_counts_not_transposed :
   ContinuousSystem.ofSingle ⟨1⟩ id contDiff_id (fun p ↦ -p.2 + p.1)
     (contDiff_snd.neg.add contDiff_fst)
 
-/-- Note 4 (`DS--Invariant.tex:2511`): at `(a, b) = (0, 1)`, `0 ∉ stlinNoteSystem`
+/-- Note 4 (Example 4.46, `DS--Invariant.tex:2511`): at `(a, b) = (0, 1)`, `0 ∉ stlinNoteSystem`
 steady-state set at `(a, b)` and `stlinNoteSystem.steadyStateSet a b = ∅`, refuting the prose
 formula `N_{a,b} = {s ∈ ℝ | -s + a = 0}` (which omits the readout condition `s = b`). -/
 theorem stlin_example_N_omits_readout :
@@ -413,7 +397,7 @@ theorem stlin_example_N_omits_readout :
     rw [ha0, neg_zero, add_zero]
   rw [← heq, hempty] at h0in; exact h0in
 
-/-! ### 5. Note 5: `sec:extended_example` (`DS--Invariant.tex:2698, 2735, 2749`) -/
+/-! ### 5. Note 5: Section 4.5 (`DS--Invariant.tex:2698, 2735, 2749`) -/
 
 /-- Note 5a (`DS--Invariant.tex:2698`): `(sysX6.steadyStateSet (singleBoolVal false)
 (singleBoolVal false))` is the singleton `{mkX6 .s3 .s3 .s3 .s3 .s3 .s3}` (`333333`),

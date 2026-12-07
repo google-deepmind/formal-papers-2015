@@ -1,5 +1,7 @@
 # Linear Non-Homogeneous Higher-Order ODEs with Simple Step-Function Coefficients (`arXiv:1505.06247v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Gogi Pantsulaia, Khatuna Chargazia, and Givi Giorgadze, *"On a linear non-homogeneous ordinary differential equation of the higher order whose coefficients are real-valued simple step functions"* (`arXiv:1505.06247v1`, 2015).
 
 ## Formalization Notes

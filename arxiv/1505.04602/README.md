@@ -1,22 +1,24 @@
 # An Introduction to Coding Sequences of Graphs
 
-Lean 4 formalization of **Shamik Ghosh, Raibatak Sen Gupta, and M. K. Sen**, *"An introduction to coding sequences of graphs"*, `arXiv:1505.04602v1` (submitted 2015-05-18).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **Shamik Ghosh, Raibatak Sen Gupta, and M. K. Sen**, *"An introduction to coding sequences of graphs"*, `arXiv:1505.04602v4` (submitted 2015-05-18).
 
 ## Source & Attribution
 
 - **Title:** An introduction to coding sequences of graphs
 - **Authors:** Shamik Ghosh, Raibatak Sen Gupta, and M. K. Sen
 - **Copyright:** Copyright © 2015 Shamik Ghosh, Raibatak Sen Gupta, and M. K. Sen (retained under the license below).
-- **Source:** [https://arxiv.org/abs/1505.04602](https://arxiv.org/abs/1505.04602) (formalized version: `arXiv:1505.04602v1`, 2015-05-18)
+- **Source:** [https://arxiv.org/abs/1505.04602](https://arxiv.org/abs/1505.04602) (formalized version: `arXiv:1505.04602v4`, 2015-05-18)
 - **Source Paper License:** Creative Commons Attribution 4.0 International (`CC BY 4.0`) — [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (full legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties:** The source work is provided under `CC BY 4.0` without warranties of any kind, as set forth in Section 5 of the [CC BY 4.0 Legal Code](https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice:** The Lean 4 modules under `Papers/arxiv_1505_04602/` and `README.md` constitute an AI-generated formalization adapted from the source preprint `arXiv:1505.04602v1`, translating its mathematical definitions, examples, remarks, propositions, lemmas, corollaries, and theorems into machine-checked Lean 4 code. No endorsement by, or affiliation with, the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice:** The Lean 4 modules under `Papers/arxiv_1505_04602/` and `README.md` constitute an AI-generated formalization adapted from the source preprint `arXiv:1505.04602v4`, translating its mathematical definitions, examples, remarks, propositions, lemmas, corollaries, and theorems into machine-checked Lean 4 code. No endorsement by, or affiliation with, the original authors or copyright holders is implied.
 
 ## Mathematical Scope & Foundations
 
-Every definition, example, remark, proposition, lemma, corollary, and theorem of `arXiv:1505.04602v1` (Sections 2 and 3) is formalized completely and unconditionally in Lean 4 under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s, zero custom axioms, and zero external `megatheorem` assumptions.
+Every definition, example, remark, proposition, lemma, corollary, and theorem of `arXiv:1505.04602v4` (Sections 2 and 3) is formalized completely and unconditionally in Lean 4 under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s, zero custom axioms, and zero external `megatheorem` assumptions.
 
-All declarations reside in `namespace Papers.arxiv_1505_04602` and operate directly on Mathlib's `SimpleGraph V`, `Matroid α`, `SimpleGraph.graphicMatroid`, `Matrix (Fin r) (Fin m) (ZMod 2)`, and `(Fin (n - 1) → ZMod 2)`. Throughout `arXiv:1505.04602v1`, the authors write $\mathbb{N} = \{1, 2, \ldots\}$ for the positive integers (as indicated by $x_i \in \mathbb{N} \cup \{0\}$ in Section 3 and $\mathbb{Z}_2^{n - 1}$ for $n \in \mathbb{N}$ in Section 2); Lean's `ℕ` starts at `0`, so positivity `1 ≤ n` is stated explicitly wherever positive vertex count is used.
+All declarations reside in `namespace Papers.arxiv_1505_04602` and operate directly on Mathlib's `SimpleGraph V`, `Matroid α`, `SimpleGraph.graphicMatroid`, `Matrix (Fin r) (Fin m) (ZMod 2)`, and `(Fin (n - 1) → ZMod 2)`. Throughout `arXiv:1505.04602v4`, the authors write $\mathbb{N} = \{1, 2, \ldots\}$ for the positive integers (as indicated by $x_i \in \mathbb{N} \cup \{0\}$ in Section 3 and $\mathbb{Z}_2^{n - 1}$ for $n \in \mathbb{N}$ in Section 2); Lean's `ℕ` starts at `0`, so positivity `1 ≤ n` is stated explicitly wherever positive vertex count is used.
 
 ## Formalization Notes
 
@@ -24,7 +26,7 @@ None.
 
 ## Section-to-Module Mapping
 
-| Paper Section & Items (`arXiv:1505.04602v1`) | Lean Module | Key Formalized Declarations (`Papers.arxiv_1505_04602`) |
+| Paper Section & Items (`arXiv:1505.04602v4`) | Lean Module | Key Formalized Declarations (`Papers.arxiv_1505_04602`) |
 | :--- | :--- | :--- |
 | **§2 Coding sequences:** Def. 1, Example 1, Remark 1, Def. 2, Def. 3, and §3 `~_n` notation | `Papers/arxiv_1505_04602/Defs.lean` | `vertexLabel`, `edgeDiff`, `edgeCodeVec`, `sigmaSeq`, `codingSeq`, `codingFinset`, `codingSet`, `IsCodingSequence`, `canonicalSigma`, `canonicalCode`, `nonempty_iso_iff_canonicalCode_eq`, `pawGraphLeft`, `pawGraphRight`, `canonicalCode_pawGraphLeft`, `HasConsecutiveOnes`, `consecutiveOnesSet`, `card_consecutiveOnesFinset`, `graphOfCode`, `existsUnique_graph_codingSet_eq`, `codingFinset_compl`, `tildeGraph`, `IsReduced`, `CorrespondsToDiff`, `toIncidenceVec`, `sum_eq_zero_iff_forall_even_degree_graphOfCode` |
 | **§2 Graph characterizations:** Prop. 1, Lemma 1, Corollaries 1–6, and Theorem 1 | `Papers/arxiv_1505_04602/GraphCharacterizations.lean` | `IsCycleGraph`, `isCycleGraph_three_tildeGraph_iff`, `isCycleGraph_tildeGraph_iff`, `isHamiltonian_iff_forall_codingFinset`, `isAcyclic_iff_forall_codingFinset`, `isEulerian_iff_forall_codingFinset_of_subsingleton_nontrivial`, `isEulerian_iff_forall_codingFinset`, `isBipartite_iff_forall_codingFinset`, `isTree_iff_forall_codingFinset_basis`, `connected_iff_forall_codingFinset_span_eq_top`, `isSpanningTree_of_codingFinset_subset_iff_basis`, `isSpanningTree_graphOfCode_iff_basis` |

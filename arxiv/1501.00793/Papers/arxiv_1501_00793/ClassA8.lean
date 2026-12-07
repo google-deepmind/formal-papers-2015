@@ -16,7 +16,7 @@ public import Papers.arxiv_1501_00793.ClassA8Flow
 # Quasi-Convergence of the Ricci Flow for Class A8 (`U3I2`, Section 9)
 
 This module completes the formalization of Section 9 of Songbo Hou, *"Quasi-convergence of the
-Ricci flow on locally homogeneous closed 4-manifolds"* (`arXiv:1501.00793v1`), building on the
+Ricci flow on locally homogeneous closed 4-manifolds"* (`arXiv:1501.00793v2`), building on the
 Class A8 Ricci flow ODE system and canonical global flow in `ClassA8Flow`:
 
 1. **Uniqueness on `[0, ∞)` (Section 9.1)**:

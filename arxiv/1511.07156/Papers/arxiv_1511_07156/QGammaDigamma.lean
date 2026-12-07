@@ -55,14 +55,14 @@ $\psi_q$.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:1511.07156v1`, Section 1, Eqs. (1)–(4)):
+* `main.tex` (`arXiv:1511.07156v2`, Section 1, Eqs. (1)–(4)):
   `qGammaReal`, `qGammaReal_def`, `qGammaReal_one_left`, `qGammaReal_eq_tprod_lt_one`,
   `qGammaReal_eq_tprod_gt_one`, `qGammaReal_eq_rpow_mul_inv`,
   `tendsto_qGammaReal_nhdsLT_one`, `tendsto_qGammaReal_nhdsGT_one`, `qGammaReal_pos`,
   `qGammaReal_ne_zero`, `qGammaReal_one_right`, `qGammaReal_two_right`, `qGammaReal_add_one`,
   `qGammaReal_natCast_add_one_eq_prod`, `log_qGammaReal_lt_one`, `contDiffOn_log_qGammaReal`,
   `contDiffOn_qGammaReal`.
-* `main.tex` (`arXiv:1511.07156v1`, Section 1, Eqs. (5)–(6), (8)–(9), and Section 3, Eq. (20)):
+* `main.tex` (`arXiv:1511.07156v2`, Section 1, Eqs. (5)–(6), (8)–(9), and Section 3, Eq. (20)):
   `qDigamma`, `qDigamma_def`, `qDigamma_one_left`, `hasDerivAt_log_qGammaReal`,
   `deriv_log_qGammaReal`, `iteratedDeriv_succ_log_qGammaReal`, `contDiffOn_qDigamma`,
   `qDigamma_eq_tsum_shift`, `qDigamma_eq_tsum_pow_mul`, `qDiscreteMeasure`, `qDiscreteMeasure_def`,
@@ -73,7 +73,7 @@ $\psi_q$.
   `deriv_qDigamma_pos`, `strictMonoOn_qDigamma`, `strictConvexOn_log_qGammaReal`,
   `tendsto_qDigamma_atTop`, `qDigamma_add_one_sub`, `iteratedDeriv_qDigamma_add_one_sub`,
   `qDigamma_two_mul`.
-* `main.tex` (`arXiv:1511.07156v1`, Section 2, Lemma 3): `qDigamma_one_neg`,
+* `main.tex` (`arXiv:1511.07156v2`, Section 2, Lemma 3): `qDigamma_one_neg`,
   `qDigamma_two_pos`, `existsUnique_qDigamma_zero`, `qDigammaZero`, `qDigammaZero_def`,
   `qDigammaZero_pos`, `qDigamma_qDigammaZero`, `one_lt_qDigammaZero`, `qDigammaZero_lt_two`,
   `qDigammaZero_mem_Ioo`, `eq_qDigammaZero_of_qDigamma_eq_zero`,

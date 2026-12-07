@@ -1,23 +1,20 @@
 # Competition Graphs of Jaco Graphs and the Introduction of the Grog Number of a Simple Connected Graph
 
-Lean 4 formalization of Johan Kok, Susanth C, and Sunny Joseph Kalayathankal, *"Competition Graphs of Jaco Graphs and the Introduction of the Grog Number of a Simple Connected Graph"* (`arXiv:1502.01824v1`, [arXiv:1502.01824](https://arxiv.org/abs/1502.01824)), verified under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorems and zero `sorry`s.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
-> **Status & Refutation Notice**: All sound definitions, constructions, lemmas, propositions, and corollaries from `main.tex` (`arXiv:1502.01824v1`) are formalized in full inside `namespace Papers.arxiv_1502_01824`, together with sharp repairs and verified counterexamples for **Definition 2.2** (greedy-strategy equivalence), **Proposition 2.4** (the vertex-squeezing branch), and **Corollary 2.8**. **Theorem 2.6** (`main.tex:267-269`) is irreparably false under its standing hypotheses (`K_3` and every cycle `C_n` for `n >= 3`, including `C_4` which contains an induced `P_3`, have constant oriented grog number across all orientations and vertex labellings) and is formally disproved in `Papers.arxiv_1502_01824.not_theorem_2_6`; no subsequent result in the paper depends on Theorem 2.6. See [Refuted Key Results](#refuted-key-results) and [Formalization Notes](#formalization-notes).
+Lean 4 formalization of Johan Kok, Susanth C, and Sunny Joseph Kalayathankal, *"Competition Graphs of Jaco Graphs and the Introduction of the Grog Number of a Simple Connected Graph"* (`arXiv:1502.01824v2`, [arXiv:1502.01824](https://arxiv.org/abs/1502.01824)), verified under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorems and zero `sorry`s.
+
+> **Status & Refutation Notice**: All sound definitions, constructions, lemmas, propositions, and corollaries from `main.tex` (`arXiv:1502.01824v2`) are formalized in full inside `namespace Papers.arxiv_1502_01824`, together with sharp repairs and verified counterexamples for **Definition 2.2** (greedy-strategy equivalence), **Proposition 2.4** (the vertex-squeezing branch), and **Corollary 2.8**. **Theorem 2.6** (`main.tex:267-269`) is irreparably false under its standing hypotheses (`K_3` and every cycle `C_n` for `n >= 3`, including `C_4` which contains an induced `P_3`, have constant oriented grog number across all orientations and vertex labellings) and is formally disproved in `Papers.arxiv_1502_01824.not_theorem_2_6`; no subsequent result in the paper depends on Theorem 2.6. See [Formalization Notes](#formalization-notes).
 
 ## Source & Attribution
 
 - **Title**: *Competition Graphs of Jaco Graphs and the Introduction of the Grog Number of a Simple Connected Graph*
 - **Author(s)**: Johan Kok, Susanth C, Sunny Joseph Kalayathankal
 - **Copyright**: Copyright © 2015 Johan Kok, Susanth C, Sunny Joseph Kalayathankal (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1502.01824 (`arXiv:1502.01824`, `arXiv:1502.01824v1`); arXiv math.CO (2015)
+- **Source**: https://arxiv.org/abs/1502.01824 (`arXiv:1502.01824`, `arXiv:1502.01824v2`); arXiv math.CO (2015)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Theorem 2.6** (`main.tex:267-269`, `arXiv:1502.01824v1`): Claims that every finite simple connected graph `G` on `n >= 3` vertices admits two distinct `(orientation, vertex indexing)` pairs with distinct oriented grog numbers. Refuted under standard Lean axioms by `Papers.arxiv_1502_01824.not_theorem_2_6` (via `K_3` in `Papers.arxiv_1502_01824.orientedGrogNumber_completeThree`) and `Papers.arxiv_1502_01824.not_theorem_2_6_on_cycleGraph` (every `C_n` with `n >= 3`, including `C_4` which contains an induced `P_3`, has constant `orientedGrogNumber`). Non-vacuity of all standing hypotheses is proved in `Papers.arxiv_1502_01824.theorem_2_6_standing_hypotheses_nonvacuous`. Full analysis in [Formalization Notes](#formalization-notes).
-Downstream results not formalized (depend on refuted Theorem 2.6): None. Proposition 2.7, Corollary 2.8, Lemma 2.9, Proposition 2.10, and Corollary 2.11 do not depend on Theorem 2.6 and are all formalized.
 
 ## Module Map
 
@@ -38,11 +35,11 @@ Downstream results not formalized (depend on refuted Theorem 2.6): None. Proposi
 
 ## Formalization Notes
 
-This document records mathematical discrepancies found in the compiled source `main.tex` (`arXiv:1502.01824v1`) during Lean 4 formalization, together with their verified counterexamples and sharp repairs under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This document records mathematical discrepancies found in the compiled source `main.tex` (`arXiv:1502.01824v2`) during Lean 4 formalization, together with their verified counterexamples and sharp repairs under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-### 1. Theorem 2.6 — Refuted (Irreparably False as Stated)
+### 1. Theorem 2.6 — Negated as Stated
 
-- **Source location**: Theorem 2.6, `main.tex:267-282` (`arXiv:1502.01824v1`).
+- **Source location**: Theorem 2.6, `main.tex:267-282` (`arXiv:1502.01824v2`).
 - **Claimed statement**: For every finite simple connected graph `G` on `n >= 3` vertices, there exist two distinct pairs `(o_i, G_{o_i}^->)` and `(o_j, G_{o_j}^->)` (over orientations and vertex labellings/indices) with `g(G_{o_i}^->) != g(G_{o_j}^->)`.
 - **Mathematical issue**:
   1. Every cycle graph `C_n` (`n >= 3`) is 2-regular. Under any orientation `D` and any vertex indexing `ι`, the vertex `v_1` (initial population `1`) has degree `2`, while every other vertex has initial population at least `2` and degree `2`. Consequently, every valid exit arc set uses exactly `n - 1` arcs, and `orientedGrogNumber D ι = n * (n + 1) / 2 - 2 * (n - 1)` is strictly constant across all orientations and all vertex labellings.
@@ -51,12 +48,12 @@ This document records mathematical discrepancies found in the compiled source `m
   - `Papers.arxiv_1502_01824.orientedGrogNumber_completeThree` (`ExamplesAndRefutations.lean`): proves `orientedGrogNumber D ι = 2` for every orientation and indexing of `K_3`.
   - `Papers.arxiv_1502_01824.not_theorem_2_6_on_cycleGraph` (`ExamplesAndRefutations.lean`): proves `orientedGrogNumber D₁ ι₁ = orientedGrogNumber D₂ ι₂` for every `C_n` (`n >= 3`).
   - `Papers.arxiv_1502_01824.theorem_2_6_standing_hypotheses_nonvacuous` (`ExamplesAndRefutations.lean`): establishes joint non-vacuity of all standing hypotheses on both `K_3` and `C_4` (including an induced `P_3` witness in `C_4`).
-  - `Papers.arxiv_1502_01824.not_theorem_2_6` (`ExamplesAndRefutations.lean`): refutes the universal statement under standard Lean axioms.
-- **Downstream impact**: None. No subsequent definition, lemma, proposition, or corollary in the paper depends on Theorem 2.6.
+  - `Papers.arxiv_1502_01824.not_theorem_2_6` (`ExamplesAndRefutations.lean`): disproves the universal statement under standard Lean axioms.
+- **Downstream impact**: None. No subsequent definition, lemma, proposition, or corollary in the paper depends on Theorem 2.6; Proposition 2.7, Corollary 2.8, Lemma 2.9, Proposition 2.10, and Corollary 2.11 are all formalized.
 
 ### 2. Definition 2.2 — Greedy Equivalence Repaired
 
-- **Source location**: Definition 2.2, `main.tex:104-106` (`arXiv:1502.01824v1`).
+- **Source location**: Definition 2.2, `main.tex:104-106` (`arXiv:1502.01824v2`).
 - **Claimed statement**: Defines `g(G^->) = min_{s_k in S(G^->)} r_{s_k}(G^->)` and states that this equals `min_{gs_k} r_{gs_k}(G^->)` over greedy strategies alone (where each move at a chosen vertex uses the maximum available number of out-arcs).
 - **Mathematical issue**: Greedy moves at an intermediate vertex `u` can exhaust `pop(u)` on arcs entering sinks, blocking incoming arcs into `u` that are needed for a globally maximum valid arc set.
 - **Counterexample & resolution**:
@@ -66,7 +63,7 @@ This document records mathematical discrepancies found in the compiled source `m
 
 ### 3. Proposition 2.4 (Squeezing Branch) — Repaired
 
-- **Source location**: Proposition 2.4, second display, `main.tex:146-154` (proof lines `194-230`, `arXiv:1502.01824v1`).
+- **Source location**: Proposition 2.4, second display, `main.tex:146-154` (proof lines `194-230`, `arXiv:1502.01824v2`).
 - **Claimed statement**: When extending `P_n^->` (`n >= 3`) to `P_{n+1}^->` by squeezing the new vertex `v_{n+1}` between two adjacent vertices `v_p, v_q`, the residual population satisfies `r_{s_k^*}(P_{n+1}^->) = r_{s_k}(P_n^->) + n` if and only if `v_p = v_1` or `v_q = v_1`, and `+ (n - 1)` otherwise.
 - **Mathematical issue**: Inserting `v_{n+1}` between `v_p` and `v_q` preserves the degrees of all original vertices `v_1, ..., v_n` of `P_n`, while `v_{n+1}` itself becomes an internal vertex of degree `2` with `initPop = n + 1 >= 4`. Thus `v_1` is an endpoint of `P_{n+1}` if and only if it was already an endpoint of `P_n`, and the maximum number of usable predator arcs always increases by exactly `1`, regardless of whether `v_1 in {v_p, v_q}`. Consequently, `residualPop` always increases by `(n + 1) - 2 = n - 1`.
 - **Lean verification**:
@@ -76,7 +73,7 @@ This document records mathematical discrepancies found in the compiled source `m
 
 ### 4. Corollary 2.8 — Repaired
 
-- **Source location**: Corollary 2.8, `main.tex:296-301` (`arXiv:1502.01824v1`).
+- **Source location**: Corollary 2.8, `main.tex:296-301` (`arXiv:1502.01824v2`).
 - **Claimed statement**: For a cycle `C_n` (`n >= 3`) obtained from a path `P_n` by orienting the edge `v_p v_q` between the path endpoints `v_p, v_q`, `r_{s_k^*}(C_n^->) = r_{s_k}(P_n^->) - 2`.
 - **Mathematical issue**: When `v_1` is an endpoint of `P_n` (`v_1 in {v_p, v_q}`), closing `P_n` into `C_n` raises the degree of `v_1` from `1` to `2`. Because `v_1` has initial population `1`, at most one of its two incident edges can be used in any valid arc set, so the maximum arc count remains `n - 1` (just as on `P_n`) and the residual population does not decrease by `2`—it stays unchanged. Only when `v_1` is an internal vertex of `P_n` does closing the endpoints yield an extra usable predator arc and reduce the residual population by `2`.
 - **Lean verification**:

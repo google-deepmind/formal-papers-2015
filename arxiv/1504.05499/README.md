@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1504.05499`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 **Title:** *Some identities of symmetry for $q$-Bernoulli polynomials under symmetric group of degree $n$*
 **Authors:** Dae San Kim and Taekyun Kim (2015)
 **Source:** [arXiv:1504.05499](https://arxiv.org/abs/1504.05499) (`arXiv:1504.05499v1`)

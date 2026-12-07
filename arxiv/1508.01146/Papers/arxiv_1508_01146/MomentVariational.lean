@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michael E. Beyer, "Minimizing the CDF Path
    Length: A Novel Perspective on Uniformity and Uncertainty of Bounded Distributions",
-   arXiv:1508.01146 (v1), https://arxiv.org/abs/1508.01146. Original paper copyright (c) 2015
+   arXiv:1508.01146 (v2), https://arxiv.org/abs/1508.01146. Original paper copyright (c) 2015
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ import Mathlib.Topology.Algebra.GroupWithZero
 # Euler–Lagrange Optimality and Moment Properties of Shortest Path Distributions
 
 This module formalizes Section 3 (Eqs. (1)–(3)) and Section 5 (Eq. (8), `m ∈ {1, 2}`) of Beyer
-(`arXiv:1508.01146v1`) under standard Lean axioms.
+(`arXiv:1508.01146v2`) under standard Lean axioms.
 
 ## Main results
 
@@ -50,7 +50,7 @@ This module formalizes Section 3 (Eqs. (1)–(3)) and Section 5 (Eq. (8), `m ∈
 
 ## Source correspondence
 
-* `SPDLaTeX.tex` (`arXiv:1508.01146v1`):
+* `SPDLaTeX.tex` (`arXiv:1508.01146v2`):
   - Section 3 (`SPDLaTeX.tex:127-172`; Eq. (1) `eqn:C` at `SPDLaTeX.tex:143-146`; Eq. (2)
     `eqn:Lag` at `SPDLaTeX.tex:150-153`; Eq. (3) `eqn:f` at `SPDLaTeX.tex:158-161`):
     Euler–Lagrange derivatives, density inversion, strict convexity, global optimality,

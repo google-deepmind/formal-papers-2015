@@ -1,12 +1,14 @@
 # Formalization of Haythorpe & Murray (`arXiv:1503.01815v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Michael Haythorpe and Walter Murray, *"Finding a Hamiltonian
 cycle by finding the global minimizer of a linearly constrained problem"* (`arXiv:1503.01815v2`,
 2021-10-25, compiled source `dipa_algorithm_revised_final.tex`).
 
 ## Scope
 
-All formalizable mathematical definitions, theorems, lemmas, corollaries, LU sparsity properties, null-space/TU constructions, deflation/LP invariants, and rounding/symmetry results in Sections 1–6 are formalized on canonical shared carriers, **subject to the formal refutation and adjusted formulations of the unguarded row-stochastic (`P ∈ S`) leading-minor surrogate claim** in Sections 2 and 3.1–3.2 (`dipa_algorithm_revised_final.tex:263, 425`, cf. `246`; see `## Refuted Key Results` and `## Formalization Notes` below). Section 6 empirical MATLAB R2014b / CPLEX v12.6 numerical benchmarks on 500 random graphs (`Tables 1–10`, `Figures 1–2`, `dipa_algorithm_revised_final.tex:694-899`) and Section 7 concluding remarks are outside formal theorem-proving scope (while Section 6's mathematical single-variable removal symmetry claim at line `719` is formalized in full).
+All formalizable mathematical definitions, theorems, lemmas, corollaries, LU sparsity properties, null-space/TU constructions, deflation/LP invariants, and rounding/symmetry results in Sections 1–6 are formalized on canonical shared carriers, **subject to the formal refutation and adjusted formulations of the unguarded row-stochastic (`P ∈ S`) leading-minor surrogate claim** in Sections 2 and 3.1–3.2 (`dipa_algorithm_revised_final.tex:263, 425`, cf. `246`; see `## Formalization Notes` below). Section 6 empirical MATLAB R2014b / CPLEX v12.6 numerical benchmarks on 500 random graphs (`Tables 1–10`, `Figures 1–2`, `dipa_algorithm_revised_final.tex:694-899`) and Section 7 concluding remarks are outside formal theorem-proving scope (while Section 6's mathematical single-variable removal symmetry claim at line `719` is formalized in full).
 
 ## Formalization Notes
 
@@ -70,6 +72,10 @@ row-stochastic matrices with $\operatorname{rank}(I - P) = N - 1$ can have singu
   - `Papers.arxiv_1503_01815.leadingMinor_pos_of_isPropertySr_of_isBlockIrreducible`
   - `Papers.arxiv_1503_01815.isBlockIrreducible_one_sub_dartMatrix_of_pos_of_connected`
   - `Papers.arxiv_1503_01815.leadingMinor_pos_of_interior_stochasticFeasible_of_connected`
+- **Downstream results not formalized**: None (Section 3.1's Theorem 1, Corollaries 1–3, Lemma 1,
+  Corollary 4, Lemma 2, Section 3.2's rank-one shift equivalences, and Sections 4–6 on doubly
+  stochastic / interior stochastic / general `A, Z` hypotheses and the adjusted formulations under
+  block irreducibility or interiority are all proved directly under standard Lean axioms).
 
 ---
 
@@ -202,26 +208,6 @@ $x_{\min} e - \bar{x} \le u - v \le e - \bar{x}$) use $u - v$, corresponding to 
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-1. **Section 2 / Section 3.1–3.2 row-stochastic (`P ∈ S`) leading-minor surrogate claim** (`dipa_algorithm_revised_final.tex:263, 425`, cf. `246`, `arXiv:1503.01815v2`):
-   Disproved by `Papers.arxiv_1503_01815.refuted_sec2_rowStochastic_zero_diag_fin_three`,
-   `Papers.arxiv_1503_01815.refuted_sec3_leadingMinor_ratio_rowStochastic`,
-   `Papers.arxiv_1503_01815.refuted_sec2_rowStochastic_forall_ge_two`,
-   `Papers.arxiv_1503_01815.refuted_sec2_rowStochastic`, and
-   `Papers.arxiv_1503_01815.refuted_sec2_stochasticFeasible_completeGraph_fin_three`
-   (standing-hypothesis non-vacuity witness:
-   `Papers.arxiv_1503_01815.rowStochastic_rank_sub_one_nonempty`; see
-   `## Formalization Notes` and adjusted formulations
-   `Papers.arxiv_1503_01815.leadingMinor_pos_of_isPropertySr_of_isBlockIrreducible`,
-   `Papers.arxiv_1503_01815.isBlockIrreducible_one_sub_dartMatrix_of_pos_of_connected`,
-   `Papers.arxiv_1503_01815.leadingMinor_pos_of_interior_stochasticFeasible_of_connected`).
-   Downstream results not formalized (depend on refuted Section 2 / Section 3.1–3.2 `P ∈ S` leading-minor surrogate claim):
-   None (Section 3.1's Theorem 1, Corollaries 1–3, Lemma 1, Corollary 4, Lemma 2, Section 3.2's
-   rank-one shift equivalences, and Sections 4–6 on doubly stochastic / interior stochastic /
-   general `A, Z` hypotheses and the adjusted formulations under block irreducibility or
-   interiority are all proved directly under standard Lean axioms).
 
 ## Module Map & Source Correspondence
 

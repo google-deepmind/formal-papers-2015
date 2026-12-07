@@ -18,7 +18,7 @@ public import Papers.arxiv_1501_00793.UnimodularLieGroups4D
 
 Formalization in Lean with standard Lean axioms of Subcase (A7ii) of Section 8 of Songbo Hou,
 *Quasi-convergence of the Ricci flow on locally homogeneous closed 4-manifolds*
-(`arXiv:1501.00793v1`):
+(`arXiv:1501.00793v2`):
 
 * Frame `matLambdaA7ii a2 a3 a6` (`|a2| < 1`), structure constants `a7iiStructConst`, and the
   exact diagonal Ricci flow ODE system along the invariant locus `B = (1 - a2^2) C`

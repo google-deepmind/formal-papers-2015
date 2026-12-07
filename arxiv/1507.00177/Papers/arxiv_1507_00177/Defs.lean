@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mrinal Kumar, Ramprasad Saptharishi, "An
    exponential lower bound for homogeneous depth-5 circuits over finite fields",
-   arXiv:1507.00177, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
+   arXiv:1507.00177v1, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -31,16 +31,17 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 /-!
 # Core definitions for homogeneous depth-5 circuit lower bounds over finite fields
 
-This module defines the main objects of Kumar and Saptharishi (arXiv:1507.00177):
-* Nisan--Wigderson polynomial families (`nwPoly`, Definition `def:NW final`),
+This module defines the main objects of Kumar and Saptharishi (`arXiv:1507.00177v1`):
+* Nisan--Wigderson polynomial families (`nwPoly`, Definition 2.1),
 * multilinear polynomials and the multilinear projection (`IsMultilinear`, `multProj`),
 * shifted partial derivative spaces, evaluation-space complexity measure $\Gamma_{k,\ell,S}$
-  (`evalShiftedPartialMeasure`), and projected shifted partials $\Gamma^{\mathrm{PSD}}_{k,\ell}$
-  (`projectedShiftedPartialsMeasure`),
-* vanishing multiplicity at a point (`VanishesWithMult`, `pointMult`),
-* affine depth-5 ($\Sigma\Pi\Sigma\Pi\Sigma$) circuits with gate sharing (`DepthFiveCircuit`),
-  embedding `Cslib.Circuits.DepthFive.Circuit` with identical size and polynomial,
-* parameter constraints for the Goldilocks Zone (`GoldilocksParams`, `defn:goldilocks-zone`).
+  (`evalShiftedPartialMeasure`, Definition 3.1), and projected shifted partials
+  $\Gamma^{\mathrm{PSD}}_{k,\ell}$ (`projectedShiftedPartialsMeasure`),
+* vanishing multiplicity at a point (`VanishesWithMult`, `pointMult`, Definition 4.4),
+* affine depth-5 ($\Sigma\Pi\Sigma\Pi\Sigma$) circuits with gate sharing (`DepthFiveCircuit`,
+  `AffineProdTerm.rank`, Definition 4.2), embedding `Cslib.Circuits.DepthFive.Circuit` with
+  identical size and polynomial,
+* parameter constraints for the Goldilocks Zone (`GoldilocksParams`, Definition 6.2).
 -/
 
 public section
@@ -308,7 +309,7 @@ theorem totalDegree_multProj_le (P : MvPolynomial σ K) :
 
 end Multilinear
 
-/-! ### Nisan--Wigderson polynomial family (`def:NW final`) -/
+/-! ### Nisan--Wigderson polynomial family (Definition 2.1) -/
 
 section UnivariateCoeffs
 
@@ -462,8 +463,8 @@ section NisanWigderson
 
 variable (K : Type*) [CommSemiring K] {E : Type*} [Field E] [Fintype E]
 
-/-- **Definition `def:NW final`**: the Nisan--Wigderson polynomial $\mathrm{NW}_{d,m,e}$ over `K`
-indexed by `ι : Fin d ↪ E` (`m = Fintype.card E`). -/
+/-- **Definition 2.1** (`main.tex:165-175`): the Nisan--Wigderson polynomial $\mathrm{NW}_{d,m,e}$
+over `K` indexed by `ι : Fin d ↪ E` (`m = Fintype.card E`). -/
 noncomputable def nwPoly {d : ℕ} (ι : Fin d ↪ E) (e : ℕ) : MvPolynomial (Fin d × E) K :=
   ∑ c : Fin e → E, nwMonomial K ι c
 
@@ -606,7 +607,7 @@ theorem shiftedPartialsSpace_zero [CommSemiring K] (k l : ℕ) :
   rintro _ ⟨μ, α, _, rfl⟩
   simp
 
-/-- **Complexity measure $\Gamma_{k,\ell,S}(P)$** (Section 3, Definition "The complexity measure"):
+/-- **Definition 3.1** (`main.tex:213-218`, the complexity measure $\Gamma_{k,\ell,S}(P)$):
 the dimension over `K` of $\mathrm{Eval}_S(x^{=\ell}\partial^{=k}(P))$. -/
 noncomputable def evalShiftedPartialMeasure [Field K] (k l : ℕ) (S : Finset (σ → K))
     (P : MvPolynomial σ K) : ℕ :=
@@ -692,7 +693,7 @@ theorem finiteDimensional_range_multProj [Field K] [Finite σ] :
 
 end ComplexityMeasure
 
-/-! ### Vanishing multiplicity at a point (Section 3) -/
+/-! ### Vanishing multiplicity at a point (Section 4) -/
 
 section Multiplicity
 
@@ -707,7 +708,8 @@ theorem vanishesWithMult_iff {P : MvPolynomial σ K} {a : σ → K} {t : ℕ} :
     VanishesWithMult P a t ↔
       ∀ j < t, ∀ α : Fin j → σ, MvPolynomial.eval a (iteratedPDeriv α P) = 0 := Iff.rfl
 
-/-- The vanishing multiplicity $\mathrm{mult}(P, a) \in \mathbb{N}_\infty$ of `P` at `a`. -/
+/-- **Definition 4.4** (`main.tex:266-269`, multiplicity at a point): the vanishing multiplicity
+$\mathrm{mult}(P, a) \in \mathbb{N}_\infty$ of `P` at `a`. -/
 noncomputable def pointMult (P : MvPolynomial σ K) (a : σ → K) : ℕ∞ :=
   ⨆ (t : ℕ) (_ : VanishesWithMult P a t), (t : ℕ∞)
 
@@ -858,7 +860,7 @@ theorem card_vanishing_le_pointMult [DecidableEq K] {ι : Type*} (s : Finset ι)
 
 end Multiplicity
 
-/-! ### Depth-5 ($\Sigma\Pi\Sigma\Pi\Sigma$) arithmetic circuits, terms, and rank (Section 3) -/
+/-! ### Depth-5 ($\Sigma\Pi\Sigma\Pi\Sigma$) arithmetic circuits, terms, and rank (Section 4) -/
 
 section DepthFive
 
@@ -881,7 +883,8 @@ theorem AffineForm.polynomial_eq_sum {K σ : Type*} [CommSemiring K] [Fintype σ
 theorem AffineForm.eval_polynomial {K σ : Type*} [CommSemiring K] [Fintype σ]
     (L : AffineForm K σ) (a : σ → K) :
     MvPolynomial.eval a L.polynomial = ∑ v, L.lin v * a v + L.const := by
-  simp [AffineForm.polynomial]
+  rw [L.polynomial_eq_sum]
+  simp
 
 /-- Restrict an `AffineForm` along a variable/constant substitution `ρ : σ → τ ⊕ K`. -/
 def AffineForm.restrict {K σ τ : Type*} [CommSemiring K] [Fintype σ] [DecidableEq τ]
@@ -937,8 +940,9 @@ structure AffineProdTerm (K σ : Type*) where
 theorem AffineProdTerm.polynomial_eq_prod {K σ : Type*} [CommSemiring K] [Fintype σ]
     (T : AffineProdTerm K σ) : T.polynomial = ∏ i : Fin T.deg, (T.factors i).polynomial := rfl
 
-/-- The rank of a product of affine linear forms: the dimension over `K` of the span of the
-homogeneous linear parts of its factors (Definition "Terms of a circuit, and rank"). -/
+/-- **Definition 4.2** (`main.tex:228-238`, terms of a circuit and rank): the rank of a product
+of affine linear forms is the dimension over `K` of the span of the homogeneous linear parts of its
+factors. -/
 @[expose] noncomputable def AffineProdTerm.rank {K σ : Type*} [Field K]
     (T : AffineProdTerm K σ) : ℕ :=
   Module.finrank K (Submodule.span K (Set.range fun i : Fin T.deg => (T.factors i).lin))
@@ -1064,7 +1068,8 @@ nonzero bottom terms, and every active upper product gate has sum of input degre
 theorem mem_highRankTerms_iff [Field K] (c : DepthFiveCircuit K σ) (τ : ℕ) (i : Fin c.lower) :
     i ∈ c.highRankTerms τ ↔ τ < (c.lowerTerm i).rank := by
   classical
-  simp [highRankTerms]
+  change i ∈ Finset.univ.filter (fun j : Fin c.lower => τ < (c.lowerTerm j).rank) ↔ _
+  simp
 
 /-- Prune all bottom product gates of rank strictly greater than `τ` (forming $R_i^{\le \tau}$). -/
 @[expose] noncomputable def prune [Field K] (c : DepthFiveCircuit K σ) (τ : ℕ) :
@@ -1198,9 +1203,9 @@ end DepthFiveCircuit
 
 end DepthFive
 
-/-! ### Goldilocks Zone parameter constraints (`defn:goldilocks-zone`) -/
+/-! ### Goldilocks Zone parameter constraints (Definition 6.2) -/
 
-/-- Explicit quantitative parameters in the Goldilocks Zone (`defn:goldilocks-zone`, L639–645):
+/-- **Definition 6.2** (`main.tex:639-645`, Goldilocks Zone): explicit quantitative parameters
 $d, m, e, k, \ell \in \mathbb{N}$ and $\epsilon \in \mathbb{R}$ with $n = m d$,
 $m^k \ge (1 + \epsilon)^{2(d-k)}$, and $m^{e-k}$ within a polynomial factor `slack` of
 $(2 / (1 + \epsilon))^{d - k}$. -/

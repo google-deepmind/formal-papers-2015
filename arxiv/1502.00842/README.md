@@ -1,10 +1,12 @@
 # Erasure Codes with Symbol Locality and Group Decodability for Distributed Storage
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of:
 
 - **Authors**: Wentu Song, Son Hoang Dau, Chau Yuen
 - **Title**: *Erasure codes with symbol locality and group decodability for distributed storage*
-- **Preprint**: `arXiv:1502.00842` (https://arxiv.org/abs/1502.00842; submitted 2015-02-03, updated 2015-07-28)
+- **Preprint**: `arXiv:1502.00842v2` (https://arxiv.org/abs/1502.00842; submitted 2015-02-03, updated 2015-07-28)
 
 ## Source & Attribution
 

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Wensheng Cao, "Congruence classes of points
-   in quaternionic hyperbolic spaces", arXiv:1505.01240 (v1), https://arxiv.org/abs/1505.01240,
+   in quaternionic hyperbolic spaces", arXiv:1505.01240 (v2), https://arxiv.org/abs/1505.01240,
    DOI: https://doi.org/10.1007/s10711-015-0099-z. Original paper copyright (c) 2015 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -19,7 +19,7 @@ Configuration space `ConfigSpace n` of pairwise distinct boundary quadruples mod
 canonical sharp moduli map `configTauSharp`, global realization map `moduliToConfig`, bijection
 `configTauSharpEquiv`, and global continuity of `moduliToConfig` across all strata of
 `rawModuliSet n` for Wensheng Cao, *Congruence classes of points in quaternionic hyperbolic spaces*
-(`arXiv:1505.01240v1`), proved under standard Lean axioms (`propext`, `Classical.choice`,
+(`arXiv:1505.01240v2`), proved under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`).
 
 ## Main declarations

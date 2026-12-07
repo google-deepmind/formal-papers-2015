@@ -39,7 +39,7 @@ and Corollary 2.8 (disproof and sharp dichotomy) under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` lines 135–239, 283–301 (`arXiv:1502.01824v1`):
+- `main.tex` lines 135–239, 283–301 (`arXiv:1502.01824v2`):
   - Proposition 2.4 (lines 136–231): `path_end_extension_residualPop` (end-extension branch) and
     `path_squeeze_extension_residualPop` (repaired squeezing branch).
   - Corollary 2.5 (lines 232–239): `grogNumber_pathGraph`, `grogNumber_pathGraph_succ`.

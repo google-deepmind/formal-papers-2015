@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gerardo Ariznabarreta, Manuel Mañas,
    "Linear spectral transformations for multivariate orthogonal polynomials and multispectral
-   Toda hierarchies", arXiv:1511.09129 (v1), https://arxiv.org/abs/1511.09129. Public domain
+   Toda hierarchies", arXiv:1511.09129 (v5), https://arxiv.org/abs/1511.09129. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -15,7 +15,7 @@ public import Papers.arxiv_1511_09129.LinearSpectral
 # One-Dimensional Geronimus and Christoffel–Geronimus–Uvarov Determinant Ratios
 
 Formalizes Subsections 2.4 (`main.tex`, lines 1081–1220) and 3.3 (`main.tex`, lines 1606–1724) of
-Gerardo Ariznabarreta and Manuel Mañas (`arXiv:1511.09129v1`) under standard Lean axioms: 1D
+Gerardo Ariznabarreta and Manuel Mañas (`arXiv:1511.09129v5`) under standard Lean axioms: 1D
 Vandermonde (`vandermonde1D`) and nodal-weight (`nodalDiag`) Lagrange partial fractions
 (`prod_erase_div_prod_sub_eq_one_div`, `pow_div_nodal_eq_sum_nodalDiag_inv_mul_vandermonde1D`),
 Cauchy transforms (`cauchyTransform1D`), `\label{eq:R_Cauchy}` and Dirac `θ` factorizations,
@@ -23,10 +23,10 @@ right-factor cancellation, and classical 1D Geronimus and CGU determinant ratios
 (`det_lastCol_top_only`, `geronimus_1d_det_ratios`, `cgu_1d_det_ratios`).
 
 ## Formalization Notes
-* Subsection 2.4 (`main.tex`, line 1210, `arXiv:1511.09129v1`): cofactor expansion of `\check H_k`
+* Subsection 2.4 (`main.tex`, line 1210, `arXiv:1511.09129v5`): cofactor expansion of `\check H_k`
   along `[H_{k - m_2}, 0, …, 0]^\top` (row `1`, column `m_2 + 1`) gives sign `(-1)^{m_2}` rather
   than `(-1)^{m_2 + 1}`; `geronimus_1d_det_ratios` proves `(-1 : ℂ) ^ m₂` (see `README.md`).
-* Subsection 3.3 (`main.tex`, line 1712, `arXiv:1511.09129v1`): cofactor expansion of `\hat H_k`
+* Subsection 3.3 (`main.tex`, line 1712, `arXiv:1511.09129v5`): cofactor expansion of `\hat H_k`
   along `[H_{k - m_2}, 0, …, 0]^\top` (row `1`, column `m_1 + m_2 + 1`) gives sign
   `(-1)^{m_1 + m_2}` rather than `(-1)^{k + m_2}`; `cgu_1d_det_ratios` proves `(-1 : ℂ) ^ (m₁ + m₂)`
   (see `README.md`). -/

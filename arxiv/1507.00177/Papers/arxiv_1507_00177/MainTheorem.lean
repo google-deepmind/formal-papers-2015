@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mrinal Kumar, Ramprasad Saptharishi, "An
    exponential lower bound for homogeneous depth-5 circuits over finite fields",
-   arXiv:1507.00177, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
+   arXiv:1507.00177v1, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,18 +19,19 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Papers.arxiv_1507_00177.BinomialEstimates
 
 /-!
 # Fixed-field exponential lower bound for depth-5 circuits
 
-This module proves the fixed-field core of Section 5 (Theorem `thm:mainthm` and the refined
-high-rank / top-fan-in tradeoff at `main.tex:627`) of Kumar and Saptharishi (arXiv:1507.00177):
+This module proves the fixed-field core of Section 6 (Theorem 6.1 and the refined high-rank /
+top-fan-in tradeoff at `main.tex:627`) of Kumar and Saptharishi (`arXiv:1507.00177v1`):
 * `card_badPoints_le_highRankTerms` and `evalShiftedPartialMeasure_circuit_le_upper`: refined bad
   set and complexity bounds in terms of `(c.highRankTerms τ).card` and `c.upper`.
 * `depthFive_core_lower_bound`: unified Goldilocks-zone comparison between the Nisan--Wigderson
   lower bound (`exists_subset_evalShiftedPartialMeasure_nw_ge`) and the circuit upper bound.
 * `depthFive_highRank_or_upper_ge_of_goldilocks` and `depthFive_size_gt_of_goldilocks`:
-  **Theorem `thm:mainthm`** and the refined tradeoff at `main.tex:627` over every fixed finite field
+  Theorem 6.1 and the refined tradeoff at `main.tex:627` over every fixed finite field
   $\mathbb{F}_q$.
 -/
 
@@ -380,7 +381,7 @@ theorem evalShiftedPartialMeasure_circuit_le_upper_of_upperArityLe [Field K] [Fi
 
 end RefinedBounds
 
-/-! ### Core Goldilocks comparison and Theorem `thm:mainthm` -/
+/-! ### Core Goldilocks comparison and Theorem 6.1 -/
 
 section MainTheoremFixedField
 
@@ -933,7 +934,7 @@ private theorem goldilocks_eighthRoot_bounds {q B : ℕ} (hq2 : 2 ≤ q) (hB : 1
   exact ⟨hr_ge1000, hr_ge_qB, hr4, hr8, hlogd_ge, hlogm_ge, hτ_lo, hτ_hi, hτ_pos, hk_pos,
     hk_le_tau, hk_le_d48, hktq_le, ht_half, hl_half_c, hdeps2, hpoly_loss_le⟩
 
-/-- **Quantitative asymptotic engine for Theorem `thm:mainthm` and `main.tex:627`**:
+/-- **Quantitative asymptotic engine for Theorem 6.1 (`main.tex:588-596`, `main.tex:627`)**:
 for any fixed finite field `K` (`q = |K|`) and upper-arity factor `B ≥ 1`, there exists an explicit
 threshold `D₀` such that for any `GoldilocksParams p` with `p.d ≥ D₀`, `p.m ≤ 8 * p.d^2`,
 `p.slack ≤ 2 * p.m`, `k ∈ [√d / (64 q^2), √d / (16 q^2)]`, and
@@ -1122,11 +1123,11 @@ theorem depthFive_highRank_or_upper_ge_of_goldilocks [Field K] [Fintype K] (B : 
       (by have := p.hke; have := p.hed; omega)
       hk_le_d48 hktq_le heps_lo hdeps2 hpoly_loss_le hM_le hcore
 
-/-- **Theorem `thm:mainthm`** (`main.tex:625`): for every fixed finite field `K` (`q = |K|`),
-there is a threshold `D₀` such that for any Goldilocks-zone parameters `p` with `p.d ≥ D₀`,
-`p.m ≤ 8 * p.d^2`, `p.slack ≤ 2 * p.m`, `k ∈ [√d / (64 q^2), √d / (16 q^2)]`, and
-`ε ∈ [k log m / (4 d), k log m / d]`, every depth-5 circuit over `K` of formal degree `≤ 2 * p.d`
-computing `nwPoly K ι p.e` has size strictly greater than `2 ^ (√d / 100)`. -/
+/-- **Theorem 6.1** (`main.tex:588-596`): for every fixed finite field `K` (`q = |K|`), there is a
+threshold `D₀` such that for any Goldilocks-zone parameters `p` with `p.d ≥ D₀`, `p.m ≤ 8 * p.d^2`,
+`p.slack ≤ 2 * p.m`, `k ∈ [√d / (64 q^2), √d / (16 q^2)]`, and `ε ∈ [k log m / (4 d), k log m / d]`,
+every depth-5 circuit over `K` of formal degree `≤ 2 * p.d` computing `nwPoly K ι p.e` has size
+strictly greater than `2 ^ (√d / 100)`. -/
 theorem depthFive_size_gt_of_goldilocks [Field K] [Fintype K] :
     ∃ D₀ : ℕ, ∀ {E : Type*} [Field E] [Fintype E] [DecidableEq E]
       (p : GoldilocksParams), Fintype.card E = p.m → ∀ (ι : Fin p.d ↪ E)

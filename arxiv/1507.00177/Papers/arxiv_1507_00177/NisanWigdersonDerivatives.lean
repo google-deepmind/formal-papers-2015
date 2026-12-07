@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mrinal Kumar, Ramprasad Saptharishi, "An
    exponential lower bound for homogeneous depth-5 circuits over finite fields",
-   arXiv:1507.00177, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
+   arXiv:1507.00177v1, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,11 +23,11 @@ import Mathlib.LinearAlgebra.Lagrange
 # Leading monomials and Nisan--Wigderson derivative overlaps
 
 This module formalizes the combinatorial core of Appendix A of Kumar and Saptharishi
-(arXiv:1507.00177):
+(`arXiv:1507.00177v1`):
 * Leading-monomial sets $A(\alpha, \beta)$ and disjoint-shift sets $S(\alpha, \beta)$, proving
-  equation `eqn:union-of-As` (`card_biUnion_Aset_le_projectedShiftedPartialsMeasure`), Lemma
-  `lem:As-to-Ss` (`card_biUnion_Sset_le_sum_card_Aset`), Lemma `lem:T_1-value`
-  (`sum_card_Sset_eq`), and Observation `obs:T3-proxy` (`card_inter_Aset_le`).
+  Eq. (A.1) (`card_biUnion_Aset_le_projectedShiftedPartialsMeasure`), Lemma A.4
+  (`card_biUnion_Sset_le_sum_card_Aset`), Lemma A.5 (`sum_card_Sset_eq`), and Observation A.9
+  (`card_inter_Aset_le`).
 * Exact derivative support and pairwise-overlap counts for `nwPoly K ι e` over any field `K`
   (`support_iteratedPDeriv_nwPoly`, `card_support_iteratedPDeriv_nwPoly`,
   `card_pairs_nwFiber_agree_le`, `inter_nwTailExp_lt_of_ne`,
@@ -126,7 +126,7 @@ theorem card_Sset [Fintype σ] [DecidableEq σ] (l : ℕ) (β : σ →₀ ℕ) :
   rw [Sset_eq_powersetCard_sdiff, Finset.card_powersetCard, Finset.card_sdiff, Finset.inter_univ,
     Finset.card_univ]
 
-/-- **Equation `eqn:union-of-As`**: the number of distinct leading monomials across any family of
+/-- **Eq. (A.1)** (`main.tex:862`): the number of distinct leading monomials across any family of
 derivatives `Δ` lower bounds $\Gamma^{\mathrm{PSD}}_{k,\ell}(P)$. -/
 theorem card_biUnion_Aset_le_projectedShiftedPartialsMeasure [Field K] [Fintype σ] [DecidableEq σ]
     [LinearOrder α] (ω : (σ →₀ ℕ) → α) {k : ℕ} (l : ℕ) (P : MvPolynomial σ K)
@@ -168,7 +168,7 @@ theorem card_biUnion_Aset_le_projectedShiftedPartialsMeasure [Field K] [Fintype 
   rw [projectedShiftedPartialsMeasure_eq]
   simpa [Fintype.card_coe] using hliM.fintype_card_le_finrank
 
-/-- **Lemma `lem:As-to-Ss`**: for any multilinear polynomial `P` and derivative `αd`,
+/-- **Lemma A.4** (`main.tex:907-912`): for any multilinear polynomial `P` and derivative `αd`,
 `∑_{β ∈ supp(∂_{αd} P)} |A(αd, β)| ≥ |⋃_{β ∈ supp(∂_{αd} P)} S(αd, β)|`. -/
 theorem card_biUnion_Sset_le_sum_card_Aset [CommSemiring K] [Fintype σ] [DecidableEq σ]
     [LinearOrder α] {ω : (σ →₀ ℕ) → α} (hω : Function.Injective ω)
@@ -229,8 +229,8 @@ theorem card_biUnion_Sset_le_sum_card_Aset [CommSemiring K] [Fintype σ] [Decida
       rw [hφeq S₁ hS₁', hsnd, ← hφeq S₂ hS₂', hfst]
     exact finsetExp_injective (add_right_cancel hadd)
 
-/-- **Lemma `lem:T_1-value`**: if every `β ∈ supp(∂_{αd} P)` has support cardinality `r`, then
-`∑_{β} |S(αd, β)| = |supp(∂_{αd} P)| * choose (n - r) l`. -/
+/-- **Lemma A.5** (`main.tex:935-939`): if every `β ∈ supp(∂_{αd} P)` has support cardinality `r`,
+then `∑_{β} |S(αd, β)| = |supp(∂_{αd} P)| * choose (n - r) l`. -/
 theorem sum_card_Sset_eq [CommSemiring K] [Fintype σ] [DecidableEq σ] {k r : ℕ} (l : ℕ)
     (P : MvPolynomial σ K) (αd : Fin k → σ)
     (hcard : ∀ β ∈ (iteratedPDeriv αd P).support, β.support.card = r) :
@@ -241,7 +241,7 @@ theorem sum_card_Sset_eq [CommSemiring K] [Fintype σ] [DecidableEq σ] {k r : �
     rw [card_Sset, hcard β hβ]
   rw [Finset.sum_congr rfl hterm, Finset.sum_const, smul_eq_mul]
 
-/-- **Observation `obs:T3-proxy`**: for multilinear homogeneous `P` of degree `d`, if
+/-- **Observation A.9** (`main.tex:1039-1044`): for multilinear homogeneous `P` of degree `d`, if
 `β ∈ supp(∂_{αd} P)` and `β' ∈ supp(∂_{αd'} P)` have `t = |β.support ∩ β'.support|`, then
 `|A(αd, β) ∩ A(αd', β')| ≤ choose (n - (2*(d - k) - t)) (l + (d - k) - (2*(d - k) - t))`. -/
 theorem card_inter_Aset_le [CommSemiring K] [Fintype σ] [DecidableEq σ] [LinearOrder α]

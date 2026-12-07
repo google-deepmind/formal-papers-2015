@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ian Taylor, "Alan M. Turing: The
-   Applications of Probability to Cryptography", arXiv:1505.04714 (v1),
+   Applications of Probability to Cryptography", arXiv:1505.04714 (v2),
    https://arxiv.org/abs/1505.04714. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -18,7 +18,7 @@ public import Mathlib.Data.Rat.Defs
 # Generating-Function Distribution for the Letter Subtractor Problem
 
 Formalizes Chapter 2, Section 2.2 (*A letter subtractor problem*) of Alan M. Turing's
-*The Applications of Probability to Cryptography* (`arXiv:1505.04714v1`):
+*The Applications of Probability to Cryptography* (`arXiv:1505.04714v2`):
 
 - Three superimposed Vigenère substitutions of periods `91`, `95`, and `99` have overall period
   `lcm(91, 95, 99) = 91 * 95 * 99 = 855855`.

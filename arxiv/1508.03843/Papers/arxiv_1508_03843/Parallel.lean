@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marko A. Rodriguez, "The Gremlin Graph
-   Traversal Machine and Language", arXiv:1508.03843, https://arxiv.org/abs/1508.03843, DOI:
+   Traversal Machine and Language", arXiv:1508.03843v1, https://arxiv.org/abs/1508.03843v1, DOI:
    https://doi.org/10.1145/2815072.2815073. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -16,7 +16,7 @@ public import Papers.arxiv_1508_03843.Universal
 # Parallel Universal and `G`-Encoded Gremlin Machines (`main.tex:638-649`)
 
 This module formalizes Section 6.3 of Marko A. Rodriguez, *The Gremlin Graph Traversal Machine
-and Language* (`arXiv:1508.03843`, `main.tex:638-649`):
+and Language* (`arXiv:1508.03843v1`, `main.tex:638-649`):
 
 * `Ψ`-indexed result extraction `resultPsi` (`main.tex:642-646`) isolating halted traversers of
   each concurrent traversal by `λ(t, psiId)`.
@@ -58,7 +58,7 @@ section ParallelUniversalMachines
 /-- `Ψ`-indexed result extraction (`main.tex:642-646`): collects every `μ(t)` for halted
 traverser vertices `t ∈ verts` carrying `λ(t, label) = traverser`, `λ(t, psiId) = pid`, and
 `λ(t, psi) = ∅` (`UGMHalted G tid`). -/
-noncomputable def resultPsi {V E S Q Γ : Type*}
+@[expose] noncomputable def resultPsi {V E S Q Γ : Type*}
     (G : UGMGraph V E S Q Γ) (pid : ℕ)
     (verts : Finset (UGMVertex V S)) (locs : Finset V) : Multiset V :=
   verts.val.bind fun u ↦
@@ -674,6 +674,38 @@ private theorem vertexProp_encodeTwoTM5_step_inl {Q₁ Γ₁ Q₂ Γ₂ : Type*}
       | _ => none := rfl
 
 @[simp]
+private theorem vertexProp_encodeTwoTM5_data_inr {Q₁ Γ₁ Q₂ Γ₂ : Type*}
+    (M₁ : TuringMachine5 Q₁ Γ₁) [DecidablePred (· ∈ M₁.halt)]
+    (M₂ : TuringMachine5 Q₂ Γ₂) [DecidablePred (· ∈ M₂.halt)]
+    (tid₁ pid₁ tid₂ pid₂ : ℕ) (st₁ : TM5MicroState Q₁ Γ₁) (st₂ : TM5MicroState Q₂ Γ₂)
+    (i : ℤ) (k : UGMKey) :
+    (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ st₂).vertexProp (.data (.inr i)) k =
+      match k with
+      | .label => some (.nodeLabel .data)
+      | .symbol => some (.sym (.inr (st₂.cfg.tape i)))
+      | _ => none := rfl
+
+@[simp]
+private theorem vertexProp_encodeTwoTM5_step_inr {Q₁ Γ₁ Q₂ Γ₂ : Type*}
+    (M₁ : TuringMachine5 Q₁ Γ₁) [DecidablePred (· ∈ M₁.halt)]
+    (M₂ : TuringMachine5 Q₂ Γ₂) [DecidablePred (· ∈ M₂.halt)]
+    (tid₁ pid₁ tid₂ pid₂ : ℕ) (st₁ : TM5MicroState Q₁ Γ₁) (st₂ : TM5MicroState Q₂ Γ₂)
+    (s₂ : TM5StepNode Q₂ Γ₂) (k : UGMKey) :
+    (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ st₂).vertexProp (.step (.inr s₂)) k =
+      match k with
+      | .label => some (.nodeLabel .step)
+      | .op => some (.op (match tm5StepOp M₂ s₂ with
+        | .opOut => .opOut
+        | .opIn => .opIn
+        | .opProperty γ => .opProperty (.inr γ)
+        | .opWriteSack q => .opWriteSack (.inr q)
+        | .opBranchSymbol => .opBranchSymbol
+        | .opBranchSack => .opBranchSack
+        | .opIncLoops => .opIncLoops
+        | .opHalt => .opHalt))
+      | _ => none := rfl
+
+@[simp]
 private theorem vertexProp_encodeTwoTM5_traverser {Q₁ Γ₁ Q₂ Γ₂ : Type*}
     (M₁ : TuringMachine5 Q₁ Γ₁) [DecidablePred (· ∈ M₁.halt)]
     (M₂ : TuringMachine5 Q₂ Γ₂) [DecidablePred (· ∈ M₂.halt)]
@@ -896,44 +928,22 @@ theorem ugmStep_twoTM5_left {Q₁ Γ₁ Q₂ Γ₂ : Type*}
       subst hstep
       rw [← encodeTwoTM5_advancePsi_left M₁ M₂ tid₁ pid₁ tid₂ pid₂ loops .readSack
         (if c.state ∈ M₁.halt then .haltNode else .readSym c.state) c st₂]
-      apply UGMStep.stepBranchSack (v := .inl c.head) (q := .inl c.state)
-      · simp
-      · simp
-      · simp
-      · simp [encodeTwoTM5InGraph]
-      · simp [encodeTwoTM5InGraph]
-      · simp
-      · exact tm5BranchSack_readSack M₁ c.state
+      apply UGMStep.stepBranchSack (v := .inl c.head) (q := .inl c.state) <;>
+        first | exact tm5BranchSack_readSack M₁ c.state | simp | simp [encodeTwoTM5InGraph]
     | haltNode =>
-      simp only [tm5MicroStep, Option.some.injEq] at hstep
-      subst hstep
+      simp only [tm5MicroStep, Option.some.injEq] at hstep; subst hstep
       rw [← encodeTwoTM5_dropPsi_left M₁ M₂ tid₁ pid₁ tid₂ pid₂ loops .haltNode c st₂]
-      apply UGMStep.stepHalt (v := .inl c.head)
-      · simp
-      · simp
-      · simp
-      · simp [encodeTwoTM5InGraph]
-      · simp [encodeTwoTM5InGraph]
+      apply UGMStep.stepHalt (v := .inl c.head) <;> first | simp | simp [encodeTwoTM5InGraph]
     | readSym q =>
-      simp only [tm5MicroStep] at hstep
-      split_ifs at hstep with hq
-      simp only [Option.some.injEq] at hstep
-      subst hstep
+      simp only [tm5MicroStep] at hstep; split_ifs at hstep with hq
+      simp only [Option.some.injEq] at hstep; subst hstep
       rw [← encodeTwoTM5_advancePsi_left M₁ M₂ tid₁ pid₁ tid₂ pid₂ loops (.readSym q)
         (.doWrite q (c.tape c.head)) c st₂]
-      apply UGMStep.stepBranchSymbol (v := .inl c.head) (γ := .inl (c.tape c.head))
-      · simp
-      · simp
-      · simp
-      · simp [encodeTwoTM5InGraph]
-      · simp [encodeTwoTM5InGraph]
-      · simp
-      · exact tm5BranchSym_readSym M₁ hq (c.tape c.head)
+      apply UGMStep.stepBranchSymbol (v := .inl c.head) (γ := .inl (c.tape c.head)) <;>
+        first | exact tm5BranchSym_readSym M₁ hq (c.tape c.head) | simp | simp [encodeTwoTM5InGraph]
     | doWrite q γ =>
-      simp only [tm5MicroStep] at hstep
-      split_ifs at hstep with hq
-      simp only [Option.some.injEq] at hstep
-      subst hstep
+      simp only [tm5MicroStep] at hstep; split_ifs at hstep with hq
+      simp only [Option.some.injEq] at hstep; subst hstep
       rw [← encodeTwoTM5_advancePsi_left M₁ M₂ tid₁ pid₁ tid₂ pid₂ loops
           (.doWrite q γ) (.doMove q γ) _ st₂,
         ← encodeTwoTM5_setSymbol_left M₁ M₂ tid₁ pid₁ tid₂ pid₂ loops (some (.doWrite q γ))
@@ -946,10 +956,8 @@ theorem ugmStep_twoTM5_left {Q₁ Γ₁ Q₂ Γ₂ : Type*}
       · simp [encodeTwoTM5InGraph]
       · exact tm5NextStep_doWrite q γ
     | doMove q γ =>
-      simp only [tm5MicroStep] at hstep
-      split_ifs at hstep with hq
-      simp only [Option.some.injEq] at hstep
-      subst hstep
+      simp only [tm5MicroStep] at hstep; split_ifs at hstep with hq
+      simp only [Option.some.injEq] at hstep; subst hstep
       rw [← encodeTwoTM5_advancePsi_left M₁ M₂ tid₁ pid₁ tid₂ pid₂ loops
           (.doMove q γ) (.doSack q γ) _ st₂,
         ← encodeTwoTM5_moveMu_left M₁ M₂ tid₁ pid₁ tid₂ pid₂ loops (some (.doMove q γ))
@@ -978,10 +986,8 @@ theorem ugmStep_twoTM5_left {Q₁ Γ₁ Q₂ Γ₂ : Type*}
         · simp [encodeTwoTM5InGraph]
         · exact tm5NextStep_doMove q γ
     | doSack q γ =>
-      simp only [tm5MicroStep] at hstep
-      split_ifs at hstep with hq
-      simp only [Option.some.injEq] at hstep
-      subst hstep
+      simp only [tm5MicroStep] at hstep; split_ifs at hstep with hq
+      simp only [Option.some.injEq] at hstep; subst hstep
       rw [← encodeTwoTM5_advancePsi_left M₁ M₂ tid₁ pid₁ tid₂ pid₂ loops
           (.doSack q γ) .doLoop _ st₂,
         ← encodeTwoTM5_setSack_left M₁ M₂ tid₁ pid₁ tid₂ pid₂ loops (some (.doSack q γ))
@@ -994,29 +1000,292 @@ theorem ugmStep_twoTM5_left {Q₁ Γ₁ Q₂ Γ₂ : Type*}
       · simp [encodeTwoTM5InGraph]
       · exact tm5NextStep_doSack q γ
     | doLoop =>
-      simp only [tm5MicroStep, Option.some.injEq] at hstep
-      subst hstep
+      simp only [tm5MicroStep, Option.some.injEq] at hstep; subst hstep
       rw [← encodeTwoTM5_advancePsi_left M₁ M₂ tid₁ pid₁ tid₂ pid₂ (loops + 1)
           .doLoop .readSack c st₂,
         ← encodeTwoTM5_setLoops_left M₁ M₂ tid₁ pid₁ tid₂ pid₂ loops (loops + 1)
           (some .doLoop) c st₂]
-      apply UGMStep.stepIncLoops (v := .inl c.head)
-      · simp
-      · simp
-      · simp
-      · simp [encodeTwoTM5InGraph]
-      · simp [encodeTwoTM5InGraph]
-      · simp
-      · exact tm5NextStep_doLoop
+      apply UGMStep.stepIncLoops (v := .inl c.head) <;>
+        first | exact tm5NextStep_doLoop | simp | simp [encodeTwoTM5InGraph]
+
+private theorem encodeTwoTM5_advancePsi_right {Q₁ Γ₁ Q₂ Γ₂ : Type*}
+    [DecidableEq Q₁] [DecidableEq Γ₁] [DecidableEq Q₂] [DecidableEq Γ₂]
+    (M₁ : TuringMachine5 Q₁ Γ₁) [DecidablePred (· ∈ M₁.halt)]
+    (M₂ : TuringMachine5 Q₂ Γ₂) [DecidablePred (· ∈ M₂.halt)]
+    {tid₁ pid₁ tid₂ pid₂ : ℕ} (loops : ℕ)
+    (st₁ : TM5MicroState Q₁ Γ₁) (s s' : TM5StepNode Q₂ Γ₂) (c : TM5Cfg Q₂ Γ₂) :
+    ugmAdvancePsi (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ ⟨some s, loops, c⟩)
+      tid₂ (.inr s) (.inr s') =
+    encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ ⟨some s', loops, c⟩ := by
+  ext x k
+  · simp [encodeTwoTM5InGraph]
+  · cases x with
+    | psiEdge tid st =>
+      cases st with
+      | inl s₁ =>
+        simp only [mem_edges_ugmAdvancePsi, encodeTwoTM5InGraph, Set.mem_ofPred_eq,
+          ne_eq, UGMEdge.psiEdge.injEq, reduceCtorEq, and_false, false_or,
+          not_false_eq_true, and_true]
+      | inr s₂ =>
+        simp only [mem_edges_ugmAdvancePsi, encodeTwoTM5InGraph, Set.mem_ofPred_eq,
+          ne_eq, UGMEdge.psiEdge.injEq, Sum.inr.injEq, Option.some.injEq]
+        aesop
+    | _ =>
+      simp only [mem_edges_ugmAdvancePsi, ne_eq, reduceCtorEq, false_or, not_false_eq_true,
+        and_true]; rfl
+  · simp only [src_ugmAdvancePsi, encodeTwoTM5InGraph]; split_ifs with h <;> [subst h; skip] <;> rfl
+  · simp only [dst_ugmAdvancePsi, encodeTwoTM5InGraph]; split_ifs with h <;> [subst h; skip] <;> rfl
+  · rfl
+
+private theorem encodeTwoTM5_dropPsi_right {Q₁ Γ₁ Q₂ Γ₂ : Type*}
+    (M₁ : TuringMachine5 Q₁ Γ₁) [DecidablePred (· ∈ M₁.halt)]
+    (M₂ : TuringMachine5 Q₂ Γ₂) [DecidablePred (· ∈ M₂.halt)]
+    (tid₁ pid₁ tid₂ pid₂ loops : ℕ)
+    (st₁ : TM5MicroState Q₁ Γ₁) (s : TM5StepNode Q₂ Γ₂) (c : TM5Cfg Q₂ Γ₂) :
+    (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ ⟨some s, loops, c⟩).dropEdge
+      (.psiEdge tid₂ (.inr s)) =
+    encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ ⟨none, loops, c⟩ := by
+  ext x k <;> try rfl
+  cases x with
+  | psiEdge tid st =>
+    cases st with
+    | inl s₁ =>
+      simp only [PropertyGraph.mem_edges_dropEdge, encodeTwoTM5InGraph, Set.mem_ofPred_eq,
+        ne_eq, UGMEdge.psiEdge.injEq, reduceCtorEq, and_false, not_false_eq_true, and_true]
+    | inr s₂ =>
+      simp only [PropertyGraph.mem_edges_dropEdge, encodeTwoTM5InGraph, Set.mem_ofPred_eq,
+        ne_eq, UGMEdge.psiEdge.injEq, Sum.inr.injEq, Option.some.injEq, reduceCtorEq, and_false]
+      aesop
+  | _ =>
+    simp only [PropertyGraph.mem_edges_dropEdge, ne_eq, reduceCtorEq, not_false_eq_true, and_true]
+    rfl
+
+private theorem encodeTwoTM5_moveMu_right {Q₁ Γ₁ Q₂ Γ₂ : Type*}
+    [DecidableEq Q₁] [DecidableEq Γ₁] [DecidableEq Q₂] [DecidableEq Γ₂]
+    (M₁ : TuringMachine5 Q₁ Γ₁) [DecidablePred (· ∈ M₁.halt)]
+    (M₂ : TuringMachine5 Q₂ Γ₂) [DecidablePred (· ∈ M₂.halt)]
+    (tid₁ pid₁ tid₂ pid₂ loops : ℕ) (st₁ : TM5MicroState Q₁ Γ₁)
+    (pc : Option (TM5StepNode Q₂ Γ₂)) (c : TM5Cfg Q₂ Γ₂) (v' : ℤ) :
+    ugmMoveMu (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ ⟨pc, loops, c⟩)
+      tid₂ (.inr c.head) (.inr v') =
+    encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ ⟨pc, loops, { c with head := v' }⟩ := by
+  ext x k
+  · simp [encodeTwoTM5InGraph]
+  · cases x with
+    | muEdge tid d =>
+      cases d with
+      | inl i =>
+        simp only [mem_edges_ugmMoveMu, encodeTwoTM5InGraph, Set.mem_ofPred_eq,
+          ne_eq, UGMEdge.muEdge.injEq, reduceCtorEq, and_false, false_or,
+          not_false_eq_true, and_true]
+      | inr i =>
+        simp only [mem_edges_ugmMoveMu, encodeTwoTM5InGraph, Set.mem_ofPred_eq,
+          ne_eq, UGMEdge.muEdge.injEq, Sum.inr.injEq]
+        aesop
+    | _ =>
+      simp only [mem_edges_ugmMoveMu, ne_eq, reduceCtorEq, false_or, not_false_eq_true, and_true]
+      rfl
+  · simp only [src_ugmMoveMu, encodeTwoTM5InGraph]; split_ifs with h <;> [subst h; skip] <;> rfl
+  · simp only [dst_ugmMoveMu, encodeTwoTM5InGraph]; split_ifs with h <;> [subst h; skip] <;> rfl
+  · rfl
+
+private theorem encodeTwoTM5_setSymbol_right {Q₁ Γ₁ Q₂ Γ₂ : Type*}
+    [DecidableEq Q₁] [DecidableEq Γ₁] [DecidableEq Q₂] [DecidableEq Γ₂]
+    (M₁ : TuringMachine5 Q₁ Γ₁) [DecidablePred (· ∈ M₁.halt)]
+    (M₂ : TuringMachine5 Q₂ Γ₂) [DecidablePred (· ∈ M₂.halt)]
+    (tid₁ pid₁ tid₂ pid₂ loops : ℕ) (st₁ : TM5MicroState Q₁ Γ₁)
+    (pc : Option (TM5StepNode Q₂ Γ₂)) (c : TM5Cfg Q₂ Γ₂) (γ' : Γ₂) :
+    (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ ⟨pc, loops, c⟩).setVertexProp
+      (.data (.inr c.head)) .symbol (.sym (.inr γ')) =
+    encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁
+      ⟨pc, loops, { c with tape := Function.update c.tape c.head γ' }⟩ := by
+  ext x k <;> try rfl
+  cases x with
+  | inr _ => rfl
+  | inl v =>
+    cases v with
+    | data d =>
+      cases d with
+      | inl _ => simp [encodeTwoTM5InGraph]
+      | inr i =>
+        cases k <;> simp [encodeTwoTM5InGraph, Function.update_apply]
+        by_cases hi : i = c.head <;> simp [hi]
+    | step _ | traverser _ | pathNode _ _ =>
+      simp only [PropertyGraph.prop_inl_setVertexProp, reduceCtorEq, false_and, ↓reduceIte]; rfl
+
+private theorem encodeTwoTM5_setSack_right {Q₁ Γ₁ Q₂ Γ₂ : Type*}
+    [DecidableEq Q₁] [DecidableEq Γ₁] [DecidableEq Q₂] [DecidableEq Γ₂]
+    (M₁ : TuringMachine5 Q₁ Γ₁) [DecidablePred (· ∈ M₁.halt)]
+    (M₂ : TuringMachine5 Q₂ Γ₂) [DecidablePred (· ∈ M₂.halt)]
+    {tid₁ pid₁ tid₂ pid₂ : ℕ} (htid : tid₁ ≠ tid₂) (loops : ℕ)
+    (st₁ : TM5MicroState Q₁ Γ₁) (pc : Option (TM5StepNode Q₂ Γ₂))
+    (c : TM5Cfg Q₂ Γ₂) (q' : Q₂) :
+    (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ ⟨pc, loops, c⟩).setVertexProp
+      (.traverser tid₂) .sack (.state (.inr q')) =
+    encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ ⟨pc, loops, { c with state := q' }⟩ := by
+  ext x k <;> try rfl
+  cases x with
+  | inr _ => rfl
+  | inl v =>
+    cases v with
+    | traverser tid =>
+      cases k <;> by_cases h1 : tid = tid₁ <;> by_cases h2 : tid = tid₂ <;>
+        simp [encodeTwoTM5InGraph, h1, h2, htid, htid.symm]
+    | data _ | step _ | pathNode _ _ =>
+      simp only [PropertyGraph.prop_inl_setVertexProp, reduceCtorEq, false_and, ↓reduceIte]; rfl
+
+private theorem encodeTwoTM5_setLoops_right {Q₁ Γ₁ Q₂ Γ₂ : Type*}
+    [DecidableEq Q₁] [DecidableEq Γ₁] [DecidableEq Q₂] [DecidableEq Γ₂]
+    (M₁ : TuringMachine5 Q₁ Γ₁) [DecidablePred (· ∈ M₁.halt)]
+    (M₂ : TuringMachine5 Q₂ Γ₂) [DecidablePred (· ∈ M₂.halt)]
+    {tid₁ pid₁ tid₂ pid₂ : ℕ} (htid : tid₁ ≠ tid₂) (loops n : ℕ)
+    (st₁ : TM5MicroState Q₁ Γ₁) (pc : Option (TM5StepNode Q₂ Γ₂)) (c : TM5Cfg Q₂ Γ₂) :
+    (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ ⟨pc, loops, c⟩).setVertexProp
+      (.traverser tid₂) .loops (.natVal n) =
+    encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ ⟨pc, n, c⟩ := by
+  ext x k <;> try rfl
+  cases x with
+  | inr _ => rfl
+  | inl v =>
+    cases v with
+    | traverser tid =>
+      cases k <;> by_cases h1 : tid = tid₁ <;> by_cases h2 : tid = tid₂ <;>
+        simp [encodeTwoTM5InGraph, h1, h2, htid, htid.symm]
+    | data _ | step _ | pathNode _ _ =>
+      simp only [PropertyGraph.prop_inl_setVertexProp, reduceCtorEq, false_and, ↓reduceIte]; rfl
+
+/-- Each active thread step in `runParallelSchedule` corresponds to a genuine `UGMStep` on the
+shared co-located `PropertyGraph` (thread 2 case). -/
+theorem ugmStep_twoTM5_right {Q₁ Γ₁ Q₂ Γ₂ : Type*}
+    [DecidableEq Q₁] [DecidableEq Γ₁] [DecidableEq Q₂] [DecidableEq Γ₂]
+    (M₁ : TuringMachine5 Q₁ Γ₁) [DecidablePred (· ∈ M₁.halt)]
+    (M₂ : TuringMachine5 Q₂ Γ₂) [DecidablePred (· ∈ M₂.halt)]
+    {tid₁ pid₁ tid₂ pid₂ : ℕ} (htid : tid₁ ≠ tid₂)
+    (st₁ : TM5MicroState Q₁ Γ₁) {st₂ st₂' : TM5MicroState Q₂ Γ₂}
+    (hstep : tm5MicroStep M₂ st₂ = some st₂') :
+    UGMStep (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ st₂) tid₂
+      (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ st₂') := by
+  rcases st₂ with ⟨pc, loops, c⟩
+  cases pc with
+  | none => simp [tm5MicroStep] at hstep
+  | some s =>
+    cases s with
+    | readSack =>
+      simp only [tm5MicroStep, Option.some.injEq] at hstep; subst hstep
+      rw [← encodeTwoTM5_advancePsi_right M₁ M₂ loops st₁ .readSack
+        (if c.state ∈ M₂.halt then .haltNode else .readSym c.state) c]
+      apply UGMStep.stepBranchSack (v := .inr c.head) (q := .inr c.state) <;>
+        first | exact tm5BranchSack_readSack M₂ c.state | simp [htid.symm] |
+          simp [encodeTwoTM5InGraph]
+    | haltNode =>
+      simp only [tm5MicroStep, Option.some.injEq] at hstep; subst hstep
+      rw [← encodeTwoTM5_dropPsi_right M₁ M₂ tid₁ pid₁ tid₂ pid₂ loops st₁ .haltNode c]
+      apply UGMStep.stepHalt (v := .inr c.head) <;>
+        first | simp [htid.symm] | simp [encodeTwoTM5InGraph]
+    | readSym q =>
+      simp only [tm5MicroStep] at hstep; split_ifs at hstep with hq
+      simp only [Option.some.injEq] at hstep; subst hstep
+      rw [← encodeTwoTM5_advancePsi_right M₁ M₂ loops st₁ (.readSym q)
+        (.doWrite q (c.tape c.head)) c]
+      apply UGMStep.stepBranchSymbol (v := .inr c.head) (γ := .inr (c.tape c.head)) <;>
+        first | exact tm5BranchSym_readSym M₂ hq (c.tape c.head) | simp [htid.symm] |
+          simp [encodeTwoTM5InGraph]
+    | doWrite q γ =>
+      simp only [tm5MicroStep] at hstep; split_ifs at hstep with hq
+      simp only [Option.some.injEq] at hstep; subst hstep
+      rw [← encodeTwoTM5_advancePsi_right M₁ M₂ loops st₁ (.doWrite q γ) (.doMove q γ) _,
+        ← encodeTwoTM5_setSymbol_right M₁ M₂ tid₁ pid₁ tid₂ pid₂ loops st₁
+          (some (.doWrite q γ)) c (M₂.delta q hq γ).2.1]
+      apply UGMStep.stepProperty <;>
+        first | exact tm5NextStep_doWrite q γ | simp [htid.symm, hq] | simp [encodeTwoTM5InGraph]
+    | doMove q γ =>
+      simp only [tm5MicroStep] at hstep; split_ifs at hstep with hq
+      simp only [Option.some.injEq] at hstep; subst hstep
+      rw [← encodeTwoTM5_advancePsi_right M₁ M₂ loops st₁ (.doMove q γ) (.doSack q γ) _,
+        ← encodeTwoTM5_moveMu_right M₁ M₂ tid₁ pid₁ tid₂ pid₂ loops st₁
+          (some (.doMove q γ)) c (moveHead c.head (M₂.delta q hq γ).2.2)]
+      cases hdir : (M₂.delta q hq γ).2.2 with
+      | left =>
+        apply UGMStep.stepIn (e := .inr (c.head - 1)) <;>
+          first | exact tm5NextStep_doMove q γ | (simp [htid.symm]; done) |
+            (simp [hq, hdir]; done) | simp [encodeTwoTM5InGraph]
+      | right =>
+        apply UGMStep.stepOut (e := .inr c.head) <;>
+          first | exact tm5NextStep_doMove q γ | (simp [htid.symm]; done) |
+            (simp [hq, hdir]; done) | simp [encodeTwoTM5InGraph]
+    | doSack q γ =>
+      simp only [tm5MicroStep] at hstep; split_ifs at hstep with hq
+      simp only [Option.some.injEq] at hstep; subst hstep
+      rw [← encodeTwoTM5_advancePsi_right M₁ M₂ loops st₁ (.doSack q γ) .doLoop _,
+        ← encodeTwoTM5_setSack_right M₁ M₂ htid loops st₁ (some (.doSack q γ))
+          c (M₂.delta q hq γ).1]
+      apply UGMStep.stepWriteSack (v := .inr c.head) <;>
+        first | exact tm5NextStep_doSack q γ | simp [htid.symm, hq] | simp [encodeTwoTM5InGraph]
+    | doLoop =>
+      simp only [tm5MicroStep, Option.some.injEq] at hstep; subst hstep
+      rw [← encodeTwoTM5_advancePsi_right M₁ M₂ (loops + 1) st₁ .doLoop .readSack c,
+        ← encodeTwoTM5_setLoops_right M₁ M₂ htid loops (loops + 1) st₁ (some .doLoop) c]
+      apply UGMStep.stepIncLoops (v := .inr c.head) <;>
+        first | exact tm5NextStep_doLoop | simp [htid.symm] | simp [encodeTwoTM5InGraph]
+
+/-- Every interleaved schedule `runParallelSchedule` executes as a valid multi-step sequence of
+atomic `UGMStep G tid₁ G' ∨ UGMStep G tid₂ G'` transitions on the shared `UGMGraph`. -/
+theorem runParallelSchedule_ugmSteps {Q₁ Γ₁ Q₂ Γ₂ : Type*}
+    [DecidableEq Q₁] [DecidableEq Γ₁] [DecidableEq Q₂] [DecidableEq Γ₂]
+    (M₁ : TuringMachine5 Q₁ Γ₁) [DecidablePred (· ∈ M₁.halt)]
+    (M₂ : TuringMachine5 Q₂ Γ₂) [DecidablePred (· ∈ M₂.halt)]
+    {tid₁ pid₁ tid₂ pid₂ : ℕ} (htid : tid₁ ≠ tid₂)
+    (sched : List Bool) (st₁ : TM5MicroState Q₁ Γ₁) (st₂ : TM5MicroState Q₂ Γ₂) :
+    let finalPair := runParallelSchedule M₁ M₂ sched st₁ st₂
+    Relation.ReflTransGen
+      (fun G G' ↦ UGMStep G tid₁ G' ∨ UGMStep G tid₂ G')
+      (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁ st₂)
+      (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ finalPair.1 finalPair.2) := by
+  induction sched generalizing st₁ st₂ with
+  | nil => exact Relation.ReflTransGen.refl
+  | cons b tl ih =>
+    cases b with
+    | false =>
+      change Relation.ReflTransGen _ _
+        (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂
+          (runParallelSchedule M₁ M₂ tl (tm5MicroAdvance M₁ st₁) st₂).1
+          (runParallelSchedule M₁ M₂ tl (tm5MicroAdvance M₁ st₁) st₂).2)
+      cases h : tm5MicroStep M₁ st₁ with
+      | none =>
+        have hadv : tm5MicroAdvance M₁ st₁ = st₁ := by simp [tm5MicroAdvance, h]
+        rw [hadv]
+        exact ih st₁ st₂
+      | some st₁' =>
+        have hadv : tm5MicroAdvance M₁ st₁ = st₁' := by simp [tm5MicroAdvance, h]
+        rw [hadv]
+        exact Relation.ReflTransGen.head
+          (Or.inl (ugmStep_twoTM5_left M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₂ h))
+          (ih st₁' st₂)
+    | true =>
+      change Relation.ReflTransGen _ _
+        (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂
+          (runParallelSchedule M₁ M₂ tl st₁ (tm5MicroAdvance M₂ st₂)).1
+          (runParallelSchedule M₁ M₂ tl st₁ (tm5MicroAdvance M₂ st₂)).2)
+      cases h : tm5MicroStep M₂ st₂ with
+      | none =>
+        have hadv : tm5MicroAdvance M₂ st₂ = st₂ := by simp [tm5MicroAdvance, h]
+        rw [hadv]
+        exact ih st₁ st₂
+      | some st₂' =>
+        have hadv : tm5MicroAdvance M₂ st₂ = st₂' := by simp [tm5MicroAdvance, h]
+        rw [hadv]
+        exact Relation.ReflTransGen.head
+          (Or.inr (ugmStep_twoTM5_right M₁ M₂ htid st₁ h))
+          (ih st₁ st₂')
 
 /-- **Parallel `G`-Encoded Machines Schedule Invariance & `resultPsi` Separation
 (`main.tex:638-649`)**:
 When two Turing machines `M₁` (`tid₁`, `pid₁`) and `M₂` (`tid₂`, `pid₂`) with `tid₁ ≠ tid₂` and
 `pid₁ ≠ pid₂` halt in `n₁` and `n₂` steps respectively, ANY interleaved schedule `sched : List Bool`
-giving thread 1 at least `6 * n₁ + 2` turns and thread 2 at least `6 * n₂ + 2` turns produces the
-exact same final shared `PropertyGraph` `G_f`, in which both traversers are halted and
-`resultPsi` unambiguously isolates `pid₁`'s halted location `{Sum.inl c₁_f.head}` from `pid₂`'s
-halted location `{Sum.inr c₂_f.head}`. -/
+giving thread 1 at least `6 * n₁ + 2` turns and thread 2 at least `6 * n₂ + 2` turns reaches
+via genuine interleaved `UGMStep` transitions the exact same final shared `PropertyGraph` `G_f`,
+in which both traversers are halted and `resultPsi` unambiguously isolates `pid₁`'s halted
+location `{Sum.inl c₁_f.head}` from `pid₂`'s halted location `{Sum.inr c₂_f.head}`. -/
 theorem parallel_two_tm5_schedule_invariant {Q₁ Γ₁ Q₂ Γ₂ : Type*}
     [DecidableEq Q₁] [DecidableEq Γ₁] [DecidableEq Q₂] [DecidableEq Γ₂]
     (M₁ : TuringMachine5 Q₁ Γ₁) [DecidablePred (· ∈ M₁.halt)]
@@ -1031,13 +1300,16 @@ theorem parallel_two_tm5_schedule_invariant {Q₁ Γ₁ Q₂ Γ₂ : Type*}
     (hk₁ : 6 * n₁ + 2 ≤ sched.count false) (hk₂ : 6 * n₂ + 2 ≤ sched.count true)
     (locs : Finset (ℤ ⊕ ℤ))
     (hloc₁ : Sum.inl c₁_f.head ∈ locs) (hloc₂ : Sum.inr c₂_f.head ∈ locs) :
-    let finalPair := runParallelSchedule M₁ M₂ sched
-      ⟨some .readSack, 0, c₁₀⟩ ⟨some .readSack, 0, c₂₀⟩
+    let st₁₀ : TM5MicroState Q₁ Γ₁ := ⟨some .readSack, 0, c₁₀⟩
+    let st₂₀ : TM5MicroState Q₂ Γ₂ := ⟨some .readSack, 0, c₂₀⟩
+    let finalPair := runParallelSchedule M₁ M₂ sched st₁₀ st₂₀
+    let G₀ := encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ st₁₀ st₂₀
     let G_f := encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂ finalPair.1 finalPair.2
     finalPair = (⟨none, n₁, c₁_f⟩, ⟨none, n₂, c₂_f⟩) ∧
       UGMHalted G_f tid₁ ∧ UGMHalted G_f tid₂ ∧
       resultPsi G_f pid₁ {.traverser tid₁, .traverser tid₂} locs = {Sum.inl c₁_f.head} ∧
-      resultPsi G_f pid₂ {.traverser tid₁, .traverser tid₂} locs = {Sum.inr c₂_f.head} := by
+      resultPsi G_f pid₂ {.traverser tid₁, .traverser tid₂} locs = {Sum.inr c₂_f.head} ∧
+      Relation.ReflTransGen (fun G G' ↦ UGMStep G tid₁ G' ∨ UGMStep G tid₂ G') G₀ G_f := by
   classical
   have hpair : runParallelSchedule M₁ M₂ sched
       ⟨some .readSack, 0, c₁₀⟩ ⟨some .readSack, 0, c₂₀⟩ =
@@ -1083,20 +1355,17 @@ theorem parallel_two_tm5_schedule_invariant {Q₁ Γ₁ Q₂ Γ₂ : Type*}
       · subst hx
         simp [Multiset.count_eq_one_of_mem hnd hloc₂]
       · simp [hx]
-  refine ⟨hpair, ?_, ?_, ?_, ?_⟩
+  have hneV : (UGMVertex.traverser tid₁ :
+      UGMVertex (ℤ ⊕ ℤ) (TM5StepNode Q₁ Γ₁ ⊕ TM5StepNode Q₂ Γ₂)) ≠ .traverser tid₂ := by
+    simp [htid]
+  have hpairVal : (({UGMVertex.traverser tid₁, UGMVertex.traverser tid₂} :
+      Finset (UGMVertex (ℤ ⊕ ℤ) (TM5StepNode Q₁ Γ₁ ⊕ TM5StepNode Q₂ Γ₂))).val) =
+      UGMVertex.traverser tid₁ ::ₘ {UGMVertex.traverser tid₂} := by
+    rw [Finset.insert_val_of_notMem (by simp [hneV])]; rfl
+  refine ⟨hpair, ?_, ?_, ?_, ?_, ?_⟩
   · rw [hpair]; exact hhalt₁
   · rw [hpair]; exact hhalt₂
-  · rw [hpair]
-    dsimp only
-    unfold resultPsi
-    have hneV : (UGMVertex.traverser tid₁ :
-        UGMVertex (ℤ ⊕ ℤ) (TM5StepNode Q₁ Γ₁ ⊕ TM5StepNode Q₂ Γ₂)) ≠ .traverser tid₂ := by
-      simp [htid]
-    have hpairVal : (({UGMVertex.traverser tid₁, UGMVertex.traverser tid₂} :
-        Finset (UGMVertex (ℤ ⊕ ℤ) (TM5StepNode Q₁ Γ₁ ⊕ TM5StepNode Q₂ Γ₂))).val) =
-        UGMVertex.traverser tid₁ ::ₘ {UGMVertex.traverser tid₂} := by
-      rw [Finset.insert_val_of_notMem (by simp [hneV])]
-      rfl
+  · rw [hpair]; dsimp only; unfold resultPsi
     rw [hpairVal, Multiset.cons_bind, Multiset.singleton_bind]
     have hc₁ : (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂
         ⟨none, n₁, c₁_f⟩ ⟨none, n₂, c₂_f⟩).vertexProp (.traverser tid₁) .label =
@@ -1105,8 +1374,7 @@ theorem parallel_two_tm5_schedule_invariant {Q₁ Γ₁ Q₂ Γ₂ : Type*}
           ⟨none, n₁, c₁_f⟩ ⟨none, n₂, c₂_f⟩).vertexProp (.traverser tid₁) .psiId =
           some (.natVal pid₁) ∧
         UGMHalted (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂
-          ⟨none, n₁, c₁_f⟩ ⟨none, n₂, c₂_f⟩) tid₁ :=
-      ⟨by simp, by simp, hhalt₁⟩
+          ⟨none, n₁, c₁_f⟩ ⟨none, n₂, c₂_f⟩) tid₁ := ⟨by simp, by simp, hhalt₁⟩
     have hc₂ : ¬ ((encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂
         ⟨none, n₁, c₁_f⟩ ⟨none, n₂, c₂_f⟩).vertexProp (.traverser tid₂) .label =
           some (.nodeLabel .traverser) ∧
@@ -1115,21 +1383,9 @@ theorem parallel_two_tm5_schedule_invariant {Q₁ Γ₁ Q₂ Γ₂ : Type*}
           some (.natVal pid₁) ∧
         UGMHalted (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂
           ⟨none, n₁, c₁_f⟩ ⟨none, n₂, c₂_f⟩) tid₂) := by
-      rintro ⟨_, hp, _⟩
-      simp [htid.symm, hpid.symm] at hp
-    simp only [hc₁, hc₂, ↓reduceIte, add_zero]
-    exact hfilter₁
-  · rw [hpair]
-    dsimp only
-    unfold resultPsi
-    have hneV : (UGMVertex.traverser tid₁ :
-        UGMVertex (ℤ ⊕ ℤ) (TM5StepNode Q₁ Γ₁ ⊕ TM5StepNode Q₂ Γ₂)) ≠ .traverser tid₂ := by
-      simp [htid]
-    have hpairVal : (({UGMVertex.traverser tid₁, UGMVertex.traverser tid₂} :
-        Finset (UGMVertex (ℤ ⊕ ℤ) (TM5StepNode Q₁ Γ₁ ⊕ TM5StepNode Q₂ Γ₂))).val) =
-        UGMVertex.traverser tid₁ ::ₘ {UGMVertex.traverser tid₂} := by
-      rw [Finset.insert_val_of_notMem (by simp [hneV])]
-      rfl
+      rintro ⟨_, hp, _⟩; simp [htid.symm, hpid.symm] at hp
+    simp only [hc₁, hc₂, ↓reduceIte, add_zero]; exact hfilter₁
+  · rw [hpair]; dsimp only; unfold resultPsi
     rw [hpairVal, Multiset.cons_bind, Multiset.singleton_bind]
     have hc₁ : ¬ ((encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂
         ⟨none, n₁, c₁_f⟩ ⟨none, n₂, c₂_f⟩).vertexProp (.traverser tid₁) .label =
@@ -1139,8 +1395,7 @@ theorem parallel_two_tm5_schedule_invariant {Q₁ Γ₁ Q₂ Γ₂ : Type*}
           some (.natVal pid₂) ∧
         UGMHalted (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂
           ⟨none, n₁, c₁_f⟩ ⟨none, n₂, c₂_f⟩) tid₁) := by
-      rintro ⟨_, hp, _⟩
-      simp [hpid] at hp
+      rintro ⟨_, hp, _⟩; simp [hpid] at hp
     have hc₂ : (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂
         ⟨none, n₁, c₁_f⟩ ⟨none, n₂, c₂_f⟩).vertexProp (.traverser tid₂) .label =
           some (.nodeLabel .traverser) ∧
@@ -1150,8 +1405,9 @@ theorem parallel_two_tm5_schedule_invariant {Q₁ Γ₁ Q₂ Γ₂ : Type*}
         UGMHalted (encodeTwoTM5InGraph M₁ M₂ tid₁ pid₁ tid₂ pid₂
           ⟨none, n₁, c₁_f⟩ ⟨none, n₂, c₂_f⟩) tid₂ :=
       ⟨by simp [htid.symm], by simp [htid.symm], hhalt₂⟩
-    simp only [hc₁, hc₂, ↓reduceIte, zero_add]
-    exact hfilter₂
+    simp only [hc₁, hc₂, ↓reduceIte, zero_add]; exact hfilter₂
+  · exact runParallelSchedule_ugmSteps M₁ M₂ (pid₁ := pid₁) (pid₂ := pid₂) htid sched
+      ⟨some .readSack, 0, c₁₀⟩ ⟨some .readSack, 0, c₂₀⟩
 
 /-- Concrete witness for Section 6.3 (`main.tex:640-646`): two concurrent `G`-encoded Busy Beaver
 machines with traversal IDs `123` (`Ψ¹²³`) and `456` (`Ψ⁴⁵⁶`) under any interleaved schedule
@@ -1173,11 +1429,9 @@ theorem parallel_busyBeaver3_witness (sched : List Bool)
       ⟨g_f, hrelG, hstopG, hsimG⟩
   have hpar := parallel_two_tm5_schedule_invariant busyBeaver3TM busyBeaver3TM
     (tid₁ := 1) (pid₁ := 123) (tid₂ := 2) (pid₂ := 456)
-    (by decide) (by decide)
-    htm.1 htm.2 htm.1 htm.2 sched hk₁ hk₂
-    ({.inl 2, .inr 2} : Finset (ℤ ⊕ ℤ))
-    (by simp) (by simp)
-  exact ⟨hpar.2.2.2.1, hpar.2.2.2.2⟩
+    (by decide) (by decide) htm.1 htm.2 htm.1 htm.2 sched hk₁ hk₂
+    ({.inl 2, .inr 2} : Finset (ℤ ⊕ ℤ)) (by simp) (by simp)
+  exact ⟨hpar.2.2.2.1, hpar.2.2.2.2.1⟩
 
 /-- Explicit unconditional schedule witness showing that the hypotheses of
 `parallel_busyBeaver3_witness` are jointly satisfiable on a concrete interleaved schedule. -/
@@ -1190,12 +1444,47 @@ example :
     resultPsi G_f 123 {.traverser 1, .traverser 2} {.inl 2, .inr 2} = {.inl 2} ∧
       resultPsi G_f 456 {.traverser 1, .traverser 2} {.inl 2, .inr 2} = {.inr 2} :=
   parallel_busyBeaver3_witness (List.replicate 80 false ++ List.replicate 80 true)
-    (by
-      rw [List.count_append, List.count_replicate, List.count_replicate]
-      decide)
-    (by
-      rw [List.count_append, List.count_replicate, List.count_replicate]
-      decide)
+    (by rw [List.count_append, List.count_replicate, List.count_replicate]; decide)
+    (by rw [List.count_append, List.count_replicate, List.count_replicate]; decide)
+
+/-- Non-degenerate joint-hypothesis witness for `parallel_ugm_commute`: two concurrent Busy
+Beaver threads at distinct data vertices (`Sum.inl 1` and `Sum.inr 1`) simultaneously satisfy
+`UGMStepAt` and commute to a common successor graph `G₁₂`. -/
+theorem parallel_ugm_commute_witness :
+    let c₀ : TM5Cfg BB3State Bool := ⟨.A, 1, fun _ ↦ false⟩
+    let st₀ : TM5MicroState BB3State Bool := ⟨some .readSack, 0, c₀⟩
+    let st₁ : TM5MicroState BB3State Bool := ⟨some (.readSym .A), 0, c₀⟩
+    let G := encodeTwoTM5InGraph busyBeaver3TM busyBeaver3TM 1 123 2 456 st₀ st₀
+    let G₁ := encodeTwoTM5InGraph busyBeaver3TM busyBeaver3TM 1 123 2 456 st₁ st₀
+    let G₂ := encodeTwoTM5InGraph busyBeaver3TM busyBeaver3TM 1 123 2 456 st₀ st₁
+    UGMStepAt G 1 (.inl 1) G₁ ∧ UGMStepAt G 2 (.inr 1) G₂ ∧
+      ∃ G₁₂, UGMStep G₁ 2 G₁₂ ∧ UGMStep G₂ 1 G₁₂ := by
+  intro c₀ st₀ st₁ G G₁ G₂
+  have h₁ : UGMStepAt G 1 (.inl 1) G₁ := by
+    dsimp only [G, G₁, st₀, st₁]
+    rw [← encodeTwoTM5_advancePsi_left busyBeaver3TM busyBeaver3TM 1 123 2 456 0
+      .readSack (.readSym .A) c₀ st₀]
+    apply UGMStepAt.stepBranchSack (q := .inl .A)
+    · rfl
+    · rfl
+    · rfl
+    · exact ⟨rfl, rfl⟩
+    · exact ⟨rfl, rfl⟩
+    · rfl
+    · exact tm5BranchSack_readSack busyBeaver3TM .A
+  have h₂ : UGMStepAt G 2 (.inr 1) G₂ := by
+    dsimp only [G, G₂, st₀, st₁]
+    rw [← encodeTwoTM5_advancePsi_right busyBeaver3TM busyBeaver3TM 0 st₀
+      .readSack (.readSym .A) c₀]
+    apply UGMStepAt.stepBranchSack (q := .inr .A)
+    · rfl
+    · rfl
+    · rfl
+    · exact ⟨rfl, rfl⟩
+    · exact ⟨rfl, rfl⟩
+    · rfl
+    · exact tm5BranchSack_readSack busyBeaver3TM .A
+  exact ⟨h₁, h₂, parallel_ugm_commute (by decide) (by decide) h₁ h₂⟩
 
 end ParallelUniversalMachines
 

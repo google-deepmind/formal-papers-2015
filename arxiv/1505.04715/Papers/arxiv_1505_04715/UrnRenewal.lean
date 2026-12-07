@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alan M. Turing (typeset by Ian Taylor),
-   "Paper On Statistics Of Repetitions", arXiv:1505.04715 (v1),
+   "Paper On Statistics Of Repetitions", arXiv:1505.04715 (v2),
    https://arxiv.org/abs/1505.04715. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See

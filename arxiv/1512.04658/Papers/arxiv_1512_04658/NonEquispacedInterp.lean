@@ -27,7 +27,7 @@ Mode/three-piece/bounded cone geometry, sequence clamping into three-piece conca
 tail/mode excursion localization, `[0, 1]` affine grid normalization `normDesign`, and quasi-uniform
 piecewise-linear `L²([0, 1])` lower bounds for non-equispaced concave regression in
 Sabyasachi Chatterjee, *"An Improved Global Risk Bound in Concave Regression"*
-([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658), Remark 3.2):
+([arXiv:1512.04658v3](https://arxiv.org/abs/1512.04658), Remark 3.2):
 
 1. **Bounded, three-piece, and mode cones**: `boundedNonEquispacedConcaveCone`,
    `threePieceNonEquispacedConcaveCone`, `boundedThreePieceNonEquispacedConcaveCone`, and
@@ -39,7 +39,7 @@ Sabyasachi Chatterjee, *"An Improved Global Risk Bound in Concave Regression"*
 
 ## Source correspondence
 
-Anchored to `conv7.tex` (`arXiv:1512.04658v1`, Remark 3.2, lines 454--456).
+Anchored to `conv7.tex` (`arXiv:1512.04658v3`, Remark 3.2, lines 454--456).
 -/
 
 public section

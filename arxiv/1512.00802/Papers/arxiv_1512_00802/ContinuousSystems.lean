@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,47 +19,39 @@ public import Papers.arxiv_1512_00802.DiscreteSystems
 /-!
 # Open Continuous Dynamical Systems, Symmetric Monoidal Functor, and Euler Approximation
 
-Formalizes Section 2.4 (`sec:CDS`) and the Chapter 4 continuous-system results of David I. Spivak,
+Formalizes Section 2.4 and the Chapter 4 continuous-system results of David I. Spivak,
 *The steady states of coupled dynamical systems compose according to matrix arithmetic*
-(`arXiv:1512.00802v1`), proved under standard Lean axioms.
+(`arXiv:1512.00802v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
 - `EucObj`, `eucCarrier`, `EucHom`, `instCategoryEucObj`, `eucBoxIn`, `eucBoxOut`, `eucParInCLE`,
   `eucParOutCLE`, `eucSingleInCLE`, `eucSingleOutCLE`, `vinpEucCLM`, `voutpEucCLM`,
-  `contDiff_vinp_euc`, `contDiff_voutp_euc`
-- `ParamVectorField`, `paramVectorFieldEquiv`, `ContinuousSystem`, `ContinuousSystem.ofSingle`
-- `ContinuousSystem.steadyStateSet`, `ContinuousSystem.steadyStateCount`,
-  `ContinuousSystem.steadyStateCount_le_one_of_injective`,
+  `contDiff_vinp_euc`, `contDiff_voutp_euc`, `ParamVectorField`, `paramVectorFieldEquiv`
+- `ContinuousSystem`, `ContinuousSystem.ofSingle`, `ContinuousSystem.steadyStateSet`,
+  `ContinuousSystem.steadyStateCount`, `ContinuousSystem.steadyStateCount_le_one_of_injective`,
   `ContinuousSystem.steadyStateCount_ofSingle_id_le_one`, `ContinuousSystem.eulerApprox`,
   `ContinuousSystem.steadyStateSet_eulerApprox`, `ContinuousSystem.steadyStateCount_eulerApprox`
 - `ContinuousSystem.unit`, `ContinuousSystem.par`, `ContinuousSystem.wire`,
   `ContinuousSystem.wire_id`, `ContinuousSystem.wire_comp`, `ContinuousSystem.wire_par`,
   `ContinuousSystem.Iso`, `ContinuousSystem.isoParAssoc`, `ContinuousSystem.isoLeftUnit`,
   `ContinuousSystem.isoRightUnit`, `ContinuousSystem.isoBraiding`
-- `CSQuot`, `CSFunctor`, `instLaxMonoidalCSFunctor`, `instLaxBraidedCSFunctor`
-- `appxMap`, `appxNatTrans`, `instIsMonoidalAppxNatTrans`,
-  `appxNatTrans_isMonoidal_and_preserves_steadyStates`
+- `CSQuot`, `CSFunctor`, `instLaxMonoidalCSFunctor`, `instLaxBraidedCSFunctor`, `appxMap`,
+  `appxNatTrans`, `instIsMonoidalAppxNatTrans`, `appxNatTrans_isMonoidal_and_preserves_steadyStates`
 
 ## Source correspondence
 
-- `\label{sec:CDS}`, `\label{eqn:slice_Euc}` (`DS--Invariant.tex:770-795`): `EucObj`, `eucCarrier`,
-  `EucHom`, `instCategoryEucObj`, `ParamVectorField`, `paramVectorFieldEquiv`.
-- `\label{def:CDS}`, `\label{def:CS_box}` (`DS--Invariant.tex:796-806`, `1733-1739`):
-  `ContinuousSystem`, `ContinuousSystem.ofSingle`.
-- `\label{const:Euler}`, `\label{def:epsilon_approx}` (`DS--Invariant.tex:852-859`, `2130-2135`):
-  `ContinuousSystem.eulerApprox`.
-- `\label{def:steady_state_CDS}`, `\label{rem:bifurcation}` (`DS--Invariant.tex:861-875`):
-  `ContinuousSystem.steadyStateSet`, `ContinuousSystem.steadyStateCount`,
-  `ContinuousSystem.steadyStateCount_le_one_of_injective`,
-  `ContinuousSystem.steadyStateCount_ofSingle_id_le_one`.
-- `\label{def:CDS_parallel}`, `\label{def:CS_wiring}`, `\label{thm:CS_sym_mon_func}`
-  (`DS--Invariant.tex:1792-1811`, `1948-1965`): `ContinuousSystem.unit`, `ContinuousSystem.par`,
-  `ContinuousSystem.wire`, `ContinuousSystem.wire_id`, `ContinuousSystem.wire_comp`,
-  `ContinuousSystem.wire_par`, `CSQuot`, `CSFunctor`, `instLaxMonoidalCSFunctor`,
-  `instLaxBraidedCSFunctor`.
-- `\label{thm:approximation_CSDS}` (`DS--Invariant.tex:2139-2178`): `appxNatTrans`,
-  `instIsMonoidalAppxNatTrans`, `appxNatTrans_isMonoidal_and_preserves_steadyStates`.
+- Section 2.4, Eq. (6) (`DS--Invariant.tex:770-795`): `EucObj`, `eucCarrier`, `EucHom`,
+  `instCategoryEucObj`, `ParamVectorField`, `paramVectorFieldEquiv`.
+- Definition 2.17, Definition 4.4 (`796-806`, `1733-1739`): `ContinuousSystem`, `ofSingle`.
+- Construction 2.19, Definition 4.25 (`852-859`, `2130-2135`): `ContinuousSystem.eulerApprox`.
+- Definition 2.20, Remark 2.21 (`861-875`): `steadyStateSet`, `steadyStateCount`,
+  `steadyStateCount_le_one_of_injective`, `steadyStateCount_ofSingle_id_le_one`.
+- Definition 4.9, Definition 4.19, Theorem 4.20 (`1792-1811`, `1948-1965`):
+  `ContinuousSystem.{unit,par,wire,wire_id,wire_comp,wire_par}`, `CSQuot`, `CSFunctor`,
+  `instLaxMonoidalCSFunctor`, `instLaxBraidedCSFunctor`.
+- Theorem 4.26 (`2139-2178`): `appxNatTrans`, `instIsMonoidalAppxNatTrans`,
+  `appxNatTrans_isMonoidal_and_preserves_steadyStates`.
 
 ## Formalization notes
 
@@ -73,7 +65,7 @@ namespace Papers.arxiv_1512_00802
 open CategoryTheory CategoryTheory.MonoidalCategory
 open scoped ContDiff
 
-/-! ### 1. Category `Euc` and Normed Port Spaces (`sec:CDS`) -/
+/-! ### 1. Category `Euc` and Normed Port Spaces (Section 2.4) -/
 
 /-- An object of the category `Euc` of finite-dimensional Euclidean spaces `ℝⁿ` (`n ∈ ℕ`). -/
 @[ext]
@@ -92,7 +84,7 @@ structure EucHom (A B : EucObj) where
   /-- Smoothness (`C^∞`) of `toFun`. -/
   smooth_toFun : ContDiff ℝ ∞ toFun
 
-/-- Category structure on `EucObj` with smooth (`C^∞`) maps as morphisms (`sec:CDS`). -/
+/-- Category structure on `EucObj` with smooth (`C^∞`) maps as morphisms (Section 2.4). -/
 instance instCategoryEucObj : Category EucObj where
   Hom := EucHom
   id A := ⟨id, contDiff_id⟩
@@ -447,10 +439,10 @@ private lemma voutp_euc_braiding_hom {X Y : Box EucObj} (x : eucBoxOut X) (y : e
 
 end EucBoxLinearEquivs
 
-/-! ### 2. Tangent-Bundle Slice Equivalence and Continuous Systems (`eqn:slice_Euc`, `def:CDS`) -/
+/-! ### 2. Tangent-Bundle Slice Equivalence and Continuous Systems (Eq. (6)) -/
 
-/-- An `A`-parameterized vector field on `S` (`eqn:slice_Euc`): a smooth (`C^∞`) map
-`f : A × S → TS ≅ S × S` satisfying the slice condition `π_S ∘ f = pr_S`. -/
+/-- An `A`-parameterized vector field on `S` (Eq. (6)): a smooth (`C^∞`)
+map `f : A × S → TS ≅ S × S` satisfying the slice condition `π_S ∘ f = pr_S`. -/
 @[ext]
 structure ParamVectorField (A S : EucObj) where
   /-- The underlying smooth map into `TS ≅ S × S`. -/
@@ -460,8 +452,8 @@ structure ParamVectorField (A S : EucObj) where
   /-- Slice condition `π_S ∘ f = pr_S`. -/
   fst_comp_eq_snd : Prod.fst ∘ toFun = Prod.snd
 
-/-- Canonical equivalence (`eqn:slice_Euc`) between `A`-parameterized vector fields
-`f : A × S → TS` over `S` and smooth maps `A × S → S`. -/
+/-- Canonical equivalence (Eqs. (6)–(7)) between
+`A`-parameterized vector fields `f : A × S → TS` over `S` and smooth maps `A × S → S`. -/
 def paramVectorFieldEquiv (A S : EucObj) :
     ParamVectorField A S ≃
       { g : eucCarrier A × eucCarrier S → eucCarrier S // ContDiff ℝ ∞ g } where
@@ -479,8 +471,9 @@ def paramVectorFieldEquiv (A S : EucObj) :
     ((paramVectorFieldEquiv A S).symm g).toFun p = (p.2, g.1 p) := by rfl
 
 /-- An open continuous dynamical system `(S, readout, dynamics)` inhabiting a `Euc`-box `X`
-(`def:CDS`, `def:CS_box`). Under `paramVectorFieldEquiv`, `dynamics : v_in(X) × S → S`
-corresponds canonically to a `v_in(X)`-parameterized vector field `v_in(X) × S → TS`. -/
+(Definitions 2.17, 4.4). Under `paramVectorFieldEquiv`,
+`dynamics : v_in(X) × S → S` corresponds canonically to a `v_in(X)`-parameterized vector field
+`v_in(X) × S → TS`. -/
 structure ContinuousSystem (X : Box EucObj) where
   /-- The Euclidean state space `S ∈ Euc`. -/
   State : EucObj
@@ -503,7 +496,7 @@ private lemma mk_eq_mk {X : Box EucObj} {S : EucObj}
     ContinuousSystem.mk S r₁ hr₁ d₁ hd₁ = ContinuousSystem.mk S r₂ hr₂ d₂ hd₂ := by
   subst hr; subst hd; rfl
 
-/-- Construct a continuous system on `Box.ofSingle A B` (`def:CDS`). -/
+/-- Construct a continuous system on `Box.ofSingle A B` (Definition 2.17). -/
 @[expose] noncomputable def ofSingle {A B : EucObj} (S : EucObj)
     (rdt : eucCarrier S → eucCarrier B) (hrdt : ContDiff ℝ ∞ rdt)
     (dyn : eucCarrier A × eucCarrier S → eucCarrier S) (hdyn : ContDiff ℝ ∞ dyn) :
@@ -528,12 +521,14 @@ private lemma mk_eq_mk {X : Box EucObj} {S : EucObj}
 
 /-! ### 3. Steady States, Bifurcation Remark, and Euler `ε`-Approximation -/
 
-/-- The set of `(a, b)`-steady states (equilibria) of `F` (`def:steady_state_CDS`). -/
+/-- The set of `(a, b)`-steady states (equilibria) of `F`
+(Definition 2.20). -/
 def steadyStateSet {X : Box EucObj} (F : ContinuousSystem X)
     (a : eucBoxIn X) (b : eucBoxOut X) : Set (eucCarrier F.State) :=
   {s | F.readout s = b ∧ F.dynamics (a, s) = 0}
 
-/-- The number of `(a, b)`-steady states of `F`, valued in `ℕ∞` (`def:steady_state_CDS`). -/
+/-- The number of `(a, b)`-steady states of `F`, valued in `ℕ∞`
+(Definition 2.20). -/
 noncomputable def steadyStateCount {X : Box EucObj} (F : ContinuousSystem X)
     (a : eucBoxIn X) (b : eucBoxOut X) : ℕ∞ := (F.steadyStateSet a b).encard
 
@@ -545,19 +540,22 @@ lemma steadyStateCount_eq_encard {X : Box EucObj} (F : ContinuousSystem X)
     (a : eucBoxIn X) (b : eucBoxOut X) :
     F.steadyStateCount a b = (F.steadyStateSet a b).encard := by rfl
 
-/-- Remark (`rem:bifurcation`): if `F.readout` is injective, there is at most one `(a, b)`-steady
-state for every `(a, b)`. -/
+/-- Remark 2.21: if `F.readout` is injective, there is at most one
+`(a, b)`-steady state for every `(a, b)`. -/
 theorem steadyStateSet_subsingleton_of_injective {X : Box EucObj} (F : ContinuousSystem X)
     (hinj : Function.Injective F.readout) (a : eucBoxIn X) (b : eucBoxOut X) :
-    (F.steadyStateSet a b).Subsingleton := fun _ hs₁ _ hs₂ ↦ hinj (hs₁.1.trans hs₂.1.symm)
+    (F.steadyStateSet a b).Subsingleton :=
+  fun (_ : eucCarrier F.State) hs₁ (_ : eucCarrier F.State) hs₂ ↦ hinj (hs₁.1.trans hs₂.1.symm)
 
-/-- Remark (`rem:bifurcation`): if `F.readout` is injective, `F.steadyStateCount a b ≤ 1`. -/
+/-- Remark 2.21: if `F.readout` is injective,
+`F.steadyStateCount a b ≤ 1`. -/
 theorem steadyStateCount_le_one_of_injective {X : Box EucObj} (F : ContinuousSystem X)
     (hinj : Function.Injective F.readout) (a : eucBoxIn X) (b : eucBoxOut X) :
     F.steadyStateCount a b ≤ 1 :=
   Set.encard_le_one_iff_subsingleton.mpr (F.steadyStateSet_subsingleton_of_injective hinj a b)
 
-/-- Remark (`rem:bifurcation`): when `B = S` and the readout is `id`, `steadyStateCount ≤ 1`. -/
+/-- Remark 2.21: when `B = S` and the readout is `id`,
+`steadyStateCount ≤ 1`. -/
 theorem steadyStateCount_ofSingle_id_le_one {A S : EucObj}
     (dyn : eucCarrier A × eucCarrier S → eucCarrier S) (hdyn : ContDiff ℝ ∞ dyn)
     (a : eucBoxIn (Box.ofSingle A S)) (b : eucBoxOut (Box.ofSingle A S)) :
@@ -566,7 +564,7 @@ theorem steadyStateCount_ofSingle_id_le_one {A S : EucObj}
 
 /-- The Euler `ε`-approximation `Appx_ε(F)` of `F` as a discrete dynamical system on
 `X.map eucCarrier`, with update `(a, s) ↦ s + ε • F.dynamics (a, s)`
-(`const:Euler`, `def:epsilon_approx`). -/
+(Construction 2.19, Definition 4.25). -/
 @[expose] def eulerApprox {X : Box EucObj} (ε : ℝ) (F : ContinuousSystem X) :
     DiscreteSystem (X.map eucCarrier) where
   State := eucCarrier F.State
@@ -609,9 +607,10 @@ theorem steadyStateCount_eulerApprox_of_pos {X : Box EucObj} {ε : ℝ} (hε : 0
     (F.eulerApprox ε).steadyStateCount a b = F.steadyStateCount a b :=
   F.steadyStateCount_eulerApprox hε.ne' a b
 
-/-! ### 4. Unit, Parallel Composition, and Wiring (`def:CDS_parallel`, `def:CS_wiring`) -/
+/-! ### 4. Unit, Parallel Composition, and Wiring (Definitions 4.9, 4.19) -/
 
-/-- The trivial zero-dimensional continuous system on the closed box `□`, with state space `ℝ⁰`. -/
+/-- The trivial zero-dimensional continuous system on the closed box `□`, with state space `ℝ⁰`
+(Definition 4.9). -/
 @[expose] def unit : ContinuousSystem (Box.closed EucObj) where
   State := ⟨0⟩
   readout _ e := TypedFinSet.emptyElim (C := EucObj) e
@@ -626,7 +625,7 @@ open EuclideanSpace (finAddEquivProd)
 private abbrev EucFin (n : ℕ) : Type := EuclideanSpace ℝ (Fin n)
 
 /-- Parallel composition `F₁ ⊠ F₂` of continuous systems on `X₁` and `X₂`, with state space
-`ℝ^{n₁ + n₂} ≅ ℝ^{n₁} × ℝ^{n₂}` (`def:CDS_parallel`). -/
+`ℝ^{n₁ + n₂} ≅ ℝ^{n₁} × ℝ^{n₂}` (Definition 4.9). -/
 @[expose] noncomputable def par {X₁ X₂ : Box EucObj}
     (F₁ : ContinuousSystem X₁) (F₂ : ContinuousSystem X₂) : ContinuousSystem (X₁.par X₂) where
   State := ⟨F₁.State.dim + F₂.State.dim⟩
@@ -682,7 +681,8 @@ private lemma par_dynamics_symm {X₁ X₂ : Box EucObj}
         (finAddEquivProd (finAddEquivProd.symm (s₁, s₂))).2)) = _
   rw [ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- Wiring application `CS(φ)(F)` of a `Euc`-wiring diagram `φ : X ⟶ Y` to `F` (`def:CS_wiring`). -/
+/-- Wiring application `CS(φ)(F)` of a `Euc`-wiring diagram `φ : X ⟶ Y` to `F`
+(Definition 4.19, Eq. (22)). -/
 @[expose] def wire {X Y : Box EucObj} (φ : X ⟶ Y) (F : ContinuousSystem X) :
     ContinuousSystem Y where
   State := F.State
@@ -694,8 +694,8 @@ private lemma par_dynamics_symm {X₁ X₂ : Box EucObj}
       (contDiff_fst.prodMk (F.smooth_readout.comp contDiff_snd))).prodMk contDiff_snd
 
 @[simp] lemma wire_readout {X Y : Box EucObj} (φ : X ⟶ Y) (F : ContinuousSystem X)
-    (s : eucCarrier F.State) : (F.wire φ).readout s = voutp (φ.map eucCarrier) (F.readout s) := by
-  rfl
+    (s : eucCarrier F.State) :
+    (F.wire φ).readout s = voutp (φ.map eucCarrier) (F.readout s) := by rfl
 @[simp] lemma wire_dynamics {X Y : Box EucObj} (φ : X ⟶ Y) (F : ContinuousSystem X)
     (p : eucBoxIn Y × eucCarrier F.State) :
     (F.wire φ).dynamics p = F.dynamics (vinp (φ.map eucCarrier) (p.1, F.readout p.2), p.2) := by rfl
@@ -708,7 +708,8 @@ private lemma par_dynamics_symm {X₁ X₂ : Box EucObj}
   | mk S rdt hrdt dyn hdyn =>
     exact mk_eq_mk (funext fun _ ↦ by simp [hmap]) (funext fun ⟨_, _⟩ ↦ by simp [hmap])
 
-/-- Strict composition law: `(F.wire φ).wire ψ = F.wire (φ ≫ ψ)` (`thm:CS_sym_mon_func`). -/
+/-- Strict composition law: `(F.wire φ).wire ψ = F.wire (φ ≫ ψ)`
+(Theorem 4.20). -/
 theorem wire_comp {X Y Z : Box EucObj} (φ : X ⟶ Y) (ψ : Y ⟶ Z) (F : ContinuousSystem X) :
     (F.wire φ).wire ψ = F.wire (φ ≫ ψ) := by
   have hmap : (φ ≫ ψ).map eucCarrier = φ.map eucCarrier ≫ ψ.map eucCarrier :=
@@ -717,7 +718,8 @@ theorem wire_comp {X Y Z : Box EucObj} (φ : X ⟶ Y) (ψ : Y ⟶ Z) (F : Contin
   | mk S rdt hrdt dyn hdyn =>
     exact mk_eq_mk (funext fun _ ↦ by simp [wire, hmap]) (funext fun ⟨_, _⟩ ↦ by simp [wire, hmap])
 
-/-- Strict parallel compatibility for wiring continuous systems:
+/-- Strict parallel compatibility for wiring continuous systems
+(Theorem 4.20):
 `(F₁.par F₂).wire (WiringDiagram.par φ₁ φ₂) = (F₁.wire φ₁).par (F₂.wire φ₂)`. -/
 theorem wire_par {X₁ Y₁ X₂ Y₂ : Box EucObj} (φ₁ : X₁ ⟶ Y₁) (φ₂ : X₂ ⟶ Y₂)
     (F₁ : ContinuousSystem X₁) (F₂ : ContinuousSystem X₂) :
@@ -1026,12 +1028,12 @@ lemma isoParAssoc_equiv_apply {X Y Z : Box EucObj}
 lemma isoLeftUnit_equiv_apply {X : Box EucObj} (F : ContinuousSystem X)
     (s₀ : eucCarrier ContinuousSystem.unit.State) (s : eucCarrier F.State) :
     (isoLeftUnit F).equiv (finAddEquivProd.symm (s₀, s)) = s :=
-  finZeroAdd_apply s₀ s
+  (finZeroAdd_apply s₀ s : (isoLeftUnit F).equiv (finAddEquivProd.symm (s₀, s)) = s)
 
 lemma isoRightUnit_equiv_apply {X : Box EucObj} (F : ContinuousSystem X)
     (s : eucCarrier F.State) (s₀ : eucCarrier ContinuousSystem.unit.State) :
     (isoRightUnit F).equiv (finAddEquivProd.symm (s, s₀)) = s :=
-  finAddZero_apply s s₀
+  (finAddZero_apply s s₀ : (isoRightUnit F).equiv (finAddEquivProd.symm (s, s₀)) = s)
 
 lemma isoBraiding_equiv_apply {X Y : Box EucObj}
     (F₁ : ContinuousSystem X) (F₂ : ContinuousSystem Y)
@@ -1051,7 +1053,7 @@ def isoSetoid (X : Box EucObj) : Setoid (ContinuousSystem X) where
 
 end ContinuousSystem
 
-/-! ### 6. Quotient by Isomorphism and Symmetric Monoidal Functor `CS` (`thm:CS_sym_mon_func`) -/
+/-! ### 6. Quotient by Isomorphism and Symmetric Monoidal Functor `CS` (Theorem 4.20) -/
 
 /-- The type of linear isomorphism classes of open continuous dynamical systems on `X`. -/
 abbrev CSQuot (X : Box EucObj) : Type := Quotient (ContinuousSystem.isoSetoid X)
@@ -1114,13 +1116,14 @@ noncomputable def steadyStateCount {X : Box EucObj} (q : CSQuot X)
   lift (fun F ↦ F.steadyStateCount a b) (fun _ _ ⟨e⟩ ↦ e.steadyStateCount_eq a b) q
 
 @[simp] lemma steadyStateCount_mk {X : Box EucObj} (F : ContinuousSystem X)
-    (a : eucBoxIn X) (b : eucBoxOut X) : (mk F).steadyStateCount a b = F.steadyStateCount a b := by
-  rfl
+    (a : eucBoxIn X) (b : eucBoxOut X) :
+    (mk F).steadyStateCount a b = F.steadyStateCount a b := by rfl
 
 end CSQuot
 
 /-- The functor `CS : Box EucObj ⥤ Type 1` sending each `Euc`-box to its (universe-lifted)
-isomorphism classes of open continuous dynamical systems (`thm:CS_sym_mon_func`). -/
+isomorphism classes of open continuous dynamical systems
+(Theorem 4.20). -/
 @[expose] def CSFunctor : Box EucObj ⥤ Type 1 where
   obj X := ULift.{1} (CSQuot X)
   map φ := ↾fun q : ULift.{1} (CSQuot _) ↦ ULift.up (CSQuot.wire φ q.down)
@@ -1132,7 +1135,7 @@ isomorphism classes of open continuous dynamical systems (`thm:CS_sym_mon_func`)
     CSFunctor.map φ = ↾fun q : ULift.{1} (CSQuot X) ↦ ULift.up (CSQuot.wire φ q.down) := by rfl
 
 /-- Lax monoidal structure on `CSFunctor` given by `CSQuot.unit` and parallel composition
-`CSQuot.par` (`thm:CS_sym_mon_func`). -/
+`CSQuot.par` (Theorem 4.20). -/
 noncomputable instance instLaxMonoidalCSFunctor : CSFunctor.LaxMonoidal where
   ε := ↾fun _ : PUnit.{2} ↦ ULift.up CSQuot.unit
   μ X Y := ↾fun p : ULift.{1} (CSQuot X) × ULift.{1} (CSQuot Y) ↦
@@ -1158,8 +1161,8 @@ noncomputable instance instLaxMonoidalCSFunctor : CSFunctor.LaxMonoidal where
     refine CSQuot.ind (fun F ↦ ?_) q
     exact congrArg ULift.up (CSQuot.sound (ContinuousSystem.isoRightUnit F)).symm
 
-/-- Theorem (`thm:CS_sym_mon_func`): `CSFunctor : Box EucObj ⥤ Type 1` is a symmetric monoidal
-(lax braided) functor. -/
+/-- Theorem 4.20: `CSFunctor : Box EucObj ⥤ Type 1` is a
+symmetric monoidal (lax braided) functor. -/
 noncomputable instance instLaxBraidedCSFunctor : CSFunctor.LaxBraided where
   braided X Y := by
     ext ⟨⟨q₁⟩, ⟨q₂⟩⟩
@@ -1173,7 +1176,7 @@ noncomputable instance instLaxBraidedCSFunctor : CSFunctor.LaxBraided where
       ↾fun p : ULift.{1} (CSQuot X) × ULift.{1} (CSQuot Y) ↦
         ULift.up (CSQuot.par p.1.down p.2.down) := by rfl
 
-/-! ### 7. Compositionality of Euler's `ε`-Approximation (`thm:approximation_CSDS`) -/
+/-! ### 7. Compositionality of Euler's `ε`-Approximation (Theorem 4.26) -/
 
 private lemma dsQuot_unit_eq : DSQuot.unit.{0} = DSQuot.mk DiscreteSystem.unit.{0} := by
   have hlu := Functor.LaxMonoidal.left_unitality DSFunctor.{0} (Box.closed (Type 0))
@@ -1437,7 +1440,8 @@ private noncomputable def eulerApproxParIso {X₁ X₂ : Box EucObj} (ε : ℝ)
 
 end MapParIsoProps
 
-/-- Euler `ε`-approximation map `CSQuot X → DSQuot (X.map eucCarrier)` (`def:epsilon_approx`). -/
+/-- Euler `ε`-approximation map `CSQuot X → DSQuot (X.map eucCarrier)`
+(Definition 4.25). -/
 def appxMap (ε : ℝ) {X : Box EucObj} : CSQuot X → DSQuot (X.map eucCarrier) :=
   CSQuot.lift (fun F ↦ DSQuot.mk (F.eulerApprox ε))
     fun _ _ ⟨e⟩ ↦ DSQuot.sound (e.eulerApprox ε)
@@ -1447,7 +1451,7 @@ def appxMap (ε : ℝ) {X : Box EucObj} : CSQuot X → DSQuot (X.map eucCarrier)
 
 /-- Natural transformation `Appx_ε : CSFunctor ⟶ Box.mapFunctor eucCarrier ⋙ DSFunctor`
 sending each continuous dynamical system to its Euler `ε`-approximation
-(`thm:approximation_CSDS`). -/
+(Theorem 4.26). -/
 def appxNatTrans (ε : ℝ) : CSFunctor ⟶ Box.mapFunctor eucCarrier ⋙ DSFunctor.{0} where
   app _ := ↾fun q ↦ appxMap ε q.down
   naturality _ _ φ := by
@@ -1460,7 +1464,7 @@ def appxNatTrans (ε : ℝ) : CSFunctor ⟶ Box.mapFunctor eucCarrier ⋙ DSFunc
 lemma appxNatTrans_app (ε : ℝ) (X : Box EucObj) (q : ULift.{1} (CSQuot X)) :
     ((appxNatTrans ε).app X q : DSFunctor.obj (X.map eucCarrier)) = appxMap ε q.down := by rfl
 
-/-- Theorem (`thm:approximation_CSDS`): Euler's `ε`-approximation
+/-- Theorem 4.26: Euler's `ε`-approximation
 `appxNatTrans ε : CSFunctor ⟶ Box.mapFunctor eucCarrier ⋙ DSFunctor` is a monoidal natural
 transformation for every `ε : ℝ`. -/
 instance instIsMonoidalAppxNatTrans (ε : ℝ) : NatTrans.IsMonoidal (appxNatTrans ε) where
@@ -1479,8 +1483,9 @@ instance instIsMonoidalAppxNatTrans (ε : ℝ) : NatTrans.IsMonoidal (appxNatTra
     rw [DSQuot.par_mk, DSQuot.wire_mk]
     exact (DSQuot.sound (eulerApproxParIso ε F₁ F₂)).symm
 
-/-- Theorem (`thm:approximation_CSDS`) specialized to `0 < ε`: Euler's `ε`-approximation is a
-monoidal natural transformation of wiring-diagram algebras and preserves all steady-state sets. -/
+/-- Theorem 4.26 specialized to `0 < ε`: Euler's
+`ε`-approximation is a monoidal natural transformation of wiring-diagram algebras and preserves
+all steady-state sets. -/
 theorem appxNatTrans_isMonoidal_and_preserves_steadyStates {ε : ℝ} (hε : 0 < ε) :
     NatTrans.IsMonoidal (appxNatTrans ε) ∧
       ∀ {X : Box EucObj} (F : ContinuousSystem X) (a : eucBoxIn X) (b : eucBoxOut X),

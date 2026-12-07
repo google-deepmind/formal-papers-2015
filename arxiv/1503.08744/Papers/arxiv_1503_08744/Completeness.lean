@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted from: Floris van Doorn, "Propositional Calculus in Coq",
-   arXiv:1503.08744 (v1), https://arxiv.org/abs/1503.08744.
+   arXiv:1503.08744 (v2), https://arxiv.org/abs/1503.08744.
    Copyright (c) 2015 Floris van Doorn, licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/,
    https://creativecommons.org/licenses/by/3.0/legalcode), provided without
@@ -19,7 +19,7 @@ public import Papers.arxiv_1503_08744.Basic
 
 Formalization of negation normal form (`NNF`), conjunctive normal form (`CNF`), syntactic validity
 of clauses and CNFs, and the completeness theorem for classical natural deduction (`Nc`) from
-Floris van Doorn's *Propositional Calculus in Coq* (`arXiv:1503.08744v1`, Section 3 and
+Floris van Doorn's *Propositional Calculus in Coq* (`arXiv:1503.08744v2`, Section 3 and
 `c_completeness`).
 
 ## Main declarations

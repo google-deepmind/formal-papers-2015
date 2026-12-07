@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michael E. Beyer, "Minimizing the CDF Path
    Length: A Novel Perspective on Uniformity and Uncertainty of Bounded Distributions",
-   arXiv:1508.01146 (v1), https://arxiv.org/abs/1508.01146. Original paper copyright (c) 2015
+   arXiv:1508.01146 (v2), https://arxiv.org/abs/1508.01146. Original paper copyright (c) 2015
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -42,7 +42,7 @@ This module formalizes the Section 4 convergence claim (`SPDLaTeX.tex:210-218`) 
 
 ## Source correspondence
 
-* `SPDLaTeX.tex` (`arXiv:1508.01146v1`), Section 4 (`SPDLaTeX.tex:210-218`, Eq. (7)):
+* `SPDLaTeX.tex` (`arXiv:1508.01146v2`), Section 4 (`SPDLaTeX.tex:210-218`, Eq. (7)):
   existence and convergence of discrete Eq. (7) optimal solutions to `spdDensity lam`.
 -/
 

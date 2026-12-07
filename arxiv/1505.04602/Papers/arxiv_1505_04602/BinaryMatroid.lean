@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shamik Ghosh, Raibatak Sen Gupta, and M. K. Sen,
 "An introduction to coding sequences of graphs", arXiv:1505.04602 (2015-05-18),
-https://arxiv.org/abs/1505.04602v1. Copyright © 2015 Shamik Ghosh, Raibatak Sen Gupta, and M. K.
+https://arxiv.org/abs/1505.04602v4. Copyright © 2015 Shamik Ghosh, Raibatak Sen Gupta, and M. K.
 Sen.
 Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/ (legalcode:
@@ -23,7 +23,7 @@ import PaperLib.LinearAlgebra.Basis.SubspaceComplement
 
 This module formalizes the binary matroid foundations from Section 3 of Shamik Ghosh,
 Raibatak Sen Gupta, and M. K. Sen, *An introduction to coding sequences of graphs*
-(`arXiv:1505.04602v1`), in Lean 4 under standard Lean axioms:
+(`arXiv:1505.04602v4`), in Lean 4 under standard Lean axioms:
 
 1. **Column and set binary matroids**: the column binary matroid $M[A]$ (`columnMatroid`) of an
    $n \times m$ matrix $A$ over $\mathbb{Z}_2$ and the set binary matroid $M[S]$

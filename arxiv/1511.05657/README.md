@@ -1,5 +1,7 @@
 # A Short Proof of the Converse to a Theorem of Steinhaus (`arXiv:1511.05657v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Dang Anh Tuan**, *"A short proof of the converse to a theorem of Steinhaus"*, `arXiv:1511.05657v1` (2015), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero additional axioms.
 
 ## Source & Attribution

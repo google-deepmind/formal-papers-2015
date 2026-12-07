@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mrinal Kumar, Ramprasad Saptharishi, "An
    exponential lower bound for homogeneous depth-5 circuits over finite fields",
-   arXiv:1507.00177, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
+   arXiv:1507.00177v1, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,11 +22,11 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Depth reduction to homogeneous depth-6 circuits (`lem:depth 6 reduction`)
+# Depth reduction to homogeneous depth-6 circuits (Lemma 7.1)
 
-This module proves **Lemma `lem:depth 6 reduction`** (Section 6.5, `main.tex:749-755`) of Kumar and
-Saptharishi (arXiv:1507.00177) unconditionally under standard Lean axioms over every commutative
-semiring `K`:
+This module proves the structural core of **Lemma 7.1** (Section 7.5, `main.tex:749-755`) of Kumar
+and Saptharishi (`arXiv:1507.00177v1`) unconditionally under standard Lean axioms over every
+commutative semiring `K`:
 * `DepthSixCircuit`: layered DAG model of homogeneous depth-6 ($\Sigma\Pi\Sigma\Pi\Sigma\Pi$)
   circuits with explicit product fan-in bound `HasProdFanInLe` and syntactic homogeneity
   `IsHomogeneous` / `IsHomogeneousLe`.
@@ -38,10 +38,10 @@ semiring `K`:
 * `HomDag.exists_homProdDecomp`: two-tier recursive degree-splitting decomposition of any gate or
   gate quotient of degree `D` into a sum of at most `(M + 1) ^ (3 * (D / s))` homogeneous products
   of at most `4 * (D / s) + 1` factors of degree `≤ 2 * s`.
-* `exists_depthSixCircuit_of_computedWithin` and `depth_six_reduction_poly`:
-  **Lemma `lem:depth 6 reduction`**, giving a homogeneous depth-6 circuit of size
-  `exp(O(d^(1/3) log d))` and all product fan-ins `O(d^(1/3))` for any degree-`d` polynomial in
-  `poly(d)` variables computed by a `poly(d)`-size arithmetic circuit.
+* `exists_depthSixCircuit_of_computedWithin` and `depth_six_reduction_poly`: **Lemma 7.1**,
+  giving a homogeneous depth-6 circuit of size `exp(O(d^(1/3) log d))` and all product fan-ins
+  `O(d^(1/3))` for any degree-`d` polynomial in `poly(d)` variables computed by a `poly(d)`-size
+  arithmetic circuit.
 -/
 
 public section
@@ -235,17 +235,20 @@ decreasing_by
 
 theorem poly_const (G : HomDag K σ) {u : Fin G.numGates} {a : K} (h : G.kind u = .const a) :
     G.poly u = C a := by
-  rw [poly]; simp [h]
+  have hk : G.kind u = .const a := h
+  rw [poly]; simp [hk]
 
 theorem poly_var (G : HomDag K σ) {u : Fin G.numGates} {x : σ} (h : G.kind u = .var x) :
     G.poly u = X x := by
-  rw [poly]; simp [h]
+  have hk : G.kind u = .var x := h
+  rw [poly]; simp [hk]
 
 theorem poly_sum (G : HomDag K σ) {u : Fin G.numGates} {coeff : Fin G.numGates → K}
     {hlt : ∀ v, coeff v ≠ 0 → v.1 < u.1} (h : G.kind u = .sum coeff hlt) :
     G.poly u = ∑ v : Fin G.numGates, C (coeff v) * G.poly v := by
+  have hk : G.kind u = .sum coeff hlt := h
   rw [poly]
-  simp only [h]
+  simp only [hk]
   refine Finset.sum_congr rfl fun v _ => ?_
   by_cases hc : coeff v = 0
   · simp [hc]
@@ -254,7 +257,8 @@ theorem poly_sum (G : HomDag K σ) {u : Fin G.numGates} {coeff : Fin G.numGates 
 theorem poly_mul (G : HomDag K σ) {u : Fin G.numGates} {L R : Fin G.numGates}
     {hl : L.1 < u.1} {hr : R.1 < u.1} (h : G.kind u = .mul L R hl hr) :
     G.poly u = G.poly L * G.poly R := by
-  rw [poly]; simp [h]
+  have hk : G.kind u = .mul L R hl hr := h
+  rw [poly]; simp [hk]
 
 /-- Every gate `u` of a `HomDag` computes a homogeneous polynomial of degree `G.deg u`. -/
 theorem isHomogeneous_poly (G : HomDag K σ) (u : Fin G.numGates) :
@@ -304,12 +308,14 @@ decreasing_by
   · exact _hl
 
 theorem quotPoly_self (G : HomDag K σ) (u : Fin G.numGates) : G.quotPoly u u = 1 := by
-  rw [quotPoly]; simp
+  rw [HomDag.quotPoly.eq_1 G u u]
+  simp
 
 theorem quotPoly_of_deg_lt (G : HomDag K σ) {u v : Fin G.numGates} (hlt : G.deg u < G.deg v) :
     G.quotPoly u v = 0 := by
-  have hne : u ≠ v := fun heq => by subst heq; omega
-  rw [quotPoly]; simp [hne, hlt]
+  have hdeg : G.deg u < G.deg v := hlt
+  have hne : u ≠ v := fun heq => by subst heq; exact Nat.lt_irrefl _ hdeg
+  rw [quotPoly]; simp [hne, hdeg]
 
 theorem quotPoly_sum (G : HomDag K σ) {u v : Fin G.numGates}
     {coeff : Fin G.numGates → K} {hlt : ∀ w, coeff w ≠ 0 → w.1 < u.1}
@@ -631,7 +637,7 @@ theorem HomAtom.card_le (G : HomDag K σ) :
     @Fintype.card (HomAtom G) (HomAtom.instFintype G) ≤ (G.numGates + 1) ^ 2 := by
   rw [HomAtom.instFintype, Fintype.ofEquiv_card, Fintype.card_sum, Fintype.card_prod,
     Fintype.card_fin]
-  nlinarith
+  nlinarith [Nat.zero_le G.numGates]
 
 /-- A homogeneous sum-of-products decomposition of a polynomial into `HomAtom G` factors of
 bounded degree `≤ maxDeg`, with bounded number of terms and factors per term. -/

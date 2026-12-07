@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 Reusable ratio-limit, mean-value ODE constancy, linear-power asymptotic, 4-dimensional matrix
 expansion, and left-invariant metric family helpers for Sections 6–10 of Songbo Hou,
 *Quasi-convergence of the Ricci flow on locally homogeneous closed 4-manifolds*
-(`arXiv:1501.00793v1`), proved in Lean with standard Lean axioms:
+(`arXiv:1501.00793v2`), proved in Lean with standard Lean axioms:
 
 1. **Mean-value and asymptotic ratio helpers**: `tendsto_div_id_of_hasDerivAt_tendsto`,
    `is_const_on_Ioi_of_hasDerivAt_zero`, `eq_of_hasDerivAt_zero_Icc`,

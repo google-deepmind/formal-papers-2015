@@ -42,7 +42,7 @@ properties, and the `Gadget 7` disproof of greedy-strategy equivalence under sta
 
 ## Source correspondence
 
-- `main.tex` lines 79–134 (`arXiv:1502.01824v1`):
+- `main.tex` lines 79–134 (`arXiv:1502.01824v2`):
   - Section 2 setup & Grog algorithm (lines 79–89): `initPop`, `GrogState`, `initState`,
     `IsValidMove`, `applyMove`, `IsExitState`, `runMoves`, `IsValidStrategy`.
   - Observation 1 (line 90): `applyMove_arcCount_lt`, `grog_terminates`, `grog_terminates_init`,

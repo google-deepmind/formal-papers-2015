@@ -1,4 +1,6 @@
-# Formalization of *Alan M. Turing: The Applications of Probability to Cryptography* (`arXiv:1505.04714v1`)
+# Formalization of *Alan M. Turing: The Applications of Probability to Cryptography* (`arXiv:1505.04714v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
@@ -35,14 +37,14 @@
 - **Title**: *Alan M. Turing: The Applications of Probability to Cryptography*
 - **Author(s)**: Ian Taylor
 - **Copyright**: Dedicated to the public domain under Creative Commons Public Domain Dedication and Certification.
-- **Source**: https://arxiv.org/abs/1505.04714 (`arXiv:1505.04714v1`); arXiv math.HO (2015)
+- **Source**: https://arxiv.org/abs/1505.04714 (`arXiv:1505.04714v2`); arXiv math.HO (2015)
 - **Source Paper License**: Creative Commons Public Domain Dedication and Certification (https://creativecommons.org/licenses/publicdomain/)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (see https://creativecommons.org/licenses/publicdomain/).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This repository formalizes all mathematical definitions, derivations, theorems, and worked numerical evaluations in the compiled LaTeX source (`ApplicationsOfProbability.tex`, `arXiv:1505.04714v1`), proven under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This repository formalizes all mathematical definitions, derivations, theorems, and worked numerical evaluations in the compiled LaTeX source (`ApplicationsOfProbability.tex`, `arXiv:1505.04714v2`), proven under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 Historical provenance commentary (`ednotes.tex`), physical transparency apparatus illustrations (`Figure4PV.pdf`), unreferenced manuscript tables (`Fig_B_TablePV.pdf`), and manual cryptanalytic decryption walkthroughs (`Figure5PV.pdf`, `Figure7PV.pdf`) are non-theorem historical/expository material; every underlying probabilistic, algebraic, spectral, and combinatorial formula is formalized in full.
 

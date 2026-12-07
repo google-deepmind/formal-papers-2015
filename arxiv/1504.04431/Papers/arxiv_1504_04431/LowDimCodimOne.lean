@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Le Anh Vu, Ha Van Hieu, Nguyen Anh Tuan,
    Cao Tran Tu Hai, Nguyen Thi Mong Tuyen, "Classification of Real Solvable Lie Algebras Whose
    Simply Connected Lie Groups Have Only Zero or Maximal Dimensional Coadjoint Orbits",
-   arXiv:1504.04431 (v1), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
+   arXiv:1504.04431 (v2), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -77,7 +77,7 @@ $\mathrm{MD}(4, 3)$- and $\mathrm{MD}(5, 4)$-Lie algebras:
 
 ## Formalization notes
 
-In `arXiv:1504.04431v1`, §3.2 Proposition 3.4(4.1–4.14) omits five $\mathrm{MD}(5, 4)$ families
+In `arXiv:1504.04431v2`, §3.2 Proposition 3.4(4.1–4.14) omits five $\mathrm{MD}(5, 4)$ families
 corresponding to five invertible real Jordan canonical types in $\mathrm{GL}_4(\mathbb{R})$
 (`mat54_omitted_1` through `mat54_omitted_5`): each `CodimOneAbelianMD (mat54_omitted_i …)` is
 verified in `omitted_md54_counterexample_1`–`5` to be an indecomposable $\mathrm{MD}(5, 4)$-algebra

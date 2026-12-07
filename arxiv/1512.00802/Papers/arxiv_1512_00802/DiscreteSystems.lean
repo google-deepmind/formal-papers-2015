@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_1512_00802.WiringDepProd
 Formalizes open discrete dynamical systems, stream processing, steady states, parallel
 composition, wiring, and the symmetric monoidal functor `DS : W_Set ⥤ Type` from Chapters 2 and 4
 of David I. Spivak, *The steady states of coupled dynamical systems compose according to matrix
-arithmetic* (`arXiv:1512.00802v1`), proved under standard Lean axioms:
+arithmetic* (`arXiv:1512.00802v2`), proved under standard Lean axioms:
 
 1. **Discrete systems** (`DiscreteSystem`, `DiscreteSystem.ofSingle`): triples `(S, readout,
    update)` inhabiting a `Type`-box `X`.
@@ -37,30 +37,30 @@ arithmetic* (`arXiv:1512.00802v1`), proved under standard Lean axioms:
 
 ## Main declarations
 
-- `Papers.«arxiv-1512.00802».DiscreteSystem`
-- `Papers.«arxiv-1512.00802».InitializedDiscreteSystem`
-- `Papers.«arxiv-1512.00802».DiscreteSystem.steadyStateSet`
-- `Papers.«arxiv-1512.00802».DiscreteSystem.steadyStateCount`
-- `Papers.«arxiv-1512.00802».DiscreteSystem.par`, `Papers.«arxiv-1512.00802».DiscreteSystem.wire`
-- `Papers.«arxiv-1512.00802».DiscreteSystem.wire_id`, `DiscreteSystem.wire_comp`,
+- `Papers.arxiv_1512_00802.DiscreteSystem`
+- `Papers.arxiv_1512_00802.InitializedDiscreteSystem`
+- `Papers.arxiv_1512_00802.DiscreteSystem.steadyStateSet`
+- `Papers.arxiv_1512_00802.DiscreteSystem.steadyStateCount`
+- `Papers.arxiv_1512_00802.DiscreteSystem.par`, `Papers.arxiv_1512_00802.DiscreteSystem.wire`
+- `Papers.arxiv_1512_00802.DiscreteSystem.wire_id`, `DiscreteSystem.wire_comp`,
   `DiscreteSystem.wire_par`
-- `Papers.«arxiv-1512.00802».DiscreteSystem.Iso`, `Papers.«arxiv-1512.00802».DSQuot`
-- `Papers.«arxiv-1512.00802».DSFunctor`, `Papers.«arxiv-1512.00802».instLaxMonoidalDSFunctor`,
-  `Papers.«arxiv-1512.00802».instLaxBraidedDSFunctor`
+- `Papers.arxiv_1512_00802.DiscreteSystem.Iso`, `Papers.arxiv_1512_00802.DSQuot`
+- `Papers.arxiv_1512_00802.DSFunctor`, `Papers.arxiv_1512_00802.instLaxMonoidalDSFunctor`,
+  `Papers.arxiv_1512_00802.instLaxBraidedDSFunctor`
 
 ## Source correspondence
 
-- `\label{def:DDS}`, `\label{def:DS_box}` (`DS--Invariant.tex:406-418`, `1694-1699`):
+- Definition 2.1, Definition 4.1 (`DS--Invariant.tex:406-418`, `1694-1699`):
   `DiscreteSystem`, `DiscreteSystem.ofSingle`, `InitializedDiscreteSystem`.
-- `\label{def:steady_state_DDS}` (`DS--Invariant.tex:432-438`): `DiscreteSystem.steadyStateSet`,
+- Definition 2.4 (`DS--Invariant.tex:432-438`): `DiscreteSystem.steadyStateSet`,
   `DiscreteSystem.steadyStateCount`.
 - Stream processing (`DS--Invariant.tex:637-642`): `InitializedDiscreteSystem.streamState`,
   `InitializedDiscreteSystem.streamOutput`, `InitializedDiscreteSystem.runStates`,
   `InitializedDiscreteSystem.runOutputs`.
-- `\label{def:DDS_parallel}` (`DS--Invariant.tex:1754-1773`): `DiscreteSystem.unit`,
+- Definition 4.6 (`DS--Invariant.tex:1754-1773`): `DiscreteSystem.unit`,
   `DiscreteSystem.par`.
-- `\label{def:DS_wiring}` (`DS--Invariant.tex:1830-1837`): `DiscreteSystem.wire`.
-- `\label{thm:DS_sym_mon_func}` (`DS--Invariant.tex:1839-1863`): `DiscreteSystem.wire_id`,
+- Definition 4.11 (`DS--Invariant.tex:1830-1837`): `DiscreteSystem.wire`.
+- Theorem 4.12 (`DS--Invariant.tex:1839-1863`): `DiscreteSystem.wire_id`,
   `DiscreteSystem.wire_comp`, `DiscreteSystem.wire_par`, `DSFunctor`,
   `instLaxMonoidalDSFunctor`, `instLaxBraidedDSFunctor`.
 
@@ -79,7 +79,8 @@ universe w
 
 /-! ### 1. Open Discrete Dynamical Systems -/
 
-/-- An open discrete dynamical system `(S, readout, update)` inhabiting a `Type`-box `X`. -/
+/-- An open discrete dynamical system `(S, readout, update)` inhabiting a `Type`-box `X`
+(Definitions 2.1, 4.1). -/
 structure DiscreteSystem (X : Box (Type w)) where
   /-- The state set `S`. -/
   State : Type w
@@ -99,7 +100,7 @@ private lemma mk_eq_mk {X : Box (Type w)} {S : Type w}
   rfl
 
 /-- Construct a discrete system on the single-port box `Box.ofSingle A B` from a state set `S`,
-readout `rdt : S → B`, and update `upd : A × S → S`. -/
+readout `rdt : S → B`, and update `upd : A × S → S` (Definition 2.1). -/
 @[expose] def ofSingle {A B : Type w} (S : Type w) (rdt : S → B) (upd : A × S → S) :
     DiscreteSystem (Box.ofSingle A B) where
   State := S
@@ -126,14 +127,12 @@ def runStatesFrom {X : Box (Type w)} (F : DiscreteSystem X) :
 
 @[simp]
 lemma runStatesFrom_nil {X : Box (Type w)} (F : DiscreteSystem X) (s : F.State) :
-    F.runStatesFrom s [] = [s] := by
-  rfl
+    F.runStatesFrom s [] = [s] := by rfl
 
 @[simp]
 lemma runStatesFrom_cons {X : Box (Type w)} (F : DiscreteSystem X) (s : F.State)
     (a : X.inVal) (xs : List X.inVal) :
-    F.runStatesFrom s (a :: xs) = s :: F.runStatesFrom (F.update (a, s)) xs := by
-  rfl
+    F.runStatesFrom s (a :: xs) = s :: F.runStatesFrom (F.update (a, s)) xs := by rfl
 
 @[simp]
 lemma runStatesFrom_length {X : Box (Type w)} (F : DiscreteSystem X)
@@ -141,17 +140,20 @@ lemma runStatesFrom_length {X : Box (Type w)} (F : DiscreteSystem X)
     (F.runStatesFrom s xs).length = xs.length + 1 := by
   induction xs generalizing s with
   | nil => rfl
-  | cons a xs ih => simp [ih]
+  | cons a xs ih =>
+    dsimp only [DiscreteSystem.runStatesFrom]
+    exact congrArg (· + 1) (ih (F.update (a, s)))
 
 /-! ### 2. Steady States -/
 
 /-- The set of `(a, b)`-steady states of a discrete system `F`, consisting of states `s` with
-`F.readout s = b` and `F.update (a, s) = s`. -/
+`F.readout s = b` and `F.update (a, s) = s` (Definition 2.4). -/
 def steadyStateSet {X : Box (Type w)} (F : DiscreteSystem X)
     (a : X.inVal) (b : X.outVal) : Set F.State :=
   {s | F.readout s = b ∧ F.update (a, s) = s}
 
-/-- The number of `(a, b)`-steady states of a discrete system `F`, valued in `ℕ∞`. -/
+/-- The number of `(a, b)`-steady states of a discrete system `F`, valued in `ℕ∞`
+(Definition 2.4). -/
 noncomputable def steadyStateCount {X : Box (Type w)} (F : DiscreteSystem X)
     (a : X.inVal) (b : X.outVal) : ℕ∞ :=
   (F.steadyStateSet a b).encard
@@ -159,13 +161,11 @@ noncomputable def steadyStateCount {X : Box (Type w)} (F : DiscreteSystem X)
 @[simp]
 lemma mem_steadyStateSet {X : Box (Type w)} (F : DiscreteSystem X)
     (a : X.inVal) (b : X.outVal) (s : F.State) :
-    s ∈ F.steadyStateSet a b ↔ F.readout s = b ∧ F.update (a, s) = s := by
-  rfl
+    s ∈ F.steadyStateSet a b ↔ F.readout s = b ∧ F.update (a, s) = s := by rfl
 
 lemma steadyStateCount_eq_encard {X : Box (Type w)} (F : DiscreteSystem X)
     (a : X.inVal) (b : X.outVal) :
-    F.steadyStateCount a b = (F.steadyStateSet a b).encard := by
-  rfl
+    F.steadyStateCount a b = (F.steadyStateSet a b).encard := by rfl
 
 lemma mem_steadyStateSet_ofSingle {A B : Type w} (S : Type w) (rdt : S → B) (upd : A × S → S)
     (a : (Box.ofSingle A B).inVal) (b : (Box.ofSingle A B).outVal) (s : S) :
@@ -368,7 +368,8 @@ namespace DiscreteSystem
 private lemma closed_outVal_eq (x y : (Box.closed (Type w)).outVal) : x = y :=
   funext fun e ↦ TypedFinSet.emptyElim e
 
-/-- The trivial discrete system on the closed box `□`, with singleton state space `PUnit`. -/
+/-- The trivial discrete system on the closed box `□`, with singleton state space `PUnit`
+(Definition 4.6). -/
 @[expose] def unit : DiscreteSystem (Box.closed (Type w)) where
   State := PUnit.{w + 1}
   readout _ := typeProdEmptyEquiv.symm (PUnit.unit : PUnit.{1})
@@ -384,7 +385,8 @@ lemma unit_update (p : (Box.closed (Type w)).inVal × PUnit.{w + 1}) :
     (unit.{w}).update p = PUnit.unit :=
   rfl
 
-/-- Parallel composition `F₁ ⊠ F₂` of discrete systems on `X₁` and `X₂`. -/
+/-- Parallel composition `F₁ ⊠ F₂` of discrete systems on `X₁` and `X₂`
+(Definition 4.6). -/
 @[expose] def par {X₁ X₂ : Box (Type w)}
     (F₁ : DiscreteSystem X₁) (F₂ : DiscreteSystem X₂) :
     DiscreteSystem (X₁.par X₂) where
@@ -410,7 +412,7 @@ lemma par_update {X₁ X₂ : Box (Type w)}
   rfl
 
 /-- Wiring application `DS(φ)(F)` of a `Type`-wiring diagram `φ : X ⟶ Y` to a discrete system
-`F` on `X`. -/
+`F` on `X` (Definition 4.11, Eq. (18)). -/
 @[expose] def wire {X Y : Box (Type w)} (φ : X ⟶ Y) (F : DiscreteSystem X) :
     DiscreteSystem Y where
   State := F.State
@@ -440,7 +442,7 @@ theorem wire_id {X : Box (Type w)} (F : DiscreteSystem X) : F.wire (𝟙 X) = F 
       simp
 
 /-- Strict composition law for wiring discrete systems:
-`(F.wire φ).wire ψ = F.wire (φ ≫ ψ)`. -/
+`(F.wire φ).wire ψ = F.wire (φ ≫ ψ)` (Theorem 4.12). -/
 theorem wire_comp {X Y Z : Box (Type w)} (φ : X ⟶ Y) (ψ : Y ⟶ Z) (F : DiscreteSystem X) :
     (F.wire φ).wire ψ = F.wire (φ ≫ ψ) := by
   cases F with
@@ -452,7 +454,8 @@ theorem wire_comp {X Y Z : Box (Type w)} (φ : X ⟶ Y) (ψ : Y ⟶ Z) (F : Disc
       simp [wire]
 
 /-- Strict parallel compatibility for wiring discrete systems:
-`(F₁.par F₂).wire (WiringDiagram.par φ₁ φ₂) = (F₁.wire φ₁).par (F₂.wire φ₂)`. -/
+`(F₁.par F₂).wire (WiringDiagram.par φ₁ φ₂) = (F₁.wire φ₁).par (F₂.wire φ₂)`
+(Theorem 4.12). -/
 theorem wire_par {X₁ Y₁ X₂ Y₂ : Box (Type w)} (φ₁ : X₁ ⟶ Y₁) (φ₂ : X₂ ⟶ Y₂)
     (F₁ : DiscreteSystem X₁) (F₂ : DiscreteSystem X₂) :
     (F₁.par F₂).wire (WiringDiagram.par φ₁ φ₂) = (F₁.wire φ₁).par (F₂.wire φ₂) := by
@@ -526,13 +529,11 @@ def par {X₁ X₂ : Box (Type w)} {F₁ G₁ : DiscreteSystem X₁} {F₂ G₂ 
 
 @[simp]
 lemma refl_equiv {X : Box (Type w)} (F : DiscreteSystem X) :
-    (refl F).equiv = Equiv.refl F.State := by
-  rfl
+    (refl F).equiv = Equiv.refl F.State := by rfl
 
 @[simp]
 lemma symm_equiv {X : Box (Type w)} {F₁ F₂ : DiscreteSystem X} (e : Iso F₁ F₂) :
-    e.symm.equiv = e.equiv.symm := by
-  rfl
+    e.symm.equiv = e.equiv.symm := by rfl
 
 @[simp]
 lemma trans_equiv {X : Box (Type w)} {F₁ F₂ F₃ : DiscreteSystem X}
@@ -542,8 +543,7 @@ lemma trans_equiv {X : Box (Type w)} {F₁ F₂ F₃ : DiscreteSystem X}
 
 @[simp]
 lemma wire_equiv {X Y : Box (Type w)} (φ : X ⟶ Y) {F₁ F₂ : DiscreteSystem X} (e : Iso F₁ F₂) :
-    (e.wire φ).equiv = e.equiv := by
-  rfl
+    (e.wire φ).equiv = e.equiv := by rfl
 
 @[simp]
 lemma par_equiv {X₁ X₂ : Box (Type w)} {F₁ G₁ : DiscreteSystem X₁} {F₂ G₂ : DiscreteSystem X₂}
@@ -567,8 +567,7 @@ def steadyStateSetEquiv {X : Box (Type w)} {F₁ F₂ : DiscreteSystem X} (e : I
 @[simp]
 lemma steadyStateSetEquiv_apply {X : Box (Type w)} {F₁ F₂ : DiscreteSystem X} (e : Iso F₁ F₂)
     (a : X.inVal) (b : X.outVal) (s : F₁.steadyStateSet a b) :
-    (e.steadyStateSetEquiv a b s).1 = e.equiv s.1 := by
-  rfl
+    (e.steadyStateSetEquiv a b s).1 = e.equiv s.1 := by rfl
 
 /-- Isomorphic discrete systems have equal steady-state counts for every input-output pair. -/
 theorem steadyStateCount_eq {X : Box (Type w)} {F₁ F₂ : DiscreteSystem X} (e : Iso F₁ F₂)
@@ -716,8 +715,7 @@ def lift {X : Box (Type w)} {α : Sort*} (f : DiscreteSystem X → α)
 lemma lift_mk {X : Box (Type w)} {α : Sort*} (f : DiscreteSystem X → α)
     (hf : ∀ F₁ F₂, Nonempty (DiscreteSystem.Iso F₁ F₂) → f F₁ = f F₂)
     (F : DiscreteSystem X) :
-    lift f hf (mk F) = f F := by
-  rfl
+    lift f hf (mk F) = f F := by rfl
 
 @[simp]
 lemma mk_eq_iff {X : Box (Type w)} {F₁ F₂ : DiscreteSystem X} :
@@ -738,8 +736,7 @@ def par {X₁ X₂ : Box (Type w)} : DSQuot X₁ → DSQuot X₂ → DSQuot (X�
 
 @[simp]
 lemma wire_mk {X Y : Box (Type w)} (φ : X ⟶ Y) (F : DiscreteSystem X) :
-    wire φ (mk F) = mk (F.wire φ) := by
-  rfl
+    wire φ (mk F) = mk (F.wire φ) := by rfl
 
 @[simp]
 lemma par_mk {X₁ X₂ : Box (Type w)} (F₁ : DiscreteSystem X₁) (F₂ : DiscreteSystem X₂) :
@@ -770,13 +767,13 @@ noncomputable def steadyStateCount {X : Box (Type w)} (q : DSQuot X)
 @[simp]
 lemma steadyStateCount_mk {X : Box (Type w)} (F : DiscreteSystem X)
     (a : X.inVal) (b : X.outVal) :
-    (mk F).steadyStateCount a b = F.steadyStateCount a b := by
-  rfl
+    (mk F).steadyStateCount a b = F.steadyStateCount a b := by rfl
 
 end DSQuot
 
 /-- The functor `DS : Box (Type w) ⥤ Type (w + 1)` sending each `Type`-box to its isomorphism
-classes of open discrete dynamical systems and each wiring diagram to its wiring action. -/
+classes of open discrete dynamical systems and each wiring diagram to its wiring action
+(Theorem 4.12). -/
 @[expose] def DSFunctor : Box (Type w) ⥤ Type (w + 1) where
   obj := DSQuot
   map φ := ↾DSQuot.wire φ
@@ -788,8 +785,7 @@ classes of open discrete dynamical systems and each wiring diagram to its wiring
     exact (DSQuot.wire_comp φ ψ q).symm
 
 @[simp]
-lemma DSFunctor_obj (X : Box (Type w)) : (DSFunctor.{w}).obj X = DSQuot X := by
-  rfl
+lemma DSFunctor_obj (X : Box (Type w)) : (DSFunctor.{w}).obj X = DSQuot X := by rfl
 
 @[simp]
 lemma DSFunctor_map {X Y : Box (Type w)} (φ : X ⟶ Y) :
@@ -797,7 +793,7 @@ lemma DSFunctor_map {X Y : Box (Type w)} (φ : X ⟶ Y) :
   rfl
 
 /-- Lax monoidal structure on `DSFunctor` given by `DSQuot.unit` and parallel composition
-`DSQuot.par`. -/
+`DSQuot.par` (Theorem 4.12). -/
 instance instLaxMonoidalDSFunctor : (DSFunctor.{w}).LaxMonoidal where
   ε := ↾fun _ : PUnit.{w + 2} ↦ DSQuot.unit
   μ X Y := ↾fun p : DSQuot X × DSQuot Y ↦ DSQuot.par p.1 p.2
@@ -822,7 +818,8 @@ instance instLaxMonoidalDSFunctor : (DSFunctor.{w}).LaxMonoidal where
     refine DSQuot.ind (fun F ↦ ?_) q
     exact (DSQuot.sound (DiscreteSystem.isoRightUnit F)).symm
 
-/-- Lax braided (symmetric monoidal) structure on `DSFunctor`. -/
+/-- Lax braided (symmetric monoidal) structure on `DSFunctor`
+(Theorem 4.12). -/
 instance instLaxBraidedDSFunctor : (DSFunctor.{w}).LaxBraided where
   braided X Y := by
     ext ⟨q₁, q₂⟩

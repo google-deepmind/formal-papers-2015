@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Wensheng Cao, "Congruence classes of points
-   in quaternionic hyperbolic spaces", arXiv:1505.01240 (v1), https://arxiv.org/abs/1505.01240,
+   in quaternionic hyperbolic spaces", arXiv:1505.01240 (v2), https://arxiv.org/abs/1505.01240,
    DOI: https://doi.org/10.1007/s10711-015-0099-z. Original paper copyright (c) 2015 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -16,7 +16,7 @@ public import Papers.arxiv_1505_01240.QuaternionSimilarity
 
 Algebraic and geometric properties of the quaternionic cross-ratio and Cartan angular invariant
 in Wensheng Cao, *Congruence classes of points in quaternionic hyperbolic spaces*
-(`arXiv:1505.01240v1`), proved under standard Lean axioms.
+(`arXiv:1505.01240v2`), proved under standard Lean axioms.
 
 ## Source correspondence
 

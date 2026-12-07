@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -13,11 +13,11 @@ module
 public import Papers.arxiv_1512_00802.WiringDiagrams
 
 /-!
-# Dependent-Product Evaluation of Wiring Diagrams (`lemma:technical`)
+# Dependent-Product Evaluation of Wiring Diagrams (Lemma 3.12)
 
 Formalizes the dependent-product maps `vinp`, `voutp` and the technical composition lemma
-(`lemma:technical`) from Section 3.3 of David I. Spivak, *The steady states of coupled dynamical
-systems compose according to matrix arithmetic* (`arXiv:1512.00802v1`):
+(Lemma 3.12) from Section 3.3 of David I. Spivak, *The steady states of coupled dynamical
+systems compose according to matrix arithmetic* (`arXiv:1512.00802v2`):
 
 1. **Concrete `Type`-valued evaluation** (`vinp`, `voutp`, `vinp_comp`, `voutp_comp`, `vinp_par`,
    `voutp_par`, and evaluation on the associator, unitors, and braiding).
@@ -26,18 +26,17 @@ systems compose according to matrix arithmetic* (`arXiv:1512.00802v1`):
 
 ## Main declarations
 
-- `Papers.«arxiv-1512.00802».vinp`, `Papers.«arxiv-1512.00802».voutp`
-- `Papers.«arxiv-1512.00802».vinp_comp`, `Papers.«arxiv-1512.00802».voutp_comp`
-- `Papers.«arxiv-1512.00802».vinp_par`, `Papers.«arxiv-1512.00802».voutp_par`
-- `Papers.«arxiv-1512.00802».catVin`, `Papers.«arxiv-1512.00802».catVout`
-- `Papers.«arxiv-1512.00802».catVin_comp`, `Papers.«arxiv-1512.00802».catVout_comp`
+- `Papers.arxiv_1512_00802.vinp`, `Papers.arxiv_1512_00802.voutp`
+- `Papers.arxiv_1512_00802.vinp_comp`, `Papers.arxiv_1512_00802.voutp_comp`
+- `Papers.arxiv_1512_00802.vinp_par`, `Papers.arxiv_1512_00802.voutp_par`
+- `Papers.arxiv_1512_00802.catVin`, `Papers.arxiv_1512_00802.catVout`
+- `Papers.arxiv_1512_00802.catVin_comp`, `Papers.arxiv_1512_00802.catVout_comp`
 
 ## Source correspondence
 
-- `\label{def:comp_in_W}` remark (`DS--Invariant.tex:1660-1670`): `vinp`, `voutp`, `catVin`,
-  `catVout`.
-- `\label{lemma:technical}` (`DS--Invariant.tex:1671-1679`): `vinp_comp`, `voutp_comp`,
-  `catVin_comp`, `catVout_comp`.
+- Remark 3.11 (`DS--Invariant.tex:1657-1668`): `vinp`, `voutp`, `catVin`, `catVout`.
+- Lemma 3.12 (`DS--Invariant.tex:1671-1679`): `vinp_comp`, `voutp_comp`, `catVin_comp`,
+  `catVout_comp`.
 
 ## Formalization notes
 
@@ -57,12 +56,12 @@ universe u v w
 section ConcreteDepProdMaps
 
 /-- Dependent-product input map `vinp φ : Y.inVal × X.outVal → X.inVal` of a `Type`-wiring
-diagram `φ : X ⟶ Y` (`def:comp_in_W` remark). -/
+diagram `φ : X ⟶ Y` (Remark 3.11). -/
 def vinp {X Y : Box (Type w)} (φ : X ⟶ Y) (p : Y.inVal × X.outVal) : X.inVal :=
   typeProdMap (WiringDiagram.inHom φ) ((typeProdSumEquiv Y.inp X.outp).symm p)
 
 /-- Dependent-product output map `voutp φ : X.outVal → Y.outVal` of a `Type`-wiring diagram
-`φ : X ⟶ Y` (`def:comp_in_W` remark). -/
+`φ : X ⟶ Y` (Remark 3.11). -/
 def voutp {X Y : Box (Type w)} (φ : X ⟶ Y) (x : X.outVal) : Y.outVal :=
   typeProdMap (WiringDiagram.outHom φ) x
 
@@ -120,7 +119,8 @@ lemma voutp_id (X : Box (Type w)) (x : X.outVal) : voutp (𝟙 X) x = x := by
   rw [voutp_apply_of_eq (𝟙 X) x i (by simp) rfl]
   rfl
 
-/-- Technical lemma (`lemma:technical`), output component: `voutp (φ ≫ ψ) = voutp ψ ∘ voutp φ`. -/
+/-- Technical lemma (Lemma 3.12), output component:
+`voutp (φ ≫ ψ) = voutp ψ ∘ voutp φ`. -/
 @[simp]
 theorem voutp_comp {X Y Z : Box (Type w)} (φ : X ⟶ Y) (ψ : Y ⟶ Z) (x : X.outVal) :
     voutp (φ ≫ ψ) x = voutp ψ (voutp φ x) := by
@@ -132,7 +132,7 @@ private lemma sumPort_cases_eq {C : Type u} {P Q : TypedFinSet C} (x : (P.sum Q)
     (∃ q, x = TypedFinSet.inrPort q))
     (fun p ↦ Or.inl ⟨p, rfl⟩) (fun q ↦ Or.inr ⟨q, rfl⟩) x
 
-/-- Technical lemma (`lemma:technical`), input component:
+/-- Technical lemma (Lemma 3.12), input component:
 `vinp (φ ≫ ψ) (z, x) = vinp φ (vinp ψ (z, voutp φ x), x)`. -/
 @[simp]
 theorem vinp_comp {X Y Z : Box (Type w)} (φ : X ⟶ Y) (ψ : Y ⟶ Z)
@@ -351,7 +351,7 @@ lemma voutp_braiding_hom_apply {X Y : Box (Type w)} (x : X.outVal) (y : Y.outVal
 
 end ConcreteDepProdMaps
 
-/-! ### 2. Categorical Evaluation Maps (`lemma:technical`) -/
+/-! ### 2. Categorical Evaluation Maps (Lemma 3.12) -/
 
 section CategoricalTechnicalLemma
 
@@ -368,7 +368,7 @@ noncomputable def catVout {X Y : Box C} (φ : X ⟶ Y) :
     depProdObj X.outp ⟶ depProdObj Y.outp :=
   depProdHom (WiringDiagram.outHom φ)
 
-/-- Lemma (`lemma:technical`) in full categorical generality:
+/-- Lemma 3.12 in full categorical generality:
 `catVout (φ ≫ ψ) = catVout φ ≫ catVout ψ`. -/
 theorem catVout_comp {X Y Z : Box C} (φ : X ⟶ Y) (ψ : Y ⟶ Z) :
     catVout (φ ≫ ψ) = catVout φ ≫ catVout ψ := by
@@ -380,7 +380,7 @@ private lemma pi_eq_of_port_eq {Q : TypedFinSet C} {q₁ q₂ : Q.ports} (hq : q
     Pi.π Q.typeOf q₁ ≫ eqToHom h₁ = Pi.π Q.typeOf q₂ ≫ eqToHom h₂ := by
   subst hq; simp
 
-/-- Lemma (`lemma:technical`) in full categorical generality:
+/-- Lemma 3.12 in full categorical generality:
 `catVin (φ ≫ ψ) = prod.lift (prod.map (𝟙 _) (catVout φ) ≫ catVin ψ) prod.snd ≫ catVin φ`. -/
 theorem catVin_comp {X Y Z : Box C} (φ : X ⟶ Y) (ψ : Y ⟶ Z) :
     catVin (φ ≫ ψ) =

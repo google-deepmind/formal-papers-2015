@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/1506.00740"
     source_category: "arxiv"
     arxiv: "1506.00740"
-    arxiv_version: "v1"
+    arxiv_version: "v5"
     submitted_date: "2015-06-01"
     updated_date: "2016-12-14"
     venue: "arXiv cs.IT (2015)"

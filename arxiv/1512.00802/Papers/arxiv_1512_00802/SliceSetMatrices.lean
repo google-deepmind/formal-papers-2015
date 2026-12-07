@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_1512_00802.SetMatrices
 
 Formalizes the `Q`-slice matrices-of-sets wiring-diagram algebra `MatS_Q` from Section 4.4.4 of
 David I. Spivak, *The steady states of coupled dynamical systems compose according to matrix
-arithmetic* (`arXiv:1512.00802v1`), proved under standard Lean axioms:
+arithmetic* (`arXiv:1512.00802v2`), proved under standard Lean axioms:
 
 1. **Port equivalences under box pushforward** (`mapParInEquiv`, `mapParOutEquiv`, `mapEmptyEquiv`):
    canonical dependent-product equivalences for `(X₁ ⊞ X₂).map U` and `(□).map U` together with
@@ -35,21 +35,21 @@ arithmetic* (`arXiv:1512.00802v1`), proved under standard Lean axioms:
 
 ## Main declarations
 
-- `Papers.«arxiv-1512.00802».mapParInEquiv`, `Papers.«arxiv-1512.00802».mapParOutEquiv`
-- `Papers.«arxiv-1512.00802».SliceSetMatrix`, `Papers.«arxiv-1512.00802».SetSliceMatrix`
-- `Papers.«arxiv-1512.00802».SliceSetMatrix.unit`, `Papers.«arxiv-1512.00802».SliceSetMatrix.par`,
-  `Papers.«arxiv-1512.00802».SliceSetMatrix.wire`
-- `Papers.«arxiv-1512.00802».SliceSetMatrix.Iso`
-- `Papers.«arxiv-1512.00802».MatSQQuot`, `Papers.«arxiv-1512.00802».MatSQQuot.forget`
-- `Papers.«arxiv-1512.00802».MatSQFunctor`
-- `Papers.«arxiv-1512.00802».instLaxMonoidalMatSQFunctor`
-- `Papers.«arxiv-1512.00802».instLaxBraidedMatSQFunctor`
+- `Papers.arxiv_1512_00802.mapParInEquiv`, `Papers.arxiv_1512_00802.mapParOutEquiv`
+- `Papers.arxiv_1512_00802.SliceSetMatrix`, `Papers.arxiv_1512_00802.SetSliceMatrix`
+- `Papers.arxiv_1512_00802.SliceSetMatrix.unit`, `Papers.arxiv_1512_00802.SliceSetMatrix.par`,
+  `Papers.arxiv_1512_00802.SliceSetMatrix.wire`
+- `Papers.arxiv_1512_00802.SliceSetMatrix.Iso`
+- `Papers.arxiv_1512_00802.MatSQQuot`, `Papers.arxiv_1512_00802.MatSQQuot.forget`
+- `Papers.arxiv_1512_00802.MatSQFunctor`
+- `Papers.arxiv_1512_00802.instLaxMonoidalMatSQFunctor`
+- `Papers.arxiv_1512_00802.instLaxBraidedMatSQFunctor`
 
 ## Source correspondence
 
-- `\label{def:sets_of_Q}` (`DS--Invariant.tex:2467-2479`): `SliceSetMatrix`, `SetSliceMatrix`,
+- Definition 4.43 (`DS--Invariant.tex:2467-2479`): `SliceSetMatrix`, `SetSliceMatrix`,
   `SliceSetMatrix.unit`, `SliceSetMatrix.par`, `SliceSetMatrix.wire`.
-- Theorem (`DS--Invariant.tex:2482-2486`): `MatSQQuot`, `MatSQFunctor`,
+- Theorem 4.44 (`DS--Invariant.tex:2482-2486`): `MatSQQuot`, `MatSQFunctor`,
   `instLaxMonoidalMatSQFunctor`, `instLaxBraidedMatSQFunctor`.
 
 ## Formalization notes
@@ -437,9 +437,10 @@ private lemma voutp_map_braiding (U : C → Type w) (X Y : Box C)
 
 end MapPortEquivs
 
-/-! ### 2. Slice Matrices of Sets (`def:sets_of_Q`) -/
+/-! ### 2. Slice Matrices of Sets (Definition 4.43) -/
 
-/-- An `X`-matrix of sets equipped with a `Q`-assignment (`def:sets_of_Q`). -/
+/-- An `X`-matrix of sets equipped with a `Q`-assignment
+(Definition 4.43). -/
 structure SliceSetMatrix {C : Type u} (U : C → Type w) (Q : Box C ⥤ Type v) (X : Box C) :
     Type (max (w + 1) v) where
   /-- The underlying `(X.map U).inVal × (X.map U).outVal`-matrix of sets. -/
@@ -456,13 +457,14 @@ namespace SliceSetMatrix
 variable {C : Type u}
 
 /-- Unit slice matrix of sets on the closed box `□`, with constant assignment `ε_Q (⋆)`
-(`def:sets_of_Q`). -/
+(Definition 4.43). -/
 @[expose] def unit (U : C → Type w) (Q : Box C ⥤ Type v) [Q.LaxMonoidal] :
     SliceSetMatrix U Q (Box.closed C) where
   sets _ := PUnit.{w + 1}
   assign _ _ _ := Functor.LaxMonoidal.ε Q PUnit.unit
 
-/-- Parallel composition of slice matrices of sets (`def:sets_of_Q`). -/
+/-- Parallel composition of slice matrices of sets
+(Definition 4.43). -/
 @[expose] def par {U : C → Type w} {Q : Box C ⥤ Type v} [Q.LaxMonoidal]
     {X₁ X₂ : Box C} (M₁ : SliceSetMatrix U Q X₁) (M₂ : SliceSetMatrix U Q X₂) :
     SliceSetMatrix U Q (X₁.par X₂) where
@@ -474,7 +476,8 @@ variable {C : Type u}
       (M₁.assign (mapParInEquiv U X₁ X₂ i).1 (mapParOutEquiv U X₁ X₂ j).1 x.1,
        M₂.assign (mapParInEquiv U X₁ X₂ i).2 (mapParOutEquiv U X₁ X₂ j).2 x.2)
 
-/-- Wiring action `MatS_Q(φ)(M, m)` along `φ : X ⟶ Y` (`def:sets_of_Q`). -/
+/-- Wiring action `MatS_Q(φ)(M, m)` along `φ : X ⟶ Y`
+(Definition 4.43). -/
 @[expose] def wire {U : C → Type w} {Q : Box C ⥤ Type v}
     {X Y : Box C} (φ : X ⟶ Y) (M : SliceSetMatrix U Q X) :
     SliceSetMatrix U Q Y where
@@ -590,13 +593,11 @@ def par {U : C → Type w} {Q : Box C ⥤ Type v} [Q.LaxMonoidal]
 
 @[simp]
 lemma refl_setsIso {U : C → Type w} {Q : Box C ⥤ Type v} {X : Box C}
-    (M : SliceSetMatrix U Q X) : (refl M).setsIso = SetMatrix.Iso.refl M.sets := by
-  rfl
+    (M : SliceSetMatrix U Q X) : (refl M).setsIso = SetMatrix.Iso.refl M.sets := by rfl
 
 @[simp]
 lemma symm_setsIso {U : C → Type w} {Q : Box C ⥤ Type v} {X : Box C}
-    {M₁ M₂ : SliceSetMatrix U Q X} (e : Iso M₁ M₂) : e.symm.setsIso = e.setsIso.symm := by
-  rfl
+    {M₁ M₂ : SliceSetMatrix U Q X} (e : Iso M₁ M₂) : e.symm.setsIso = e.setsIso.symm := by rfl
 
 @[simp]
 lemma trans_setsIso {U : C → Type w} {Q : Box C ⥤ Type v} {X : Box C}
@@ -607,8 +608,7 @@ lemma trans_setsIso {U : C → Type w} {Q : Box C ⥤ Type v} {X : Box C}
 @[simp]
 lemma wire_setsIso {U : C → Type w} {Q : Box C ⥤ Type v} {X Y : Box C} (φ : X ⟶ Y)
     {M₁ M₂ : SliceSetMatrix U Q X} (e : Iso M₁ M₂) :
-    (e.wire φ).setsIso = e.setsIso.wire (WiringDiagram.map U φ) := by
-  rfl
+    (e.wire φ).setsIso = e.setsIso.wire (WiringDiagram.map U φ) := by rfl
 
 end Iso
 
@@ -921,8 +921,7 @@ def forget {U : C → Type w} {Q : Box C ⥤ Type v} {X : Box C} :
 @[simp]
 lemma wire_mk {U : C → Type w} {Q : Box C ⥤ Type v} {X Y : Box C}
     (φ : X ⟶ Y) (M : SliceSetMatrix U Q X) :
-    wire φ (mk M) = mk (M.wire φ) := by
-  rfl
+    wire φ (mk M) = mk (M.wire φ) := by rfl
 
 @[simp]
 lemma par_mk {U : C → Type w} {Q : Box C ⥤ Type v} [Q.LaxMonoidal] {X₁ X₂ : Box C}
@@ -933,8 +932,7 @@ lemma par_mk {U : C → Type w} {Q : Box C ⥤ Type v} [Q.LaxMonoidal] {X₁ X�
 @[simp]
 lemma forget_mk {U : C → Type w} {Q : Box C ⥤ Type v} {X : Box C}
     (M : SliceSetMatrix U Q X) :
-    forget (mk M) = MatSQuot.mk M.sets := by
-  rfl
+    forget (mk M) = MatSQuot.mk M.sets := by rfl
 
 @[simp]
 lemma forget_wire {U : C → Type w} {Q : Box C ⥤ Type v} {X Y : Box C}
@@ -962,7 +960,8 @@ lemma wire_par {U : C → Type w} {Q : Box C ⥤ Type v} [Q.LaxMonoidal]
 
 end MatSQQuot
 
-/-- The `Q`-slice matrices-of-sets functor `MatS_Q : Box C ⥤ Type (max (w + 1) v)`. -/
+/-- The `Q`-slice matrices-of-sets functor `MatS_Q : Box C ⥤ Type (max (w + 1) v)`
+(Theorem 4.44). -/
 @[expose] def MatSQFunctor {C : Type u} (U : C → Type w) (Q : Box C ⥤ Type v) :
     Box C ⥤ Type (max (w + 1) v) where
   obj X := MatSQQuot U Q X
@@ -981,7 +980,8 @@ lemma MatSQFunctor_map {C : Type u} (U : C → Type w) (Q : Box C ⥤ Type v)
     (MatSQFunctor U Q).map φ = ↾(MatSQQuot.wire φ) :=
   rfl
 
-/-- Lax monoidal structure on `MatSQFunctor U Q` inherited from `[Q.LaxMonoidal]`. -/
+/-- Lax monoidal structure on `MatSQFunctor U Q` inherited from `[Q.LaxMonoidal]`
+(Theorem 4.44). -/
 instance instLaxMonoidalMatSQFunctor {C : Type u} (U : C → Type w) (Q : Box C ⥤ Type v)
     [Q.LaxMonoidal] : (MatSQFunctor U Q).LaxMonoidal where
   ε := ↾(fun _ ↦ MatSQQuot.unit U Q)
@@ -1010,17 +1010,15 @@ instance instLaxMonoidalMatSQFunctor {C : Type u} (U : C → Type w) (Q : Box C 
 @[simp]
 lemma laxMonoidal_MatSQFunctor_ε {C : Type u} (U : C → Type w) (Q : Box C ⥤ Type v)
     [Q.LaxMonoidal] :
-    Functor.LaxMonoidal.ε (MatSQFunctor U Q) = ↾(fun _ ↦ MatSQQuot.unit U Q) := by
-  rfl
+    Functor.LaxMonoidal.ε (MatSQFunctor U Q) = ↾(fun _ ↦ MatSQQuot.unit U Q) := by rfl
 
 @[simp]
 lemma laxMonoidal_MatSQFunctor_μ {C : Type u} (U : C → Type w) (Q : Box C ⥤ Type v)
     [Q.LaxMonoidal] (X₁ X₂ : Box C) :
     Functor.LaxMonoidal.μ (MatSQFunctor U Q) X₁ X₂ =
-      ↾(fun p : MatSQQuot U Q X₁ × MatSQQuot U Q X₂ ↦ p.1.par p.2) := by
-  rfl
+      ↾(fun p : MatSQQuot U Q X₁ × MatSQQuot U Q X₂ ↦ p.1.par p.2) := by rfl
 
-/-- Theorem (`DS--Invariant.tex:2482-2486`): for any symmetric monoidal (lax braided) functor
+/-- Theorem 4.44 (`DS--Invariant.tex:2482-2486`): for any symmetric monoidal (lax braided) functor
 `Q : Box C ⥤ Type v`, `MatS_Q : Box C ⥤ Type (max (w + 1) v)` is a symmetric monoidal (lax
 braided) functor. -/
 instance instLaxBraidedMatSQFunctor {C : Type u} (U : C → Type w) (Q : Box C ⥤ Type v)

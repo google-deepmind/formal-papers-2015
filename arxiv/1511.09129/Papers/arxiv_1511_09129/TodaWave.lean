@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gerardo Ariznabarreta, Manuel Mañas,
    "Linear spectral transformations for multivariate orthogonal polynomials and multispectral
-   Toda hierarchies", arXiv:1511.09129 (v1), https://arxiv.org/abs/1511.09129. Public domain
+   Toda hierarchies", arXiv:1511.09129 (v5), https://arxiv.org/abs/1511.09129. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -19,7 +19,7 @@ dressed wave matrices, central wave factorizations (Proposition 4.3), Lax and Za
 definitions (Definition 4.3), Baker and adjoint Baker polynomial representations (Theorem 4.1,
 Eqs. `\eqref{eq:Baker1}`–`\eqref{eq:Baker2*}`), and Toda linear spectral predicates (Definition 4.7)
 from Section 4 of Gerardo Ariznabarreta and Manuel Mañas, *Linear spectral transformations for
-multivariate orthogonal polynomials and multispectral Toda hierarchies* (`arXiv:1511.09129v1`),
+multivariate orthogonal polynomials and multispectral Toda hierarchies* (`arXiv:1511.09129v5`),
 under standard Lean axioms.
 
 ## Main declarations

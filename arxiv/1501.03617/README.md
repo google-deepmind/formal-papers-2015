@@ -1,5 +1,7 @@
 # Confidential Algorithm for Golden Cryptography Using Haar Wavelet (`arXiv:1501.03617`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of the mathematical definitions, recurrence matrix identities,
 lifting Haar wavelet transforms, chosen-plaintext cryptanalysis formulas, synchronized adaptive
 Huffman compression, authenticated encryption/decryption algorithms, complexity counts, and
@@ -18,7 +20,7 @@ are outside the theorem scope.
 - **Title**: *Confidential Algorithm for Golden Cryptography Using Haar Wavelet*
 - **Author(s)**: Marghny H. Mohamed, Yousef B. Mahdy, Wafaa Abd El-Wahed Shaban
 - **Copyright**: Copyright © 2015 Marghny H. Mohamed, Yousef B. Mahdy, Wafaa Abd El-Wahed Shaban (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1501.03617 (`arXiv:1501.03617`)
+- **Source**: https://arxiv.org/abs/1501.03617 (`arXiv:1501.03617v1`)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

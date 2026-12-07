@@ -1,5 +1,7 @@
 # Invariant Subspaces of the Shift Plus Complex Volterra Operator
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Željko Čučković and Bhupendra Paudyal, *Invariant subspaces of the shift
 plus complex Volterra operator* (`arXiv:1501.05985v1`, *J. Math. Anal. Appl.* 426(2), 1174–1181,
 2015).

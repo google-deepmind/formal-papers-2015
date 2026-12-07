@@ -890,4 +890,73 @@ theorem computableInPolyTime_bRule6Step :
       cases r.1.find? (fun y => decide (y ≠ z ∧ y ∈ r.2.1)) <;> rfl
 
 
+/-! ### Certified polynomial-time B-Rules 2–6 -/
+
+/-- Certified **Lemma `br2` (B-Rule 2)**: `bRule2Step` runs in polynomial time and witnesses
+`lemma_br2`. -/
+theorem lemma_br2_polyTime :
+    ComputableInPolyTime (fun p : CNF ℕ × ℕ => bRule2Step p.1 p.2)
+      (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat))) ∧
+    (∀ {F : CNF ℕ} (_hF : IsR1to6Irreducible F) (_hb1 : NoBRule1 F)
+        {x : ℕ} (_hx : IsDegVar F x 3) (k : ℕ),
+      ∃ bs vec, bRule2Step F k = some bs ∧ ChildrenBounded F bs ∧
+        (vec = [1] ∨ vec = [6, 1] ∨ vec = [4, 2] ∨ vec = [3, 3] ∨ vec = [5, 6, 3]) ∧
+        ValidBranching F k bs vec ∧ NotInferior vec [6, 1] ∧ NotInferior vec [3, 2]) :=
+  ⟨computableInPolyTime_bRule2Step, fun {_F} hF hb1 {_x} hx k => lemma_br2 hF hb1 hx k⟩
+
+/-- Certified **Lemma `br3` (B-Rule 3)**: `bRule3Step` runs in polynomial time and witnesses
+`lemma_br3`. -/
+theorem lemma_br3_polyTime :
+    ComputableInPolyTime (fun p : CNF ℕ × ℕ => bRule3Step p.1 p.2)
+      (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat))) ∧
+    (∀ {F : CNF ℕ} (_hF : IsR1to6Irreducible F) {z : Literal ℕ}
+        (_h3 : 3 ≤ litOcc F z) (_h1 : litOcc F z.negate = 1) (_hnu : [z.negate] ∉ F) (k : ℕ),
+      ∃ bs, bRule3Step F k = some bs ∧ ChildrenBounded F bs ∧
+        ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2]) :=
+  ⟨computableInPolyTime_bRule3Step, fun {_F} hF {_z} h3 h1 hnu k => lemma_br3 hF h3 h1 hnu k⟩
+
+/-- Certified **Lemma `br4` (B-Rule 4)**: `bRule4Step` runs in polynomial time and witnesses
+`lemma_br4`. -/
+theorem lemma_br4_polyTime :
+    ComputableInPolyTime (fun p : CNF ℕ × ℕ => bRule4Step p.1 p.2)
+      (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat))) ∧
+    (∀ {F : CNF ℕ} (_hF : IsR1to6Irreducible F) {z : Literal ℕ}
+        (_h3 : 3 ≤ litOcc F z) (_h1 : litOcc F z.negate = 1) {c : Clause ℕ} (_hc : c ∈ F)
+        (_hzc : z ∈ c) (_hlen : c.length = 2) (k : ℕ),
+      ∃ bs, bRule4Step F k = some bs ∧ ChildrenBounded F bs ∧
+        ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2]) :=
+  ⟨computableInPolyTime_bRule4Step, fun {_F} hF {_z} h3 h1 {_c} hc hzc hlen k =>
+    lemma_br4 hF h3 h1 hc hzc hlen k⟩
+
+/-- Certified **Lemma `br5` (B-Rule 5)**: `bRule5Step` runs in polynomial time and witnesses
+`lemma_br5`. -/
+theorem lemma_br5_polyTime :
+    ComputableInPolyTime (fun p : CNF ℕ × ℕ => bRule5Step p.1 p.2)
+      (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat))) ∧
+    (∀ {F : CNF ℕ} (_hF : IsR1to6Irreducible F) {z y₁ y₂ : Literal ℕ}
+        {c₁ c₂ : Clause ℕ} {rest : CNF ℕ} (_hz : IsIJLiteral F z 2 2)
+        (_hperm : F.Perm (c₁ :: c₂ :: rest)) (_hzc1 : z ∈ c₁) (_hzc2 : z ∈ c₂)
+        (_hy1 : y₁ ∈ c₁) (_hy2 : y₂ ∈ c₂) (_hy1_ne : y₁ ≠ z) (_hvar : y₁.1 = y₂.1)
+        (_hdeg4 : varDeg F y₁.1 = 4) (k : ℕ),
+      ∃ bs, bRule5Step F k = some bs ∧ ChildrenBounded F bs ∧
+        ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2]) :=
+  ⟨computableInPolyTime_bRule5Step,
+    fun {_F} hF {_z _y₁ _y₂ _c₁ _c₂ _rest} hz hp hz1 hz2 hy1 hy2 hne hv hd k =>
+      lemma_br5 hF hz hp hz1 hz2 hy1 hy2 hne hv hd k⟩
+
+/-- Certified **Lemma `br6` (B-Rule 6)**: `bRule6Step` runs in polynomial time and witnesses
+`lemma_br6`. -/
+theorem lemma_br6_polyTime :
+    ComputableInPolyTime (fun p : CNF ℕ × ℕ => bRule6Step p.1 p.2)
+      (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat))) ∧
+    (∀ {F : CNF ℕ} (_hF : IsIrreducible F) (_hb1 : NoBRule1 F) (_hb2 : NoBRule2 F)
+        (_hb5 : NoBRule5 F) {z y : Literal ℕ} {c₁ c₂ : Clause ℕ} {rest : CNF ℕ}
+        (_hz : IsIJLiteral F z 2 2) (_hperm : F.Perm (c₁ :: c₂ :: rest)) (_hzc1 : z ∈ c₁)
+        (_hzc2 : z ∈ c₂) (_hy1 : y ∈ c₁) (_hy_ne : y ≠ z) (_hy2 : y ∈ c₂) (k : ℕ),
+      ∃ bs, bRule6Step F k = some bs ∧ ChildrenBounded F bs ∧
+        ValidBranching F k bs [5, 1] ∧ NotInferior [5, 1] [3, 2]) :=
+  ⟨computableInPolyTime_bRule6Step,
+    fun {_F} hF hb1 hb2 hb5 {_z _y _c₁ _c₂ _rest} hz hp hz1 hz2 hy1 hne hy2 k =>
+      lemma_br6 hF hb1 hb2 hb5 hz hp hz1 hz2 hy1 hne hy2 k⟩
+
 end Papers.arxiv_1503_02920

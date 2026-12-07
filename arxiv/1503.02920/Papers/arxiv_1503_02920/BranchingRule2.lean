@@ -1135,12 +1135,14 @@ without B-Rule 1 contains a 3-variable, then there is an executable branching th
 to the `(6, 1)`-branching (and hence not inferior to the `(3, 2)`-branching). -/
 theorem lemma_br2 {F : CNF ℕ} (hF : IsR1to6Irreducible F) (hb1 : NoBRule1 F)
     {x : ℕ} (hx : IsDegVar F x 3) (k : ℕ) :
-    ∃ bs vec, ValidBranching F k bs vec ∧ NotInferior vec [6, 1] ∧ NotInferior vec [3, 2] := by
+    ∃ bs vec, bRule2Step F k = some bs ∧ ChildrenBounded F bs ∧
+      (vec = [1] ∨ vec = [6, 1] ∨ vec = [4, 2] ∨ vec = [3, 3] ∨ vec = [5, 6, 3]) ∧
+      ValidBranching F k bs vec ∧ NotInferior vec [6, 1] ∧ NotInferior vec [3, 2] := by
   cases h : bRule2Step F k with
   | none => exact absurd hx (bRule2Step_none_spec hF h x)
   | some bs =>
-    obtain ⟨_, vec, _, hvb, h61, h32, _⟩ := bRule2Step_sound hF hb1 h
-    exact ⟨bs, vec, hvb, h61, h32⟩
+    obtain ⟨hcb, vec, hmem, hvb, h61, h32, _⟩ := bRule2Step_sound hF hb1 h
+    exact ⟨bs, vec, rfl, hcb, hmem, hvb, h61, h32⟩
 
 
 theorem bRule2Case3b_length_le (F rest : CNF ℕ) (k : ℕ) (z : Literal ℕ)

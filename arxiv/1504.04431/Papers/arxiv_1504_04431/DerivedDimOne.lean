@@ -3,7 +3,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Le Anh Vu, Ha Van Hieu, Nguyen Anh Tuan,
    Cao Tran Tu Hai, Nguyen Thi Mong Tuyen, "Classification of Real Solvable Lie Algebras Whose
    Simply Connected Lie Groups Have Only Zero or Maximal Dimensional Coadjoint Orbits",
-   arXiv:1504.04431 (v1), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
+   arXiv:1504.04431 (v2), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -53,7 +53,7 @@ Heisenberg Lie algebras, and the classifications of $\mathrm{MD}(4, 1)$ and $\ma
 
 ## Formalization notes
 
-* In `arXiv:1504.04431v1`, Proposition 3.3 (`main.tex` §3.2, lines 357--363) lists two
+* In `arXiv:1504.04431v2`, Proposition 3.3 (`main.tex` §3.2, lines 357--363) lists two
   $\mathrm{MD}(5, 1)$ isomorphism classes ($\mathfrak{h}_5$ and
   $\mathrm{aff}(\mathbb{R}) \oplus \mathbb{R}^3$). By Theorem 4.1(iv) (`n = 5, m = 1`),
   $\mathfrak{h}_3 \oplus \mathbb{R}^2$ (`HeisenbergOdd 1 × AbelianLie 2`) is a third,

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,9 +16,9 @@ public import Papers.arxiv_1512_00802.SetMatrices
 /-!
 # Extended Example: Eight Coupled Boolean Discrete Dynamical Systems
 
-Formalizes Section 4.5 (`sec:extended_example`) of David I. Spivak, *The steady states of coupled
-dynamical systems compose according to matrix arithmetic* (`arXiv:1512.00802v1`), proved under
-standard Lean axioms:
+Formalizes Section 4.5 (`DS--Invariant.tex:2555-2757`) of David I. Spivak, *The steady states of
+coupled dynamical systems compose according to matrix arithmetic* (`arXiv:1512.00802v2`), proved
+under standard Lean axioms:
 
 1. **Component systems** (`WState`, `XState`, `YState`, `boxW`, `boxX`, `boxY`, `boxZ`, `sysW`,
    `sysX`, `sysY`): the three Boolean discrete dynamical systems `w ∈ DS(W)`, `x ∈ DS(X)`, and
@@ -38,28 +38,28 @@ standard Lean axioms:
 
 ## Main declarations
 
-- `Papers.«arxiv-1512.00802».WState`, `Papers.«arxiv-1512.00802».XState`,
-  `Papers.«arxiv-1512.00802».YState`
-- `Papers.«arxiv-1512.00802».boxW`, `Papers.«arxiv-1512.00802».boxX`,
-  `Papers.«arxiv-1512.00802».boxY`, `Papers.«arxiv-1512.00802».boxWXY`,
-  `Papers.«arxiv-1512.00802».boxZ`
-- `Papers.«arxiv-1512.00802».sysW`, `Papers.«arxiv-1512.00802».sysX`,
-  `Papers.«arxiv-1512.00802».sysY`, `Papers.«arxiv-1512.00802».sysX6`,
-  `Papers.«arxiv-1512.00802».sysWX6Y`, `Papers.«arxiv-1512.00802».sysZ`
-- `Papers.«arxiv-1512.00802».serialBoxWD`, `Papers.«arxiv-1512.00802».serialWD`,
-  `Papers.«arxiv-1512.00802».feedbackWD`, `Papers.«arxiv-1512.00802».extendedWD`
-- `Papers.«arxiv-1512.00802».extendedWD_eq_serialWD_comp_feedbackWD`,
-  `Papers.«arxiv-1512.00802».card_sysZ_state`,
-  `Papers.«arxiv-1512.00802».ststSetDS_sysZ_eq_wire_feedback`
-- `Papers.«arxiv-1512.00802».steadyStateSet_sysZ_TT`,
-  `Papers.«arxiv-1512.00802».steadyStateSet_sysZ_TF`,
-  `Papers.«arxiv-1512.00802».steadyStateSet_sysZ_FT`,
-  `Papers.«arxiv-1512.00802».steadyStateSet_sysZ_FF`
-- `Papers.«arxiv-1512.00802».not_mem_steadyStateSet_sysZ_a111223p`
+- `Papers.arxiv_1512_00802.WState`, `Papers.arxiv_1512_00802.XState`,
+  `Papers.arxiv_1512_00802.YState`
+- `Papers.arxiv_1512_00802.boxW`, `Papers.arxiv_1512_00802.boxX`,
+  `Papers.arxiv_1512_00802.boxY`, `Papers.arxiv_1512_00802.boxWXY`,
+  `Papers.arxiv_1512_00802.boxZ`
+- `Papers.arxiv_1512_00802.sysW`, `Papers.arxiv_1512_00802.sysX`,
+  `Papers.arxiv_1512_00802.sysY`, `Papers.arxiv_1512_00802.sysX6`,
+  `Papers.arxiv_1512_00802.sysWX6Y`, `Papers.arxiv_1512_00802.sysZ`
+- `Papers.arxiv_1512_00802.serialBoxWD`, `Papers.arxiv_1512_00802.serialWD`,
+  `Papers.arxiv_1512_00802.feedbackWD`, `Papers.arxiv_1512_00802.extendedWD`
+- `Papers.arxiv_1512_00802.extendedWD_eq_serialWD_comp_feedbackWD`,
+  `Papers.arxiv_1512_00802.card_sysZ_state`,
+  `Papers.arxiv_1512_00802.ststSetDS_sysZ_eq_wire_feedback`
+- `Papers.arxiv_1512_00802.steadyStateSet_sysZ_TT`,
+  `Papers.arxiv_1512_00802.steadyStateSet_sysZ_TF`,
+  `Papers.arxiv_1512_00802.steadyStateSet_sysZ_FT`,
+  `Papers.arxiv_1512_00802.steadyStateSet_sysZ_FF`
+- `Papers.arxiv_1512_00802.not_mem_steadyStateSet_sysZ_a111223p`
 
 ## Source correspondence
 
-- `\label{eqn:long_wiring_diagram}` (`DS--Invariant.tex:2558-2581`): `boxW`, `boxX`, `boxY`,
+- Eq. (30) (`DS--Invariant.tex:2558-2581`): `boxW`, `boxX`, `boxY`,
   `boxZ`, `extendedWD`, `serialWD`, `feedbackWD`, `extendedWD_eq_serialWD_comp_feedbackWD`.
 - Component transition diagrams and matrices (`DS--Invariant.tex:2582-2685`): `WState`, `XState`,
   `YState`, `sysW`, `sysX`, `sysY`, `card_sysZ_state`, `steadyStateSet_sysW`,
@@ -72,7 +72,7 @@ standard Lean axioms:
 
 ## Formalization notes
 
-In `arXiv:1512.00802v1` (`DS--Invariant.tex`), Section 4.5 contains three minor typographical
+In `arXiv:1512.00802v2` (`DS--Invariant.tex`), Section 4.5 contains three minor typographical
 discrepancies: (1) L2698 prints `{3333333}` (7 digits) instead of `{333333}`
 (`steadyStateSet_sysX6_FF`); (2) L2735 prints header `StstS(x)=` instead of `StstS(z)=`;
 (3) L2749 cites `'a111223p'` as a steady state of `z` on input `T`, whereas the 4th `x`-layer in
@@ -483,7 +483,7 @@ theorem steadyStateSet_sysY :
        repeat erw [Set.mem_empty_iff_false]
        simp [yReadout, yUpdate])
 
-/-! ### 3. Eight-Box Wiring Diagram `extendedWD` and Factorization (`eqn:long_wiring_diagram`) -/
+/-! ### 3. Eight-Box Wiring Diagram `extendedWD` and Factorization (Eq. (30)) -/
 
 /-- Six parallel copies of `boxX`, right-associated as `X ⊞ (X ⊞ (X ⊞ (X ⊞ (X ⊞ X))))`. -/
 abbrev boxX6Par : Box Type := boxX.par (boxX.par (boxX.par (boxX.par (boxX.par boxX))))
@@ -523,9 +523,9 @@ def serialWD : boxAll ⟶ boxWXY :=
 section ExtendedWDDef
 open TypedFinSet (inlPort inrPort sumMatch sumCases)
 
-/-- Direct wiring diagram `φ : W ⊞ (X^6 ⊞ Y) ⟶ Z` (`eqn:long_wiring_diagram`), explicitly encoding
-every wire from `Z_in1'` through `W, X_1, ..., X_6, Y` to `Z_out1'` and the feedback wire from
-`Y_out2` to `W_in2`. -/
+/-- Direct wiring diagram `φ : W ⊞ (X^6 ⊞ Y) ⟶ Z` (Eq. (30)), explicitly encoding every wire
+from `Z_in1'` through `W, X_1, ..., X_6, Y` to `Z_out1'` and the feedback wire from `Y_out2` to
+`W_in2`. -/
 def extendedWD : boxAll ⟶ boxZ :=
   WiringDiagram.mkHom
     (TypedFinSetHom.of

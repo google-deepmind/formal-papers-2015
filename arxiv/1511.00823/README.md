@@ -1,5 +1,7 @@
 # Genus-Expanded Cut-and-Join Operators and Generalized Hurwitz Numbers
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Quan Zheng's paper *"Genus expanded cut-and-join operators and generalized Hurwtiz numbers"* (`arXiv:1511.00823v5`).
 
 ## Formalization Notes

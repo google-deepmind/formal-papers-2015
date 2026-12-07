@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/1502.07151"
     source_category: "arxiv"
     arxiv: "1502.07151"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2015-02-25"
     updated_date: "2015-10-23"
     doi: "10.1016/j.aop.2015.09.011"

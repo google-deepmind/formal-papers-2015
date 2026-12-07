@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1511.03448"
-  description: "Lean 4 formalization of \"On The Continuous Periodic Weak Solutions Of Boussinesq Equations\" (arXiv:1511.03448v1)."
+  description: "Lean 4 formalization of \"On The Continuous Periodic Weak Solutions Of Boussinesq Equations\" (arXiv:1511.03448v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -13,17 +13,17 @@ sources:
     authors:
       - "Tao Tao"
       - "Liqun Zhang"
-    id: "https://arxiv.org/abs/1511.03448v1"
+    id: "https://arxiv.org/abs/1511.03448v2"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2015
-    url: "https://arxiv.org/abs/1511.03448v1"
+    url: "https://arxiv.org/abs/1511.03448v2"
     source_category: "arxiv"
     arxiv: "1511.03448"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2015-11-11"
     venue: "arXiv math.AP (2015)"
 

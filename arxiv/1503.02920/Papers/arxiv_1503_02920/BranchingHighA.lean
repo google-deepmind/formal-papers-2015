@@ -346,10 +346,13 @@ theorem bRule9Step_none_spec {F : CNF ℕ} {k : ℕ} (h : bRule9Step F k = none)
 theorem lemma_br9 {F : CNF ℕ} (hF : IsR1to6Irreducible F) (hb5 : NoBRule5 F) (hb7 : NoBRule7 F)
     {z : Literal ℕ} (hev : IsEvened F z) {c : Clause ℕ} (hc : c ∈ F) (hzc : z ∈ c)
     (hlen : c.length = 2) (k : ℕ) :
-    ∃ bs vec, ValidBranching F k bs vec ∧ NotInferior vec [3, 2] := by
+    ∃ bs, bRule9Step F k = some bs ∧ ChildrenBounded F bs ∧
+      ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2] := by
   cases h : bRule9Step F k with
   | none => exact absurd hlen (bRule9Step_none_spec h z hev c hc hzc)
-  | some bs => exact ⟨bs, [3, 2], (bRule9Step_sound hF hb5 hb7 h).2, le_rfl⟩
+  | some bs =>
+    obtain ⟨hcb, hvb⟩ := bRule9Step_sound hF hb5 hb7 h
+    exact ⟨bs, rfl, hcb, hvb, le_rfl⟩
 
 /-- After R1–R7 and B1–B9, every literal in a 2-clause is a skewed `(2, 2)`-literal. -/
 theorem twoClause_skewed_of_noBRule9 {F : CNF ℕ} (hF : IsIrreducible F) (hb1 : NoBRule1 F)
@@ -782,12 +785,14 @@ theorem lemma_br10 {F : CNF ℕ} (hF : IsIrreducible F) (hb1 : NoBRule1 F) (hb2 
     (hb3 : NoBRule3 F) (hb4 : NoBRule4 F) (hb5 : NoBRule5 F) (hb6 : NoBRule6 F)
     (hb7 : NoBRule7 F) (hb8 : NoBRule8 F) (hb9 : NoBRule9 F)
     {c : Clause ℕ} (hc : c ∈ F) (hlen : c.length = 2) (k : ℕ) :
-    ∃ bs vec, ValidBranching F k bs vec ∧ NotInferior vec [3, 2] := by
+    ∃ bs, bRule10Step F k = some bs ∧ ChildrenBounded F bs ∧
+      ValidBranching F k bs [8, 4, 2] ∧ NotInferior [8, 4, 2] [3, 2] := by
   cases h : bRule10Step F k with
   | none =>
     exact absurd hlen (bRule10Step_none_spec hF hb1 hb2 hb3 hb4 hb7 hb8 hb9 h c hc)
   | some bs =>
-    refine ⟨bs, [8, 4, 2], (bRule10Step_sound hF hb1 hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 h).2, ?_⟩
+    obtain ⟨hcb, hvb⟩ := bRule10Step_sound hF hb1 hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 h
+    refine ⟨bs, rfl, hcb, hvb, ?_⟩
     rw [notInferior_iff, branchingRoot_eight_four_two]
 
 /-! ### B-Rule 11 (Lemma `br11`) and elimination of all skewed `(2, 2)`-literals -/
@@ -1191,11 +1196,13 @@ theorem lemma_br11 {F : CNF ℕ} (hF : IsIrreducible F) (hb1 : NoBRule1 F) (hb2 
     (hb8 : NoBRule8 F) (hb10 : NoBRule10 F) {z y : Literal ℕ} {c : Clause ℕ}
     (hz : IsIJLiteral F z 2 2) (hc : c ∈ F) (hzc : z ∈ c) (hyc : y ∈ c) (hy_ne : y ≠ z)
     (hsk : IsSkewed F y) (k : ℕ) :
-    ∃ bs vec, ValidBranching F k bs vec ∧ NotInferior vec [3, 2] := by
+    ∃ bs, bRule11Step F k = some bs ∧ ChildrenBounded F bs ∧
+      ValidBranching F k bs [6, 5, 2] ∧ NotInferior [6, 5, 2] [3, 2] := by
   cases h : bRule11Step F k with
   | none => exact absurd hsk (bRule11Step_none_spec h z hz c hc hzc y hyc hy_ne)
   | some bs =>
-    refine ⟨bs, [6, 5, 2], (bRule11Step_sound hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb10 h).2, ?_⟩
+    obtain ⟨hcb, hvb⟩ := bRule11Step_sound hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb10 h
+    refine ⟨bs, rfl, hcb, hvb, ?_⟩
     rw [notInferior_iff, branchingRoot_six_five_two]
 
 /-- After R1–R7 and B1–B11, no skewed `(2, 2)`-literals exist (every `(2, 2)`-literal is evened!).

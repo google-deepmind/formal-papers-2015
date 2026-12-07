@@ -1,13 +1,15 @@
-# An Improved Global Risk Bound in Concave Regression (`arXiv:1512.04658v1`)
+# An Improved Global Risk Bound in Concave Regression (`arXiv:1512.04658v3`)
 
-Lean 4 formalization of Sabyasachi Chatterjee, *"An Improved Global Risk Bound in Concave Regression"* ([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658)).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Sabyasachi Chatterjee, *"An Improved Global Risk Bound in Concave Regression"* ([arXiv:1512.04658v3](https://arxiv.org/abs/1512.04658)).
 
 ## Source & Attribution
 
 - **Title**: *An Improved Global Risk Bound in Concave Regression*
 - **Author(s)**: Sabyasachi Chatterjee
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/1512.04658 (`arXiv:1512.04658v1`); arXiv math.ST (2015)
+- **Source**: https://arxiv.org/abs/1512.04658 (`arXiv:1512.04658v3`); arXiv math.ST (2015)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -35,11 +37,11 @@ All definitions, intermediate lemmas, propositions, and main theorems are proved
 - [`Papers/arxiv_1512_04658/NonEquispacedPeeling.lean`](Papers/arxiv_1512_04658/NonEquispacedPeeling.lean): Truncated candidate set and finite-horizon dyadic excursion peeling over `modeNonEquispacedConcaveCone`.
 - [`Papers/arxiv_1512_04658/NonEquispacedWidth.lean`](Papers/arxiv_1512_04658/NonEquispacedWidth.lean): Monotone, antitone, and global localized Gaussian width upper bounds and fixed-point localization radius on quasi-uniform designs.
 - [`Papers/arxiv_1512_04658/NonEquispacedRisk.lean`](Papers/arxiv_1512_04658/NonEquispacedRisk.lean): Remark 3.2 high-probability and expected global risk bounds for quasi-uniform designs, `[c₁ / n, c₂ / n]` gap bounds, and arbitrary strictly increasing designs with constant depending only on $\max_i (x_{i+1} - x_i) / \min_i (x_{i+1} - x_i)$, plus an intended-domain witness.
-- [Formalization Notes](#formalization-notes): Notes on minor typographical discrepancies in `arXiv:1512.04658v1`.
+- [Formalization Notes](#formalization-notes): Notes on minor typographical discrepancies in `arXiv:1512.04658v3`.
 
 ## Formalization Notes
 
-All main risk bounds, metric entropy bounds, and localized Gaussian width estimates in Sabyasachi Chatterjee, *"An Improved Global Risk Bound in Concave Regression"* ([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658), `conv7.tex`) hold as stated. The following minor typographical discrepancies in `arXiv:1512.04658v1` were identified and accounted for during formalization:
+All main risk bounds, metric entropy bounds, and localized Gaussian width estimates in Sabyasachi Chatterjee, *"An Improved Global Risk Bound in Concave Regression"* ([arXiv:1512.04658v3](https://arxiv.org/abs/1512.04658), `conv7.tex`) hold as stated. The following minor typographical discrepancies in `arXiv:1512.04658v3` were identified and accounted for during formalization:
 
 1. **Inequality direction and missing parenthesis in Theorem 3.2 (`conv7.tex` lines 473–478, echoed at line 810)**:
    - *Compiled text*: Theorem 3.2 states that for an $L$-Lipschitz function $f : \mathbb{R}^n \to \mathbb{R}$ ($L > 0$) and $z \sim \mathcal{N}(0, \sigma^2 I_n)$, for any $t \ge 0$,

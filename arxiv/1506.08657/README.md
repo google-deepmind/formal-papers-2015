@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1506.08657v6`: A Concentration Bound for Stochastic Approximation via Alekseev's Formula
 
+> This formalization is of v6 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Gugan Thoppe and Vivek S. Borkar, *A Concentration Bound for Stochastic Approximation via Alekseev's Formula*, `arXiv:1506.08657v6` (2019-03-30, `TB_Concentration_Bound_SSY_Corrected_v1.tex`).
 
 All 28 numbered theorems, lemmas, and corollaries of the paper are proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) in namespace `Papers.arxiv_1506_08657`, with zero `sorry`s and zero custom axioms. See [Formalization Notes](#formalization-notes) for local ODE flow localization, `β_n` index-range, and constant-quantification conventions.

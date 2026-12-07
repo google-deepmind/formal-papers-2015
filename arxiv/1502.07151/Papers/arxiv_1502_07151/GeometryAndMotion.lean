@@ -56,7 +56,7 @@ import TauCeti.Topology.Algebra.Module.BilinearForm
 # Geometry, Thin-Layer Operators, and Separation on the Cone (Sections 2–3)
 
 This module formalizes Sections 2 and 3 of Silva, Ulhoa, Andrade, Filgueiras, and Amorin
-(arXiv:1502.07151v1), covering:
+(arXiv:1502.07151v2), covering:
 
 1. **Thin-layer quantization operators (Section 2)**: coordinate partial derivatives on
    `Fin 2 → ℝ` and `Fin 3 → ℝ`, the block-diagonal thin-layer metric, minimal-coupled

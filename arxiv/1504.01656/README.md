@@ -1,5 +1,7 @@
 # Tight Size-Degree Bounds for Sums-of-Squares Proofs
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Massimo Lauria and Jakob Nordström, *Tight Size-Degree Bounds for Sums-of-Squares Proofs* (`arXiv:1504.01656`).
 
 All definitions, intermediate reductions, probabilistic constructions, and main theorems (including Theorem 1.1, Theorem 3.6, Theorem 3.9, Theorem 4.11, and Theorem 4.12) are proved unconditionally under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`, `admit`, `native_decide`, or external megatheorem axioms. Three edge-case / modeling discrepancies identified in the source preprint are documented with compiling counterexamples and sharp repairs under [Formalization Notes](#formalization-notes).
@@ -9,7 +11,7 @@ All definitions, intermediate reductions, probabilistic constructions, and main 
 - **Title**: *Tight Size-Degree Bounds for Sums-of-Squares Proofs*
 - **Author(s)**: Massimo Lauria, Jakob Nordström
 - **Copyright**: Copyright © 2015 Massimo Lauria, Jakob Nordström (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1504.01656 (`arXiv:1504.01656`)
+- **Source**: https://arxiv.org/abs/1504.01656 (`arXiv:1504.01656v1`)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

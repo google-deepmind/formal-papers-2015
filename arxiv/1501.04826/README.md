@@ -1,5 +1,7 @@
 # Relative Entailment Among Probabilistic Implications (`arXiv:1501.04826v5`)
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the relative and stand-alone entailment theory for probabilistic (partial)
 implications from Albert Atserias, José L. Balcázar, and Marie Ely Piceno, *Relative Entailment
 Among Probabilistic Implications* (`arXiv:1501.04826v5`, *Logical Methods in Computer Science*,

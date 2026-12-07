@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Johan Kok, Naduvath Sudev, Chithra Sudev,
-   "On the Curling Number of Certain Graphs", arXiv:1506.00813 (v1),
+   "On the Curling Number of Certain Graphs", arXiv:1506.00813 (v2),
    https://arxiv.org/abs/1506.00813. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Tactic
 # Curling Number and Identity Curling Subsequences of Jaco Graphs
 
 This module formalizes Section 3 of Johan Kok, Naduvath Sudev, and Chithra Sudev,
-*On the Curling Number of Certain Graphs* (`arXiv:1506.00813v1`), studying the order-$1$ infinite
+*On the Curling Number of Certain Graphs* (`arXiv:1506.00813v2`), studying the order-$1$ infinite
 Jaco directed graph $J_\infty(1)$, the finite Jaco directed graphs $J_n(1)$ and their underlying
 simple graphs $J^*_n(1)$, the Fisher degree recurrence, and the exact curling numbers and identity
 curling subsequences of $J^*_n(1)$, under standard Lean axioms.

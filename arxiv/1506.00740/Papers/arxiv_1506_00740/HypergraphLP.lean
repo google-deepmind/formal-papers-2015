@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ryan Gabrys, Han Mao Kiah, Olgica
-   Milenkovic, "Asymmetric Lee Distance Codes for DNA-Based Storage", arXiv:1506.00740 (v1),
+   Milenkovic, "Asymmetric Lee Distance Codes for DNA-Based Storage", arXiv:1506.00740 (v5),
    https://arxiv.org/abs/1506.00740. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Asymmetric Lee Distance Hypergraph and Linear-Programming Upper Bounds
 
-This module formalizes Section 3 of Gabrys–Kiah–Milenkovic (`arXiv:1506.00740v1`)
+This module formalizes Section 3 of Gabrys–Kiah–Milenkovic (`arXiv:1506.00740v5`)
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 1. **ALD ball hypergraph (`aldHypergraph`, `aldConfusionMatrix`)**: the hypergraph

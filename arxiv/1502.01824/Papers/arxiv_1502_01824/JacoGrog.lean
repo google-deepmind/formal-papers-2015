@@ -38,7 +38,7 @@ oriented and undirected grog numbers of finite Jaco graphs under standard Lean a
 
 ## Source correspondence
 
-- `main.tex` lines 71, 302–334 (`arXiv:1502.01824v1`):
+- `main.tex` lines 71, 302–334 (`arXiv:1502.01824v2`):
   - Jaconian vertex (`main.tex:71, 308`): `jaconianIdx`, `jaconianVertex`,
     `jaconianVertex_add_outDegree_mem`, `jaconianVertex_degree_eq`,
     `jaconianVertex_is_smallest_maxDegree`.

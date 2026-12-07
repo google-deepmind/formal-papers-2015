@@ -20,38 +20,47 @@ import Mathlib.Tactic.Positivity
 /-!
 # Adaptive Jammer Model and Jammed Throughput Measures
 
-This module formalizes `(θ₁, θ₂)`-adaptive jammers, broadband and constant jammers, and the
-individual, subset, and scheme-level average and worst-case `(w, J)`-throughput measures in the
-simultaneous presence of mutual interference and adversarial jamming.
+This module formalizes `(θ₁, θ₂)`-adaptive jammers, broadband (both general and contiguous-channel)
+and constant jammers, and the individual, subset, and scheme-level worst-case and average
+`(w, J)`-throughput measures in the simultaneous presence of mutual interference and adversarial
+jamming.
 
 ## Main declarations
 
 * `Papers.arxiv_1508_02570.IsAdaptiveJammer`, `Papers.arxiv_1508_02570.IsBroadbandJammer`,
-  `Papers.arxiv_1508_02570.IsConstantJammer`,
+  `Papers.arxiv_1508_02570.IsContiguousBroadbandJammer`, `Papers.arxiv_1508_02570.IsConstantJammer`,
   `Papers.arxiv_1508_02570.isAdaptiveJammer_and_isConstantJammer_singleton`,
-  `Papers.arxiv_1508_02570.exists_isBroadbandJammer_and_isConstantJammer`: adaptive, broadband,
-  and constant jammer models with concrete singleton and broadband witnesses.
+  `Papers.arxiv_1508_02570.exists_isBroadbandJammer_and_isConstantJammer`,
+  `Papers.arxiv_1508_02570.exists_isContiguousBroadbandJammer_and_isConstantJammer`: adaptive,
+  broadband, and constant jammer models (`main.tex:516-591`) with concrete singleton and broadband
+  witnesses.
 * `Papers.arxiv_1508_02570.jammedSeqThroughput`,
   `Papers.arxiv_1508_02570.avgJammedSeqThroughput`,
   `Papers.arxiv_1508_02570.avgJammedSubsetThroughput`,
   `Papers.arxiv_1508_02570.avgJammedSchemeThroughput`,
   `Papers.arxiv_1508_02570.worstJammedSeqThroughput`,
   `Papers.arxiv_1508_02570.worstJammedSubsetThroughput`,
-  `Papers.arxiv_1508_02570.worstJammedSchemeThroughput`: `(w, J)`-jammed throughput measures,
-  reduction to unjammed throughput at `J = ∅`, antitonicity in `J`, and collapse to `0` when an
-  active sequence belongs to `J`.
+  `Papers.arxiv_1508_02570.worstJammedSchemeThroughput`: `(w, J)`-jammed throughput measures
+  (Definition 3.9, Equation (11), `main.tex:544-555`, and Table 1, `main.tex:562-572`), reduction
+  to unjammed throughput at `J = ∅`, antitonicity in `J`, and collapse to `0` when an active
+  sequence belongs to `J`.
 
 ## Source correspondence
 
 * Mwawi M. Nyirenda, Siaw-Lynn Ng, and Keith M. Martin, *A Combinatorial Model of Interference
-  in Frequency Hopping Schemes*, `arXiv:1508.02570v1`
-  (`archive.tex`, lines 272–311): Section 3.2,
-  Definition 3.9, Table 1, and broadband / constant
-  jammer specializations on line 310.
+  in Frequency Hopping Schemes*, `arXiv:1508.02570v1` (`main.tex`, lines 515–591): Section 3.2,
+  `(θ₁, θ₂)`-adaptive jammer (`main.tex:516-542`), Definition 3.9 (Equation (11),
+  `main.tex:544-555`), Table 1 (`main.tex:562-572`), and broadband / constant jammer
+  specializations (`main.tex:583-591`).
 
 ## Formalization notes
 
-None.
+* `IsBroadbandJammer` captures the multi-channel rate constraint `1 < θ₂ * m` over an arbitrary
+  unordered `Fintype F`, while `IsContiguousBroadbandJammer` captures the contiguous/neighbouring
+  channel interval requirement (`main.tex:584-587`) over an indexed frequency library `Fin m`.
+* `avgJammedSeqThroughput`, `avgJammedSubsetThroughput`, and `avgJammedSchemeThroughput` reflect
+  average jammed throughput counterparts from the earlier `v1` preprint revision and are retained
+  alongside Table 1's worst-case measures.
 
 ## Axiom footprint
 
@@ -64,11 +73,10 @@ namespace Papers.arxiv_1508_02570
 
 /-! ### Attacker Model: Adaptive, Broadband, and Constant Jammers -/
 
-/-- Predicate asserting that `J` models the channel-jamming strategy of a `(θ₁, θ₂)`-adaptive
-jammer over a frequency library `F` of size `m`, eavesdropping on `(θ₁ * m)` channels per time
-slot (here any per-slot eavesdropping channel selection `E : Fin v → Finset F` satisfies
-`∀ t, (E t).card = ⌊θ₁ * m⌋₊` and `(E t).card : ℝ = θ₁ * m`, or `E` is quantified over) and
-jamming on `θ₂ * m` channels (`J.card : ℝ = θ₂ * m`) with `0 ≤ θ₁ ≤ 1` and `0 ≤ θ₂ < 1`. -/
+/-- Section 3.2 (`main.tex:516-542`): predicate asserting that `J` models the channel-jamming
+strategy of a `(θ₁, θ₂)`-adaptive jammer over a frequency library `F` of size `m`, eavesdropping
+on `θ₁ * m` channels per time slot and jamming on `θ₂ * m` channels (`J.card : ℝ = θ₂ * m`) with
+`0 ≤ θ₁ ≤ 1` and `0 ≤ θ₂ < 1`. -/
 def IsAdaptiveJammer (v m : ℕ) (θ₁ θ₂ : ℝ) {F : Type*} [Fintype F]
     (J : Finset (Fin v → F)) : Prop :=
   Fintype.card F = m ∧ 0 ≤ θ₁ ∧ θ₁ ≤ 1 ∧ 0 ≤ θ₂ ∧ θ₂ < 1 ∧ (J.card : ℝ) = θ₂ * m ∧
@@ -88,8 +96,9 @@ theorem isAdaptiveJammer_iff {v m : ℕ} {θ₁ θ₂ : ℝ} {F : Type*} [Fintyp
       Fintype.card F = m ∧ 0 ≤ θ₁ ∧ θ₁ ≤ 1 ∧ 0 ≤ θ₂ ∧ θ₂ < 1 ∧ (J.card : ℝ) = θ₂ * m ∧
         ∃ E : Fin v → Finset F, ∀ t : Fin v, ((E t).card : ℝ) = θ₁ * m := by rfl
 
-/-- Predicate asserting that `J` is a broadband `(θ₁, θ₂)`-adaptive jammer jamming strictly more
-than one frequency channel per slot (`1 < θ₂ * m`). -/
+/-- Section 3.2 (`main.tex:583-587`): predicate asserting that `J` is a broadband
+`(θ₁, θ₂)`-adaptive jammer jamming strictly more than one frequency channel per slot
+(`1 < θ₂ * m`). -/
 def IsBroadbandJammer (v m : ℕ) (θ₁ θ₂ : ℝ) {F : Type*} [Fintype F]
     (J : Finset (Fin v → F)) : Prop :=
   IsAdaptiveJammer v m θ₁ θ₂ J ∧ 1 < θ₂ * m
@@ -103,8 +112,21 @@ theorem isBroadbandJammer_iff {v m : ℕ} {θ₁ θ₂ : ℝ} {F : Type*} [Finty
     {J : Finset (Fin v → F)} :
     IsBroadbandJammer v m θ₁ θ₂ J ↔ IsAdaptiveJammer v m θ₁ θ₂ J ∧ 1 < θ₂ * m := by rfl
 
-/-- Predicate asserting that `J` is a constant jammer: every jamming sequence `Y ∈ J` stays on a
-single fixed frequency channel across all time slots. -/
+/-- Section 3.2 (`main.tex:584-587`): contiguous-channel broadband `(θ₁, θ₂)`-adaptive jammer over
+the indexed frequency library `Fin m`, requiring `1 < θ₂ * m` and that at every time slot `t` the
+jammed channel indices form a contiguous interval `[a, a + |(J.image (· t))|)`. -/
+def IsContiguousBroadbandJammer (v m : ℕ) (θ₁ θ₂ : ℝ) (J : Finset (Fin v → Fin m)) : Prop :=
+  IsBroadbandJammer v m θ₁ θ₂ J ∧
+    ∀ t : Fin v, ∃ a : ℕ, (J.image fun Y ↦ (Y t).1) = Finset.Ico a (a + J.card)
+
+theorem isContiguousBroadbandJammer_def (v m : ℕ) (θ₁ θ₂ : ℝ) (J : Finset (Fin v → Fin m)) :
+    IsContiguousBroadbandJammer v m θ₁ θ₂ J =
+      (IsBroadbandJammer v m θ₁ θ₂ J ∧
+        ∀ t : Fin v, ∃ a : ℕ, (J.image fun Y ↦ (Y t).1) = Finset.Ico a (a + J.card)) := by
+  rfl
+
+/-- Section 3.2 (`main.tex:587-591`): predicate asserting that `J` is a constant jammer, i.e.,
+every jamming sequence `Y ∈ J` stays on a single fixed frequency channel across all time slots. -/
 def IsConstantJammer {v : ℕ} {F : Type*} (J : Finset (Fin v → F)) : Prop :=
   ∀ Y ∈ J, ∃ f : F, ∀ t : Fin v, Y t = f
 
@@ -162,10 +184,45 @@ theorem exists_isBroadbandJammer_and_isConstantJammer {v : ℕ} (hv : 1 ≤ v) :
     · exact ⟨0, fun _ ↦ rfl⟩
     · exact ⟨1, fun _ ↦ rfl⟩
 
+/-- A contiguous-channel `(1 / 3, 2 / 3)`-broadband constant jammer exists over `Fin 3` for every
+`v ≥ 1`. -/
+theorem exists_isContiguousBroadbandJammer_and_isConstantJammer {v : ℕ} (hv : 1 ≤ v) :
+    ∃ (J : Finset (Fin v → Fin 3)),
+      IsContiguousBroadbandJammer v 3 (1 / 3) (2 / 3) J ∧ IsConstantJammer J := by
+  let y₀ : Fin v → Fin 3 := fun _ ↦ 0
+  let y₁ : Fin v → Fin 3 := fun _ ↦ 1
+  have hne : y₀ ≠ y₁ := fun h ↦ by
+    have h0 := congr_fun h ⟨0, hv⟩
+    simp [y₀, y₁] at h0
+  refine ⟨{y₀, y₁}, ⟨⟨⟨by simp, by norm_num, by norm_num, by norm_num, by norm_num, ?_,
+    ⟨fun _ ↦ {0}, fun _ ↦ by norm_num⟩⟩, by norm_num⟩, ?_⟩, ?_⟩
+  · rw [Finset.card_pair hne]
+    norm_num
+  · intro t
+    refine ⟨0, ?_⟩
+    rw [Finset.card_pair hne]
+    ext a
+    simp only [Finset.mem_image, Finset.mem_insert, Finset.mem_singleton, Finset.mem_Ico,
+      Nat.zero_add, zero_le, true_and]
+    constructor
+    · rintro ⟨Y, rfl | rfl, rfl⟩ <;> simp [y₀, y₁]
+    · intro ha
+      rcases Nat.lt_succ_iff_lt_or_eq.mp ha with ha1 | rfl
+      · refine ⟨y₀, Or.inl rfl, ?_⟩
+        simp only [y₀, Fin.val_zero]
+        omega
+      · exact ⟨y₁, Or.inr rfl, by simp [y₁]⟩
+  · intro Y hY
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hY
+    rcases hY with rfl | rfl
+    · exact ⟨0, fun _ ↦ rfl⟩
+    · exact ⟨1, fun _ ↦ rfl⟩
+
 /-! ### Jammed Throughput Measures and API -/
 
-/-- The `(w, J)`-throughput `1 - G(X, U ∪ J) / v` of sequence `X` in the simultaneous presence of
-interfering sequences `U` and jamming sequences `J`. -/
+/-- Definition 3.9, Equation (11) (`main.tex:544-555`): the `(w, J)`-throughput
+`ρ_{w, J}(X, U) = 1 - G(X, U ∪ J) / v` of sequence `X` in the simultaneous presence of interfering
+sequences `U` and jamming sequences `J`. -/
 noncomputable def jammedSeqThroughput {v : ℕ} {F : Type*} [DecidableEq F]
     (X : Fin v → F) (U J : Finset (Fin v → F)) : ℝ :=
   1 - (hammingGroupCorr X (U ∪ J) : ℝ) / v
@@ -269,7 +326,8 @@ theorem avgJammedSchemeThroughput_apply {v : ℕ} {F : Type*} [DecidableEq F]
       (1 / (S.card.choose (w + 1) : ℝ)) *
         ∑ V ∈ S.powersetCard (w + 1), avgJammedSubsetThroughput w V J := by rfl
 
-/-- Worst-case `(w, J)`-throughput of sequence `X` over `w`-subsets of `S.erase X`. -/
+/-- Table 1 (`main.tex:562-572`): worst-case `(w, J)`-throughput `ρ̂_{w, J}(X, S)` of sequence
+`X` over `w`-subsets of `S.erase X`. -/
 noncomputable def worstJammedSeqThroughput {v : ℕ} {F : Type*} [DecidableEq F]
     (w : ℕ) (X : Fin v → F) (S J : Finset (Fin v → F)) : ℝ :=
   sInf ((fun U ↦ jammedSeqThroughput X U J) ''
@@ -287,7 +345,8 @@ theorem worstJammedSeqThroughput_apply {v : ℕ} {F : Type*} [DecidableEq F]
       sInf ((fun U ↦ jammedSeqThroughput X U J) ''
         ((S.erase X).powersetCard w : Set (Finset (Fin v → F)))) := by rfl
 
-/-- Worst-case `(w, J)`-throughput among active sequences in a subset `V`. -/
+/-- Table 1 (`main.tex:562-572`): worst-case `(w, J)`-throughput `ρ̂_{w, J}(V)` among active
+sequences in a subset `V`. -/
 noncomputable def worstJammedSubsetThroughput {v : ℕ} {F : Type*} [DecidableEq F]
     (V J : Finset (Fin v → F)) : ℝ :=
   sInf ((fun X ↦ jammedSeqThroughput X (V.erase X) J) '' (V : Set (Fin v → F)))
@@ -302,7 +361,8 @@ theorem worstJammedSubsetThroughput_apply {v : ℕ} {F : Type*} [DecidableEq F]
     worstJammedSubsetThroughput V J =
       sInf ((fun X ↦ jammedSeqThroughput X (V.erase X) J) '' (V : Set (Fin v → F))) := by rfl
 
-/-- Worst-case `(w, J)`-throughput of scheme `S` over all `(w + 1)`-subsets. -/
+/-- Table 1 (`main.tex:562-572`): worst-case `(w, J)`-throughput `ρ̂_{w, J}(S)` of scheme `S` over
+all `(w + 1)`-subsets. -/
 noncomputable def worstJammedSchemeThroughput {v : ℕ} {F : Type*} [DecidableEq F]
     (w : ℕ) (S J : Finset (Fin v → F)) : ℝ :=
   sInf ((fun V ↦ worstJammedSubsetThroughput V J) ''

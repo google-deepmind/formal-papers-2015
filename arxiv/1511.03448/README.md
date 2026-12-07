@@ -1,4 +1,6 @@
-# Formalization of `arXiv:1511.03448v1`
+# Formalization of `arXiv:1511.03448v2`
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Tao Tao and Liqun Zhang's convex integration construction of continuous
 periodic weak solutions to the three-dimensional inviscid Boussinesq equations on $T^3 \times [0, 1]$.
@@ -7,7 +9,7 @@ periodic weak solutions to the three-dimensional inviscid Boussinesq equations o
 
 This section records four minor, repairable discrepancies observed in the compiled LaTeX source
 `main.tex` of Tao Tao and Liqun Zhang, *On The Continuous Periodic Weak Solutions Of Boussinesq
-Equations* (`arXiv:1511.03448v1`, submitted 2015-11-11). Each entry is backed by a verified
+Equations* (`arXiv:1511.03448v2`, submitted 2015-11-11). Each entry is backed by a verified
 counterexample on the canonical periodic carrier `T³ × [0, 1]` under standard Lean axioms in
 `ErrataCounterexamples.lean`, together with the sharp repaired formulation proved in the main
 formalization.
@@ -113,7 +115,7 @@ formalization.
 - **Title**: *On The Continuous Periodic Weak Solutions Of Boussinesq Equations*
 - **Author(s)**: Tao Tao, Liqun Zhang
 - **Copyright**: Copyright © 2015 Tao Tao, Liqun Zhang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1511.03448v1 (`arXiv:1511.03448v1`, submitted 2015-11-11); arXiv math.AP (2015)
+- **Source**: https://arxiv.org/abs/1511.03448v2 (`arXiv:1511.03448v2`, submitted 2015-11-11); arXiv math.AP (2015)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

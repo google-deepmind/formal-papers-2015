@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tran Duc-Anh, "On the non-existence of
-   limit E-Brody curves", arXiv:1507.02430 (v2), https://arxiv.org/abs/1507.02430. Public domain
+   limit E-Brody curves", arXiv:1507.02430 (v4), https://arxiv.org/abs/1507.02430. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -28,7 +28,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Summable
 
 This module formalizes the real infinite-product convergence criteria and the entire holomorphic
 first-order jet interpolation construction from Section 2 of Tran Duc-Anh, *On the non-existence of
-limit E-Brody curves* (`arXiv:1507.02430v2`), unconditionally under standard Lean axioms:
+limit E-Brody curves* (`arXiv:1507.02430v4`), unconditionally under standard Lean axioms:
 
 1. **Convergence of positive real infinite products**:
    For $c : \mathbb{N} \to \mathbb{R}$ with $c_n > 0$, we establish the equivalence between
@@ -83,7 +83,7 @@ limit E-Brody curves* (`arXiv:1507.02430v2`), unconditionally under standard Lea
 
 ## Source correspondence
 
-In `main.tex` (`arXiv:1507.02430v2`, Section 2):
+In `main.tex` (`arXiv:1507.02430v4`, Section 2):
 
 * Lemma 8 (lines 117–125):
   `multipliable_one_add_iff_summable`, `bddAbove_prod_one_add_iff_summable`,

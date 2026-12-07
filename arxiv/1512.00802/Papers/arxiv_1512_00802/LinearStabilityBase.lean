@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,16 +24,16 @@ public import Papers.arxiv_1512_00802.SliceSetMatrices
 # Continuous Steady-State Port/Set Matrices and Linearization Equivalences
 
 Foundational half of Section 4.4 of David I. Spivak, *The steady states of coupled dynamical
-systems compose according to matrix arithmetic* (`arXiv:1512.00802v1`), proved under standard
+systems compose according to matrix arithmetic* (`arXiv:1512.00802v2`), proved under standard
 Lean axioms:
 
-1. **Continuous steady-state port matrices** (`cor:CS_steady_state`, `DS--Invariant.tex:2283-2293`):
+1. **Continuous steady-state port matrices** (Corollary 4.33, `DS--Invariant.tex:2283-2293`):
    `ContinuousSystem.steadyStatePortMatrix`, `CSQuot.steadyStatePortMatrix`, `ststCS`,
    `appxNatTrans_comp_ststDS`, `instIsMonoidalStstCS`.
-2. **Continuous steady-state set matrices** (`thm:steady_states_matrix_sets`,
-   `DS--Invariant.tex:2360-2378`): `ContinuousSystem.steadyStateMatrix`, `ststSetCS`,
-   `appxNatTrans_comp_ststSetDS`, `instIsMonoidalStstSetCS`, `ststSetCS_comp_cardMatS`.
-3. **Euclidean-to-linear box equivalences and unit identifications** (`def:stst_linearization`
+2. **Continuous steady-state set matrices** (Theorem 4.40, `DS--Invariant.tex:2360-2378`):
+   `ContinuousSystem.steadyStateMatrix`, `ststSetCS`, `appxNatTrans_comp_ststSetDS`,
+   `instIsMonoidalStstSetCS`, `ststSetCS_comp_cardMatS`.
+3. **Euclidean-to-linear box equivalences and unit identifications** (Definition 4.45
    infrastructure): `eucToLin`, `eucToLinCarrierEquiv`, `eucToLinInEquiv`, `eucToLinOutEquiv`,
    `Box.mapParIso eucToLin` port-compatibility lemmas, and `Quot.unit` identifications.
 
@@ -58,11 +58,12 @@ namespace Papers.arxiv_1512_00802
 open CategoryTheory CategoryTheory.MonoidalCategory
 open scoped ContDiff
 
-/-! ### 1. Steady-State Port Matrices for Continuous Systems (`cor:CS_steady_state`) -/
+/-! ### 1. Steady-State Port Matrices for Continuous Systems (Corollary 4.33) -/
 
 namespace ContinuousSystem
 
-/-- Steady-state port matrix `Stst(F) : PortMatrix ENat (X.map eucCarrier)` of `F`. -/
+/-- Steady-state port matrix `Stst(F) : PortMatrix ENat (X.map eucCarrier)` of `F`
+(Corollary 4.33). -/
 noncomputable def steadyStatePortMatrix {X : Box EucObj} (F : ContinuousSystem X) :
     PortMatrix ENat (X.map eucCarrier) :=
   fun p ↦ F.steadyStateCount p.1 p.2
@@ -87,7 +88,8 @@ theorem steadyStatePortMatrix_wire {X Y : Box EucObj} (φ : X ⟶ Y) (F : Contin
 
 end ContinuousSystem
 
-/-- Steady-state port matrix of an isomorphism class `q : CSQuot X`. -/
+/-- Steady-state port matrix of an isomorphism class `q : CSQuot X`
+(Corollary 4.33). -/
 noncomputable def CSQuot.steadyStatePortMatrix {X : Box EucObj} (q : CSQuot X) :
     PortMatrix ENat (X.map eucCarrier) :=
   fun p ↦ q.steadyStateCount p.1 p.2
@@ -97,7 +99,7 @@ noncomputable def CSQuot.steadyStatePortMatrix {X : Box EucObj} (q : CSQuot X) :
   funext ⟨i, j⟩; exact CSQuot.steadyStateCount_mk F i j
 
 /-- Natural transformation `Stst : CSFunctor ⟶ Box.mapFunctor eucCarrier ⋙ MatFunctor ENat`
-(`cor:CS_steady_state`). -/
+(Corollary 4.33). -/
 noncomputable def ststCS :
     CSFunctor ⟶ Box.mapFunctor eucCarrier ⋙ MatFunctor.{0, 0} ENat where
   app _ := ↾fun q ↦ ULift.up q.down.steadyStatePortMatrix
@@ -112,7 +114,7 @@ noncomputable def ststCS :
 @[simp] lemma ststCS_app (X : Box EucObj) :
     ststCS.app X = ↾fun q : ULift.{1} (CSQuot X) ↦ ULift.up q.down.steadyStatePortMatrix := by rfl
 
-/-- Corollary (`cor:CS_steady_state`): for every `ε > 0`, the triangle
+/-- Corollary 4.33: for every `ε > 0`, the triangle
 `Appx_ε ≫ whiskerLeft (Box.mapFunctor eucCarrier) ststDS = ststCS` commutes. -/
 theorem appxNatTrans_comp_ststDS {ε : ℝ} (hε : 0 < ε) :
     appxNatTrans ε ≫ Functor.whiskerLeft (Box.mapFunctor eucCarrier) ststDS.{0} = ststCS := by
@@ -127,15 +129,17 @@ theorem appxNatTrans_comp_ststDS {ε : ℝ} (hε : 0 < ε) :
   rw [DSQuot.steadyStatePortMatrix_mk, CSQuot.steadyStatePortMatrix_mk,
     F.eulerApprox_steadyStatePortMatrix hε]
 
-/-- Corollary (`cor:CS_steady_state`): `ststCS` is a monoidal natural transformation. -/
+/-- Corollary 4.33: `ststCS` is a monoidal natural
+transformation. -/
 noncomputable instance instIsMonoidalStstCS : NatTrans.IsMonoidal ststCS := by
   rw [← appxNatTrans_comp_ststDS zero_lt_one]; infer_instance
 
-/-! ### 2. Steady-State Matrix of Sets for Continuous Systems (`thm:steady_states_matrix_sets`) -/
+/-! ### 2. Steady-State Matrix of Sets for Continuous Systems (Theorem 4.40) -/
 
 namespace ContinuousSystem
 
-/-- Matrix of steady state-sets `StstS(F) : SetMatrix (X.map eucCarrier)` of `F`. -/
+/-- Matrix of steady state-sets `StstS(F) : SetMatrix (X.map eucCarrier)` of `F`
+(Theorem 4.40). -/
 @[expose] def steadyStateMatrix {X : Box EucObj} (F : ContinuousSystem X) :
     SetMatrix (X.map eucCarrier) :=
   fun p ↦ ↥(F.steadyStateSet p.1 p.2)
@@ -165,7 +169,8 @@ lemma steadyStateMatrix_cardPortMatrix {X : Box EucObj} (F : ContinuousSystem X)
 
 end ContinuousSystem
 
-/-- Steady-state set matrix map `CSQuot X → MatSQuot (X.map eucCarrier)`. -/
+/-- Steady-state set matrix map `CSQuot X → MatSQuot (X.map eucCarrier)`
+(Theorem 4.40). -/
 noncomputable def ststSetCSMap {X : Box EucObj} : CSQuot X → MatSQuot (X.map eucCarrier) :=
   CSQuot.lift (fun F ↦ MatSQuot.mk F.steadyStateMatrix)
     fun _ _ ⟨e⟩ ↦ MatSQuot.sound e.steadyStateMatrixIso
@@ -175,7 +180,7 @@ noncomputable def ststSetCSMap {X : Box EucObj} : CSQuot X → MatSQuot (X.map e
   CSQuot.lift_mk _ _ F
 
 /-- Natural transformation `StstS : CSFunctor ⟶ Box.mapFunctor eucCarrier ⋙ MatSFunctor`
-(`thm:steady_states_matrix_sets`). -/
+(Theorem 4.40). -/
 noncomputable def ststSetCS : CSFunctor ⟶ Box.mapFunctor eucCarrier ⋙ MatSFunctor.{0} where
   app _ := ↾fun q ↦ ststSetCSMap q.down
   naturality _ _ φ := by
@@ -205,12 +210,12 @@ theorem appxNatTrans_comp_ststSetDS {ε : ℝ} (hε : 0 < ε) :
   change ststSetDSMap (DSQuot.mk (F.eulerApprox ε)) = ststSetCSMap (CSQuot.mk F)
   rw [ststSetDSMap_mk, ststSetCSMap_mk, F.eulerApprox_steadyStateMatrix hε]
 
-/-- Theorem (`thm:steady_states_matrix_sets`, `CS → MatS` part):
+/-- Theorem 4.40 (`CS → MatS` part):
 `ststSetCS` is a monoidal natural transformation. -/
 noncomputable instance instIsMonoidalStstSetCS : NatTrans.IsMonoidal ststSetCS := by
   rw [← appxNatTrans_comp_ststSetDS zero_lt_one]; infer_instance
 
-/-- Theorem (`thm:steady_states_matrix_sets`, `CS` triangle):
+/-- Theorem 4.40 (`CS` triangle):
 `ststSetCS ≫ whiskerLeft (Box.mapFunctor eucCarrier) cardMatS = ststCS`. -/
 theorem ststSetCS_comp_cardMatS :
     ststSetCS ≫ Functor.whiskerLeft (Box.mapFunctor eucCarrier) cardMatS.{0} = ststCS := by

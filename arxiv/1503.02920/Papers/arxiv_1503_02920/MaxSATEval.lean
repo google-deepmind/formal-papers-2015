@@ -11,6 +11,7 @@ module
 -/
 
 public import Papers.arxiv_1503_02920.PolyTimeMaxSAT
+public import Papers.arxiv_1503_02920.PolyTimeSetCoverSearch
 import CslibFrontier.Algorithms.Recursion.StackRecursionTree
 import CslibFrontier.Tactic.PolyTime
 import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.Binary
@@ -19,21 +20,25 @@ import Mathlib.Tactic.Linarith
 /-!
 # Simplified MaxSAT (`chenthm1`) and Unified MaxSAT Evaluation Bounds
 
-This module proves Theorem 1 (`theorem_chenthm1`, Section 5.1) for `SimplifiedMaxSAT` in time
-`O*(1.3226 ^ k)` on a multi-tape Turing machine, and establishes the ancestor-relative invariant
-`maxSatInv` and exact evaluation/tree-size/stack-depth theorem `maxSatScheme_eval` for the unified
-general MaxSAT recursion scheme `maxSatScheme`.
+This module proves Theorem 5.4 (`theorem_chenthm1` and constructive witness version
+`theorem_chenthm1_search`, Section 5.1) for `SimplifiedMaxSAT` in time `O*(1.3226 ^ k)` on a
+multi-tape Turing machine, and establishes the ancestor-relative invariant `maxSatInv` and exact
+evaluation/tree-size/stack-depth theorem `maxSatScheme_eval` for the unified general MaxSAT
+recursion scheme `maxSatScheme`.
 
 ## Main definitions
 
 * `Papers.arxiv_1503_02920.simpRoot`: normalized Set Cover root for `theorem_chenthm1`.
+* `Papers.arxiv_1503_02920.simpSolve`: constructive solver for `SimplifiedMaxSAT` returning a
+  satisfying assignment `Option (List (ℕ × Bool))`.
 * `Papers.arxiv_1503_02920.maxSatInv`: ancestor-relative invariant for `maxSatScheme`.
 * `Papers.arxiv_1503_02920.yesVal`: semantic answer encoding (`some 1` for Yes, `some 0` for No).
 
 ## Main results
 
-* `Papers.arxiv_1503_02920.theorem_chenthm1`: `O*((13226 / 10000) ^ k)` decision algorithm for
-  `SimplifiedMaxSAT` on a multi-tape Turing machine.
+* `Papers.arxiv_1503_02920.theorem_chenthm1`,
+  `Papers.arxiv_1503_02920.theorem_chenthm1_search`: `O*((13226 / 10000) ^ k)` decision and
+  witness-producing algorithms for `SimplifiedMaxSAT` on a multi-tape Turing machine.
 * `Papers.arxiv_1503_02920.maxSatScheme_eval`: exactness, `(N : ℝ) ≤ 5 * mainBase ^ k - 1`, and
   stack-depth bound `H ≤ 111 * k + 2` for `maxSatScheme`.
 -/
@@ -94,7 +99,7 @@ private theorem simpRoot_normalized (q : MaxSATQuery) : NormalizedSC (simpRoot q
     exact toSetSystem_normalized ((isSimplifiedBool_eq_true_iff q.formula).mp h.1.1)
   · exact ⟨List.nodup_nil, fun _ hA => by simp at hA⟩
 
-/-- **Theorem `chenthm1` (Theorem 1, Section 5.1)**: Parameterized MaxSAT on simplified instances
+/-- **Theorem `chenthm1` (Theorem 5.4, Section 5.1)**: Parameterized MaxSAT on simplified instances
 is decidable in time `O*((13226 / 10000) ^ k)` on a multi-tape Turing machine. -/
 theorem theorem_chenthm1 :
     ∃ e : ℕ, Cslib.Complexity.DecidableInTimeO SimplifiedMaxSAT encMaxSATQuery
@@ -235,6 +240,243 @@ theorem theorem_chenthm1 :
     have hmul := mul_le_mul_of_nonneg_right hK hpoly_nn
     push_cast at hmul ⊢
     linarith [show (0 : ℝ) ≤ 9 by norm_num]
+
+/-- Witness-producing solver for `SimplifiedMaxSAT` (Section 5.1, Theorem 5.4): uses `yanaAssign`
+when `1.829 * k ≤ m + n / 2` and otherwise constructs an assignment via `scMinCover (simpRoot q)`
+and `assignmentListOfCover`. -/
+@[expose] def simpSolve (q : MaxSATQuery) : Option (List (ℕ × Bool)) :=
+  if isSimplifiedBool q.formula && decide (q.target ≤ q.formula.length) then
+    if decide (3658 * q.target ≤ 1000 * (2 * q.formula.length + q.formula.numVars)) then
+      some (yanaAssign q.formula)
+    else
+      match scMinCover (simpRoot q) with
+      | none => none
+      | some C =>
+        if decide (C.length ≤ q.formula.length - q.target) then
+          some (assignmentListOfCover q.formula C)
+        else none
+  else none
+
+/-- **Theorem `chenthm1` (Theorem 5.4, Section 5.1, search version)**: Given a MaxSAT query
+`q = (F, k)`, `simpSolve q` decides membership in `SimplifiedMaxSAT` and, whenever `q ∈
+SimplifiedMaxSAT`, returns an explicit assignment `ρ : List (ℕ × Bool)` satisfying
+`q.target ≤ satCount (evalAssoc ρ) q.formula` in time `O*((13226 / 10000) ^ k)` and polynomial
+space on a multi-tape Turing machine. -/
+theorem theorem_chenthm1_search :
+    ∃ (solve : MaxSATQuery → Option (List (ℕ × Bool))) (e c : ℕ) (t s : MaxSATQuery → ℕ),
+      ComputableInO solve encMaxSATQuery (encOption (encList (encPair encNat encBool))) t s ∧
+      (∀ q : MaxSATQuery, (t q : ℝ) ≤
+        c * ((13226 / 10000 : ℝ) ^ q.target * ((encMaxSATQuery q).length + 1) ^ e) + c) ∧
+      (∀ q : MaxSATQuery, s q ≤ c * ((encMaxSATQuery q).length + 1) ^ e + c) ∧
+      (∀ q : MaxSATQuery,
+        match solve q with
+        | none => q ∉ SimplifiedMaxSAT
+        | some ρ => q ∈ SimplifiedMaxSAT ∧ q.target ≤ satCount (evalAssoc ρ) q.formula) := by
+  obtain ⟨cMin, hcMin⟩ := exists_scMinCover_factorTime
+  have hF : ComputableInPolyTime (fun q : MaxSATQuery => q.formula) encMaxSATQuery encCNF :=
+    encMaxSATQuery_formula_polyTime (id' (encIn := encMaxSATQuery))
+  have hk : ComputableInPolyTime (fun q : MaxSATQuery => q.target) encMaxSATQuery encNat :=
+    encMaxSATQuery_target_polyTime (id' (encIn := encMaxSATQuery))
+  have hlenB : ComputableInPolyTime (fun q : MaxSATQuery => q.formula.length)
+      encMaxSATQuery encNat :=
+    unary_to_binary.comp ((length_list (encClause encNat)).comp hF)
+  have hnvB : ComputableInPolyTime (fun q : MaxSATQuery => q.formula.numVars)
+      encMaxSATQuery encNat :=
+    unary_to_binary.comp ((CNF.computableInPolyTime_numVars encNat).comp hF)
+  have hcondOuter : ComputableInPolyTime
+      (fun q : MaxSATQuery =>
+        isSimplifiedBool q.formula && decide (q.target ≤ q.formula.length))
+      encMaxSATQuery encBool :=
+    bool_and' (computableInPolyTime_isSimplifiedBool.comp hF) (binary_le' hk hlenB)
+  have hcondYana : ComputableInPolyTime
+      (fun q : MaxSATQuery =>
+        decide (3658 * q.target ≤ 1000 * (2 * q.formula.length + q.formula.numVars)))
+      encMaxSATQuery encBool :=
+    binary_le' (binary_mul' (const 3658) hk)
+      (binary_mul' (const 1000) (binary_add' (binary_mul' (const 2) hlenB) hnvB))
+  have hYanaSome : ComputableInPolyTime (fun q : MaxSATQuery => some (yanaAssign q.formula))
+      encMaxSATQuery (encOption (encList (encPair encNat encBool))) :=
+    (optionSome (encList (encPair encNat encBool))).comp
+      (computableInPolyTime_yanaAssign.comp hF)
+  have hpostSearch : ComputableInPolyTime
+      (fun p : MaxSATQuery × Option (List ℕ) =>
+        p.2.elim none fun C =>
+          if decide (C.length ≤ p.1.formula.length - p.1.target) then
+            some (assignmentListOfCover p.1.formula C)
+          else none)
+      (encPair encMaxSATQuery (encOption (encList encNat)))
+      (encOption (encList (encPair encNat encBool))) := by
+    let eIn := encPair encMaxSATQuery (encOption (encList encNat))
+    let eWithC := encPair eIn (encList encNat)
+    have hF' : ComputableInPolyTime (fun r : (MaxSATQuery × Option (List ℕ)) × List ℕ =>
+        r.1.1.formula) eWithC encCNF :=
+      hF.comp ((fst encMaxSATQuery (encOption (encList encNat))).comp (fst eIn (encList encNat)))
+    have hk' : ComputableInPolyTime (fun r : (MaxSATQuery × Option (List ℕ)) × List ℕ =>
+        r.1.1.target) eWithC encNat :=
+      hk.comp ((fst encMaxSATQuery (encOption (encList encNat))).comp (fst eIn (encList encNat)))
+    have hlenF' : ComputableInPolyTime (fun r : (MaxSATQuery × Option (List ℕ)) × List ℕ =>
+        r.1.1.formula.length) eWithC encNat :=
+      unary_to_binary.comp ((length_list (encClause encNat)).comp hF')
+    have hlenC' : ComputableInPolyTime (fun r : (MaxSATQuery × Option (List ℕ)) × List ℕ =>
+        r.2.length) eWithC encNat :=
+      unary_to_binary.comp ((length_list encNat).comp (snd eIn (encList encNat)))
+    have hle' : ComputableInPolyTime (fun r : (MaxSATQuery × Option (List ℕ)) × List ℕ =>
+        decide (r.2.length ≤ r.1.1.formula.length - r.1.1.target)) eWithC encBool :=
+      binary_le' hlenC' (binary_sub' hlenF' hk')
+    have hassign0 : ComputableInPolyTime
+        (fun r : (MaxSATQuery × Option (List ℕ)) × List ℕ =>
+          assignmentListOfCover r.1.1.formula r.2)
+        eWithC (encList (encPair encNat encBool)) :=
+      (computableInPolyTime_assignmentListOfCover.comp
+        (hF'.prod (snd eIn (encList encNat)))).of_enc_eq fun _ => congrArg _ rfl
+    have hassign' : ComputableInPolyTime (fun r : (MaxSATQuery × Option (List ℕ)) × List ℕ =>
+        some (assignmentListOfCover r.1.1.formula r.2))
+        eWithC (encOption (encList (encPair encNat encBool))) :=
+      ((optionSome (encList (encPair encNat encBool))).comp hassign0).of_enc_eq fun _ =>
+        congrArg _ rfl
+    exact optionElimWithInput (snd encMaxSATQuery (encOption (encList encNat)))
+      (const none) (ComputableInPolyTime.ite hle' hassign' (const none))
+  let K : MaxSATQuery → ℕ := fun q => scFactorBound (simpRoot q)
+  have hK1 : ∀ q, 1 ≤ K q := fun _ => Nat.le_add_left _ _
+  have hcMinPre :
+      (cMin.comp (NativeCertificate.ofPolyTime computableInPolyTime_simpRoot)).FactorTimePolySpace
+        K :=
+    hcMin.comp_polyPre computableInPolyTime_simpRoot fun q => Nat.le_add_left _ _
+  have hcPair :
+      ((NativeCertificate.ofPolyTime (id' (encIn := encMaxSATQuery))).prod
+        (cMin.comp
+          (NativeCertificate.ofPolyTime computableInPolyTime_simpRoot))).FactorTimePolySpace
+        K := by
+    have h1 := (NativeCertificate.FactorTimePolySpace.ofPolyTime
+      (id' (encIn := encMaxSATQuery))).mono (fun q => hK1 q)
+    exact h1.prod_same hcMinPre
+  have hcSearch :
+      ((NativeCertificate.ofPolyTime hpostSearch).comp
+        ((NativeCertificate.ofPolyTime (id' (encIn := encMaxSATQuery))).prod
+          (cMin.comp (NativeCertificate.ofPolyTime
+            computableInPolyTime_simpRoot)))).FactorTimePolySpace K :=
+    hcPair.comp_ofPolyTime hK1 hpostSearch
+  let cInner := NativeCertificate.branch
+    (NativeCertificate.ofPolyTime hcondYana)
+    (NativeCertificate.ofPolyTime hYanaSome)
+    ((NativeCertificate.ofPolyTime hpostSearch).comp
+      ((NativeCertificate.ofPolyTime (id' (encIn := encMaxSATQuery))).prod
+        (cMin.comp (NativeCertificate.ofPolyTime computableInPolyTime_simpRoot))))
+  have hcInner : cInner.FactorTimePolySpace K := by
+    refine NativeCertificate.FactorTimePolySpace.branch ?_ ?_ (fun _ _ => le_rfl) hcSearch
+    · exact (NativeCertificate.FactorTimePolySpace.ofPolyTime hcondYana).mono fun q => hK1 q
+    · exact (NativeCertificate.FactorTimePolySpace.ofPolyTime hYanaSome).mono fun q => hK1 q
+  let cRaw := NativeCertificate.branch
+    (NativeCertificate.ofPolyTime hcondOuter)
+    cInner
+    (NativeCertificate.ofPolyTime (const (encIn := encMaxSATQuery)
+      (none : Option (List (ℕ × Bool)))))
+  let cSolve : NativeCertificate simpSolve encMaxSATQuery
+      (encOption (encList (encPair encNat encBool))) :=
+    cRaw.congr fun q => by
+      unfold simpSolve
+      split_ifs
+      · rfl
+      · dsimp only [Function.comp_apply]
+        cases scMinCover (simpRoot q) <;> rfl
+      · rfl
+  have hcSolve : cSolve.FactorTimePolySpace K := by
+    change cRaw.FactorTimePolySpace K
+    refine NativeCertificate.FactorTimePolySpace.branch ?_ hcInner (fun _ _ => le_rfl) ?_
+    · exact (NativeCertificate.FactorTimePolySpace.ofPolyTime hcondOuter).mono fun q => hK1 q
+    · exact (NativeCertificate.FactorTimePolySpace.ofPolyTime (const _)).mono fun q => hK1 q
+  obtain ⟨e, hcomp⟩ := hcSolve.computableInO
+  refine ⟨simpSolve, e, 9,
+    fun q => K q * ((encMaxSATQuery q).length + 1) ^ e,
+    fun q => ((encMaxSATQuery q).length + 1) ^ e,
+    hcomp, fun q => ?_, fun q => ?_, fun q => ?_⟩
+  · have hKscR : (K q : ℝ) ≤ 9 * (13226 / 10000 : ℝ) ^ q.target := by
+      have hb := scFactorBound_le_scBase (simpRoot q)
+      have hsc_le : scBase ^ (60 * (simpRoot q).ground.length + 90 * (simpRoot q).sets.length) ≤
+          (13226 / 10000 : ℝ) ^ q.target := by
+        unfold simpRoot
+        split_ifs with h
+        · simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+          have hS' : IsSimplified q.formula := (isSimplifiedBool_eq_true_iff q.formula).mp h.1.1
+          have hg :
+              (toSetSystem q.formula).ground.length = q.formula.length - q.formula.numVars := by
+            rw [toSetSystem_ground_length hS']
+          have hs : (toSetSystem q.formula).sets.length = q.formula.numVars := by
+            rw [toSetSystem_sets_length]
+          have hnv : q.formula.numVars ≤ q.formula.length := isSimplified_numVars_le_length hS'
+          have hexp : 60 * (toSetSystem q.formula).ground.length +
+              90 * (toSetSystem q.formula).sets.length ≤ 110 * q.target := by
+            rw [hg, hs]; omega
+          have hpow1 : scBase ^ (60 * (toSetSystem q.formula).ground.length +
+              90 * (toSetSystem q.formula).sets.length) ≤ scBase ^ (110 * q.target) :=
+            pow_le_pow_right₀ scBase_gt_one.le hexp
+          have h110 : scBase ^ 110 ≤ (13226 / 10000 : ℝ) := by
+            rw [scBase_eq_rat]; norm_num
+          calc scBase ^ (60 * (toSetSystem q.formula).ground.length +
+                90 * (toSetSystem q.formula).sets.length)
+              ≤ scBase ^ (110 * q.target) := hpow1
+            _ = (scBase ^ 110) ^ q.target := by rw [pow_mul]
+            _ ≤ (13226 / 10000 : ℝ) ^ q.target :=
+              pow_le_pow_left₀ (by positivity) h110 q.target
+        · simp only [List.length_nil, mul_zero, add_zero, pow_zero]
+          exact one_le_pow₀ (by norm_num)
+      exact hb.trans (by linarith)
+    have hpoly_nn : (0 : ℝ) ≤ (((encMaxSATQuery q).length + 1 : ℕ) : ℝ) ^ e := by positivity
+    have hmul := mul_le_mul_of_nonneg_right hKscR hpoly_nn
+    push_cast at hmul ⊢
+    linarith [show (0 : ℝ) ≤ 9 by norm_num]
+  · nlinarith [Nat.one_le_pow e ((encMaxSATQuery q).length + 1) (by omega)]
+  · rcases q with ⟨F, k⟩
+    unfold simpSolve
+    rw [simplifiedMaxSAT_iff]
+    simp only [← yesInstance_iff_mem_maxSATThreshold]
+    by_cases hS : isSimplifiedBool F = true
+    · have hS' : IsSimplified F := (isSimplifiedBool_eq_true_iff F).mp hS
+      by_cases hkl : k ≤ F.length
+      · by_cases hy : 3658 * k ≤ 1000 * (2 * F.length + F.numVars)
+        · simp only [hS, hkl, decide_true, Bool.and_self, ↓reduceIte, hy]
+          have hr : (1829 / 1000 : ℝ) * k ≤ F.length + (F.numVars : ℝ) / 2 := by
+            have hr0 : ((3658 * k : ℕ) : ℝ) ≤ ((1000 * (2 * F.length + F.numVars) : ℕ) : ℝ) :=
+              by exact_mod_cast hy
+            push_cast at hr0; linarith
+          obtain ⟨hsat, hYes⟩ := lemma_yana hS' hr
+          exact ⟨⟨hS', hYes⟩, hsat⟩
+        · have hlt : 1000 * (2 * F.length + F.numVars) < 3658 * k := by omega
+          have hroot : simpRoot ⟨F, k⟩ = toSetSystem F := by
+            simp [simpRoot, hS, hkl, hlt]
+          have h4 : ∀ A ∈ (toSetSystem F).sets, A.length ≤ 4 := fun A hA =>
+            ((toSetSystem_normalized hS').2 A hA).2.1
+          have hcovSC : (toSetSystem F).Coverable := toSetSystem_coverable hS'
+          have hspec := scMinCover_spec (toSetSystem F) h4
+          simp only [hS, hkl, decide_true, Bool.and_self, ↓reduceIte, hy, decide_false,
+            Bool.false_eq_true, hroot]
+          cases hsc : scMinCover (toSetSystem F) with
+          | none =>
+            rw [hsc] at hspec
+            exact absurd hcovSC hspec
+          | some C =>
+            rw [hsc] at hspec
+            obtain ⟨_, hCcov, _, hCmin⟩ := hspec
+            have hopt := lemma_chennew_assoc hS' hCcov hCmin
+            have heq := maxSatOpt_eq_sub_optCoverSize hS'
+            have hmax_le : maxSatOpt F ≤ F.length :=
+              hopt ▸ satCount_le_length (evalAssoc (assignmentListOfCover F C)) F
+            by_cases hC : C.length ≤ F.length - k
+            · simp only [hC, decide_true, ↓reduceIte]
+              have hsat : k ≤ satCount (evalAssoc (assignmentListOfCover F C)) F := by
+                rw [hopt]; omega
+              exact ⟨⟨hS', ⟨evalAssoc (assignmentListOfCover F C), hsat⟩⟩, hsat⟩
+            · simp only [hC, decide_false, Bool.false_eq_true, ↓reduceIte]
+              rintro ⟨_, ⟨σ, hσ⟩⟩
+              have hle := satCount_le_maxSatOpt σ F
+              omega
+      · have hklf : decide (k ≤ F.length) = false := decide_eq_false hkl
+        simp only [hS, hklf, Bool.and_false, Bool.false_eq_true, ↓reduceIte]
+        rintro ⟨_, hYes⟩
+        exact not_yesInstance_of_length_lt (by omega) hYes
+    · have hSf : isSimplifiedBool F = false := Bool.eq_false_iff.mpr hS
+      have hnotS : ¬ IsSimplified F := fun h => hS ((isSimplifiedBool_eq_true_iff F).mpr h)
+      simp [hSf, hnotS]
 
 /-! ### Part 2: Unified Invariant and `maxSatScheme_eval` -/
 

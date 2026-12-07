@@ -23,7 +23,7 @@ import Papers.arxiv_1512_04658.EntropyAndChaining
 
 Covering-number bounds for bounded and three-piece non-equispaced concave sequences on
 quasi-uniform designs in Sabyasachi Chatterjee, *"An Improved Global Risk Bound in Concave
-Regression"* ([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658), Remark 3.2):
+Regression"* ([arXiv:1512.04658v3](https://arxiv.org/abs/1512.04658), Remark 3.2):
 
 1. `exists_log_coveringNumber_boundedNonEquispacedConcaveCone_le`: metric entropy bound
    `log N(ε, boundedNonEquispacedConcaveCone x B) ≤ C κ * n ^ (1 / 4) * √(B / ε)` transferred
@@ -35,7 +35,7 @@ Regression"* ([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658), Remark 3.2
 
 ## Source correspondence
 
-Anchored to `conv7.tex` (`arXiv:1512.04658v1`, Remark 3.2, line 455, extending Lemmas 3.3 and 3.4
+Anchored to `conv7.tex` (`arXiv:1512.04658v3`, Remark 3.2, line 455, extending Lemmas 3.3 and 3.4
 to quasi-uniform designs).
 -/
 

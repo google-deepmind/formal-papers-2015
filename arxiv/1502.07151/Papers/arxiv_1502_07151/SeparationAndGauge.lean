@@ -34,7 +34,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Gauge Decoupling, Velocity Commutators, and Separation of Variables (Sections 2–3)
 
 This module completes the formalization of Sections 2 and 3 (Eqs. (5)–(9), (20)–(28)) of Silva,
-Ulhoa, Andrade, Filgueiras, and Amorin (`arXiv:1502.07151v1`), building on
+Ulhoa, Andrade, Filgueiras, and Amorin (`arXiv:1502.07151v2`), building on
 `Papers.arxiv_1502_07151.GeometryAndMotion`:
 
 1. **Note 2a (Eqs. (5), (8)) and Schrödinger compatibility**: proves the

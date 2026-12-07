@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1508.04816"
-  description: "Lean 4 formalization of \"Reducing multi-qubit interactions in adiabatic quantum computation. Part 1: The \"deduc-reduc\" method and its application to quantum factorization of numbers\" (arXiv:1508.04816v1)."
+  description: "Lean 4 formalization of \"Reducing multi-qubit interactions in adiabatic quantum computation. Part 1: The \"deduc-reduc\" method and its application to quantum factorization of numbers\" (arXiv:1508.04816v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,9 +24,9 @@ sources:
     url: "https://arxiv.org/abs/1508.04816"
     source_category: "arxiv"
     arxiv: "1508.04816"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2015-08-19"
-    updated_date: "2015-08-19"
+    updated_date: "2015-10-01"
     venue: "arXiv quant-ph (2015)"
 
 classification:

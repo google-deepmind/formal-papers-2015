@@ -20,29 +20,37 @@ import Mathlib.Tactic.NormNum
 
 This module formalizes prime-length Reed-Solomon frequency hopping schemes `reedSolomonZMod p t'`,
 proves their joint `(p, p ^ t', p; p - t' + 1)`-MDS, `(w, α)`-cover-free, worst-case `w`-throughput,
-and `t'`-slot adaptive-jamming resistance guarantees, and verifies all 12 parameter rows over prime
-frequency libraries of sizes `23`, `37`, `59`, and `79`.
+and `t'`-slot adaptive-jamming resistance guarantees (`main.tex:689-695, 841-845`), and retains
+numerical verification of all 12 parameter rows over prime frequency libraries of sizes `23`, `37`,
+`59`, and `79` from the earlier `v1` preprint revision.
 
 ## Main declarations
 
 * `Papers.arxiv_1508_02570.reedSolomonZMod`,
   `Papers.arxiv_1508_02570.reedSolomon_prime_throughput_and_jamming`:
   prime-field Reed-Solomon frequency hopping scheme over `ZMod p` and master joint throughput and
-  jamming-resistance theorem.
+  jamming-resistance theorem (Example 4.6 and Section 4.1, `main.tex:689-695, 841-845`).
 * `Papers.arxiv_1508_02570.reedSolomonZMod_performance_23_3` ..
   `Papers.arxiv_1508_02570.reedSolomonZMod_performance_79_4`:
-  complete verification of all 12 `(p, p ^ t', p)` performance rows for `p ∈ {23, 37, 59, 79}`.
+  complete verification of all 12 `(p, p ^ t', p)` performance rows for `p ∈ {23, 37, 59, 79}`
+  (from Table 2 of the earlier `v1` preprint revision).
 
 ## Source correspondence
 
 * Mwawi M. Nyirenda, Siaw-Lynn Ng, and Keith M. Martin, *A Combinatorial Model of Interference
-  in Frequency Hopping Schemes*, `arXiv:1508.02570v1`
-  (`archive.tex`, lines 445–468, Section 4.3 `\label{jptycfc}`,
-  Table 2 `\label{distancecfc5}`).
+  in Frequency Hopping Schemes*, `arXiv:1508.02570v1` (`main.tex`, lines 689–695 and 841–845,
+  Section 4 and Section 4.1):
+  * Example 4.6 (`main.tex:689-695`) and MDS/OA/cover-free discussion (`main.tex:841-845`):
+    Reed-Solomon codes as simultaneous MDS codes, orthogonal arrays, and cover-free codes.
+  * The 12 concrete parameter rows over `p ∈ {23, 37, 59, 79}` formalize the numerical table from
+    the earlier `v1` preprint revision (omitted from `v2`) and are retained.
 
 ## Formalization notes
 
-None.
+* The 12 numerical instances
+  `reedSolomonZMod_performance_23_3` .. `reedSolomonZMod_performance_79_4`
+  verify Table 2 from the earlier `v1` preprint revision (which was removed in `v2`) as concrete
+  applications of `reedSolomon_prime_throughput_and_jamming`.
 
 ## Axiom footprint
 
@@ -61,8 +69,8 @@ open PaperLib
 
 /-! ### Prime-Field Reed-Solomon Schemes and Performance Table Verification -/
 
-/-- The `(p, p ^ t', p)`-Reed-Solomon frequency hopping scheme over `ZMod p`, formed by evaluating
-polynomials of degree `< t'` at `(0, 1, ..., p - 1)`. -/
+/-- The `(p, p ^ t', p)`-Reed-Solomon frequency hopping scheme over `ZMod p` (`main.tex:689-695,
+841-845`), formed by evaluating polynomials of degree `< t'` at `(0, 1, ..., p - 1)`. -/
 noncomputable def reedSolomonZMod (p t' : ℕ) [Fact (Nat.Prime p)] :
     Finset (Fin p → ZMod p) := by
   classical
@@ -94,8 +102,9 @@ private lemma injective_fin_natCast_zmod (p : ℕ) [Fact (Nat.Prime p)] :
     rw [ZMod.val_natCast, Nat.mod_eq_of_lt j.2]
   rw [← hi, ← hj, hij]
 
-/-- Master theorem for prime-length Reed-Solomon frequency hopping schemes `reedSolomonZMod p t'`:
-whenever `1 ≤ t' ≤ p`, `w + 1 ≤ p - 1`, and `(w * (t' - 1) : ℝ) < (1 - α) * p`, the scheme is a
+/-- Master theorem for prime-length Reed-Solomon frequency hopping schemes `reedSolomonZMod p t'`
+(Example 4.6 and Section 4.1, `main.tex:689-695, 841-845`): whenever `1 ≤ t' ≤ p`,
+`w + 1 ≤ p - 1`, and `(w * (t' - 1) : ℝ) < (1 - α) * p`, the scheme is a
 `(p, p ^ t', p; p - t' + 1)`-MDS code, a `(w, α)`-cover-free code with worst-case `w`-throughput
 strictly exceeding `α`, and resists active-sequence identification by any `(1 / p, 1 / p)`-adaptive
 jammer for at least `t'` time slots. -/

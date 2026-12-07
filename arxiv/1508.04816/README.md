@@ -1,13 +1,15 @@
-# Reducing Multi-Qubit Interactions via the "Deduc-Reduc" Method (`arXiv:1508.04816v1`)
+# Reducing Multi-Qubit Interactions via the "Deduc-Reduc" Method (`arXiv:1508.04816v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 (`v4.36.0`) formalization of Richard Tanburn, Emile Okada, and Nikesh S. Dattani,
 *Reducing multi-qubit interactions in adiabatic quantum computation. Part 1: The "deduc-reduc"
-method and its application to quantum factorization of numbers* (`arXiv:1508.04816v1`).
+method and its application to quantum factorization of numbers* (`arXiv:1508.04816v2`).
 
 ## Formalization Notes
 
 This section records two minor mathematical discrepancies between expressions in the compiled
-source (`main.tex`, `arXiv:1508.04816v1`) and the exact mathematical identities verified in Lean 4.
+source (`main.tex`, `arXiv:1508.04816v2`) and the exact mathematical identities verified in Lean 4.
 
 ### 1. Single-Qubit Pauli Projector Formula in Section II, Eq. (8) (`main.tex`, lines 226–230)
 
@@ -56,7 +58,7 @@ source (`main.tex`, `arXiv:1508.04816v1`) and the exact mathematical identities 
 - **Title**: *Reducing multi-qubit interactions in adiabatic quantum computation. Part 1: The "deduc-reduc" method and its application to quantum factorization of numbers*
 - **Author(s)**: Richard Tanburn, Emile Okada, Nikesh S. Dattani
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/1508.04816 (`arXiv:1508.04816v1`); arXiv quant-ph (2015)
+- **Source**: https://arxiv.org/abs/1508.04816 (`arXiv:1508.04816v2`); arXiv quant-ph (2015)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and this `README.md` (including its [Formalization Notes](#formalization-notes)) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -20,7 +20,7 @@ import Mathlib.Analysis.InnerProductSpace.Spectrum
 # Quasi-Convergence of Evolving Metrics and Normalized Ricci Flow on Closed Manifolds
 
 Geometric foundations for Section 1 of Songbo Hou, *Quasi-convergence of the Ricci flow on
-locally homogeneous closed 4-manifolds* (`arXiv:1501.00793v1`), proved with standard Lean
+locally homogeneous closed 4-manifolds* (`arXiv:1501.00793v2`), proved with standard Lean
 axioms: pointwise Frobenius metric difference norm `|g₁ - g₂|_{g₂}`, Knopf's quasi-convergence
 equivalence relation `QuasiConvergesTo`, average scalar curvature `r`, the normalized Ricci flow
 equation `∂_t g = -2 Ric + (2 r / n) g`, and volume constancy along normalized Ricci flow on

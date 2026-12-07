@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Wensheng Cao, "Congruence classes of points
-   in quaternionic hyperbolic spaces", arXiv:1505.01240 (v1), https://arxiv.org/abs/1505.01240,
+   in quaternionic hyperbolic spaces", arXiv:1505.01240 (v2), https://arxiv.org/abs/1505.01240,
    DOI: https://doi.org/10.1007/s10711-015-0099-z. Original paper copyright (c) 2015 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -17,7 +17,7 @@ import PaperLib.Geometry.Hyperbolic.Quaternionic.Transitivity
 Quaternionic Gram matrices, diagonal rescaling equivalence, null-lift congruence under
 $\mathrm{Sp}(n, 1)$, the three-step normalization algorithm, normalized Gram matrix uniqueness,
 and cross-ratio/angular relations in Wensheng Cao, *Congruence classes of points in quaternionic
-hyperbolic spaces* (`arXiv:1505.01240v1`), proved under standard Lean axioms:
+hyperbolic spaces* (`arXiv:1505.01240v2`), proved under standard Lean axioms:
 - `\label{flam2-4}`–`\label{findrep}`, `\label{normprocess}`: `gramMatrix`,
   `IsGramEquiv`, `stepOneLambda₁`, `stepOneLambda₂` (`stepOneLambda₂_def`),
   `stepOneLambda₃` (`stepOneLambda₃_def`), `stepOneLambda₄` (`stepOneLambda₄_def`),

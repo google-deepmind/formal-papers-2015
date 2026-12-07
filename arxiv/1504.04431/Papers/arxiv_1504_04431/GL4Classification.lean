@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Le Anh Vu, Ha Van Hieu, Nguyen Anh Tuan,
    Cao Tran Tu Hai, Nguyen Thi Mong Tuyen, "Classification of Real Solvable Lie Algebras Whose
    Simply Connected Lie Groups Have Only Zero or Maximal Dimensional Coadjoint Orbits",
-   arXiv:1504.04431 (v1), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
+   arXiv:1504.04431 (v2), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,10 +22,10 @@ import TauCeti.LinearAlgebra.Charpoly.Quotient
 # `GL_4(ℝ)` Canonical Forms and Omitted Invertible Real Jordan Families
 
 This module formalizes under standard Lean axioms the `GL_4(ℝ)` matrix families and omitted
-Jordan-family counterexamples associated with Proposition 3.4(4.1--4.14) of `arXiv:1504.04431v1`:
+Jordan-family counterexamples associated with Proposition 3.4(4.1--4.14) of `arXiv:1504.04431v2`:
 
 1. **Paper canonical families (`mat54_1`--`mat54_14`) and `InPaperMD54MatrixList`**:
-   the fourteen matrix families listed in Proposition 3.4(4.1--4.14) of `arXiv:1504.04431v1`,
+   the fourteen matrix families listed in Proposition 3.4(4.1--4.14) of `arXiv:1504.04431v2`,
    together with invertibility proofs under their parameter constraints.
 2. **Omitted invertible real Jordan families (`mat54_omitted_1`--`mat54_omitted_5`) and
    `InOmittedMD54MatrixList`**:
@@ -58,7 +58,7 @@ Jordan-family counterexamples associated with Proposition 3.4(4.1--4.14) of `arX
 
 ## Formalization notes
 
-In `arXiv:1504.04431v1`, Proposition 3.4(4.1--4.14) lists fourteen families of invertible
+In `arXiv:1504.04431v2`, Proposition 3.4(4.1--4.14) lists fourteen families of invertible
 `4 × 4` real matrices as canonical `GL_4(ℝ)` representatives up to proportional similarity. Five
 invertible real Jordan canonical types in `GL_4(ℝ)` are absent from `4.1`--`4.14`:
 `mat54_omitted_1` (two distinct nonzero real eigenvalues with Jordan block sizes `[1]` and
@@ -177,7 +177,7 @@ noncomputable def mat54_14 (lam μ φ : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
      0, 0, μ, lam]
 
 /-- Membership in the fourteen canonical `4 × 4` matrix normal-form families of `GL_4(ℝ)`
-from `arXiv:1504.04431v1`, with the exact parameter conditions stated in the compiled source. -/
+from `arXiv:1504.04431v2`, with the exact parameter conditions stated in the compiled source. -/
 def InPaperMD54MatrixList (B : Matrix (Fin 4) (Fin 4) ℝ) : Prop :=
   (∃ lam₁ lam₂ lam₃ : ℝ, lam₁ ≠ 0 ∧ lam₁ ≠ 1 ∧ lam₂ ≠ 0 ∧ lam₂ ≠ 1 ∧ lam₃ ≠ 0 ∧ lam₃ ≠ 1 ∧
     lam₁ ≠ lam₂ ∧ lam₂ ≠ lam₃ ∧ lam₃ ≠ lam₁ ∧ B = mat54_1 lam₁ lam₂ lam₃) ∨

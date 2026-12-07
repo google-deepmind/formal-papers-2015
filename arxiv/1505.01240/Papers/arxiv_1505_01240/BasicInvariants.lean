@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Wensheng Cao, "Congruence classes of points
-   in quaternionic hyperbolic spaces", arXiv:1505.01240 (v1), https://arxiv.org/abs/1505.01240,
+   in quaternionic hyperbolic spaces", arXiv:1505.01240 (v2), https://arxiv.org/abs/1505.01240,
    DOI: https://doi.org/10.1007/s10711-015-0099-z. Original paper copyright (c) 2015 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -18,7 +18,7 @@ import TauCeti.Analysis.Quaternion.UnitaryMatrix
 # Quaternionic Cartan Angular Invariant, Cross-Ratios, and Projection Distance Identities
 
 Invariants and distance formulas in Wensheng Cao, *Congruence classes of points in quaternionic
-hyperbolic spaces* (`arXiv:1505.01240v1`), proved under standard Lean axioms:
+hyperbolic spaces* (`arXiv:1505.01240v2`), proved under standard Lean axioms:
 - `\label{prop-1.1}`–`\label{prop-1.2}`, `\label{angular}`: `hermTriple`, `cartanAngle`.
 - `\label{Vcross}`, Prop. 3.1, `\label{cross1-2}`: `crossRatio`, `₁`–`₃`.
 - `\label{d-geo}`, `\label{prop-angdist}`: `paperEta`,

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,29 +22,30 @@ public import Papers.arxiv_1512_00802.SliceSetMatrices
 
 Worked examples from Chapters 2–3 (plus Chapter 4 set-matrix serial composition) of David I.
 Spivak, *The steady states of coupled dynamical systems compose according to matrix arithmetic*
-(`arXiv:1512.00802v1`), and unconditional non-degenerate joint-hypothesis witnesses
+(`arXiv:1512.00802v2`), and unconditional non-degenerate joint-hypothesis witnesses
 (`nonvacuity_*`).
 
 ## Source correspondence
 
-- `\label{ex:discrete_system}` (`440-489`), `\label{ex:serial}` (`491-524`),
-  `\label{ex:parallel}` (`526-554`), `\label{ex:split}` (`556-601`), `\label{ex:feedback}`
-  (`603-635`), `\label{ex:stream_processor}` (`643-652`): `ExState1`, `ExColor`,
+- Example 2.5 (`440-489`), Example 2.6 (`491-524`),
+  Example 2.7 (`526-554`), Example 2.8 (`556-601`), Example 2.9
+  (`603-635`), Example 2.10 (`643-652`): `ExState1`, `ExColor`,
   `exDiscreteSys1*`, `exInitDiscreteSys1`, `exStream*`, `exSerial_discrete*`,
   `exParallel_discrete*`, `exSplit{After,Before}_discrete`, `exFeedback_discrete`.
-- `\label{ex:serial_linear_comp}` (`737-766`), continuous serial `Example` (`810-844`):
+- Example 2.16 (`737-766`), Example 2.18 (`810-844`):
   `exSerial_linear_{maps,blockMatrix}`, `exSerial_continuous_{readout,dynamics,ofSingle}`.
-- `\label{ex:serial_Mat}` (`911-953`), `\label{ex:parallel_mat}` (`955-1005`),
-  `\label{ex:splitting_mat}` (`1007-1071`), `\label{ex:trace_mat}` (`1073-1111`): `exSerial_Mat`,
+- Example 2.24 (`911-953`), Example 2.25 (`955-1005`),
+  Example 2.26 (`1007-1071`), Example 2.27 (`1073-1111`): `exSerial_Mat`,
   `exParallel_mat`, `exSplitting_mat_{after,before}`, `exTrace_mat_{partialTrace,wire}`.
-- `\label{ex:series_DS_matrix}` (`1132-1261`), set-matrix `Example` (`2380-2406`): `ExState2`,
+- Example 2.29 (`1132-1261`), Example 4.41 (`2380-2406`): `ExState2`,
   `ExUpDown`, `exDiscreteSys2*`, `exDiscreteSys12*`, `exSeries_DS_{prose_transpose_note,setMatrix}`.
-- `\label{ex:TFS}` (`1332-1389`), dep-product `Example` (`1424-1430`), `\label{ex:WD_explicit}`
-  (`1475-1570`): `exTFSBox*`, `exTFS_iso_split{1,2}`, `exTFS_{typeProd,depProd}`, `exWD_*`.
+- Example 3.2 (`1332-1389`), Example 3.5 (`1424-1430`), Example 3.9
+  (`1475-1570`): `exTFSBox*`, `exTFSIsoSplit{1,2}`, `exTFSTypeProd`,
+  `exTFSDepProd`, `exWDBox*`, `exWDPhi`, `exWD_phi_*`.
 - Non-vacuity: `nonvacuity_{discrete,measurable,linear,continuous}System`,
   `nonvacuity_{port,set,sliceSet}Matrix`.
 
-## Source note (`\label{ex:series_DS_matrix}`, `DS--Invariant.tex:1259`)
+## Source note (Example 2.29, `DS--Invariant.tex:1259`)
 
 The matrix product `[[1, 0, 0], [0, 2, 0]] * [[1, 0], [2, 0], [0, 1]] = [[1, 0], [4, 0]]`
 (`L1252-1257`) and set product (`L2398-2403`) give `{(2, p)}` for `(T, Up)` and
@@ -94,25 +95,25 @@ def exSerialBoxWD {C : Type u} (A B D : TypedFinSet C) :
       (TypedFinSet.sumCases (fun _ ↦ rfl) (fun _ ↦ rfl)))
     (TypedFinSetHom.of inrPort (fun _ ↦ rfl))
 
-/-- Serial single-port wiring diagram (`ex:serial`). -/
+/-- Serial single-port wiring diagram (Example 2.6). -/
 abbrev exSerialSingleWD {C : Type u} (A B D : C) :
     (Box.ofSingle A B).par (Box.ofSingle B D) ⟶ Box.ofSingle A D :=
   exSerialBoxWD (TypedFinSet.ofSingle A) (TypedFinSet.ofSingle B) (TypedFinSet.ofSingle D)
 
-/-- Split-after wiring diagram (`ex:split`). -/
+/-- Split-after wiring diagram (Example 2.8). -/
 def exSplitAfterWD {C : Type u} (A B : C) :
     Box.ofSingle A B ⟶ ⟨TypedFinSet.ofSingle A, (TypedFinSet.ofSingle B).sum (.ofSingle B)⟩ :=
   WiringDiagram.mkHom (TypedFinSetHom.inl (.ofSingle A) (.ofSingle B))
     (TypedFinSetHom.codiag (.ofSingle B))
 
-/-- Split-before wiring diagram (`ex:split`). -/
+/-- Split-before wiring diagram (Example 2.8). -/
 def exSplitBeforeWD {C : Type u} (A B : C) :
     ⟨(TypedFinSet.ofSingle A).sum (.ofSingle A), TypedFinSet.ofSingle B⟩ ⟶ Box.ofSingle A B :=
   WiringDiagram.mkHom
     (TypedFinSetHom.codiag (.ofSingle A) ≫ TypedFinSetHom.inl (.ofSingle A) (.ofSingle B))
     (𝟙 (TypedFinSet.ofSingle B))
 
-/-- Feedback wiring diagram (`ex:feedback`). -/
+/-- Feedback wiring diagram (Example 2.9). -/
 def exFeedbackWD {C : Type u} (K A B : C) :
     (Box.ofSingle K K).par (Box.ofSingle A B) ⟶ Box.ofSingle A B :=
   WiringDiagram.mkHom
@@ -171,29 +172,31 @@ private lemma voutp_exSplitBeforeWD {A B : Type w} (k : TypeProd (.ofSingle B)) 
 
 /-! ### 1. Chapter 2 Discrete Dynamical System Examples -/
 
-/-- State set `{1, 2, 3, 4}` and output alphabet `{Red, Green, Blue}` for `F₁`. -/
+/-- State set `{1, 2, 3, 4}` and output alphabet `{Red, Green, Blue}` for `F₁`
+(Example 2.5). -/
 inductive ExState1 : Type | s1 | s2 | s3 | s4 deriving DecidableEq, Repr
-/-- Output colors `{Red, Green, Blue}` (`ex:discrete_system`). -/
+/-- Output colors `{Red, Green, Blue}` (Example 2.5). -/
 inductive ExColor : Type | red | green | blue deriving DecidableEq, Repr
 instance instFintypeExState1 : Fintype ExState1 where
   elems := {.s1, .s2, .s3, .s4}; complete x := by cases x <;> simp
 instance instFintypeExColor : Fintype ExColor where
   elems := {.red, .green, .blue}; complete x := by cases x <;> simp
 
-/-- Readout map for `exDiscreteSys1` (`ex:discrete_system`). -/
+/-- Readout map for `exDiscreteSys1` (Example 2.5, Eq. (4)). -/
 def exReadout1 : ExState1 → ExColor
   | .s1 => .blue | .s2 => .red | .s3 => .green | .s4 => .blue
 
-/-- Update map for `exDiscreteSys1` (`ex:discrete_system`). -/
+/-- Update map for `exDiscreteSys1` (Example 2.5, Eq. (4)). -/
 def exUpdate1 : Bool × ExState1 → ExState1
   | (true, .s1) => .s2 | (false, .s1) => .s1 | (true, .s2) => .s2 | (false, .s2) => .s3
   | (true, .s3) => .s4 | (false, .s3) => .s4 | (true, .s4) => .s1 | (false, .s4) => .s4
 
-/-- Discrete system `F₁` (`ex:discrete_system`). -/
+/-- Discrete system `F₁` (Example 2.5,
+Eq. (4)). -/
 @[expose] def exDiscreteSys1 : DiscreteSystem (Box.ofSingle Bool ExColor) :=
   DiscreteSystem.ofSingle ExState1 exReadout1 exUpdate1
 
-/-- Initialized system `(F₁, s₁)` (`ex:stream_processor`). -/
+/-- Initialized system `(F₁, s₁)` (Example 2.10). -/
 @[expose] def exInitDiscreteSys1 : InitializedDiscreteSystem (Box.ofSingle Bool ExColor) :=
   InitializedDiscreteSystem.ofSingle ExState1 .s1 exReadout1 exUpdate1
 private lemma mem_exSys1 (a : Bool) (b : ExColor) (s : ExState1) :
@@ -217,7 +220,8 @@ private lemma exSys1_eq_pair (a : Bool) (b : ExColor) (s₁ s₂ : ExState1)
   exact (mem_exSys1 a b s).trans
     ((h s).trans (Set.mem_insert_iff.trans (or_congr_right Set.mem_singleton_iff)).symm)
 
-/-- Steady-state sets, counts, and matrix of `exDiscreteSys1` (`[[1, 0, 0], [0, 2, 0]]`). -/
+/-- Steady-state sets, counts, and matrix of `exDiscreteSys1` (`[[1, 0, 0], [0, 2, 0]]`,
+Example 2.5). -/
 theorem exDiscreteSys1_steadyStateSets :
     (exDiscreteSys1.steadyStateSet (exVal true) (exVal .red) : Set ExState1) = {.s2} ∧
     (exDiscreteSys1.steadyStateSet (exVal true) (exVal .blue) : Set ExState1) = ∅ ∧
@@ -263,7 +267,8 @@ theorem exDiscreteSys1_steadyStateMatrix :
     simp [DiscreteSystem.steadyStatePortMatrix_apply, exBoolOfFin2, exColorOfFin3,
       hTR, hTB, hTG, hFR, hFB, hFG]
 
-/-- Sample input list `[T, T, F, T, F]` and stream-processor traces (`ex:stream_processor`). -/
+/-- Sample input list `[T, T, F, T, F]` and stream-processor traces
+(Example 2.10). -/
 def exStreamInput : List (Box.ofSingle Bool ExColor).inVal :=
   [true, true, false, true, false].map exVal
 private lemma exInitSys1_init : exInitDiscreteSys1.init = .s1 := rfl
@@ -320,7 +325,8 @@ theorem exStreamProcessor_stream (inp : ℕ → (Box.ofSingle Bool ExColor).inVa
       List.getElem_of_eq exStreamProcessor_runOutputs hi
     exact hr.symm.trans heq
 
-/-- Serial, parallel, split, and feedback composition formulas on `DiscreteSystem`. -/
+/-- Serial composition formula on `DiscreteSystem`
+(Example 2.6, Eq. (5)). -/
 theorem exSerial_discrete {A B D : Type w}
     (F₁ : DiscreteSystem (Box.ofSingle A B)) (F₂ : DiscreteSystem (Box.ofSingle B D))
     (a : (Box.ofSingle A D).inVal) (s₁ : F₁.State) (s₂ : F₂.State) :
@@ -351,6 +357,7 @@ theorem exSerial_discrete_ofSingle {A B D S₁ S₂ : Type w}
   exact Prod.ext (by change upd₁ (typeProdSingleEquiv A (exVal a), s₁) = _; simp)
     (by change upd₂ (typeProdSingleEquiv B _, s₂) = _; simp)
 
+/-- Parallel composition formula on `DiscreteSystem` (Example 2.7). -/
 theorem exParallel_discrete {A₁ B₁ A₂ B₂ : Type w}
     (F₁ : DiscreteSystem (Box.ofSingle A₁ B₁)) (F₂ : DiscreteSystem (Box.ofSingle A₂ B₂))
     (a₁ : (Box.ofSingle A₁ B₁).inVal) (a₂ : (Box.ofSingle A₂ B₂).inVal)
@@ -381,6 +388,7 @@ theorem exParallel_discrete_ofSingle {A₁ B₁ A₂ B₂ S₁ S₂ : Type w}
   exact Prod.ext (by change upd₁ (typeProdSingleEquiv A₁ (exVal a₁), s₁) = _; simp)
     (by change upd₂ (typeProdSingleEquiv A₂ (exVal a₂), s₂) = _; simp)
 
+/-- Output-splitting composition formula on `DiscreteSystem` (Example 2.8). -/
 theorem exSplitAfter_discrete {A B S : Type w} (rdt : S → B) (upd : A × S → S) (a : A) (s : S) :
     let F := DiscreteSystem.ofSingle S rdt upd
     let G := F.wire (exSplitAfterWD A B)
@@ -397,6 +405,7 @@ theorem exSplitAfter_discrete {A B S : Type w} (rdt : S → B) (upd : A × S →
           rw [vinp_exSplitAfterWD]
           change upd (typeProdSingleEquiv A (exVal a), s) = _; simp)⟩
 
+/-- Input-splitting composition formula on `DiscreteSystem` (Example 2.8). -/
 theorem exSplitBefore_discrete {A B S : Type w}
     (rdt : S → B) (upd : (A × A) × S → S) (a : A) (s : S) :
     let F : DiscreteSystem ⟨(TypedFinSet.ofSingle A).sum (.ofSingle A), .ofSingle B⟩ :=
@@ -411,6 +420,7 @@ theorem exSplitBefore_discrete {A B S : Type w}
       (by change F.update (vinp (exSplitBeforeWD A B) (exVal a, F.readout s), s) = _
           rw [vinp_exSplitBeforeWD]; simp [F])⟩
 
+/-- Feedback composition formula on `DiscreteSystem` (Example 2.9). -/
 theorem exFeedback_discrete {K A B S : Type w}
     (rdtK : S → K) (rdtB : S → B) (upd : (K × A) × S → S) (a : A) (s : S) :
     let F : DiscreteSystem ((Box.ofSingle K K).par (Box.ofSingle A B)) :=
@@ -489,7 +499,8 @@ private lemma wireDerivOut_exSerial {A B D : TypedFinSet (FGModuleCat.{w} ℝ)}
     rintro _ rfl; exact heq_of_eq (parOutLinearEquiv_symm_inrPort ⟨A, B⟩ ⟨B, D⟩ b d q)
   exact cast_congr_heq rfl (heq _ h)
 
-/-- Component maps and block matrix of serial composition (`ex:serial_linear_comp`). -/
+/-- Component maps and block matrix of serial composition
+(Example 2.16). -/
 theorem exSerial_linear_maps {A B D : TypedFinSet (FGModuleCat.{w} ℝ)}
     (M₁ : LinearSystem ⟨A, B⟩) (M₂ : LinearSystem ⟨B, D⟩)
     (a : linBoxIn ⟨A, D⟩) (s₁ : M₁.State) (s₂ : M₂.State) :
@@ -703,16 +714,16 @@ theorem exSerial_continuous_ofSingle {A B D S₁ S₂ : EucObj}
     (exSerial_continuous_dynamics F₁ F₂ ((eucSingleInCLE A D).symm a) x₁ x₂).trans
       (Prod.ext hd1 hd2)⟩
 
-/-! ### 3. Chapter 2 Matrix Examples (`ex:serial_Mat`, `ex:parallel_mat`, `ex:splitting_mat`,
-`ex:trace_mat`) -/
+/-! ### 3. Chapter 2 Matrix Examples (Examples 2.24–2.27) -/
 
-/-- First matrix for `ex:serial_Mat`. -/
+/-- First matrix for Example 2.24. -/
 def exSerialMat1 : Matrix (Fin 2) (Fin 2) ENat := !![1, 2; 3, 0]
-/-- Second matrix for `ex:serial_Mat`. -/
+/-- Second matrix for Example 2.24. -/
 def exSerialMat2 : Matrix (Fin 2) (Fin 3) ENat := !![2, 2, 0; 3, 1, 1]
-/-- Serial product matrix for `ex:serial_Mat`. -/
+/-- Serial product matrix for Example 2.24. -/
 def exSerialMatN : Matrix (Fin 2) (Fin 3) ENat := !![8, 4, 2; 6, 6, 0]
-/-- Serial composition of `exSerialMat1` and `exSerialMat2` (`ex:serial_Mat`). -/
+/-- Serial composition of `exSerialMat1` and `exSerialMat2`
+(Example 2.24). -/
 theorem exSerial_Mat (i : Fin 2) (k : Fin 3) :
     (((PortMatrix.ofSingle fun p : Fin 2 × Fin 2 ↦ exSerialMat1 p.1 p.2).par
         (PortMatrix.ofSingle fun p : Fin 2 × Fin 3 ↦ exSerialMat2 p.1 p.2)).wire
@@ -721,14 +732,14 @@ theorem exSerial_Mat (i : Fin 2) (k : Fin 3) :
   fin_cases i <;> fin_cases k <;>
     simp [exSerialMat1, exSerialMat2, exSerialMatN, Matrix.mul_apply, Fin.sum_univ_two] <;> norm_num
 
-/-- Second matrix for `ex:parallel_mat`. -/
+/-- Second matrix for Example 2.25. -/
 def exParallelMat2 : Matrix (Fin 3) (Fin 2) ENat := !![2, 2; 3, 1; 1, 0]
-/-- Kronecker tensor product matrix for `ex:parallel_mat`. -/
+/-- Kronecker tensor product matrix for Example 2.25. -/
 def exParallelMatN : Matrix (Fin 6) (Fin 4) ENat :=
   !![2, 2, 4, 4; 3, 1, 6, 2; 1, 0, 2, 0; 6, 6, 0, 0; 9, 3, 0, 0; 3, 0, 0, 0]
 
 /-- Parallel composition `PortMatrix.par` of `exSerialMat1` and `exParallelMat2`
-(`ex:parallel_mat`). -/
+(Example 2.25). -/
 theorem exParallel_mat (i₁ : Fin 2) (i₂ : Fin 3) (j₁ : Fin 2) (j₂ : Fin 2) :
     ((PortMatrix.ofSingle fun p : Fin 2 × Fin 2 ↦ exSerialMat1 p.1 p.2).par
       (PortMatrix.ofSingle fun p : Fin 3 × Fin 2 ↦ exParallelMat2 p.1 p.2))
@@ -743,16 +754,16 @@ theorem exParallel_mat (i₁ : Fin 2) (i₂ : Fin 3) (j₁ : Fin 2) (j₂ : Fin 
   fin_cases i₁ <;> fin_cases i₂ <;> fin_cases j₁ <;> fin_cases j₂ <;>
     simp [exSerialMat1, exParallelMat2, exParallelMatN, finProdFinEquiv] <;> norm_num
 
-/-- Split-after input matrix (`ex:splitting_mat`). -/
+/-- Split-after input matrix (Example 2.26). -/
 def exSplitMat1 : Matrix (Fin 2) (Fin 3) ENat := !![1, 2, 4; 3, 1, 1]
-/-- Split-after output matrix (`ex:splitting_mat`). -/
+/-- Split-after output matrix (Example 2.26). -/
 def exSplitMat1Out : Matrix (Fin 2) (Fin 9) ENat :=
   !![1, 0, 0, 0, 2, 0, 0, 0, 4; 3, 0, 0, 0, 1, 0, 0, 0, 1]
-/-- Split-before input matrix (`ex:splitting_mat`). -/
+/-- Split-before input matrix (Example 2.26). -/
 def exSplitMat2 : Matrix (Fin 4) (Fin 3) ENat := !![1, 2, 1; 3, 0, 1; 2, 1, 2; 0, 1, 4]
-/-- Split-before output matrix (`ex:splitting_mat`). -/
+/-- Split-before output matrix (Example 2.26). -/
 def exSplitMat2Out : Matrix (Fin 2) (Fin 3) ENat := !![1, 2, 1; 0, 1, 4]
-/-- Split-after and split-before matrix examples (`ex:splitting_mat`). -/
+/-- Split-after and split-before matrix examples (Example 2.26). -/
 theorem exSplitting_mat_after (a : Fin 2) (b₁ b₂ : Fin 3) :
     ((PortMatrix.ofSingle fun p : Fin 2 × Fin 3 ↦ exSplitMat1 p.1 p.2).wire
         (exSplitAfterWD (Fin 2) (Fin 3)))
@@ -798,12 +809,13 @@ theorem exSplitting_mat_before (a : Fin 2) (b : Fin 3) :
   simp only [M₂, Equiv.apply_symm_apply, Equiv.refl_symm, Equiv.coe_refl, id_eq]
   fin_cases a <;> fin_cases b <;> simp [exSplitMat2, exSplitMat2Out, finProdFinEquiv]
 
-/-- Pre-trace matrix `M` (`ex:trace_mat`). -/
+/-- Pre-trace matrix `M` (Example 2.27). -/
 def exTraceMatM : Matrix (Fin 4) (Fin 6) ENat :=
   !![1, 2, 4, 1, 0, 3; 3, 1, 1, 2, 1, 0; 1, 2, 1, 0, 3, 2; 0, 1, 2, 3, 4, 2]
-/-- Partial trace matrix `N` (`ex:trace_mat`). -/
+/-- Partial trace matrix `N` (Example 2.27). -/
 def exTraceMatN : Matrix (Fin 2) (Fin 3) ENat := !![2, 6, 0; 2, 4, 5]
-/-- Partial trace and feedback wiring of `exTraceMatM` equal `exTraceMatN` (`ex:trace_mat`). -/
+/-- Partial trace and feedback wiring of `exTraceMatM` equal `exTraceMatN`
+(Example 2.27). -/
 theorem exTrace_mat_partialTrace (a : Fin 2) (b : Fin 3) :
     PortMatrix.partialTrace (fun p : (Fin 2 × Fin 2) × (Fin 2 × Fin 3) ↦
       exTraceMatM (finProdFinEquiv (p.1.2, p.1.1)) (finProdFinEquiv (p.2.2, p.2.1))) (a, b) =
@@ -825,30 +837,31 @@ theorem exTrace_mat_wire (a : Fin 2) (b : Fin 3) :
       exTraceMatN a b := by
   intro M _; exact (PortMatrix.trace_works M a b).trans (exTrace_mat_partialTrace a b)
 
-/-! ### 4. Serial Discrete System & Set-Matrix Examples (`ex:series_DS_matrix`, `L2380-2406`) -/
+/-! ### 4. Serial Discrete System & Set-Matrix Examples (Example 2.29, Example 4.41) -/
 
-/-- State set `{p, q, r}` (`ex:series_DS_matrix`). -/
+/-- State set `{p, q, r}` (Example 2.29). -/
 inductive ExState2 : Type | p | q | r deriving DecidableEq, Repr
-/-- Output alphabet `{Up, Down}` (`ex:series_DS_matrix`). -/
+/-- Output alphabet `{Up, Down}` (Example 2.29). -/
 inductive ExUpDown : Type | up | down deriving DecidableEq, Repr
 instance instFintypeExState2 : Fintype ExState2 where
   elems := {.p, .q, .r}; complete x := by cases x <;> simp
 instance instFintypeExUpDown : Fintype ExUpDown where
   elems := {.up, .down}; complete x := by cases x <;> simp
 
-/-- Readout map for `exDiscreteSys2` (`ex:series_DS_matrix`). -/
+/-- Readout map for `exDiscreteSys2` (Example 2.29, Eq. (9)). -/
 def exReadout2 : ExState2 → ExUpDown | .p => .up | .q => .down | .r => .up
-/-- Update map for `exDiscreteSys2` (`ex:series_DS_matrix`). -/
+/-- Update map for `exDiscreteSys2` (Example 2.29, Eq. (9)). -/
 def exUpdate2 : ExColor × ExState2 → ExState2
   | (.red, .p) => .p | (.blue, .p) => .p | (.green, .p) => .q
   | (.red, .q) => .p | (.blue, .q) => .r | (.green, .q) => .q
   | (.red, .r) => .q | (.blue, .r) => .r | (.green, .r) => .p
 
-/-- Second discrete system `F₂` (`ex:series_DS_matrix`). -/
+/-- Second discrete system `F₂`
+(Example 2.29, Eq. (9)). -/
 @[expose] def exDiscreteSys2 : DiscreteSystem (Box.ofSingle ExColor ExUpDown) :=
   DiscreteSystem.ofSingle ExState2 exReadout2 exUpdate2
 
-/-- Serial composite `F₁ ≫ F₂` (`ex:series_DS_matrix`). -/
+/-- Serial composite `F₁ ≫ F₂` (Example 2.29). -/
 @[expose] def exDiscreteSys12 : DiscreteSystem (Box.ofSingle Bool ExUpDown) :=
   (exDiscreteSys1.par exDiscreteSys2).wire
     (serialBoxWD (.ofSingle Bool) (.ofSingle ExColor) (.ofSingle ExUpDown))
@@ -951,7 +964,8 @@ theorem exDiscreteSys12_steadyStateCounts :
 
 /-- Column index map `Fin 2 → ExUpDown` for `exDiscreteSys12`. -/
 def exUpDownOfFin2 : Fin 2 → ExUpDown | 0 => .up | 1 => .down
-/-- Matrix equality confirming `Stst(F₁ ≫ F₂) = !![1, 0; 4, 0] = Stst(F₁) * Stst(F₂)`. -/
+/-- Matrix equality confirming `Stst(F₁ ≫ F₂) = !![1, 0; 4, 0] = Stst(F₁) * Stst(F₂)`
+(Example 2.29). -/
 theorem exDiscreteSys12_steadyStateMatrix :
     Matrix.of (fun (i : Fin 2) (j : Fin 2) ↦
       exDiscreteSys12.steadyStatePortMatrix (exVal (exBoolOfFin2 i), exVal (exUpDownOfFin2 j))) =
@@ -1003,25 +1017,26 @@ theorem exSeries_DS_setMatrix :
     (exDiscreteSys1.par exDiscreteSys2)).symm.trans
     ((DiscreteSystem.steadyStateMatrixParIso exDiscreteSys1 exDiscreteSys2).symm.wire wd))
 
-/-! ### 5. Chapter 3 Examples (`ex:TFS`, Dependent Product `Example`, `ex:WD_explicit`) -/
+/-! ### 5. Chapter 3 Examples (Examples 3.2, 3.5, 3.9) -/
 
-/-- Sample `2`-input, `3`-output box (`ex:TFS`). -/
+/-- Sample `2`-input, `3`-output box
+(Example 3.2, Eq. (11)). -/
 @[expose] def exTFSBox {C : Type u} (A₁ A₂ B₁ B₂ B₃ : C) : Box C :=
   ⟨TypedFinSet.ofVec ![A₁, A₂], TypedFinSet.ofVec ![B₁, B₂, B₃]⟩
 
-/-- First summand box `X₁` (`ex:TFS`). -/
+/-- First summand box `X₁` (Example 3.2, Eq. (12)). -/
 @[expose] def exTFSBoxSplit1A {C : Type u} (A₁ B₁ B₂ : C) : Box C :=
   ⟨TypedFinSet.ofSingle A₁, (TypedFinSet.ofSingle B₁).sum (.ofSingle B₂)⟩
 
-/-- Second summand box `X₂` (`ex:TFS`). -/
+/-- Second summand box `X₂` (Example 3.2, Eq. (12)). -/
 @[expose] def exTFSBoxSplit1B {C : Type u} (A₂ B₃ : C) : Box C :=
   ⟨TypedFinSet.ofSingle A₂, TypedFinSet.ofSingle B₃⟩
 
-/-- First summand box `X₁'` (`ex:TFS`). -/
+/-- First summand box `X₁'` (Example 3.2, Eq. (12)). -/
 @[expose] def exTFSBoxSplit2A {C : Type u} (B₁ : C) : Box C :=
   ⟨TypedFinSet.empty C, TypedFinSet.ofSingle B₁⟩
 
-/-- Second summand box `X₂'` (`ex:TFS`). -/
+/-- Second summand box `X₂'` (Example 3.2, Eq. (12)). -/
 @[expose] def exTFSBoxSplit2B {C : Type u} (A₁ A₂ B₂ B₃ : C) : Box C :=
   ⟨(TypedFinSet.ofSingle A₁).sum (.ofSingle A₂), (TypedFinSet.ofSingle B₂).sum (.ofSingle B₃)⟩
 private def exTFS_split1InEquiv : Fin 2 ≃ Unit ⊕ Unit where
@@ -1045,25 +1060,27 @@ private def exTFS_split2OutEquiv : Unit ⊕ (Unit ⊕ Unit) ≃ Fin 3 where
   left_inv | .inl () => rfl | .inr (.inl ()) => rfl | .inr (.inr ()) => rfl
   right_inv i := by fin_cases i <;> rfl
 
-/-- Box decompositions `X ≅ X₁ ⊞ X₂` and `X ≅ X₁' ⊞ X₂'` (`ex:TFS`). -/
-def exTFS_iso_split1 {C : Type u} (A₁ A₂ B₁ B₂ B₃ : C) :
+/-- Box decomposition `X ≅ X₁ ⊞ X₂`
+(Example 3.2, Eq. (12)). -/
+def exTFSIsoSplit1 {C : Type u} (A₁ A₂ B₁ B₂ B₃ : C) :
     exTFSBox A₁ A₂ B₁ B₂ B₃ ≅ (exTFSBoxSplit1A A₁ B₁ B₂).par (exTFSBoxSplit1B A₂ B₃) :=
   WiringDiagram.isoOfTypedIso
     (TypedFinSetHom.ofEquiv exTFS_split1InEquiv fun (i : Fin 2) ↦ by fin_cases i <;> rfl)
     (TypedFinSetHom.ofEquiv exTFS_split1OutEquiv fun (p : (Unit ⊕ Unit) ⊕ Unit) ↦
       match p with | .inl (.inl _) => rfl | .inl (.inr _) => rfl | .inr _ => rfl)
 
-/-- Second box decomposition `X ≅ X₁' ⊞ X₂'` (`ex:TFS`). -/
-def exTFS_iso_split2 {C : Type u} (A₁ A₂ B₁ B₂ B₃ : C) :
+/-- Second box decomposition `X ≅ X₁' ⊞ X₂'`
+(Example 3.2, Eq. (12)). -/
+def exTFSIsoSplit2 {C : Type u} (A₁ A₂ B₁ B₂ B₃ : C) :
     exTFSBox A₁ A₂ B₁ B₂ B₃ ≅ (exTFSBoxSplit2A B₁).par (exTFSBoxSplit2B A₁ A₂ B₂ B₃) :=
   WiringDiagram.isoOfTypedIso
     (TypedFinSetHom.ofEquiv exTFS_split2InEquiv fun (i : Fin 2) ↦ by fin_cases i <;> rfl)
     (TypedFinSetHom.ofEquiv exTFS_split2OutEquiv fun (p : Unit ⊕ (Unit ⊕ Unit)) ↦
       match p with | .inl _ => rfl | .inr (.inl _) => rfl | .inr (.inr _) => rfl)
 
-/-- Concrete dependent products (`Type w`) and categorical `depProdObj` splitting (`ex:TFS`,
-`L1424-1430`). -/
-def exTFS_typeProd (A₁ A₂ B₁ B₂ B₃ : Type w) :
+/-- Concrete dependent products (`Type w`) and categorical `depProdObj` splitting
+(Example 3.2, Example 3.5). -/
+def exTFSTypeProd (A₁ A₂ B₁ B₂ B₃ : Type w) :
     ((exTFSBox A₁ A₂ B₁ B₂ B₃).inVal ≃ A₁ × A₂) ×
     ((exTFSBox A₁ A₂ B₁ B₂ B₃).outVal ≃ B₁ × B₂ × B₃) ×
     (((exTFSBoxSplit1A A₁ B₁ B₂).par (exTFSBoxSplit1B A₂ B₃)).inVal ≃
@@ -1079,8 +1096,8 @@ def exTFS_typeProd (A₁ A₂ B₁ B₂ B₃ : Type w) :
       fun y ↦ funext fun (i : Fin 3) ↦ by fin_cases i <;> rfl, fun _ ↦ rfl⟩,
    Box.parInEquiv _ _, Box.parOutEquiv _ _)
 
-/-- Categorical `depProdObj` splitting (`ex:TFS`). -/
-noncomputable def exTFS_depProd {C : Type u} [Category.{v} C] [HasFiniteProducts C]
+/-- Categorical `depProdObj` splitting (Example 3.2). -/
+noncomputable def exTFSDepProd {C : Type u} [Category.{v} C] [HasFiniteProducts C]
     (A₁ A₂ B₁ B₂ B₃ : C) :
     (depProdObj ((exTFSBoxSplit1A A₁ B₁ B₂).par (exTFSBoxSplit1B A₂ B₃)).inp ≅
       depProdObj (exTFSBoxSplit1A A₁ B₁ B₂).inp ⨯ depProdObj (exTFSBoxSplit1B A₂ B₃).inp) ×
@@ -1089,21 +1106,22 @@ noncomputable def exTFS_depProd {C : Type u} [Category.{v} C] [HasFiniteProducts
         depProdObj (exTFSBoxSplit1B A₂ B₃).outp) :=
   (depProdSumIso _ _, depProdSumIso _ _)
 
-/-- Inner box `X₁` (`ex:WD_explicit`). -/
-@[expose] def exWD_boxX1 {C : Type u} (Ah Ag Aj Af : C) : Box C :=
+/-- Inner box `X₁` (Example 3.9, Eq. (15)). -/
+@[expose] def exWDBoxX1 {C : Type u} (Ah Ag Aj Af : C) : Box C :=
   ⟨(TypedFinSet.ofSingle Ah).sum (.ofSingle Ag), (TypedFinSet.ofSingle Aj).sum (.ofSingle Af)⟩
 
-/-- Inner box `X₂` (`ex:WD_explicit`). -/
-@[expose] def exWD_boxX2 {C : Type u} (Af Ai Ag : C) : Box C :=
+/-- Inner box `X₂` (Example 3.9, Eq. (15)). -/
+@[expose] def exWDBoxX2 {C : Type u} (Af Ai Ag : C) : Box C :=
   ⟨(TypedFinSet.ofSingle Af).sum (.ofSingle Ai), TypedFinSet.ofSingle Ag⟩
 
-/-- Outer box `Y` (`ex:WD_explicit`). -/
-@[expose] def exWD_boxY {C : Type u} (Ah Ai Aj Ag : C) : Box C :=
+/-- Outer box `Y` (Example 3.9, Eq. (15)). -/
+@[expose] def exWDBoxY {C : Type u} (Ah Ai Aj Ag : C) : Box C :=
   ⟨(TypedFinSet.ofSingle Ah).sum (.ofSingle Ai), (TypedFinSet.ofSingle Aj).sum (.ofSingle Ag)⟩
 
-/-- Explicit wiring diagram `φ : X₁ ⊞ X₂ ⟶ Y` (`eqn:WDtables`, `ex:WD_explicit`). -/
-def exWD_phi {C : Type u} (Ah Ai Aj Af Ag : C) :
-    (exWD_boxX1 Ah Ag Aj Af).par (exWD_boxX2 Af Ai Ag) ⟶ exWD_boxY Ah Ai Aj Ag :=
+/-- Explicit wiring diagram `φ : X₁ ⊞ X₂ ⟶ Y`
+(Example 3.9, Eq. (15), Eq. (16)). -/
+def exWDPhi {C : Type u} (Ah Ai Aj Af Ag : C) :
+    (exWDBoxX1 Ah Ag Aj Af).par (exWDBoxX2 Af Ai Ag) ⟶ exWDBoxY Ah Ai Aj Ag :=
   WiringDiagram.mkHom
     (TypedFinSetHom.of
       (TypedFinSet.sumMatch
@@ -1121,8 +1139,9 @@ def exWD_phi {C : Type u} (Ah Ai Aj Af Ag : C) :
         (fun _ ↦ inlPort (inlPort (singlePort Aj))) (fun _ ↦ inrPort (singlePort Ag)))
       (TypedFinSet.sumCases (fun _ ↦ rfl) (fun _ ↦ rfl)))
 
+/-- Wiring table for `exWDPhi` (Example 3.9, Eq. (16)). -/
 theorem exWD_phi_tables {C : Type u} (Ah Ai Aj Af Ag : C) :
-    let φ := exWD_phi Ah Ai Aj Af Ag
+    let φ := exWDPhi Ah Ai Aj Af Ag
     WiringDiagram.inHom φ (inlPort (inlPort (singlePort Ah))) =
       inlPort (inlPort (singlePort Ah)) ∧
     WiringDiagram.inHom φ (inlPort (inrPort (singlePort Ag))) =
@@ -1136,20 +1155,21 @@ theorem exWD_phi_tables {C : Type u} (Ah Ai Aj Af Ag : C) :
     WiringDiagram.outHom φ (inrPort (singlePort Ag)) =
       inrPort (singlePort Ag) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp only [exWD_phi, exWD_boxX1, exWD_boxX2, exWD_boxY, WiringDiagram.inHom_mkHom,
+    simp only [exWDPhi, exWDBoxX1, exWDBoxX2, exWDBoxY, WiringDiagram.inHom_mkHom,
       WiringDiagram.outHom_mkHom, TypedFinSetHom.of_apply, TypedFinSet.sumMatch_inlPort,
       TypedFinSet.sumMatch_inrPort]
 
+/-- Variablewise input/output formulas for `exWDPhi` (Example 3.9, Eq. (16)). -/
 theorem exWD_phi_vinp_voutp {Ah Ai Aj Af Ag : Type w}
     (yh : Ah) (yi : Ai) (xe : Aj) (xf : Af) (xg : Ag) :
-    let φ := exWD_phi Ah Ai Aj Af Ag
-    let y : (exWD_boxY Ah Ai Aj Ag).inVal :=
+    let φ := exWDPhi Ah Ai Aj Af Ag
+    let y : (exWDBoxY Ah Ai Aj Ag).inVal :=
       (typeProdSumEquiv (.ofSingle Ah) (.ofSingle Ai)).symm (exVal yh, exVal yi)
-    let x1 : (exWD_boxX1 Ah Ag Aj Af).outVal :=
+    let x1 : (exWDBoxX1 Ah Ag Aj Af).outVal :=
       (typeProdSumEquiv (.ofSingle Aj) (.ofSingle Af)).symm (exVal xe, exVal xf)
-    let x : ((exWD_boxX1 Ah Ag Aj Af).par (exWD_boxX2 Af Ai Ag)).outVal :=
-      ((exWD_boxX1 Ah Ag Aj Af).parOutEquiv (exWD_boxX2 Af Ai Ag)).symm (x1, exVal xg)
-    let xin := ((exWD_boxX1 Ah Ag Aj Af).parInEquiv (exWD_boxX2 Af Ai Ag)) (vinp φ (y, x))
+    let x : ((exWDBoxX1 Ah Ag Aj Af).par (exWDBoxX2 Af Ai Ag)).outVal :=
+      ((exWDBoxX1 Ah Ag Aj Af).parOutEquiv (exWDBoxX2 Af Ai Ag)).symm (x1, exVal xg)
+    let xin := ((exWDBoxX1 Ah Ag Aj Af).parInEquiv (exWDBoxX2 Af Ai Ag)) (vinp φ (y, x))
     let xin1 := typeProdSumEquiv (.ofSingle Ah) (.ofSingle Ag) xin.1
     let xin2 := typeProdSumEquiv (.ofSingle Af) (.ofSingle Ai) xin.2
     let yout := typeProdSumEquiv (.ofSingle Aj) (.ofSingle Ag) (voutp φ x)
@@ -1159,9 +1179,9 @@ theorem exWD_phi_vinp_voutp {Ah Ai Aj Af Ag : Type w}
   intro φ y x1 x xin xin1 xin2 yout
   obtain ⟨ha, hb, hc, hd, hj, hk⟩ := exWD_phi_tables Ah Ai Aj Af Ag
   have hxin1 : xin.1 = fun p ↦ vinp φ (y, x) (inlPort p) :=
-    Box.parInEquiv_apply_fst (exWD_boxX1 Ah Ag Aj Af) (exWD_boxX2 Af Ai Ag) (vinp φ (y, x))
+    Box.parInEquiv_apply_fst (exWDBoxX1 Ah Ag Aj Af) (exWDBoxX2 Af Ai Ag) (vinp φ (y, x))
   have hxin2 : xin.2 = fun q ↦ vinp φ (y, x) (inrPort q) :=
-    Box.parInEquiv_apply_snd (exWD_boxX1 Ah Ag Aj Af) (exWD_boxX2 Af Ai Ag) (vinp φ (y, x))
+    Box.parInEquiv_apply_snd (exWDBoxX1 Ah Ag Aj Af) (exWDBoxX2 Af Ai Ag) (vinp φ (y, x))
   have ea : typeProdSingleEquiv Ah xin1.1 = yh := by
     have h0 : typeProdSingleEquiv Ah xin1.1 = xin.1 (inlPort (singlePort Ah)) :=
       (typeProdSingleEquiv_apply Ah xin1.1).trans
@@ -1183,7 +1203,7 @@ theorem exWD_phi_vinp_voutp {Ah Ai Aj Af Ag : Type w}
     have h2 : vinp φ (y, x) (inlPort (inrPort (singlePort Ag))) = x (inrPort (singlePort Ag)) :=
       (vinp_apply_inrPort φ y x _ hb rfl).trans (cast_eq rfl _)
     have h3 : x (inrPort (singlePort Ag)) = xg :=
-      (Box.parOutEquiv_symm_inrPort (exWD_boxX1 Ah Ag Aj Af) (exWD_boxX2 Af Ai Ag)
+      (Box.parOutEquiv_symm_inrPort (exWDBoxX1 Ah Ag Aj Af) (exWDBoxX2 Af Ai Ag)
         x1 (exVal xg) _).trans (exVal_apply xg _)
     exact h0.trans (h1.trans (h2.trans h3))
   have ec : typeProdSingleEquiv Af xin2.1 = xf := by
@@ -1196,7 +1216,7 @@ theorem exWD_phi_vinp_voutp {Ah Ai Aj Af Ag : Type w}
         x (inlPort (inrPort (singlePort Af))) :=
       (vinp_apply_inrPort φ y x _ hc rfl).trans (cast_eq rfl _)
     have h3 : x (inlPort (inrPort (singlePort Af))) = xf :=
-      (Box.parOutEquiv_symm_inlPort (exWD_boxX1 Ah Ag Aj Af) (exWD_boxX2 Af Ai Ag)
+      (Box.parOutEquiv_symm_inlPort (exWDBoxX1 Ah Ag Aj Af) (exWDBoxX2 Af Ai Ag)
         x1 (exVal xg) _).trans <|
       (typeProdSumEquiv_symm_inrPort (.ofSingle Aj) (.ofSingle Af)
         (exVal xe) (exVal xf) _).trans (exVal_apply xf _)
@@ -1221,7 +1241,7 @@ theorem exWD_phi_vinp_voutp {Ah Ai Aj Af Ag : Type w}
     have h1 : voutp φ x (inlPort (singlePort Aj)) = x (inlPort (inlPort (singlePort Aj))) :=
       (voutp_apply_of_eq φ x _ hj rfl).trans (cast_eq rfl _)
     have h2 : x (inlPort (inlPort (singlePort Aj))) = xe :=
-      (Box.parOutEquiv_symm_inlPort (exWD_boxX1 Ah Ag Aj Af) (exWD_boxX2 Af Ai Ag)
+      (Box.parOutEquiv_symm_inlPort (exWDBoxX1 Ah Ag Aj Af) (exWDBoxX2 Af Ai Ag)
         x1 (exVal xg) _).trans <|
       (typeProdSumEquiv_symm_inlPort (.ofSingle Aj) (.ofSingle Af)
         (exVal xe) (exVal xf) _).trans (exVal_apply xe _)
@@ -1234,7 +1254,7 @@ theorem exWD_phi_vinp_voutp {Ah Ai Aj Af Ag : Type w}
     have h1 : voutp φ x (inrPort (singlePort Ag)) = x (inrPort (singlePort Ag)) :=
       (voutp_apply_of_eq φ x _ hk rfl).trans (cast_eq rfl _)
     have h2 : x (inrPort (singlePort Ag)) = xg :=
-      (Box.parOutEquiv_symm_inrPort (exWD_boxX1 Ah Ag Aj Af) (exWD_boxX2 Af Ai Ag)
+      (Box.parOutEquiv_symm_inrPort (exWDBoxX1 Ah Ag Aj Af) (exWDBoxX2 Af Ai Ag)
         x1 (exVal xg) _).trans (exVal_apply xg _)
     exact h0.trans (h1.trans h2)
   exact ⟨Prod.ext (Prod.ext ea eb) (Prod.ext ec ed), Prod.ext ej ek⟩
@@ -1411,7 +1431,7 @@ theorem nonvacuity_sliceSetMatrix :
         (x₁ : M.sets (i₁, j₁)) (x₂ : M.sets (i₂, j₂)), M.assign i₁ j₁ x₁ ≠ M.assign i₂ j₂ x₂) := by
   classical
   let FAlt : DiscreteSystem (Box.ofSingle Bool ExColor) :=
-    DiscreteSystem.ofSingle PUnit (fun _ ↦ .green) (fun _ ↦ PUnit.unit)
+    DiscreteSystem.ofSingle Bool (fun b ↦ cond b .green .blue) (fun p ↦ p.2)
   let M : SetSliceMatrix DSFunctor.{0} (Box.ofSingle Bool ExColor) :=
     { sets := exDiscreteSys1.steadyStateMatrix
       assign i _ _ := if i = exVal true then DSQuot.mk exDiscreteSys1 else DSQuot.mk FAlt }
@@ -1447,11 +1467,13 @@ theorem nonvacuity_sliceSetMatrix :
       have hmem : FAlt.readout s = exVal .red :=
         ((DiscreteSystem.mem_steadyStateSet FAlt (exVal true) (exVal .red) s).mp hs).1
       have hcol := congrArg (typeProdSingleEquiv ExColor) hmem
-      have hgr : typeProdSingleEquiv ExColor (FAlt.readout s) = .green := by
-        change typeProdSingleEquiv ExColor ((typeProdSingleEquiv ExColor).symm ExColor.green) = _
-        exact typeProdSingleEquiv_exVal ExColor.green
+      have hgr : typeProdSingleEquiv ExColor (FAlt.readout s) =
+          cond (s : Bool) ExColor.green ExColor.blue := by
+        change typeProdSingleEquiv ExColor
+          ((typeProdSingleEquiv ExColor).symm (cond (s : Bool) ExColor.green ExColor.blue)) = _
+        exact typeProdSingleEquiv_exVal _
       rw [hgr, typeProdSingleEquiv_exVal] at hcol
-      exact ExColor.noConfusion hcol
+      cases (s : Bool) <;> exact ExColor.noConfusion hcol
     rw [hset, Set.encard_empty]
   rw [hAlt] at hcount
   exact one_ne_zero hcount

@@ -1,5 +1,7 @@
 # Zygmund's Type Inequality to the Polar Derivative of a Polynomial
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical results in M. S. Pukhta, *"Zygmund's type inequality to the polar derivative of a polynomial"* (`arXiv:1502.05904v1`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
@@ -97,7 +99,7 @@ Several statement discrepancies in `arXiv:1502.05904` (such as $K^\mu$ vs. $K^\m
 | Module | Contents |
 |:--- |:--- |
 | `Papers/arxiv-1502.05904.lean` | Top-level umbrella re-exporting all submodules |
-| `Papers/arxiv-1502.05904/ArestovInequality.lean` | `polarDerivOp` and Arestov's Mahler-measure and $L^p$ ($p \ge 0$) polar-derivative operator inequalities (`mahlerMeasure_polarDerivOp_le`, `arestov_integral_polarDerivOp_le`) |
-| `Papers/arxiv-1502.05904/LacunaryPolarDerivative.lean` | `IsUpperLacunary`, `IsLowerLacunary`, Section 1 Eqs. (1.1), (1.3), (1.4), Section 2 Lemmas 1 and 2, and counterexamples to unmodified Lemma 1 and Lemma 2 statements |
-| `Papers/arxiv-1502.05904/ZygmundIntegral.lean` | `circleLpIntegral`, `deBruijnConst` (Eq. (1.7)), shifted-root quadrature, Section 2 Lemma 3 for $p \ge 0$ (with counterexample to the literal print), Section 1 Eq. (1.2) with monomial sharpness and $p \to \infty$ limit, and Section 3 integral estimates |
-| `Papers/arxiv-1502.05904/MainTheorem.lean` | `circleLpAvg`, Section 3 double-integral proof engine, Theorem 1 (Eqs. (1.10)–(1.11)), Theorem C (Eq. (1.9)), Theorem B (Eq. (1.8)), Theorem A (Eqs. (1.5)–(1.6)), counterexamples for $K < 1$, $\lvert\alpha\rvert < K^\mu$, and $\lvert\alpha - K^\mu\rvert$, and non-monomial cubic lower- and upper-lacunary witnesses |
+| `Papers/arxiv_1502_05904/ArestovInequality.lean` | `polarDerivOp` and Arestov's Mahler-measure and $L^p$ ($p \ge 0$) polar-derivative operator inequalities (`mahlerMeasure_polarDerivOp_le`, `arestov_integral_polarDerivOp_le`) |
+| `Papers/arxiv_1502_05904/LacunaryPolarDerivative.lean` | `IsUpperLacunary`, `IsLowerLacunary`, Section 1 Eqs. (1.1), (1.3), (1.4), Section 2 Lemmas 1 and 2, and counterexamples to unmodified Lemma 1 and Lemma 2 statements |
+| `Papers/arxiv_1502_05904/ZygmundIntegral.lean` | `circleLpIntegral`, `deBruijnConst` (Eq. (1.7)), shifted-root quadrature, Section 2 Lemma 3 for $p \ge 0$ (with counterexample to the literal print), Section 1 Eq. (1.2) with monomial sharpness and $p \to \infty$ limit, and Section 3 integral estimates |
+| `Papers/arxiv_1502_05904/MainTheorem.lean` | `circleLpAvg`, Section 3 double-integral proof engine, Theorem 1 (Eqs. (1.10)–(1.11)), Theorem C (Eq. (1.9)), Theorem B (Eq. (1.8)), Theorem A (Eqs. (1.5)–(1.6)), counterexamples for $K < 1$, $\lvert\alpha\rvert < K^\mu$, and $\lvert\alpha - K^\mu\rvert$, and non-monomial cubic lower- and upper-lacunary witnesses |

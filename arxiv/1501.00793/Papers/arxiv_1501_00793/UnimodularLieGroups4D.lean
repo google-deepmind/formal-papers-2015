@@ -23,7 +23,7 @@ This module constructs the concrete, simply connected, smooth 4-dimensional unim
 carriers, Lie algebra bases, structure constants, and unimodularity instances in Lean under
 standard Lean axioms for the non-abelian nilpotent-extension and semisimple-product geometries
 Songbo Hou, *Quasi-convergence of the Ricci flow on locally homogeneous closed 4-manifolds*
-(`arXiv:1501.00793v1`):
+(`arXiv:1501.00793v2`):
 
 1. **Heisenberg semidirect extensions $\mathbb{R} \ltimes_B \mathrm{Nil}^3$**
    (`HeisenbergSemidirectR B`): for any traceless continuous linear operator `B` on
@@ -57,7 +57,7 @@ Songbo Hou, *Quasi-convergence of the Ricci flow on locally homogeneous closed 4
 
 ## Source correspondence
 
-* Section 1 (`arXiv:1501.00793v1`, Category A unimodular Lie group setup) and
+* Section 1 (`arXiv:1501.00793v2`, Category A unimodular Lie group setup) and
   Sections 8–10 (`A7` / `U3I0`, `A8` / `U3I2`, `A9` / `U3S1`): underlying simply connected
   4-dimensional unimodular Lie group models and characteristic Lie algebra frames.
 

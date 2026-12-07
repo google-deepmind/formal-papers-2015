@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marko A. Rodriguez, "The Gremlin Graph
-   Traversal Machine and Language", arXiv:1508.03843, https://arxiv.org/abs/1508.03843, DOI:
+   Traversal Machine and Language", arXiv:1508.03843v1, https://arxiv.org/abs/1508.03843v1, DOI:
    https://doi.org/10.1145/2815072.2815073. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -25,7 +25,7 @@ import Mathlib.Data.Multiset.Filter
 # Gremlin Graph Traversal Language and Traversal Strategies
 
 This module formalizes Sections 3 and 4 of Marko A. Rodriguez, *The Gremlin Graph Traversal
-Machine and Language* (`arXiv:1508.03843`):
+Machine and Language* (`arXiv:1508.03843v1`):
 
 * Section 3.1–3.4 (`main.tex:101-250`): Multiset graph-navigation primitives (`outE`, `inE`,
   `bothE`, `out`, `in`, `both`, `otherV`), branching (`choose`), bounded recursion (`repeat` with
@@ -83,7 +83,8 @@ theorem count_outVertices (G : PropertyGraph V E K P) [Fintype E]
     [DecidablePred (· ∈ G.edges)] [DecidableEq V] (u v : V) :
     (outVertices G u).count v =
       (Finset.univ.filter fun e ↦ (e ∈ G.edges ∧ G.src e = u) ∧ v = G.dst e).card := by
-  unfold outVertices outEdges
+  change ((outEdges G u).map G.dst).count v = _
+  unfold outEdges
   rw [Multiset.count_map, ← Finset.filter_val, Finset.filter_filter]
   rfl
 
@@ -212,15 +213,27 @@ section PathTraversal
 variable {U Ψ L S : Type*}
 
 /-- The `path()` step (`main.tex:219-228`): maps a traverser `t` to a traverser whose current
-location is `Δ(t)` and whose path records `(∅, Δ(t))` appended to the lifted history. -/
+location is `Δ(t)` (`Sum.inr t.path`) and whose path lifts each prior entry `(lbls, u)` to
+`(lbls, Sum.inl u)` and appends `(∅, Sum.inr t.path)`. -/
 @[expose] def pathStep (t : Traverser U Ψ L S) :
-    Traverser (List (Finset L × U)) Ψ L S where
-  loc := t.path
+    Traverser (U ⊕ List (Finset L × U)) Ψ L S where
+  loc := .inr t.path
   pc := t.pc
-  path := [(∅, t.path)]
+  path := (t.path.map fun entry ↦ (entry.1, .inl entry.2)) ++ [(∅, .inr t.path)]
   bulk := t.bulk
   sack := t.sack
   loops := t.loops
+
+/-- Concrete verification of `main.tex:215-228` (`g.V().as("a").out().as("b","c").path()`):
+`μ(t'') = Δ(t')` and `Δ(t'')` appends `(∅, Δ(t'))` to the lifted history of `t'`. -/
+theorem pathStep_example {U Ψ S : Type*} (x y : U) (pc : Option Ψ) (sack : S) :
+    let t₀ : Traverser U Ψ String S := Traverser.init x pc sack {"a"}
+    let t₁ : Traverser U Ψ String S := t₀.moveTo y {"b", "c"}
+    let t₂ := pathStep t₁
+    t₂.loc = .inr [({"a"}, x), ({"b", "c"}, y)] ∧
+      t₂.path = [({"a"}, .inl x), ({"b", "c"}, .inl y),
+        (∅, .inr [({"a"}, x), ({"b", "c"}, y)])] := by
+  exact ⟨rfl, rfl⟩
 
 /-- The `simplePath()` filter (`main.tex:244-249`): retains `t` iff the set of distinct object
 locations visited along `Δ(t)` has cardinality equal to `|Δ(t)|`. -/
@@ -272,7 +285,9 @@ theorem outStepBulk_eq_transpose_mulVec (G : PropertyGraph V E K P) [Fintype V] 
     [DecidableEq V] [DecidablePred (· ∈ G.edges)] (counts : V → ℕ) :
     outStepBulk G counts = (adjacencyMatrix G).transpose.mulVec counts := by
   funext v
-  simp only [outStepBulk, adjacencyMatrix, Matrix.mulVec, dotProduct, Matrix.transpose_apply,
+  change (∑ u : V, counts u * (outVertices G u).count v) =
+    (adjacencyMatrix G).transpose.mulVec counts v
+  simp only [adjacencyMatrix, Matrix.mulVec, dotProduct, Matrix.transpose_apply,
     Matrix.of_apply]
   refine Finset.sum_congr rfl fun u _ ↦ ?_
   exact Nat.mul_comm _ _
@@ -285,7 +300,7 @@ theorem iterate_outStepBulk_eq_pow_mulVec (G : PropertyGraph V E K P) [Fintype V
   induction k generalizing counts with
   | zero => simp
   | succ k ih =>
-    rw [Function.iterate_succ_apply, outStepBulk_eq_transpose_mulVec, ih, pow_succ,
+    rw [Function.iterate_succ_apply, outStepBulk_eq_transpose_mulVec G, ih, pow_succ,
       Matrix.mulVec_mulVec]
 
 /-- Side-effect accumulator `groupCount("m")` over `k` iterations of
@@ -305,7 +320,7 @@ theorem groupCountCap_eq_sum_pow_mulVec (G : PropertyGraph V E K P) [Fintype V] 
   induction k with
   | zero => simp [groupCountCap]
   | succ k ih =>
-    simp only [groupCountCap, ih, Finset.sum_range_succ, iterate_outStepBulk_eq_pow_mulVec]
+    simp only [groupCountCap, ih, Finset.sum_range_succ, iterate_outStepBulk_eq_pow_mulVec G]
 
 end Centrality
 
@@ -329,16 +344,16 @@ structure MatchClause (L U : Type*) where
   /-- Prefix variable label (must be bound before evaluating the clause). -/
   prefixVar : L
   /-- Binary traversal relation on locations. -/
-  rel : U → U → Prop
+  rel : Set (U × U)
   /-- Postfix variable label bound by `bindVar` upon exiting the clause. -/
   postfixVar : L
 
 /-- One nondeterministic firing of a match clause `c` from environment `env` to `env'`
 (`main.tex:359-375`): `c.prefixVar` must already be bound to some `u`, some `v` satisfies
-`c.rel u v`, and `bindVar env c.postfixVar v = some env'`. -/
+`(u, v) ∈ c.rel`, and `bindVar env c.postfixVar v = some env'`. -/
 @[expose] def FireClause [DecidableEq L] [DecidableEq U]
     (c : MatchClause L U) (env env' : L → Option U) : Prop :=
-  ∃ u v, env c.prefixVar = some u ∧ c.rel u v ∧ bindVar env c.postfixVar v = some env'
+  ∃ u v, env c.prefixVar = some u ∧ (u, v) ∈ c.rel ∧ bindVar env c.postfixVar v = some env'
 
 /-- Relational execution of a scheduled list of match clauses (`main.tex:358-377`). -/
 @[expose] def EvalSchedule [DecidableEq L] [DecidableEq U] :
@@ -359,7 +374,7 @@ the initial domain plus clause postfix variables, and every clause holds on the 
     (env₀ env : L → Option U) : Prop :=
   (∀ x u, env₀ x = some u → env x = some u) ∧
   (∀ x, (env x).isSome ↔ (env₀ x).isSome ∨ ∃ c ∈ clauses, c.postfixVar = x) ∧
-  (∀ c ∈ clauses, ∃ u v, env c.prefixVar = some u ∧ env c.postfixVar = some v ∧ c.rel u v)
+  (∀ c ∈ clauses, ∃ u v, env c.prefixVar = some u ∧ env c.postfixVar = some v ∧ (u, v) ∈ c.rel)
 
 private theorem bindVar_extends [DecidableEq L] [DecidableEq U]
     {env env' : L → Option U} {x : L} {u : U}
@@ -483,6 +498,47 @@ theorem match_order_independent [DecidableEq L] [DecidableEq U]
     evalSchedule_iff_matchesClauses sched₂ env₀ env hvalid₂]
   simp only [MatchesClauses, hset]
 
+/-- Concrete non-degenerate joint-hypothesis witness for `match_order_independent`: two distinct
+non-empty valid schedules `sched₁ ≠ sched₂` covering the same two `MatchClause`s evaluate to the
+exact same target environment `env`. -/
+theorem match_order_independent_witness :
+    let c₁ : MatchClause String ℕ := ⟨"a", {p | p.2 = p.1 + 1}, "b"⟩
+    let c₂ : MatchClause String ℕ := ⟨"a", {p | p.2 = p.1 + 10}, "c"⟩
+    let sched₁ := [c₁, c₂]
+    let sched₂ := [c₂, c₁]
+    let env₀ : String → Option ℕ := fun x ↦ if x = "a" then some 1 else none
+    let env : String → Option ℕ := fun x ↦
+      if x = "a" then some 1 else if x = "b" then some 2 else if x = "c" then some 11 else none
+    sched₁ ≠ sched₂ ∧
+      IsValidSchedule sched₁ {x | (env₀ x).isSome} ∧
+      IsValidSchedule sched₂ {x | (env₀ x).isSome} ∧
+      EvalSchedule sched₁ env₀ env ∧ EvalSchedule sched₂ env₀ env := by
+  intro c₁ c₂ sched₁ sched₂ env₀ env
+  have hne : sched₁ ≠ sched₂ := by
+    intro heq
+    have h := congrArg (fun s ↦ s.head?.map MatchClause.postfixVar) heq
+    simp [sched₁, sched₂, c₁, c₂] at h
+  have hset : ∀ c, c ∈ sched₁ ↔ c ∈ sched₂ := by
+    intro c; simp only [sched₁, sched₂, List.mem_cons, List.not_mem_nil, or_false]; tauto
+  have hvalid₁ : IsValidSchedule sched₁ {x | (env₀ x).isSome} := by
+    refine ⟨?_, Or.inr ?_, trivial⟩ <;> simp [env₀, c₁, c₂]
+  have hvalid₂ : IsValidSchedule sched₂ {x | (env₀ x).isSome} := by
+    refine ⟨?_, Or.inr ?_, trivial⟩ <;> simp [env₀, c₁, c₂]
+  let mid : String → Option ℕ := fun x ↦ if x = "b" then some 2 else env₀ x
+  have heval₁ : EvalSchedule sched₁ env₀ env := by
+    refine ⟨mid, ⟨1, 2, by simp [c₁, env₀], by simp [c₁], ?_⟩,
+      env, ⟨1, 11, by simp [c₂, mid, env₀], by simp [c₂], ?_⟩, rfl⟩
+    · simp [bindVar, c₁, env₀, mid]
+    · simp only [bindVar, c₂, mid, env₀]
+      have hne1 : ("c" : String) ≠ "b" := by decide
+      have hne2 : ("c" : String) ≠ "a" := by decide
+      simp only [hne1, hne2, ↓reduceIte]
+      congr 1; funext y
+      by_cases hyc : y = "c" <;> by_cases hyb : y = "b" <;> by_cases hya : y = "a" <;>
+        simp [env, hyc, hyb, hya]
+  exact ⟨hne, hvalid₁, hvalid₂, heval₁,
+    (match_order_independent hset hvalid₁ hvalid₂).mp heval₁⟩
+
 end DeclarativeMatch
 
 /-! ## Section 3.9: Domain-Specific Traversal Compilation -/
@@ -585,23 +641,122 @@ inductive BoolFilter (α : Type*)
   | .conj a b, x => a.eval x && b.eval x
   | .disj a b, x => a.eval x || b.eval x
 
-/-- Infix conjunction sequence `a.and().b` vs prefix `and(a, b)` (`main.tex:423`). -/
-theorem conjunctionStrategy_and_sound {α : Type*} (a b : BoolFilter α) (x : α) :
-    (a.eval x && b.eval x) = (BoolFilter.conj a b).eval x := rfl
+/-- Infix boolean traversal chain `f₀ . op₁() . f₁ . ... . opₙ() . fₙ` (`main.tex:420-428`),
+where `.and()` binds tighter than `.or()`. -/
+inductive InfixChain (α : Type*)
+  /-- Single filter `a`. -/
+  | single : BoolFilter α → InfixChain α
+  /-- Infix conjunction `c.and().b`. -/
+  | andThen : InfixChain α → BoolFilter α → InfixChain α
+  /-- Infix disjunction `c.or().b`. -/
+  | orThen : InfixChain α → BoolFilter α → InfixChain α
 
-/-- Infix disjunction `a.or().b` vs prefix `or(a, b)` (`main.tex:424`). -/
+/-- Semantic accumulator `(accOr, curAnd)` for an `InfixChain` with `.and()` binding tighter
+than `.or()`. -/
+@[expose] def InfixChain.evalPair {α : Type*} : InfixChain α → α → Bool × Bool
+  | .single a, x => (false, a.eval x)
+  | .andThen c b, x =>
+    let (accOr, curAnd) := InfixChain.evalPair c x
+    (accOr, curAnd && b.eval x)
+  | .orThen c b, x =>
+    let (accOr, curAnd) := InfixChain.evalPair c x
+    (accOr || curAnd, b.eval x)
+
+/-- Semantic evaluation of an `InfixChain`. -/
+@[expose] def InfixChain.eval {α : Type*} (c : InfixChain α) (x : α) : Bool :=
+  let (accOr, curAnd) := InfixChain.evalPair c x
+  accOr || curAnd
+
+/-- `ConjunctionStrategy` compilation pass: folds an infix chain into `(accOr?, curAnd)` prefix
+`BoolFilter` AST respecting `.and()`-over-`.or()` precedence (`main.tex:420-428`). -/
+@[expose] def conjunctionStrategyPair {α : Type*} :
+    InfixChain α → Option (BoolFilter α) × BoolFilter α
+  | .single a => (none, a)
+  | .andThen c b =>
+    let (accOr, curAnd) := conjunctionStrategyPair c
+    (accOr, .conj curAnd b)
+  | .orThen c b =>
+    let (accOr, curAnd) := conjunctionStrategyPair c
+    let accOr' := match accOr with
+      | none => some curAnd
+      | some prev => some (.disj prev curAnd)
+    (accOr', b)
+
+/-- `ConjunctionStrategy` rewrite pass converting an infix chain into a prefix `BoolFilter`
+(`main.tex:420-428`). -/
+@[expose] def conjunctionStrategy {α : Type*} (c : InfixChain α) : BoolFilter α :=
+  let (accOr, curAnd) := conjunctionStrategyPair c
+  match accOr with
+  | none => curAnd
+  | some prev => .disj prev curAnd
+
+private theorem conjunctionStrategyPair_eval {α : Type*} (c : InfixChain α) (x : α) :
+    (conjunctionStrategyPair c).1.elim false (·.eval x) = (InfixChain.evalPair c x).1 ∧
+    (conjunctionStrategyPair c).2.eval x = (InfixChain.evalPair c x).2 := by
+  induction c with
+  | single a => exact ⟨rfl, rfl⟩
+  | andThen c b ih =>
+    simp only [conjunctionStrategyPair, InfixChain.evalPair, BoolFilter.eval]
+    exact ⟨ih.1, congrArg (· && b.eval x) ih.2⟩
+  | orThen c b ih =>
+    simp only [conjunctionStrategyPair, InfixChain.evalPair]
+    constructor
+    · cases h : (conjunctionStrategyPair c).1 with
+      | none =>
+        have h1 := ih.1
+        rw [h] at h1
+        simp [← h1, ih.2]
+      | some prev =>
+        have h1 := ih.1
+        rw [h] at h1
+        simp [BoolFilter.eval, ← h1, ih.2]
+    · trivial
+
+/-- General semantic soundness of `ConjunctionStrategy` (`main.tex:420-428`): rewriting any
+infix boolean chain `c` to prefix `conjunctionStrategy c` preserves evaluation on all inputs. -/
+theorem conjunctionStrategy_sound {α : Type*} (c : InfixChain α) (x : α) :
+    (conjunctionStrategy c).eval x = c.eval x := by
+  have h := conjunctionStrategyPair_eval c x
+  unfold conjunctionStrategy InfixChain.eval
+  cases h1 : (conjunctionStrategyPair c).1 with
+  | none =>
+    have hfst := h.1
+    rw [h1] at hfst
+    simp [h1, ← hfst, h.2]
+  | some prev =>
+    have hfst := h.1
+    rw [h1] at hfst
+    simp [h1, BoolFilter.eval, ← hfst, h.2]
+
+/-- Infix conjunction rule `a.and().b ↦ and(a, b)` (`main.tex:423`). -/
+theorem conjunctionStrategy_and_sound {α : Type*} (a b : BoolFilter α) (x : α) :
+    conjunctionStrategy (.andThen (.single a) b) = BoolFilter.conj a b ∧
+    (conjunctionStrategy (.andThen (.single a) b)).eval x =
+      (InfixChain.andThen (.single a) b).eval x :=
+  ⟨rfl, conjunctionStrategy_sound (.andThen (.single a) b) x⟩
+
+/-- Infix disjunction rule `a.or().b ↦ or(a, b)` (`main.tex:424`). -/
 theorem conjunctionStrategy_or_sound {α : Type*} (a b : BoolFilter α) (x : α) :
-    (a.eval x || b.eval x) = (BoolFilter.disj a b).eval x := rfl
+    conjunctionStrategy (.orThen (.single a) b) = BoolFilter.disj a b ∧
+    (conjunctionStrategy (.orThen (.single a) b)).eval x =
+      (InfixChain.orThen (.single a) b).eval x :=
+  ⟨rfl, conjunctionStrategy_sound (.orThen (.single a) b) x⟩
 
 /-- Precedence rule `a.or().b.and().c ↦ or(a, and(b, c))` (`main.tex:425`). -/
 theorem conjunctionStrategy_or_and_sound {α : Type*} (a b c : BoolFilter α) (x : α) :
-    (a.eval x || (b.eval x && c.eval x)) =
-      (BoolFilter.disj a (BoolFilter.conj b c)).eval x := rfl
+    conjunctionStrategy (.andThen (.orThen (.single a) b) c) =
+      BoolFilter.disj a (BoolFilter.conj b c) ∧
+    (conjunctionStrategy (.andThen (.orThen (.single a) b) c)).eval x =
+      (InfixChain.andThen (.orThen (.single a) b) c).eval x :=
+  ⟨rfl, conjunctionStrategy_sound (.andThen (.orThen (.single a) b) c) x⟩
 
 /-- Precedence rule `a.and().b.or().c ↦ or(and(a, b), c)` (`main.tex:426`). -/
 theorem conjunctionStrategy_and_or_sound {α : Type*} (a b c : BoolFilter α) (x : α) :
-    ((a.eval x && b.eval x) || c.eval x) =
-      (BoolFilter.disj (BoolFilter.conj a b) c).eval x := rfl
+    conjunctionStrategy (.orThen (.andThen (.single a) b) c) =
+      BoolFilter.disj (BoolFilter.conj a b) c ∧
+    (conjunctionStrategy (.orThen (.andThen (.single a) b) c)).eval x =
+      (InfixChain.orThen (.andThen (.single a) b) c).eval x :=
+  ⟨rfl, conjunctionStrategy_sound (.orThen (.andThen (.single a) b) c) x⟩
 
 /-! ### IncidentToAdjacentStrategy (Optimization, `main.tex:429-435`) -/
 
@@ -639,28 +794,67 @@ theorem incidentToAdjacent_both_sound (G : PropertyGraph V E K P)
 theorem adjacentToIncident_in_count_sound (G : PropertyGraph V E K P)
     [DecidablePred (· ∈ G.edges)] (v : V) :
     (inVertices G v).card = (inEdges G v).card := by
-  simp [inVertices]
+  change ((inEdges G v).map G.src).card = (inEdges G v).card
+  simp
 
 /-- `where(out()) ↦ where(outE())` (`main.tex:440`): existence of an outgoing neighbor is
 equivalent to existence of an outgoing edge. -/
 theorem adjacentToIncident_where_out_sound (G : PropertyGraph V E K P)
     [DecidablePred (· ∈ G.edges)] (v : V) :
     outVertices G v ≠ 0 ↔ outEdges G v ≠ 0 := by
-  simp [outVertices]
+  change (outEdges G v).map G.dst ≠ 0 ↔ outEdges G v ≠ 0
+  simp
 
 /-- `and(in(), out()) ↦ and(inE(), outE())` (`main.tex:441`). -/
 theorem adjacentToIncident_and_sound (G : PropertyGraph V E K P)
     [DecidablePred (· ∈ G.edges)] (v : V) :
     (inVertices G v ≠ 0 ∧ outVertices G v ≠ 0) ↔ (inEdges G v ≠ 0 ∧ outEdges G v ≠ 0) := by
-  simp [inVertices, outVertices]
+  change ((inEdges G v).map G.src ≠ 0 ∧ (outEdges G v).map G.dst ≠ 0) ↔
+    (inEdges G v ≠ 0 ∧ outEdges G v ≠ 0)
+  simp
 
 end IncidentAdjacent
 
 /-! ### IdentityRemovalStrategy, FilterRankingStrategy, RangeByIsCountStrategy -/
 
-/-- `IdentityRemovalStrategy`: `a.identity().b ↦ a.b` (`main.tex:444-449`). -/
-theorem identityRemoval_sound {α β γ : Type*} (a : α → β) (b : β → γ) (x : α) :
-    b (id (a x)) = b (a x) := rfl
+/-- The `identity().as(lbls)` step (`main.tex:444-449`): leaves `loc`, `pc`, `bulk`, `sack`, and
+`loops` unchanged while folding `as()` labels `lbls` into the most recent path entry. -/
+@[expose] def identityStep {U Ψ L S : Type*} [DecidableEq L] (lbls : Finset L)
+    (t : Traverser U Ψ L S) : Traverser U Ψ L S :=
+  { t with
+    path := match t.path.reverse with
+      | [] => [(lbls, t.loc)]
+      | (l₀, u₀) :: rest => rest.reverse ++ [(l₀ ∪ lbls, u₀)] }
+
+/-- `IdentityRemovalStrategy` (label-free `a.identity().b ↦ a.b`, `main.tex:444-449`):
+whenever every traverser produced by `a` has a nonempty path history (e.g. from `Traverser.init`
+or `Traverser.moveTo`), removing an unlabeled `identity()` step preserves `a.b` identically. -/
+theorem identityRemoval_sound {U Ψ L S τ : Type*} [DecidableEq L]
+    (a : List (Traverser U Ψ L S)) (b : Traverser U Ψ L S → List τ)
+    (hnonempty : ∀ t ∈ a, t.path ≠ []) :
+    (a.map (identityStep ∅)).flatMap b = a.flatMap b := by
+  have hid : ∀ t ∈ a, identityStep ∅ t = t := by
+    intro t ht
+    have hne := hnonempty t ht
+    rcases hrev : t.path.reverse with _ | ⟨⟨l₀, u₀⟩, rest⟩
+    · exact absurd (List.reverse_eq_nil_iff.mp hrev) hne
+    · have hpath : t.path = rest.reverse ++ [(l₀, u₀)] := by
+        simpa using congrArg List.reverse hrev
+      cases t
+      simp only [identityStep, hrev, Finset.union_empty]
+      congr 1
+      exact hpath.symm
+  rw [List.map_congr_left hid, List.map_id']
+
+/-- `IdentityRemovalStrategy` (`as()`-label folding, `main.tex:444-449`):
+evaluating `step` with labels `l₁` followed by `identity().as(l₂)` produces the exact same
+traverser (including `loc`, `path`, and `pathLookup`) as folding `l₂` into `step.as(l₁ ∪ l₂)`. -/
+theorem identityRemoval_as_fold_sound {U Ψ L S : Type*} [DecidableEq L]
+    (t : Traverser U Ψ L S) (u : U) (l₁ l₂ : Finset L) (nextPc : Option Ψ) :
+    identityStep l₂ (t.moveTo u l₁ nextPc) = t.moveTo u (l₁ ∪ l₂) nextPc := by
+  change identityStep l₂ { t with loc := u, pc := nextPc, path := t.path ++ [(l₁, u)] } =
+    { t with loc := u, pc := nextPc, path := t.path ++ [(l₁ ∪ l₂, u)] }
+  simp [identityStep]
 
 /-- `FilterRankingStrategy` (commutativity of pure filters):
 `a.and(c, d).has(p) ↦ a.has(p).and(c, d)` (`main.tex:450-453`). -/
@@ -727,22 +921,23 @@ theorem xGraphStep_sound {V E K P : Type*} [Fintype V]
     (p₁ p₂ : V → Bool) :
     ((allVertices G).filter (fun v ↦ p₁ v = true)).filter (fun v ↦ p₂ v = true) =
       (allVertices G).filter (fun v ↦ p₁ v = true ∧ p₂ v = true) := by
-  rw [Multiset.filter_filter]
+  rw [Multiset.filter_filter _ _ (allVertices G)]
   refine Multiset.filter_congr fun _ _ ↦ ?_
   exact and_comm
 
 /-- `MatchPredicateStrategy` (hoisting a prefix-bound `has(p)` clause out of `match`,
 `main.tex:469-473`): filtering the starting binding by `p` before running `match(clauses)` equals
-adding the self-loop filter clause `(x, fun u v ↦ u = v ∧ p u, x)` inside `match`. -/
+adding the self-loop filter clause `(x, {uv | uv.1 = uv.2 ∧ p uv.1}, x)` inside `match`. -/
 theorem matchPredicate_hoist_has_sound {L U : Type*} [DecidableEq L] [DecidableEq U]
     (x : L) (p : U → Prop) (clauses : List (MatchClause L U))
     (env₀ env : L → Option U)
     (hx : (env₀ x).isSome)
     (hvalid : IsValidSchedule clauses {y | (env₀ y).isSome}) :
-    EvalSchedule (⟨x, fun u v ↦ u = v ∧ p u, x⟩ :: clauses) env₀ env ↔
+    EvalSchedule (⟨x, {uv | uv.1 = uv.2 ∧ p uv.1}, x⟩ :: clauses) env₀ env ↔
       (∃ u, env₀ x = some u ∧ p u) ∧ EvalSchedule clauses env₀ env := by
   have hvalid' :
-      IsValidSchedule (⟨x, fun u v ↦ u = v ∧ p u, x⟩ :: clauses) {y | (env₀ y).isSome} := by
+      IsValidSchedule (⟨x, {uv | uv.1 = uv.2 ∧ p uv.1}, x⟩ :: clauses)
+        {y | (env₀ y).isSome} := by
     refine ⟨hx, ?_⟩
     have hins : insert x {y | (env₀ y).isSome} = {y | (env₀ y).isSome} :=
       Set.insert_eq_of_mem hx
@@ -752,7 +947,8 @@ theorem matchPredicate_hoist_has_sound {L U : Type*} [DecidableEq L] [DecidableE
   rcases Option.isSome_iff_exists.mp hx with ⟨u₀, hu₀⟩
   constructor
   · rintro ⟨hext, hdom, hsat⟩
-    obtain ⟨u, v, hu, _, huv, hpu⟩ := hsat ⟨x, fun u v ↦ u = v ∧ p u, x⟩ (List.mem_cons_self ..)
+    obtain ⟨u, v, hu, _, huv, hpu⟩ :=
+      hsat ⟨x, {uv | uv.1 = uv.2 ∧ p uv.1}, x⟩ (List.mem_cons_self ..)
     have huEq : u₀ = u := Option.some.inj ((hext x u₀ hu₀).symm.trans hu)
     refine ⟨⟨u₀, hu₀, huEq ▸ hpu⟩, hext, ?_, fun c hc ↦ hsat c (List.mem_cons_of_mem _ hc)⟩
     intro y

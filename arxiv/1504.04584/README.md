@@ -1,5 +1,7 @@
 # Diophantine Equations and Congruent Number Equation Solutions (`arXiv:1504.04584v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Mamuka Meskhishvili, *"Diophantine Equations and Congruent Number Equation Solutions"*, `arXiv:1504.04584v1` (`math.GM`, 2015).
 
 ## Formalization Notes

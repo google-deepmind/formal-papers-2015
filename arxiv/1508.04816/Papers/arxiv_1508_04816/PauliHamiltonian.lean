@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Richard Tanburn, Emile Okada,
    Nikesh S. Dattani, "Reducing multi-qubit interactions in adiabatic quantum computation.
    Part 1: The "deduc-reduc" method and its application to quantum factorization of numbers",
-   arXiv:1508.04816 (v1), https://arxiv.org/abs/1508.04816. Public domain dedication under
+   arXiv:1508.04816 (v2), https://arxiv.org/abs/1508.04816. Public domain dedication under
    CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties
    (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See README.md.
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of the Pauli-matrix encoding, 5-qubit Kronecker-product Hamiltonian, and ground-state
 analysis from Section II (`main.tex:223-267`, Eqs. (8)–(11) and unnumbered `32 × 32` display) of
-Tanburn, Okada, and Dattani (`arXiv:1508.04816v1`), under standard Lean axioms (`propext`,
+Tanburn, Okada, and Dattani (`arXiv:1508.04816v2`), under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
@@ -72,7 +72,7 @@ Tanburn, Okada, and Dattani (`arXiv:1508.04816v1`), under standard Lean axioms (
 
 ## Formalization notes
 
-- Section II, Eq. (8) (`main.tex:226-230`, `arXiv:1508.04816v1`) writes
+- Section II, Eq. (8) (`main.tex:226-230`, `arXiv:1508.04816v2`) writes
   $x_i = \frac{1}{2}(1 - \sigma_z^{(i)})^2 = \mathrm{diag}(0, 1)$. Because
   $(1 - \sigma_z)^2 = \mathrm{diag}(0, 4) = 4\,\Pi_1$, the literal expression
   $\frac{1}{2}(1 - \sigma_z)^2$ evaluates to $\mathrm{diag}(0, 2) = 2\,\Pi_1 \ne \Pi_1$

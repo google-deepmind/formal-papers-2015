@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted from: Floris van Doorn, "Propositional Calculus in Coq",
-   arXiv:1503.08744 (v1), https://arxiv.org/abs/1503.08744.
+   arXiv:1503.08744 (v2), https://arxiv.org/abs/1503.08744.
    Copyright (c) 2015 Floris van Doorn, licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/,
    https://creativecommons.org/licenses/by/3.0/legalcode), provided without
@@ -19,7 +19,7 @@ public import Papers.arxiv_1503_08744.Completeness
 
 Formal Lean counterexamples documenting the terminology inversion in the informal proof sketch of
 Section 3.1 (`paper.tex:211, 216-217`) of Floris van Doorn's *Propositional Calculus in Coq*
-(`arXiv:1503.08744v1`), together with the sharp equivalences matching Section 3.3
+(`arXiv:1503.08744v2`), together with the sharp equivalences matching Section 3.3
 (`paper.tex:343-345`). See `README.md` (`## Formalization Notes`) for prose discussion.
 
 ## Main declarations

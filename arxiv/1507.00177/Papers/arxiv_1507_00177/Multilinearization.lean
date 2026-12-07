@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mrinal Kumar, Ramprasad Saptharishi, "An
    exponential lower bound for homogeneous depth-5 circuits over finite fields",
-   arXiv:1507.00177, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
+   arXiv:1507.00177v1, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -27,20 +27,18 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 # Multilinearization on hypercube translates and evaluation matrix rank bounds
 
 This module proves:
-* Lemma `lem:multilinearization`: existence and uniqueness of a multilinear polynomial
-  `multilinCube c P` of degree at most `P.totalDegree` agreeing with `P` on the translated
-  Boolean hypercube `c + {0, 1}^σ`, together with strict degree drop on non-multilinear monomials
-  (Section 4.1).
-* Observation `obs:redn-to-hypercube`: averaging argument finding a hypercube translate `c + H_{≤t}`
-  intersecting a bad set `E` in at most `δ * |H_{≤t}|` points.
-* Observation `obs:rank-unchanged-by-shifting`: `rank (V_t(S)) = rank (V_t(S - c))`.
-* Lemma `lem:rank of shifted matrix`: compiling counterexample to the literal statement at
-  `main.tex:526` (omitting `S ⊆ c + H_{≤t}`), and the repaired theorem under `S ⊆ c + H_{≤t}`
-  matching `main.tex:532`.
-* Lemma `lem:rank-Vt`: existence of `S ⊆ (c + H_{≤t}) \ E` with `rank (V_t(S)) ≥ (1 - δ) |H_{≤t}|`.
-* Lemma `lem:rank-of-products`: Sylvester's rank inequality (recalled from `Matrix.rank_mul_ge`).
-* Matrix factorization `Λ(P) = C_{k,ℓ}(P) * V_t(S)` and rank identity
-  `rank (Λ(P)) = Γ_{k,ℓ,S}(P)` (`eqn:gamma to rank bound`).
+* Lemma 4.7: existence and uniqueness of a multilinear polynomial `multilinCube c P` of degree at
+  most `P.totalDegree` agreeing with `P` on the translated Boolean hypercube `c + {0, 1}^σ`,
+  together with strict degree drop on non-multilinear monomials (Section 4.1).
+* Observation 5.4: averaging argument finding a hypercube translate `c + H_{≤t}` intersecting a bad
+  set `E` in at most `δ * |H_{≤t}|` points.
+* Observation 5.5: `rank (V_t(S)) = rank (V_t(S - c))`.
+* Lemma 5.6: compiling counterexample to the literal statement at `main.tex:525-530` (omitting
+  `S ⊆ c + H_{≤t}`), and the repaired theorem under `S ⊆ c + H_{≤t}` matching `main.tex:532`.
+* Lemma 5.7: existence of `S ⊆ (c + H_{≤t}) \ E` with `rank (V_t(S)) ≥ (1 - δ) |H_{≤t}|`.
+* Lemma 5.2: Sylvester's rank inequality (recalled from `Matrix.rank_mul_ge`).
+* Matrix factorization `Λ(P) = C_{k,ℓ}(P) * V_t(S)` and rank identity `rank (Λ(P)) = Γ_{k,ℓ,S}(P)`
+  (Eq. (5.1)).
 -/
 
 public section
@@ -49,7 +47,7 @@ namespace Papers.arxiv_1507_00177
 
 open MvPolynomial Finset
 
-/-! ### Multilinearization on a translated Boolean hypercube (`lem:multilinearization`) -/
+/-! ### Multilinearization on a translated Boolean hypercube (Lemma 4.7) -/
 
 section Multilinearization
 
@@ -193,7 +191,7 @@ private noncomputable def multilinCubeFun [CommRing K] (c : σ → K) (P : MvPol
 
 /-- Linear multilinearization operator `multilinCube c : MvPolynomial σ K →ₗ[K] MvPolynomial σ K`
 sending any polynomial `P` to the unique multilinear polynomial of degree `≤ P.totalDegree`
-agreeing with `P` on `c + {0, 1}^σ` (`lem:multilinearization`). -/
+agreeing with `P` on `c + {0, 1}^σ` (Lemma 4.7). -/
 noncomputable def multilinCube [CommRing K] (c : σ → K) :
     MvPolynomial σ K →ₗ[K] MvPolynomial σ K where
   toFun := multilinCubeFun c
@@ -319,7 +317,7 @@ theorem eq_zero_of_isMultilinear_eval_zero_on_cube [CommRing K] (c : σ → K)
       simp [hv, zero_pow hpos]
   · intro h; exact absurd hm h
 
-/-- **Lemma `lem:multilinearization`**: for any `c : σ → K` and `P : MvPolynomial σ K` over any
+/-- **Lemma 4.7** (`main.tex:318-320`): for any `c : σ → K` and `P : MvPolynomial σ K` over any
 commutative ring `K`, there exists a unique multilinear polynomial `Q` agreeing with `P` on
 `c + {0, 1}^σ`, and it satisfies `Q.totalDegree ≤ P.totalDegree`. -/
 theorem exists_unique_multilinear_eval_eq_on_cube [CommRing K] (c : σ → K)
@@ -337,7 +335,7 @@ theorem exists_unique_multilinear_eval_eq_on_cube [CommRing K] (c : σ → K)
     rw [map_sub, heval a ha, eval_multilinCube_eq_on_cube c a ha P, sub_self]
   exact sub_eq_zero.mp hzero
 
-/-- **Top-degree preservation (Section 4.1, L471)**: if `P.totalDegree ≤ t` and `m` is a
+/-- **Top-degree preservation (Section 5.1, `main.tex:471`)**: if `P.totalDegree ≤ t` and `m` is a
 multilinear monomial of exact degree `t`, then `(multilinCube c P).coeff m = P.coeff m`. -/
 theorem coeff_multilinCube_eq_of_totalDegree_le [CommRing K] (c : σ → K) {P : MvPolynomial σ K}
     {t : ℕ} (hP : P.totalDegree ≤ t) {m : σ →₀ ℕ} (hm_mult : ∀ v, m v ≤ 1)
@@ -369,7 +367,7 @@ theorem coeff_multilinCube_eq_of_totalDegree_le [CommRing K] (c : σ → K) {P :
 
 end Multilinearization
 
-/-! ### Hamming ball averaging (`obs:redn-to-hypercube`) and rank of $V_t(S)$ -/
+/-! ### Hamming ball averaging (Observation 5.4) and rank of $V_t(S)$ -/
 
 section EvalMatrixRank
 
@@ -436,7 +434,7 @@ theorem mem_cubeTranslate_of_mem_translate_hammingBall [AddZeroClass K] [One K] 
   · right; simp [indicatorVec, hv]
   · left; simp [indicatorVec, hv]
 
-/-- **Observation `obs:redn-to-hypercube`**: if `E ⊆ K^σ` has cardinality `≤ δ * q^n`, then for
+/-- **Observation 5.4** (`main.tex:495-501`): if `E ⊆ K^σ` has cardinality `≤ δ * q^n`, then for
 every `t` there is a translate `c : σ → K` whose Hamming ball `c + H_{≤t}` intersects `E` in at
 most `δ * |H_{≤t}|` points. -/
 theorem exists_translate_inter_hammingBall_le [AddCommGroup K] [One K] [Fintype K] [Fintype σ]
@@ -498,13 +496,13 @@ theorem exists_translate_inter_hammingBall_le [AddCommGroup K] [One K] [Fintype 
       _ = (Fintype.card (σ → K) : ℝ) * (δ * ((hammingBall K σ t).card : ℝ)) := by ring
   linarith
 
-/-- The evaluation matrix $V_t(S)$ (Section 4): rows indexed by multilinear monomials of degree
+/-- The evaluation matrix $V_t(S)$ (Section 5): rows indexed by multilinear monomials of degree
 at most `t`, columns indexed by `a ∈ S`, entry `(m, a) = eval a (∏ v ∈ m, X v)`. -/
 noncomputable def evalMatrix [CommSemiring K] [Fintype σ] (t : ℕ) (S : Finset (σ → K)) :
     Matrix (multilinSetsLe σ t) S K :=
   Matrix.of fun m a => MvPolynomial.eval a.1 (∏ v ∈ m.1, (X v : MvPolynomial σ K))
 
-/-- The shifted evaluation matrix $V_t(S - c)$ (Section 4.2):
+/-- The shifted evaluation matrix $V_t(S - c)$ (Section 5.2):
 entry `(m, a) = eval (a - c) (∏ v ∈ m, X v)`. -/
 noncomputable def evalMatrixShifted [CommRing K] [Fintype σ] (t : ℕ) (c : σ → K)
     (S : Finset (σ → K)) :
@@ -582,7 +580,7 @@ private theorem exists_mul_evalMatrix_eq_shifted [CommRing K] [Fintype σ] (t : 
   · intro μ _ hμ
     rw [MvPolynomial.notMem_support_iff.mp hμ, zero_mul]
 
-/-- **Observation `obs:rank-unchanged-by-shifting`**: `rank (V_t(S)) = rank (V_t(S - c))`. -/
+/-- **Observation 5.5** (`main.tex:515-517`): `rank (V_t(S)) = rank (V_t(S - c))`. -/
 theorem rank_evalMatrix_shift_eq [Field K] [Fintype σ] (t : ℕ) (c : σ → K)
     (S : Finset (σ → K)) :
     (evalMatrix t S).rank = (evalMatrixShifted t c S).rank := by
@@ -616,11 +614,10 @@ theorem rank_evalMatrix_shift_eq [Field K] [Fintype σ] (t : ℕ) (c : σ → K)
     exact Matrix.rank_mul_le_right _ _
   exact le_antisymm h2 h1
 
-/-- **Counterexample to the literal statement of Lemma `lem:rank of shifted matrix`**
-(`main.tex:526`), which writes $S \subseteq \{0,1\}^n$ without the weight restriction
-$S \subseteq c + \mathcal{H}_{\le t}$ assumed in its proof (`main.tex:532`): for
-$K = \mathbb{F}_2$, $n = 1$, $t = 0$, $c = 0$, and $S = \{0, 1\}^1$, we have
-$\mathrm{rank}(V_0(S - 0)) = 1 < 2 = |S|$. -/
+/-- **Counterexample to the literal statement of Lemma 5.6** (`main.tex:525-530`), which writes
+$S \subseteq \{0,1\}^n$ without the weight restriction $S \subseteq c + \mathcal{H}_{\le t}$ assumed
+in its proof (`main.tex:532`): for $K = \mathbb{F}_2$, $n = 1$, $t = 0$, $c = 0$, and
+$S = \{0, 1\}^1$, we have $\mathrm{rank}(V_0(S - 0)) = 1 < 2 = |S|$. -/
 theorem rank_shifted_matrix_literal_counterexample :
     let S : Finset (Fin 1 → ZMod 2) := Finset.univ
     (evalMatrixShifted 0 (0 : Fin 1 → ZMod 2) S).rank < S.card := by
@@ -635,8 +632,8 @@ theorem rank_shifted_matrix_literal_counterexample :
     simp [S]
   omega
 
-/-- **Repaired Lemma `lem:rank of shifted matrix`** (matching the proof at `main.tex:532`):
-if `S ⊆ c + H_{≤t}`, then `rank (V_t(S - c)) = |S|`. -/
+/-- **Repaired Lemma 5.6** (`main.tex:525-530`, matching the proof at `main.tex:532`): if
+`S ⊆ c + H_{≤t}`, then `rank (V_t(S - c)) = |S|`. -/
 theorem rank_evalMatrixShifted_eq_card [Field K] [Fintype σ] [DecidableEq σ] [DecidableEq K]
     {t : ℕ} {c : σ → K} {S : Finset (σ → K)}
     (hS : S ⊆ (hammingBall K σ t).image fun y => c + y) :
@@ -701,9 +698,9 @@ theorem rank_evalMatrixShifted_eq_card [Field K] [Fintype σ] [DecidableEq σ] [
     · intro h; exact absurd (Finset.mem_univ a₀) h
   rw [Matrix.rank_eq_finrank_span_cols, finrank_span_eq_card hli, Fintype.card_coe]
 
-/-- **Lemma `lem:rank-Vt`**: for any bad set `E ⊆ K^σ` with `|E| ≤ δ * q^n`, there exist `c : σ → K`
-and `S ⊆ (c + H_{≤t}) \ E` such that `rank (V_t(S)) ≥ (1 - δ) * |H_{≤t}|` (and every `a ∈ S` lies
-in `c + {0, 1}^σ`). -/
+/-- **Lemma 5.7** (`main.tex:543-549`): for any bad set `E ⊆ K^σ` with `|E| ≤ δ * q^n`, there exist
+`c : σ → K` and `S ⊆ (c + H_{≤t}) \ E` such that `rank (V_t(S)) ≥ (1 - δ) * |H_{≤t}|` (and every
+`a ∈ S` lies in `c + {0, 1}^σ`). -/
 theorem exists_subset_rank_evalMatrix_ge [Field K] [Fintype K] [Fintype σ] [DecidableEq σ]
     [DecidableEq K] (E : Finset (σ → K)) {δ : ℝ}
     (hE : (E.card : ℝ) ≤ δ * ((Fintype.card (σ → K) : ℕ) : ℝ)) (t : ℕ) :
@@ -731,7 +728,7 @@ theorem exists_subset_rank_evalMatrix_ge [Field K] [Fintype K] [Fintype σ] [Dec
 
 /-! ### Matrix factorization $\Lambda(P) = C_{k,\ell}(P) \cdot V_t(S)$ and Sylvester's rank -/
 
-/-- **Lemma `lem:rank-of-products`** (Sylvester's rank inequality): direct recall of Mathlib's
+/-- **Lemma 5.2** (`main.tex:463-465`, Sylvester's rank inequality): direct recall of Mathlib's
 `Matrix.rank_mul_ge`. -/
 theorem rank_mul_ge {m n o R : Type*} [Fintype n] [Fintype o] [CommRing R] [IsDomain R]
     (A : Matrix m n R) (B : Matrix n o R) :
@@ -761,7 +758,7 @@ noncomputable instance fintypeShiftedDerivIdx (σ : Type*) [Fintype σ] (k l : �
     exact congrArg Fin.val hv
   exact Fintype.ofFinite _
 
-/-- The evaluation matrix $\Lambda_{k,\ell,S}(P)$ (Section 4): rows indexed by `(μ, α)` of degree
+/-- The evaluation matrix $\Lambda_{k,\ell,S}(P)$ (Section 5): rows indexed by `(μ, α)` of degree
 `l` and derivative order `k`, columns indexed by `a ∈ S`, entry = `eval a (x^μ · ∂_α P)`. -/
 noncomputable def evalLambdaMatrix [CommSemiring K] (k l : ℕ)
     (S : Finset (σ → K)) (P : MvPolynomial σ K) :
@@ -769,7 +766,7 @@ noncomputable def evalLambdaMatrix [CommSemiring K] (k l : ℕ)
   Matrix.of fun idx a =>
     MvPolynomial.eval a.1 (monomial idx.1.1 1 * iteratedPDeriv idx.2 P)
 
-/-- The coefficient matrix $C_{k,\ell,c,t}(P)$ (Section 4): entry `(idx, m)` is the coefficient of
+/-- The coefficient matrix $C_{k,\ell,c,t}(P)$ (Section 5): entry `(idx, m)` is the coefficient of
 the multilinear monomial `m` (of degree `≤ t`) in `multilinCube c (x^μ · ∂_α P)`. -/
 noncomputable def coeffMatrix [CommRing K] [Fintype σ] (k l t : ℕ) (c : σ → K)
     (P : MvPolynomial σ K) :
@@ -777,7 +774,7 @@ noncomputable def coeffMatrix [CommRing K] [Fintype σ] (k l t : ℕ) (c : σ �
   Matrix.of fun idx m =>
     (multilinCube c (monomial idx.1.1 1 * iteratedPDeriv idx.2 P)).coeff (finsetExp m.1)
 
-/-- **Equation `eqn:gamma to rank bound`**: `rank (Λ_{k,ℓ,S}(P)) = Γ_{k,ℓ,S}(P)`. -/
+/-- **Eq. (5.1)** (`main.tex:445`): `rank (Λ_{k,ℓ,S}(P)) = Γ_{k,ℓ,S}(P)`. -/
 theorem rank_evalLambdaMatrix_eq_measure [Field K] [Finite σ] (k l : ℕ)
     (S : Finset (σ → K)) (P : MvPolynomial σ K) :
     (evalLambdaMatrix k l S P).rank = evalShiftedPartialMeasure k l S P := by
@@ -825,8 +822,8 @@ theorem isHomogeneous_iteratedPDeriv [CommSemiring K] {d k : ℕ} (α : Fin k �
     have h1 := isHomogeneous_pderiv (α 0) (ih (Fin.tail α) hP)
     rwa [Nat.sub_sub] at h1
 
-/-- **Factorization $\Lambda(P) = C_{k,\ell}(P) \cdot V_t(S)$** (Section 4, L459): when `P` is
-homogeneous of degree `d`, `t = l + (d - k)`, and every point of `S` lies in `c + {0, 1}^σ`,
+/-- **Factorization $\Lambda(P) = C_{k,\ell}(P) \cdot V_t(S)$** (Section 5, `main.tex:459`): when
+`P` is homogeneous of degree `d`, `t = l + (d - k)`, and every point of `S` lies in `c + {0, 1}^σ`,
 we have `evalLambdaMatrix k l S P = coeffMatrix k l t c P * evalMatrix t S`. -/
 theorem evalLambdaMatrix_eq_coeffMatrix_mul_evalMatrix [CommRing K] [Fintype σ]
     {k l d : ℕ} {c : σ → K} {S : Finset (σ → K)} {P : MvPolynomial σ K}
@@ -874,7 +871,7 @@ theorem evalLambdaMatrix_eq_coeffMatrix_mul_evalMatrix [CommRing K] [Fintype σ]
   · intro μ _ hμ
     rw [MvPolynomial.notMem_support_iff.mp hμ, zero_mul]
 
-/-- **Section 4.1 (`rank C_{k,ℓ}(P) ≥ Γ^{PSD}_{k,ℓ}(P)`)**: for a homogeneous degree-`d` polynomial
+/-- **Section 5.1 (`rank C_{k,ℓ}(P) ≥ Γ^{PSD}_{k,ℓ}(P)`)**: for a homogeneous degree-`d` polynomial
 `P`, projecting columns of `coeffMatrix k l (l + (d - k)) c P` to exact degree `l + (d - k)` shows
 `projectedShiftedPartialsMeasure k l P ≤ (coeffMatrix k l (l + (d - k)) c P).rank`. -/
 theorem projectedShiftedPartialsMeasure_le_rank_coeffMatrix [Field K] [Fintype σ]

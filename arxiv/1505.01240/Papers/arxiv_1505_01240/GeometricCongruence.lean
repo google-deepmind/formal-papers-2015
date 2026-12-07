@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Wensheng Cao, "Congruence classes of points
-   in quaternionic hyperbolic spaces", arXiv:1505.01240 (v1), https://arxiv.org/abs/1505.01240,
+   in quaternionic hyperbolic spaces", arXiv:1505.01240 (v2), https://arxiv.org/abs/1505.01240,
    DOI: https://doi.org/10.1007/s10711-015-0099-z. Original paper copyright (c) 2015 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -18,7 +18,7 @@ import PaperLib.Geometry.Hyperbolic.Quaternionic.Transitivity
 
 Geometric-invariant congruence criterion for pairwise distinct boundary quadruples in
 $\partial\mathbf{H}_{\mathbb{H}}^n$ (`\label{thmcong}`, `main.tex:1068–1111`) in Wensheng Cao,
-*Congruence classes of points in quaternionic hyperbolic spaces* (`arXiv:1505.01240v1`), proved
+*Congruence classes of points in quaternionic hyperbolic spaces* (`arXiv:1505.01240v2`), proved
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 - `ThmCongPrintedCond`, `thmCongPrintedCond_def`, `thmCongPrintedCond_smul`: the six geometric
   conditions printed in Theorem 5.6 (three cross-ratio similarities and three Cartan angular

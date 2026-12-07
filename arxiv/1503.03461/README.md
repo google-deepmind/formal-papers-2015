@@ -1,5 +1,7 @@
 # Skew Polynomial Rings over Idempotent Reflexive and Abelian Rings
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Mohamed Louzari, *Skew polynomial rings over idempotent reflexive and abelian rings*, `arXiv:1503.03461v3` (2017).
 
 ## Source & Attribution

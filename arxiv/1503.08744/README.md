@@ -1,14 +1,16 @@
-# Propositional Calculus in Coq (`arXiv:1503.08744v1`)
+# Propositional Calculus in Coq (`arXiv:1503.08744v2`)
 
-Lean 4 (`v4.36.0`, `module` system) formalization of Floris van Doorn's *Propositional Calculus in Coq* (`arXiv:1503.08744v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`, `module` system) formalization of Floris van Doorn's *Propositional Calculus in Coq* (`arXiv:1503.08744v2`).
 
 ## Formalization Notes
 
-The notes below record minor statement discrepancies found while formalizing Floris van Doorn's *Propositional Calculus in Coq* (`arXiv:1503.08744v1`, `paper.tex`).
+The notes below record minor statement discrepancies found while formalizing Floris van Doorn's *Propositional Calculus in Coq* (`arXiv:1503.08744v2`, `paper.tex`).
 
 ### 1. Section 3.1 (`paper.tex:211, 216–217, 221`): Polarity Inversion in Informal CNF Syntactic Validity
 
-#### Source statement (`arXiv:1503.08744v1`)
+#### Source statement (`arXiv:1503.08744v2`)
 In the informal proof sketch of Section 3.1 (`paper.tex:211`), the text defines:
 > *"We say that a clause is **syntactically invalid** if either it contains both $p$ and $\neg p$ for some atomic formula $p$, or if it contains $\neg\bot$. We say that $A\cnf$ is **syntactically valid** if it contains no syntactically invalid clauses."*
 
@@ -31,7 +33,7 @@ The Coq definitions in Section 3.3 (`paper.tex:343–345`, `Valid_Clause` and `V
 
 - **Title**: *Propositional Calculus in Coq*
 - **Author**: Floris van Doorn
-- **Source**: [arXiv:1503.08744](https://arxiv.org/abs/1503.08744) (`arXiv:1503.08744v1`, submitted 30 March 2015; manuscript dated 9 May 2014)
+- **Source**: [arXiv:1503.08744](https://arxiv.org/abs/1503.08744) (`arXiv:1503.08744v2`, submitted 30 March 2015; manuscript dated 9 May 2014)
 - **Copyright**: Copyright © 2015 Floris van Doorn, retained under the source license.
 - **License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) — [https://creativecommons.org/licenses/by/3.0/](https://creativecommons.org/licenses/by/3.0/), legal code at [https://creativecommons.org/licenses/by/3.0/legalcode](https://creativecommons.org/licenses/by/3.0/legalcode). Provided without warranties (Sections 5–6 disclaimer of warranties).
 - **Adaptation & non-endorsement notice**: The Lean 4 modules in `Papers/arxiv_1503_08744/` and the accompanying documentation (`README.md`) are an AI-generated Lean 4 formalization adapted from the source preprint. No endorsement by the original author is implied.

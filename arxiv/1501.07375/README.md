@@ -1,7 +1,9 @@
 # On the Subinvariance of Uniform Domains in Metric Spaces (`arXiv:1501.07375`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *On the subinvariance of uniform domains in metric spaces* by Yaxiang Li,
-Manzi Huang, Xiantao Wang, and Qingshan Zhou (`arXiv:1501.07375v1`). All definitions, auxiliary
+Manzi Huang, Xiantao Wang, and Qingshan Zhou (`arXiv:1501.07375v2`). All definitions, auxiliary
 lemmas, intermediate claims, and main theorems live in `namespace Papers.arxiv_1501_07375` and
 are proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`),
 with zero `sorry`s and zero external axiomatized theorems.
@@ -9,7 +11,7 @@ with zero `sorry`s and zero external axiomatized theorems.
 ## Formalization Notes
 
 Source: Yaxiang Li, Manzi Huang, Xiantao Wang, and Qingshan Zhou, *On the subinvariance of uniform
-domains in metric spaces*, `arXiv:1501.07375v1` (`main.tex`).
+domains in metric spaces*, `arXiv:1501.07375v2` (`main.tex`).
 
 None.
 
@@ -19,7 +21,7 @@ None.
 - **Author(s)**: Yaxiang Li, Manzi Huang, Xiantao Wang, Qingshan Zhou
 - **Copyright**: Copyright © 2015 Yaxiang Li, Manzi Huang, Xiantao Wang, Qingshan Zhou (retained
   under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1501.07375 (`arXiv:1501.07375v1`); arXiv math.CV (2015)
+- **Source**: https://arxiv.org/abs/1501.07375 (`arXiv:1501.07375v2`); arXiv math.CV (2015)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0)
   (https://creativecommons.org/licenses/by/3.0/, legal code:
   https://creativecommons.org/licenses/by/3.0/legalcode)

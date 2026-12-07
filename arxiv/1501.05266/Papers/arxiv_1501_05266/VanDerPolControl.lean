@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soumya Kundu, Marian Anghel, "A
    Sum-of-Squares approach to the Stability and Control of Interconnected Systems using Vector
-   Lyapunov Functions", arXiv:1501.05266v1, https://arxiv.org/abs/1501.05266v1. Public domain
+   Lyapunov Functions", arXiv:1501.05266v2, https://arxiv.org/abs/1501.05266v2. Public domain
    dedication under CC Public Domain (https://creativecommons.org/licenses/publicdomain/),
    provided without warranties. Modifications: formalized in Lean 4; no endorsement by the
    original authors is implied. See README.md.
@@ -21,7 +21,7 @@ Establishes Archimedean Putinar sufficiency for `IsControlledStepSOSFeasible`, f
 decentralized-control certification of the eighteen-dimensional nine-oscillator seven-subsystem
 Van der Pol network where velocity-only linear feedback activates solely on `{0, 1, 4}`
 (`{S_1, S_2, S_5}`), and certifies the initial-Lyapunov and non-strict sum-of-squares
-counterexample witnesses (`arXiv:1501.05266v1`, `acc_v7.tex`, Sections III–VI).
+counterexample witnesses (`arXiv:1501.05266v2`, `acc_v7.tex`, Sections III–VI).
 
 ## Main declarations
 

@@ -24,7 +24,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 
 This module formalizes under standard Lean axioms the remaining main theorems, corollaries, and
 remarks from Section 3 of Khaled Mehrez, *"Logarithmically completely monotontic functions related
-the $q-$gamma and the $q-$digamma functions with applications"* (`arXiv:1511.07156v1`).
+the $q-$gamma and the $q-$digamma functions with applications"* (`arXiv:1511.07156v2`).
 
 ## Main declarations
 
@@ -64,7 +64,7 @@ the $q-$gamma and the $q-$digamma functions with applications"* (`arXiv:1511.071
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:1511.07156v1`), Section 3:
+* `main.tex` (`arXiv:1511.07156v2`), Section 3:
   - Theorem 2 and Eq. (21) (lines 461–498): `mehrezG`, `mehrezG_def`, `mehrezG_pos`,
     `log_mehrezG_eq`, `mehrezPhi`, `mehrezPhi_def`, `hasSum_mehrezPhi`, `mehrezPhi_nonneg`,
     `neg_one_pow_mul_iteratedDeriv_log_mehrezG_eq_integral`, `logCompletelyMonotoneOn_mehrezG`.
@@ -84,19 +84,19 @@ the $q-$gamma and the $q-$digamma functions with applications"* (`arXiv:1511.071
 
 ## Formalization notes
 
-* In Corollary 3, Eq. (24) (`arXiv:1511.07156v1`, lines 509–512), the argument of the
+* In Corollary 3, Eq. (24) (`arXiv:1511.07156v2`, lines 509–512), the argument of the
   denominator prints $a(x - 1) + 2$ for $a(u - 1) + 2$, and the stated domain $u > -2/a + 1$
   allows $a(u - 1) + 2 \in (0, x_0(q))$, where $\psi_q(a(u - 1) + 2) < 0$ and the inequality fails
   (witnessed by `qDigamma_cor3_counterexample_half` and
   `not_rpow_qDigamma_two_le_div_of_unamended_domain`). The sharp domain $u > 1 + (x_0(q) - 2) / a$
   is formalized in `rpow_qDigamma_two_le_div`.
-* In Remark 1, Eq. (25) (`arXiv:1511.07156v1`, line 526), substituting $a = 2$ and $u = n$ into
+* In Remark 1, Eq. (25) (`arXiv:1511.07156v2`, line 526), substituting $a = 2$ and $u = n$ into
   Eq. (24) yields exponent $a - 1 = 1$ on $\psi_q(2)$, giving
   $\psi_q(2)\,\psi_q(2 n) \le \left(\frac{\ln q}{1 - q}\gamma_q - \ln q\,H_{n, q}\right)^2$
   (`qDigamma_two_mul_qDigamma_two_mul_le`). The printed squared factor $\psi_q(2)^2$ fails whenever
   $\psi_q(2) > 1$ (e.g. $q = 8$, $n = 1$, witnessed by `qDigamma_rem1_counterexample_eight` and
   `not_qDigamma_two_sq_mul_qDigamma_two_mul_le`).
-* In the proof of Theorem 2 (`arXiv:1511.07156v1`, lines 485 and 497), the integrand display omits
+* In the proof of Theorem 2 (`arXiv:1511.07156v2`, lines 485 and 497), the integrand display omits
   the factor $t^{n-1}$ and the prose prints a plus sign in $1 / 2^n - 1 / ((n + 1) 2^{n - 1})$; the
   theorem statement itself is unaffected and proved directly here.
 -/

@@ -30,10 +30,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
-# Unified Main Results, Tables 1–2, Weyl Trichotomy, and End-to-End Pipelines (`arXiv:1502.07151v1`)
+# Unified Main Results, Tables 1–2, Weyl Trichotomy, and End-to-End Pipelines (`arXiv:1502.07151v2`)
 
 This module unifies the full mathematical pipeline of Silva, Ulhoa, Andrade, Filgueiras, and Amorin
-(`arXiv:1502.07151v1`), completing all remaining derivations and end-to-end theorems across
+(`arXiv:1502.07151v2`), completing all remaining derivations and end-to-end theorems across
 Sections 2–5:
 
 1. **Zero-energy radial equations (Eqs. (41), (60)) and Eqs. (47)–(49) asymptotics**: proves

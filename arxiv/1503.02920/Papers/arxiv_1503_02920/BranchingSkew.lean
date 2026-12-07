@@ -315,10 +315,13 @@ theorem bRule7Step_none_spec {F : CNF ℕ} {k : ℕ} (h : bRule7Step F k = none)
 theorem lemma_br7 {F : CNF ℕ} (hF : IsR1to6Irreducible F) (hb1 : NoBRule1 F) (hb2 : NoBRule2 F)
     (hb3 : NoBRule3 F) (hb5 : NoBRule5 F) {z : Literal ℕ} (hz : IsIJLiteral F z 2 2)
     (hu : [z.negate] ∈ F) (k : ℕ) :
-    ∃ bs vec, ValidBranching F k bs vec ∧ NotInferior vec [3, 2] := by
+    ∃ bs, bRule7Step F k = some bs ∧ ChildrenBounded F bs ∧
+      ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2] := by
   cases h : bRule7Step F k with
   | none => exact absurd hu (bRule7Step_none_spec h z hz)
-  | some bs => exact ⟨bs, [3, 2], (bRule7Step_sound hF hb1 hb2 hb3 hb5 h).2, le_rfl⟩
+  | some bs =>
+    obtain ⟨hcb, hvb⟩ := bRule7Step_sound hF hb1 hb2 hb3 hb5 h
+    exact ⟨bs, rfl, hcb, hvb, le_rfl⟩
 
 /-- After B-Rule 7, every clause containing a `(2, 2)`-literal has length `≥ 2`. -/
 theorem twoTwo_clause_ge_two {F : CNF ℕ} (hF : IsR1to6Irreducible F) (hb7 : NoBRule7 F)
@@ -590,12 +593,15 @@ theorem lemma_br8 {F : CNF ℕ} (hF : IsR1to6Irreducible F) (hb1 : NoBRule1 F) (
     (hz : IsIJLiteral F z 2 2) (hperm : F.Perm (c₁ :: c₂ :: rest)) (hzc1 : z ∈ c₁)
     (hzc2 : z ∈ c₂) (hy1 : y₁ ∈ c₁) (hy1_neg : litOcc F y₁.negate = 1)
     (hy2 : y₂ ∈ c₂) (hy2_ne : y₂ ≠ z) (hy2_22 : IsIJLiteral F y₂ 2 2) (k : ℕ) :
-    ∃ bs vec, ValidBranching F k bs vec ∧ NotInferior vec [3, 2] := by
+    ∃ bs, bRule8Step F k = some bs ∧ ChildrenBounded F bs ∧
+      ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2] := by
   cases h : bRule8Step F k with
   | none =>
     exact absurd (bRule8Step_none_spec h z hz c₁ c₂ rest hperm hzc1 hzc2
       y₁ hy1 hy1_neg y₂ hy2 hy2_ne hy2_22) id
-  | some bs => exact ⟨bs, [3, 2], (bRule8Step_sound hF hb1 hb2 hb3 hb5 h).2, le_rfl⟩
+  | some bs =>
+    obtain ⟨hcb, hvb⟩ := bRule8Step_sound hF hb1 hb2 hb3 hb5 h
+    exact ⟨bs, rfl, hcb, hvb, le_rfl⟩
 
 /-! ### Definition 1: Skewed and Evened `(2, 2)`-Literals -/
 

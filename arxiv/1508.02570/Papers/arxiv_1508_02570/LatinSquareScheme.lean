@@ -25,24 +25,27 @@ import Mathlib.Tactic.Positivity
 /-!
 # Strongly Resilient Latin Square Frequency Hopping Scheme
 
-This module formalizes the strongly resilient Latin square (`sR-LS`) frequency hopping scheme,
-its two coding-theoretic interpretations as maximum distance separable (MDS) codes / orthogonal
-arrays, its optimal collision-free `w`-throughput of `1`, and its full-session resilience against
-an adaptive jammer under pseudorandom slot-key generation.
+This module formalizes the strongly resilient Latin square (`sR-LS`) frequency hopping scheme
+(Section 5, `main.tex:1006-1051`), its two coding-theoretic interpretations as maximum distance
+separable (MDS) codes / orthogonal arrays (`main.tex:1045-1048`), its optimal collision-free
+`w`-throughput of `1` (`main.tex:1044, 1050`), and its full-session resilience against an adaptive
+jammer under pseudorandom slot-key generation (`main.tex:1050`).
 
 ## Main declarations
 
 * `Papers.arxiv_1508_02570.shiftLatinSquare`: right-additive shift `L + x` of a Latin square `L`
-  over an additive group, together with specialized `ZMod v` shift properties.
+  over an additive group, together with specialized `ZMod v` shift properties
+  (`main.tex:1028-1030`).
 * `Papers.arxiv_1508_02570.srlsSeq`, `Papers.arxiv_1508_02570.srlsPrfSeq`,
   `Papers.arxiv_1508_02570.srlsFHS`: `sR-LS` frequency hopping sequence construction driven by a
-  slot-key stream `x : Fin v → ZMod v` or pseudorandom function `F(K, s, t)`.
+  slot-key stream `x : Fin v → ZMod v` or pseudorandom function `F(K, s, t)` (`main.tex:1032-1044`).
 * `Papers.arxiv_1508_02570.isFHSCode_srlsFHS`,
   `Papers.arxiv_1508_02570.isOrthogonalArray_srlsFHS`,
   `Papers.arxiv_1508_02570.worstSchemeThroughput_srlsFHS_eq_one`,
   `Papers.arxiv_1508_02570.worstSchemeThroughput_sub_one_srlsFHS_eq_one`,
-  `Papers.arxiv_1508_02570.isCoverFreeCode_srlsFHS`: first MDS viewpoint `(v, v, v; v)` and
-  optimal collision-free `w`-throughput `1` for all `w < v`.
+  `Papers.arxiv_1508_02570.isCoverFreeCode_srlsFHS`: first MDS viewpoint `(v, v, v; v)`
+  (`main.tex:1046`) and optimal collision-free `w`-throughput `1` for all `w < v`
+  (`main.tex:1044, 1050`).
 * `Papers.arxiv_1508_02570.ambientZModFHS`,
   `Papers.arxiv_1508_02570.isFHSCode_ambientZModFHS`,
   `Papers.arxiv_1508_02570.isOrthogonalArray_ambientZModFHS`,
@@ -51,30 +54,35 @@ an adaptive jammer under pseudorandom slot-key generation.
   `Papers.arxiv_1508_02570.ambientZModFHS_full_session_resilience`,
   `Papers.arxiv_1508_02570.card_jammerSearchSpace_ambientZModFHS_srlsFHS`,
   `Papers.arxiv_1508_02570.counterexample_ambientZModFHS_unlucky_gt_pred_pow`: second MDS
-  viewpoint `(v, v ^ v, v; 1)`, uniform slot-key channel distribution independent of past slot
-  keys, full-session non-identification (`γ v = v`) against a `(1 / v, 1 / v)`-adaptive jammer,
-  and exact boundary between `w + 1 ≤ (v - 1) ^ v` and `w < v ^ v`.
+  viewpoint `(v, v ^ v, v; 1)` (`main.tex:1047`), uniform slot-key channel distribution independent
+  of past slot keys, full-session non-identification (`γ v = v`, `main.tex:1050`), and exact
+  boundary between `w + 1 ≤ (v - 1) ^ v` and `w < v ^ v`.
 
 ## Source correspondence
 
 * Mwawi M. Nyirenda, Siaw-Lynn Ng, and Keith M. Martin, *A Combinatorial Model of Interference
-  in Frequency Hopping Schemes*, `arXiv:1508.02570v1`
-  (`archive.tex`, lines 470–490): Section 5,
-  including additive shifts of Latin squares (line 475), the `sR-LS` pseudorandom frequency
-  hopping construction (lines 477–481), the `(v, v, v)` and `(v, v^v, v; 1)` MDS code viewpoints
-  (lines 482–486), maximum `w`-throughput `1`, and full-session adaptive jammer resistance
-  `γ v = v` (lines 488–489).
+  in Frequency Hopping Schemes*, `arXiv:1508.02570v1` (`main.tex`, lines 1006–1051): Section 5,
+  including additive shifts of Latin squares (`main.tex:1028-1030`), the `sR-LS` pseudorandom
+  frequency hopping construction (`main.tex:1032-1044`), the `(v, v, v; v)` and `(v, v^v, v; 1)`
+  MDS code viewpoints (`main.tex:1045-1048`), maximum `w`-throughput `1`, and full-session adaptive
+  jammer resistance `γ v = v` (`main.tex:1050`).
 
 ## Formalization notes
 
-* Line 488 states that in the `(v, v ^ v, v; 1)`-FHS viewpoint an adaptive jammer cannot identify
-  an active sequence at a time slot if `w < v ^ v`; in the general `(v, v ^ v, v; 1)`-MDS code
-  Theorem 4.9 requires `w + 1 ≤ (v - 1) ^ v` (verified sharp by
-  `counterexample_ambientZModFHS_unlucky_gt_pred_pow`), which holds automatically for all `sR-LS`
-  interference budgets `w < v` whenever `3 ≤ v` (`add_one_le_pred_pow_self`), while when all `v`
-  session sequences `srlsFHS L x` are active every slot is lucky (`unluckyCount = 0`) for all
-  `2 ≤ v` (`card_jammerSearchSpace_ambientZModFHS_srlsFHS`). Documented under
-  `## Formalization Notes` in `Papers/arxiv_1508_02570/README.md`.
+* In the `(v, v ^ v, v; 1)`-MDS viewpoint (`ambientZModFHS v`, `main.tex:1047`), general
+  unconditional coalition indistinguishability for `t < v` requires `w + 1 ≤ (v - 1) ^ v` rather
+  than `w < v ^ v` (a condition present in the earlier `v1` preprint revision and shown sharp by
+  `counterexample_ambientZModFHS_unlucky_gt_pred_pow`). That bound holds automatically for every
+  `sR-LS` interference budget `w < v` whenever `3 ≤ v` (`add_one_le_pred_pow_self`), while when
+  all `v` session sequences `srlsFHS L x` are active every slot is lucky (`unluckyCount = 0`) for
+  all `2 ≤ v` (`card_jammerSearchSpace_ambientZModFHS_srlsFHS`). Note also that under the paper's
+  notation (`main.tex:461, 617`), `(v, k, m; ρ̂_w)-FHS` places worst-case throughput in the fourth
+  slot while `(v, k, m; d)-code` places minimum distance there: `main.tex:1046` validly writes
+  `(v, v, v; 1)-FHS` for worst-case throughput `1` and minimum distance `v` (`isFHSCode_srlsFHS`
+  records the `(v, v, v; v)`-code parameters), whereas `main.tex:1047` writes `(v, v^v, v; 1)-FHS`
+  for the ambient MDS code of minimum distance `1` (conflating `-FHS` with `-code`, since for
+  `v ≥ 2` its worst-case `w`-throughput is `1 / v < 1` for `w = 1` and `0` for `2 ≤ w < v ^ v`).
+  Documented under `## Formalization Notes` in `Papers/arxiv_1508_02570/README.md`.
 
 ## Axiom footprint
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marko A. Rodriguez, "The Gremlin Graph
-   Traversal Machine and Language", arXiv:1508.03843, https://arxiv.org/abs/1508.03843, DOI:
+   Traversal Machine and Language", arXiv:1508.03843v1, https://arxiv.org/abs/1508.03843v1, DOI:
    https://doi.org/10.1145/2815072.2815073. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -22,7 +22,7 @@ import CslibFrontier.Computability.Machines.Turing.SingleTape.PostTuringMachine
 # Minimal Gremlin Machines, Turing Completeness, and 3-State Busy Beaver
 
 This module formalizes Section 6.1 of Marko A. Rodriguez, *The Gremlin Graph Traversal Machine
-and Language* (`arXiv:1508.03843`, `main.tex:536-591`):
+and Language* (`arXiv:1508.03843v1`, `main.tex:536-591`):
 
 * Minimal 8-step Gremlin instruction set (`MinimalStep`, `MinimalProgram`, `main.tex:556-567`)
   evaluated over any `PropertyGraph` equipped with a sound local neighbor index `LocalGraphNav`.
@@ -159,6 +159,7 @@ theorem MinimalStep.eval_singleton {V E Q Γ : Type*} [DecidableEq V]
     (outL inL : V → List V) (s : MinimalStep Q Γ)
     (G : PropertyGraph V E Unit Γ) (t : Traverser V Unit Unit Q) :
     s.eval outL inL G [t] = s.evalOne outL inL G t := by
+  cases G; cases t
   simp [MinimalStep.eval]
 
 @[simp]
@@ -230,6 +231,8 @@ theorem MinimalProgram.step_singleton_of_halt {V E Q Γ : Type*} [DecidableEq V]
     (outL inL : V → List V) (prog : MinimalProgram Q Γ)
     (G : PropertyGraph V E Unit Γ) (t : Traverser V Unit Unit Q) (h : prog.haltPred t.sack = true) :
     prog.step outL inL ⟨G, [t]⟩ = none := by
+  cases prog; cases G; cases t
+  dsimp at h
   simp [MinimalProgram.step, h]
 
 theorem MinimalProgram.step_singleton_of_not_halt {V E Q Γ : Type*} [DecidableEq V]
@@ -330,7 +333,7 @@ theorem moveHead_right (pos : ℤ) : moveHead pos .right = pos + 1 := rfl
 theorem evalOne_dirToMinimalStep {Q Γ : Type*} (d : _root_.Turing.Dir)
     (G : PropertyGraph ℤ ℤ Unit Γ) (t : Traverser ℤ Unit Unit Q) :
     (dirToMinimalStep d).evalOne lineOut lineIn G t = (G, [t.moveTo (moveHead t.loc d)]) := by
-  cases d <;> rfl
+  cases G; cases t; cases d <;> rfl
 
 /-! ## 5-Tuple Turing Machine (`main.tex:538-550`) & Main Theorem (`main.tex:551-569`) -/
 
@@ -374,28 +377,30 @@ structure TM5Cfg (Q Γ : Type*) where
 theorem TuringMachine5.step_of_mem_halt {Q Γ : Type*} (M : TuringMachine5 Q Γ)
     [DecidablePred (· ∈ M.halt)] {c : TM5Cfg Q Γ} (hq : c.state ∈ M.halt) :
     M.step c = none := by
-  simp [TuringMachine5.step, hq]
+  unfold TuringMachine5.step
+  simp [(hq : c.state ∈ M.halt)]
 
 theorem TuringMachine5.step_of_not_mem_halt {Q Γ : Type*} (M : TuringMachine5 Q Γ)
     [DecidablePred (· ∈ M.halt)] {c : TM5Cfg Q Γ} (hq : c.state ∉ M.halt) :
     M.step c = some ⟨(M.delta c.state hq (c.tape c.head)).1,
       moveHead c.head (M.delta c.state hq (c.tape c.head)).2.2,
       Function.update c.tape c.head (M.delta c.state hq (c.tape c.head)).2.1⟩ := by
-  simp [TuringMachine5.step, hq]
+  unfold TuringMachine5.step
+  simp [(hq : c.state ∉ M.halt)]
 
 theorem TuringMachine5.mem_halt_of_step_eq_none {Q Γ : Type*} (M : TuringMachine5 Q Γ)
     [DecidablePred (· ∈ M.halt)] {c : TM5Cfg Q Γ} (h : M.step c = none) :
     c.state ∈ M.halt := by
   unfold TuringMachine5.step at h
   by_contra hc
-  simp [hc] at h
+  simp [(hc : c.state ∉ M.halt)] at h
 
 theorem TuringMachine5.not_mem_halt_of_step_eq_some {Q Γ : Type*} (M : TuringMachine5 Q Γ)
     [DecidablePred (· ∈ M.halt)] {c c' : TM5Cfg Q Γ} (h : M.step c = some c') :
     c.state ∉ M.halt := by
   unfold TuringMachine5.step at h
   by_contra hc
-  simp [hc] at h
+  simp [(hc : c.state ∈ M.halt)] at h
 
 /-- Compile any 5-tuple Turing machine `M` into a minimal Gremlin traversal program
 `repeat(choose(values("symbol")).option(γ, choose(sack()).option(q, property("symbol", γ').
@@ -1044,42 +1049,233 @@ theorem gremlin_simulates_tm0 {Γ Λ : Type*} [Inhabited Γ] [Inhabited Λ]
       exact ⟨g_f, Relation.RelatesInSteps.head _ _ _ _ (Option.mem_def.mpr hg₁) hGrest,
         hGstop, hsim_h⟩
 
+/-- Fixed tape alphabet used by the `Nat.Partrec'` → `TM0` → Gremlin compilation
+(independent of any particular partial recursive function). -/
+abbrev PartrecTapeSymbol : Type :=
+  _root_.Turing.TM2to1.Γ' _root_.Turing.PartrecToTM2.K' (fun _ ↦ _root_.Turing.PartrecToTM2.Γ')
+
+/-- Fixed canonical input encoder `List.Vector ℕ n → List PartrecTapeSymbol` for
+`gremlin_computes_partrec` (independent of the function `f`). -/
+@[expose] def partrecEncode {n : ℕ} (v : List.Vector ℕ n) : List PartrecTapeSymbol :=
+  _root_.Turing.TM2to1.trInit _root_.Turing.PartrecToTM2.K'.main
+    (_root_.Turing.PartrecToTM2.trList v.1)
+
+/-- Fixed canonical output decoder `_root_.Turing.Tape PartrecTapeSymbol → ℕ → Prop` for
+`gremlin_computes_partrec` (independent of the function `f`). -/
+@[expose] def PartrecDecode (T : _root_.Turing.Tape PartrecTapeSymbol) (y : ℕ) : Prop :=
+  ∃ L' : _root_.Turing.ListBlank (∀ _ : _root_.Turing.PartrecToTM2.K',
+      Option _root_.Turing.PartrecToTM2.Γ'),
+    _root_.Turing.TM2to1.addBottom L' = T.right₀ ∧
+    ∀ idx : ℕ, L'.nth idx _root_.Turing.PartrecToTM2.K'.main =
+      (_root_.Turing.PartrecToTM2.trList [y]).reverse[idx]?
+
+/-- `PartrecDecode` is single-valued on any tape `T`: a halting tape decodes at most one `y : ℕ`. -/
+theorem partrecDecode_unique {T : _root_.Turing.Tape PartrecTapeSymbol} {y z : ℕ}
+    (hy : PartrecDecode T y) (hz : PartrecDecode T z) : y = z := by
+  rcases hy with ⟨L', hbot, hnth⟩
+  rcases hz with ⟨L'', hbot'', hnth''⟩
+  have hL'eq : L' = L'' := by
+    have hmap := congrArg (fun x ↦ x.map ⟨Prod.snd, rfl⟩) (hbot.trans hbot''.symm)
+    simpa [_root_.Turing.TM2to1.addBottom_map] using hmap
+  subst hL'eq
+  have hrev : (_root_.Turing.PartrecToTM2.trList [y]).reverse =
+      (_root_.Turing.PartrecToTM2.trList [z]).reverse := by
+    apply List.ext_getElem?
+    intro idx
+    rw [← hnth idx, hnth'' idx]
+  have htrList : _root_.Turing.PartrecToTM2.trList [y] =
+      _root_.Turing.PartrecToTM2.trList [z] := by
+    have h1 := congrArg List.reverse hrev
+    simpa only [List.reverse_reverse] using h1
+  have h1 : _root_.Turing.PartrecToTM2.trNat y ++ [_root_.Turing.PartrecToTM2.Γ'.cons] =
+      _root_.Turing.PartrecToTM2.trNat z ++ [_root_.Turing.PartrecToTM2.Γ'.cons] := by
+    simpa [_root_.Turing.PartrecToTM2.trList] using htrList
+  have hnat : _root_.Turing.PartrecToTM2.trNat y = _root_.Turing.PartrecToTM2.trNat z :=
+    List.append_cancel_right h1
+  have hnum : (y : Num) = (z : Num) := by
+    cases hy' : (y : Num) <;> cases hz' : (z : Num) <;>
+      simp only [_root_.Turing.PartrecToTM2.trNat, hy', hz',
+        _root_.Turing.PartrecToTM2.trNum] at hnat
+    · rfl
+    · rename_i p; cases p <;> simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
+    · rename_i p; cases p <;> simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
+    · rename_i p q
+      congr 1
+      clear hy' hz'
+      induction p generalizing q with
+      | one =>
+        cases q with
+        | one => rfl
+        | bit0 q => simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
+        | bit1 q =>
+          simp only [_root_.Turing.PartrecToTM2.trPosNum, List.cons.injEq, true_and] at hnat
+          cases q <;> simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
+      | bit0 p ih =>
+        cases q with
+        | one => simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
+        | bit0 q =>
+          simp only [_root_.Turing.PartrecToTM2.trPosNum, List.cons.injEq, true_and] at hnat
+          rw [ih q hnat]
+        | bit1 q => simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
+      | bit1 p ih =>
+        cases q with
+        | one =>
+          simp only [_root_.Turing.PartrecToTM2.trPosNum, List.cons.injEq, true_and] at hnat
+          cases p <;> simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
+        | bit0 q => simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
+        | bit1 q =>
+          simp only [_root_.Turing.PartrecToTM2.trPosNum, List.cons.injEq, true_and] at hnat
+          rw [ih q hnat]
+  exact (Nat.cast_inj (R := Num)).mp hnum
+
 /-- **Computability Completeness Corollary (`Nat.Partrec'` → Minimal Gremlin)**:
-Every partial recursive function `f : List.Vector ℕ n →. ℕ` is computed by a minimal Gremlin
-traversal program using solely the 8 steps of `main.tex:558-565` (composing Mathlib's
-`ToPartrec.Code.exists_code`, `PartrecToTM2.tr_eval`, `TM2to1.tr_eval`, `TM1to0.tr_eval`, and
+Every partial recursive function `f : List.Vector ℕ n →. ℕ` is computed by a finite-state minimal
+Gremlin traversal program over the fixed tape alphabet `PartrecTapeSymbol`, fixed canonical input
+encoder `partrecEncode`, and fixed single-valued output decoder `PartrecDecode`, using solely the
+8 steps of `main.tex:558-565` (composing Mathlib's `ToPartrec.Code.exists_code`,
+`PartrecToTM2.tr_eval`, `TM2to1.tr_eval`, `TM1to0.tr_eval`, finite TM0 support, and
 `gremlin_simulates_tm0`). -/
 theorem gremlin_computes_partrec {n : ℕ} {f : List.Vector ℕ n →. ℕ} (hf : Nat.Partrec' f) :
-    ∃ (Γ Λ : Type) (_ : Inhabited Γ) (_ : Inhabited Λ)
-      (enc : List.Vector ℕ n → List Γ)
-      (dec : _root_.Turing.Tape Γ → ℕ → Prop)
-      (prog : MinimalProgram (Option Λ) Γ),
+    ∃ (Λ : Type) (_ : Fintype Λ) (_ : Inhabited Λ)
+      (prog : MinimalProgram (Option Λ) PartrecTapeSymbol),
       ∀ (v : List.Vector ℕ n) (y : ℕ),
         y ∈ f v ↔
           ∃ g_f T_f,
             g_f ∈ StateTransition.eval (prog.step lineOut lineIn)
-              (initTM0Gremlin (Λ := Λ) (enc v)) ∧
+              (initTM0Gremlin (Λ := Λ) (partrecEncode v)) ∧
             SimulatesTM0Halted g_f T_f ∧
-            dec T_f y := by
+            PartrecDecode T_f y := by
   classical
   obtain ⟨c, hc⟩ := _root_.Turing.ToPartrec.Code.exists_code hf
-  let instΛ : Inhabited _root_.Turing.PartrecToTM2.Λ' :=
+  let instΛ2 : Inhabited _root_.Turing.PartrecToTM2.Λ' :=
     ⟨_root_.Turing.PartrecToTM2.trNormal c _root_.Turing.PartrecToTM2.Cont'.halt⟩
   let M₁ := _root_.Turing.TM2to1.tr _root_.Turing.PartrecToTM2.tr
   let M₀ := _root_.Turing.TM1to0.tr M₁
-  let Γ := _root_.Turing.TM2to1.Γ' _root_.Turing.PartrecToTM2.K'
-    (fun _ ↦ _root_.Turing.PartrecToTM2.Γ')
-  let Λ := _root_.Turing.TM1to0.Λ' M₁
-  refine ⟨Γ, Λ, inferInstance, inferInstance,
-    fun v ↦ _root_.Turing.TM2to1.trInit _root_.Turing.PartrecToTM2.K'.main
-      (_root_.Turing.PartrecToTM2.trList v.1),
-    fun T y ↦ ∃ L' : _root_.Turing.ListBlank (∀ _ : _root_.Turing.PartrecToTM2.K',
-      Option _root_.Turing.PartrecToTM2.Γ'),
-      _root_.Turing.TM2to1.addBottom L' = T.right₀ ∧
-      ∀ idx : ℕ, L'.nth idx _root_.Turing.PartrecToTM2.K'.main =
-        (_root_.Turing.PartrecToTM2.trList [y]).reverse[idx]?,
-    compileTM0 M₀,
-    fun v y ↦ ?_⟩
+  let S₂ := _root_.Turing.PartrecToTM2.codeSupp c _root_.Turing.PartrecToTM2.Cont'.halt
+  have hsupp₂ : _root_.Turing.TM2.Supports _root_.Turing.PartrecToTM2.tr S₂ :=
+    _root_.Turing.PartrecToTM2.tr_supports c _root_.Turing.PartrecToTM2.Cont'.halt
+  let S₁ := _root_.Turing.TM2to1.trSupp _root_.Turing.PartrecToTM2.tr S₂
+  have hsupp₁ : _root_.Turing.TM1.Supports M₁ S₁ :=
+    _root_.Turing.TM2to1.tr_supports _ hsupp₂
+  let S₀ := _root_.Turing.TM1to0.trStmts M₁ S₁
+  have hsupp₀ : _root_.Turing.TM0.Supports M₀ (S₀ : Set (_root_.Turing.TM1to0.Λ' M₁)) :=
+    _root_.Turing.TM1to0.tr_supports _ hsupp₁
+  let Λ : Type := {q : _root_.Turing.TM1to0.Λ' M₁ // q ∈ S₀}
+  let instFinΛ : Fintype Λ := inferInstance
+  let instInhabΛ : Inhabited Λ := ⟨⟨default, hsupp₀.1⟩⟩
+  let g₁ : _root_.Turing.TM1to0.Λ' M₁ → Λ := fun q ↦
+    if hq : q ∈ S₀ then ⟨q, hq⟩ else ⟨default, hsupp₀.1⟩
+  let M₀' : _root_.Turing.TM0.Machine PartrecTapeSymbol Λ := fun q γ ↦
+    (M₀ q.1 γ).map (Prod.map g₁ id)
+  have hg₁_def : g₁ default = default := by
+    apply Subtype.ext
+    dsimp only [g₁]
+    split_ifs <;> rfl
+  have hstep_lift : ∀ c₀ : _root_.Turing.TM0.Cfg PartrecTapeSymbol (_root_.Turing.TM1to0.Λ' M₁),
+      c₀.q ∈ S₀ →
+      _root_.Turing.TM0.step M₀' ⟨g₁ c₀.q, c₀.Tape⟩ =
+        (_root_.Turing.TM0.step M₀ c₀).map fun c₁ ↦ ⟨g₁ c₁.q, c₁.Tape⟩ := by
+    intro c₀ hc₀
+    rcases c₀ with ⟨q₀, T₀⟩
+    dsimp only at hc₀ ⊢
+    have hqeq : (g₁ q₀).1 = q₀ := by simp [g₁, hc₀]
+    unfold _root_.Turing.TM0.step
+    simp only [M₀', hqeq]
+    cases h : M₀ q₀ T₀.head with
+    | none => rfl
+    | some val =>
+      rcases val with ⟨q', s⟩
+      cases s <;> rfl
+  have heval_equiv : ∀ (l : List PartrecTapeSymbol) (T_f : _root_.Turing.Tape PartrecTapeSymbol),
+      (∃ q_f' : Λ, (⟨q_f', T_f⟩ : _root_.Turing.TM0.Cfg PartrecTapeSymbol Λ) ∈
+        StateTransition.eval (_root_.Turing.TM0.step M₀') (_root_.Turing.TM0.init l)) ↔
+      (∃ q_f, (⟨q_f, T_f⟩ : _root_.Turing.TM0.Cfg PartrecTapeSymbol (_root_.Turing.TM1to0.Λ' M₁)) ∈
+        StateTransition.eval (_root_.Turing.TM0.step M₀) (_root_.Turing.TM0.init l)) := by
+    intro l T_f
+    suffices hrel : ∀ (k : ℕ)
+        (c₀ : _root_.Turing.TM0.Cfg PartrecTapeSymbol (_root_.Turing.TM1to0.Λ' M₁)),
+        c₀.q ∈ S₀ →
+        ((∃ q_f' : Λ,
+          Relation.RelatesInSteps (fun a b ↦ b ∈ _root_.Turing.TM0.step M₀' a)
+            ⟨g₁ c₀.q, c₀.Tape⟩ ⟨q_f', T_f⟩ k ∧
+          _root_.Turing.TM0.step M₀' ⟨q_f', T_f⟩ = none) ↔
+        (∃ q_f,
+          Relation.RelatesInSteps (fun a b ↦ b ∈ _root_.Turing.TM0.step M₀ a) c₀ ⟨q_f, T_f⟩ k ∧
+          _root_.Turing.TM0.step M₀ ⟨q_f, T_f⟩ = none)) by
+      simp only [StateTransition.mem_eval, StateTransition.Reaches]
+      constructor
+      · rintro ⟨q_f', hreach, hstop⟩
+        rcases hreach.relatesInSteps with ⟨k, hk⟩
+        have hk' : Relation.RelatesInSteps (fun a b ↦ b ∈ _root_.Turing.TM0.step M₀' a)
+            ⟨g₁ (_root_.Turing.TM0.init (Λ := _root_.Turing.TM1to0.Λ' M₁) l).q,
+              (_root_.Turing.TM0.init (Λ := _root_.Turing.TM1to0.Λ' M₁) l).Tape⟩
+            ⟨q_f', T_f⟩ k := by
+          simpa [_root_.Turing.TM0.init, hg₁_def] using hk
+        obtain ⟨q_f, hMrel, hMstop⟩ := (hrel k _ hsupp₀.1).mp ⟨q_f', hk', hstop⟩
+        exact ⟨q_f, hMrel.reflTransGen, hMstop⟩
+      · rintro ⟨q_f, hreach, hstop⟩
+        rcases hreach.relatesInSteps with ⟨k, hk⟩
+        obtain ⟨q_f', hMrel, hMstop⟩ := (hrel k _ hsupp₀.1).mpr ⟨q_f, hk, hstop⟩
+        refine ⟨q_f', ?_, hMstop⟩
+        have hMrel' : Relation.RelatesInSteps (fun a b ↦ b ∈ _root_.Turing.TM0.step M₀' a)
+            (_root_.Turing.TM0.init l) ⟨q_f', T_f⟩ k := by
+          simpa [_root_.Turing.TM0.init, hg₁_def] using hMrel
+        exact hMrel'.reflTransGen
+    intro k
+    induction k with
+    | zero =>
+      intro c₀ hc₀
+      constructor
+      · rintro ⟨q_f', hr, hstop⟩
+        have hcfgEq : (⟨g₁ c₀.q, c₀.Tape⟩ : _root_.Turing.TM0.Cfg PartrecTapeSymbol Λ) =
+            ⟨q_f', T_f⟩ := by
+          cases hr; rfl
+        have hTapeEq : c₀.Tape = T_f := congrArg _root_.Turing.TM0.Cfg.Tape hcfgEq
+        have hqEq : g₁ c₀.q = q_f' := congrArg _root_.Turing.TM0.Cfg.q hcfgEq
+        refine ⟨c₀.q, ?_, ?_⟩
+        · rw [← hTapeEq]
+          exact Relation.RelatesInSteps.refl c₀
+        · have hs := hstep_lift c₀ hc₀
+          rw [hqEq, hTapeEq, hstop] at hs
+          cases h : _root_.Turing.TM0.step M₀ c₀ with
+          | none => rw [← hTapeEq]; exact h
+          | some _ => simp [h] at hs
+      · rintro ⟨q_f, hr, hstop⟩
+        have hcfgEq : c₀ = ⟨q_f, T_f⟩ := by cases hr; rfl
+        have hTapeEq : c₀.Tape = T_f := congrArg _root_.Turing.TM0.Cfg.Tape hcfgEq
+        refine ⟨g₁ c₀.q, ?_, ?_⟩
+        · rw [← hTapeEq]
+          exact Relation.RelatesInSteps.refl _
+        · rw [← hTapeEq, hstep_lift c₀ hc₀, hcfgEq, hstop]
+          rfl
+    | succ k ih =>
+      intro c₀ hc₀
+      have hs := hstep_lift c₀ hc₀
+      constructor
+      · rintro ⟨q_f', hr, hstop⟩
+        obtain ⟨c₁', hc₁', hrest⟩ := relatesInSteps_succ_head_iff.mp hr
+        cases hM : _root_.Turing.TM0.step M₀ c₀ with
+        | none =>
+          rw [hM, Option.map_none] at hs
+          rw [Option.mem_def, hs] at hc₁'
+          cases hc₁'
+        | some c₁ =>
+          have hc₁q : c₁.q ∈ S₀ :=
+            _root_.Turing.TM0.step_supports M₀ hsupp₀ (Option.mem_def.mpr hM) hc₀
+          rw [hM, Option.map_some] at hs
+          rw [Option.mem_def, hs, Option.some.injEq] at hc₁'
+          subst hc₁'
+          obtain ⟨q_f, hMrest, hMstop⟩ := (ih c₁ hc₁q).mp ⟨q_f', hrest, hstop⟩
+          exact ⟨q_f, Relation.RelatesInSteps.head _ _ _ _ (Option.mem_def.mpr hM) hMrest, hMstop⟩
+      · rintro ⟨q_f, hr, hstop⟩
+        obtain ⟨c₁, hc₁, hrest⟩ := relatesInSteps_succ_head_iff.mp hr
+        have hc₁q : c₁.q ∈ S₀ := _root_.Turing.TM0.step_supports M₀ hsupp₀ hc₁ hc₀
+        rw [Option.mem_def] at hc₁
+        rw [hc₁, Option.map_some] at hs
+        obtain ⟨q_f', hMrest, hMstop⟩ := (ih c₁ hc₁q).mpr ⟨q_f, hrest, hstop⟩
+        exact ⟨q_f', Relation.RelatesInSteps.head _ _ _ _ (Option.mem_def.mpr hs) hMrest,
+          hMstop⟩
+  refine ⟨Λ, instFinΛ, instInhabΛ, compileTM0 M₀', fun v y ↦ ?_⟩
   have hinitEq :
       _root_.Turing.TM2.init (Λ := _root_.Turing.PartrecToTM2.Λ')
         (σ := Option _root_.Turing.PartrecToTM2.Γ')
@@ -1133,19 +1329,17 @@ theorem gremlin_computes_partrec {n : ℕ} {f : List.Vector ℕ n →. ℕ} (hf 
         _root_.Turing.PartrecToTM2.K'.main (_root_.Turing.PartrecToTM2.trList v.1) hL₁' h2
     simp only [_root_.Turing.TM0.eval, Part.mem_map_iff] at hL₁
     rcases hL₁ with ⟨⟨q_f, T_f⟩, hcfg, hright⟩
-    obtain ⟨g_f, hg_f, hsim⟩ := (gremlin_simulates_tm0 M₀ _ T_f).mpr ⟨q_f, hcfg⟩
+    obtain ⟨q_f', hcfg'⟩ := (heval_equiv (partrecEncode v) T_f).mpr ⟨q_f, hcfg⟩
+    obtain ⟨g_f, hg_f, hsim⟩ := (gremlin_simulates_tm0 M₀' (partrecEncode v) T_f).mpr ⟨q_f', hcfg'⟩
     refine ⟨g_f, T_f, hg_f, hsim, L', hbot.trans hright.symm, fun idx ↦ ?_⟩
     rw [_root_.Turing.TM2to1.stk_nth_val idx (hproj _root_.Turing.PartrecToTM2.K'.main), hSmain]
-  · rintro ⟨g_f, T_f, hg_f, hsim, L', hbot, hnth⟩
-    obtain ⟨q_f, hcfg⟩ := (gremlin_simulates_tm0 M₀ _ T_f).mp ⟨g_f, hg_f, hsim⟩
-    have hL₁ : T_f.right₀ ∈ _root_.Turing.TM0.eval M₀
-        (_root_.Turing.TM2to1.trInit _root_.Turing.PartrecToTM2.K'.main
-          (_root_.Turing.PartrecToTM2.trList v.1)) := by
+  · rintro ⟨g_f, T_f, hg_f, hsim, hdec⟩
+    obtain ⟨q_f', hcfg'⟩ := (gremlin_simulates_tm0 M₀' (partrecEncode v) T_f).mp ⟨g_f, hg_f, hsim⟩
+    obtain ⟨q_f, hcfg⟩ := (heval_equiv (partrecEncode v) T_f).mp ⟨q_f', hcfg'⟩
+    have hL₁ : T_f.right₀ ∈ _root_.Turing.TM0.eval M₀ (partrecEncode v) := by
       rw [_root_.Turing.TM0.eval, Part.mem_map_iff]
       exact ⟨⟨q_f, T_f⟩, hcfg, rfl⟩
-    have hL₁' : T_f.right₀ ∈ _root_.Turing.TM1.eval M₁
-        (_root_.Turing.TM2to1.trInit _root_.Turing.PartrecToTM2.K'.main
-          (_root_.Turing.PartrecToTM2.trList v.1)) := by
+    have hL₁' : T_f.right₀ ∈ _root_.Turing.TM1.eval M₁ (partrecEncode v) := by
       rwa [← _root_.Turing.TM1to0.tr_eval]
     have hdom2 : (_root_.Turing.TM2.eval _root_.Turing.PartrecToTM2.tr
         _root_.Turing.PartrecToTM2.K'.main (_root_.Turing.PartrecToTM2.trList v.1)).Dom :=
@@ -1157,63 +1351,10 @@ theorem gremlin_computes_partrec {n : ℕ} {f : List.Vector ℕ n →. ℕ} (hf 
     obtain ⟨S, L'', hbot'', hproj'', hSmain''⟩ :=
       _root_.Turing.TM2to1.tr_eval (M := _root_.Turing.PartrecToTM2.tr)
         _root_.Turing.PartrecToTM2.K'.main (_root_.Turing.PartrecToTM2.trList v.1) hL₁' hout
-    have hL'eq : L' = L'' := by
-      have hmap := congrArg (fun x ↦ x.map ⟨Prod.snd, rfl⟩) (hbot.trans hbot''.symm)
-      simpa [_root_.Turing.TM2to1.addBottom_map] using hmap
-    subst hL'eq
-    have hrev : (_root_.Turing.PartrecToTM2.trList [y]).reverse =
-        (_root_.Turing.PartrecToTM2.trList [z]).reverse := by
-      apply List.ext_getElem?
-      intro idx
-      rw [← hnth idx,
-        _root_.Turing.TM2to1.stk_nth_val idx (hproj'' _root_.Turing.PartrecToTM2.K'.main),
-        hSmain'']
-    have htrList : _root_.Turing.PartrecToTM2.trList [y] =
-        _root_.Turing.PartrecToTM2.trList [z] := by
-      have h1 := congrArg List.reverse hrev
-      simpa only [List.reverse_reverse] using h1
-    have hyz : y = z := by
-      have h1 : _root_.Turing.PartrecToTM2.trNat y ++ [_root_.Turing.PartrecToTM2.Γ'.cons] =
-          _root_.Turing.PartrecToTM2.trNat z ++ [_root_.Turing.PartrecToTM2.Γ'.cons] := by
-        simpa [_root_.Turing.PartrecToTM2.trList] using htrList
-      have hnat : _root_.Turing.PartrecToTM2.trNat y = _root_.Turing.PartrecToTM2.trNat z :=
-        List.append_cancel_right h1
-      have hnum : (y : Num) = (z : Num) := by
-        cases hy' : (y : Num) <;> cases hz' : (z : Num) <;>
-          simp only [_root_.Turing.PartrecToTM2.trNat, hy', hz',
-            _root_.Turing.PartrecToTM2.trNum] at hnat
-        · rfl
-        · rename_i p; cases p <;> simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
-        · rename_i p; cases p <;> simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
-        · rename_i p q
-          congr 1
-          clear hy' hz'
-          induction p generalizing q with
-          | one =>
-            cases q with
-            | one => rfl
-            | bit0 q => simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
-            | bit1 q =>
-              simp only [_root_.Turing.PartrecToTM2.trPosNum, List.cons.injEq, true_and] at hnat
-              cases q <;> simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
-          | bit0 p ih =>
-            cases q with
-            | one => simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
-            | bit0 q =>
-              simp only [_root_.Turing.PartrecToTM2.trPosNum, List.cons.injEq, true_and] at hnat
-              rw [ih q hnat]
-            | bit1 q => simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
-          | bit1 p ih =>
-            cases q with
-            | one =>
-              simp only [_root_.Turing.PartrecToTM2.trPosNum, List.cons.injEq, true_and] at hnat
-              cases p <;> simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
-            | bit0 q => simp [_root_.Turing.PartrecToTM2.trPosNum] at hnat
-            | bit1 q =>
-              simp only [_root_.Turing.PartrecToTM2.trPosNum, List.cons.injEq, true_and] at hnat
-              rw [ih q hnat]
-      exact (Nat.cast_inj (R := Num)).mp hnum
-    exact hyz ▸ hz
+    have hdec_z : PartrecDecode T_f z := ⟨L'', hbot'', fun idx ↦ by
+      rw [_root_.Turing.TM2to1.stk_nth_val idx (hproj'' _root_.Turing.PartrecToTM2.K'.main),
+        hSmain'']⟩
+    exact (partrecDecode_unique hdec hdec_z) ▸ hz
 
 end UpstreamBridges
 

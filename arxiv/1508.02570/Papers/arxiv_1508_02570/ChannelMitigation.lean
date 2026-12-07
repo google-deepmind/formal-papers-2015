@@ -20,48 +20,54 @@ import Mathlib.Tactic.Positivity
 # Jamming Mitigation Strategies and Orthogonal Array / MDS Equivalence
 
 This module formalizes channel multiplicities, the three jamming mitigation strategies (`M1`, `M2`,
-`M3`), the uniform-coalition channel guessing probability, the equivalence between index-`1`
-orthogonal arrays and `(v, m ^ t', m; v - t' + 1)`-MDS frequency hopping schemes, and consecutive
-time-slot prefix multiplicities.
+`M3`), the uniform-coalition channel guessing probability (Equation (13)), Definition 4.7
+orthogonal arrays (`OA_μ(k, v, m, t')`), the equivalence between index-`1` orthogonal arrays and
+`(v, m ^ t', m; v - t' + 1)`-MDS frequency hopping schemes, and consecutive time-slot prefix
+multiplicities.
 
 ## Main declarations
 
 * `Papers.arxiv_1508_02570.channelMultiplicity`, `Papers.arxiv_1508_02570.MitigationM1`,
   `Papers.arxiv_1508_02570.jammer_reduces_throughput_zero_of_active_eq_scheme`:
-  per-slot channel multiplicities, active-channel bounds, mitigation strategy `M1` (`active ⊂ S`),
-  and collapse of jammed throughput to `0` when `active = S`.
+  per-slot channel multiplicities, active-channel bounds, mitigation strategy `M1` (`active ⊂ S`,
+  `main.tex:744`), and collapse of jammed throughput to `0` when `active = S` (`main.tex:737-740`).
 * `Papers.arxiv_1508_02570.activeChannelProb`,
   `Papers.arxiv_1508_02570.card_powersetCard_filter_channel_active`,
   `Papers.arxiv_1508_02570.prob_channel_active_eq_activeChannelProb`,
   `Papers.arxiv_1508_02570.activeChannelProb_mono`,
   `Papers.arxiv_1508_02570.MitigationM2`,
   `Papers.arxiv_1508_02570.activeChannelProb_const_of_mitigationM2`:
-  exact uniform-coalition channel activity probability, monotonicity and maximum-multiplicity
-  optimality, mitigation strategy `M2`, and constant guessing probability across all slots and
-  channels.
+  exact uniform-coalition channel activity probability (Equation (13), `main.tex:755-757`),
+  maximum-multiplicity optimality (`main.tex:759-763`), mitigation strategy `M2`
+  (`main.tex:769-773`), and constant guessing probability across all slots and channels.
 * `Papers.arxiv_1508_02570.transitionMultiplicity`, `Papers.arxiv_1508_02570.MitigationM3`,
   `Papers.arxiv_1508_02570.mitigationM2_of_isOrthogonalArray`,
   `Papers.arxiv_1508_02570.mitigationM3_of_isOrthogonalArray`,
+  `Papers.arxiv_1508_02570.isOrthogonalArray_pred_of_isOrthogonalArray`,
+  `Papers.arxiv_1508_02570.card_eq_mul_pow_of_isOrthogonalArray`,
   `Papers.arxiv_1508_02570.matrix_isOrthogonalArray_one_iff_isFHSCode_mds`,
   `Papers.arxiv_1508_02570.isFHSCode_mds_of_matrix_isOrthogonalArray_one`,
   `Papers.arxiv_1508_02570.isOrthogonalArray_one_iff_isFHSCode_mds`,
   `Papers.arxiv_1508_02570.card_filter_prefix_eq_pow_of_isFHSCode_mds`,
   `Papers.arxiv_1508_02570.exists_isFHSCode_mds_mitigation_witness`:
-  consecutive-slot transition multiplicities, mitigation strategy `M3`, orthogonal-array / MDS
-  FHS equivalence, consecutive-slot prefix multiplicities `m ^ (t' - r)`, and joint non-vacuity
-  witness over `ZMod 3`.
+  consecutive-slot transition multiplicities, mitigation strategy `M3` (`main.tex:780-785`),
+  Definition 4.7 orthogonal arrays (`main.tex:793-803`), orthogonal-array / MDS FHS equivalence
+  (`main.tex:841-843`), consecutive-slot prefix multiplicities `m ^ (t' - r)`, and joint
+  non-vacuity witness over `ZMod 3`.
 
 ## Source correspondence
 
 * Mwawi M. Nyirenda, Siaw-Lynn Ng, and Keith M. Martin, *A Combinatorial Model of Interference
-  in Frequency Hopping Schemes*, `arXiv:1508.02570v1`
-  (`archive.tex`, lines 365–401, Section 4.3 `\label{jptycfc}`):
-  * Lines 369–378: channel multiplicities, active channels, mitigation `M1`, and
-    zero throughput when `active = S`.
-  * Lines 379–386: Equation (15) active-channel guessing
-    probability, maximum-multiplicity optimality, and mitigation `M2`.
-  * Lines 387–401 (`\label{m3}`, Definition 4.7, Theorem 4.8 `\label{equivalence}`): mitigation
-    `M3`, orthogonal arrays, MDS FHS equivalence, and consecutive-slot prefix multiplicities.
+  in Frequency Hopping Schemes*, `arXiv:1508.02570v1` (`main.tex`, lines 708–845, Section 4.1):
+  * Lines 708–745 (`main.tex:708-745`): channel multiplicities, active channels, mitigation `M1`
+    (`main.tex:744`), and zero throughput when `active = S` (`main.tex:737-740`).
+  * Lines 748–773 (`main.tex:748-773`): Equation (13) (`main.tex:755-757`) active-channel
+    guessing probability, maximum-multiplicity optimality, and mitigation `M2` (`main.tex:769-773`).
+  * Lines 775–803 (`main.tex:775-803`): mitigation `M3` (`main.tex:780-785`), Definition 4.7
+    (`main.tex:793-800`) orthogonal arrays `OA_μ(k, v, m, t')`, strength-reduction `OA_{μm}` and
+    size `k = μ * m ^ t'` (`main.tex:802-803`).
+  * Lines 841–845 (`main.tex:841-845`): equivalence between `OA_1(m ^ t', v, m, t')` and
+    `(v, m ^ t', m; v - t' + 1)`-MDS codes and consecutive-slot prefix multiplicities.
 
 ## Formalization notes
 
@@ -121,7 +127,7 @@ theorem card_image_eval_le_card {v : ℕ} {F : Type*} [DecidableEq F]
     (active.image fun X ↦ X t).card ≤ w + 1 :=
   hcard ▸ Finset.card_image_le
 
-/-- First jamming mitigation requirement: the active session coalition `active` must be a proper
+/-- Mitigation `M1` (`main.tex:744`): the active session coalition `active` must be a proper
 subset of the frequency hopping scheme `S`. -/
 def MitigationM1 {v : ℕ} {F : Type*} (active S : Finset (Fin v → F)) : Prop :=
   active ⊂ S
@@ -133,9 +139,10 @@ theorem mitigationM1_def {v : ℕ} {F : Type*} (active S : Finset (Fin v → F))
 theorem mitigationM1_iff {v : ℕ} {F : Type*} {active S : Finset (Fin v → F)} :
     MitigationM1 active S ↔ active ⊂ S := by rfl
 
-/-- Failure of jamming resistance when `active = S`: jamming any single known sequence `X ∈ S`
-forces `X` to be active, reducing its jammed sequence throughput, the active session's worst-case
-jammed throughput, and the scheme's worst-case jammed `w`-throughput to `0`. -/
+/-- Failure of jamming resistance when `active = S` (`main.tex:737-740`): jamming any single known
+sequence `X ∈ S` forces `X` to be active, reducing its jammed sequence throughput, the active
+session's worst-case jammed throughput, and the scheme's worst-case jammed `w`-throughput to `0`.
+-/
 theorem jammer_reduces_throughput_zero_of_active_eq_scheme {v : ℕ} {F : Type*} [DecidableEq F]
     (hv : 1 ≤ v) {active S : Finset (Fin v → F)} (hactive : active = S)
     {X : Fin v → F} (hX : X ∈ S) :
@@ -157,9 +164,9 @@ theorem jammer_reduces_throughput_zero_of_active_eq_scheme {v : ℕ} {F : Type*}
 
 /-! ### Channel Guessing Probability and Mitigation M2 -/
 
-/-- Closed-form probability `1 - C(k - a, w + 1) / C(k, w + 1)` that a frequency channel of
-multiplicity `a` is used by at least one sequence in a uniformly chosen `(w + 1)`-subset of a
-scheme of size `k`. -/
+/-- Equation (13) (`main.tex:755-757`): closed-form probability `1 - C(k - a, w + 1) / C(k, w + 1)`
+that a frequency channel of multiplicity `a` is used by at least one sequence in a uniformly chosen
+`(w + 1)`-subset of a scheme of size `k`. -/
 noncomputable def activeChannelProb (k w a : ℕ) : ℝ :=
   1 - ((k - a).choose (w + 1) : ℝ) / (k.choose (w + 1) : ℝ)
 
@@ -202,9 +209,9 @@ theorem card_powersetCard_filter_channel_active {v : ℕ} {F : Type*} [Decidable
     Nat.choose_le_choose (w + 1) (Nat.sub_le _ _)
   omega
 
-/-- Over a uniformly random `(w + 1)`-coalition of `S` (`w < S.card`), the fraction of coalitions
-using channel `f` at time slot `t` equals `activeChannelProb S.card w (channelMultiplicity S t f)`.
--/
+/-- Equation (13) (`main.tex:755-757`): over a uniformly random `(w + 1)`-coalition of `S`
+(`w < S.card`), the fraction of coalitions using channel `f` at time slot `t` equals
+`activeChannelProb S.card w (channelMultiplicity S t f)`. -/
 theorem prob_channel_active_eq_activeChannelProb {v : ℕ} {F : Type*} [DecidableEq F]
     {S : Finset (Fin v → F)} {w : ℕ} (hw : w < S.card) (t : Fin v) (f : F) :
     (((S.powersetCard (w + 1)).filter fun A ↦ ∃ X ∈ A, X t = f).card : ℝ) /
@@ -248,8 +255,9 @@ theorem activeChannelProb_le_one (k w a : ℕ) : activeChannelProb k w a ≤ 1 :
   have hdiv : 0 ≤ ((k - a).choose (w + 1) : ℝ) / (k.choose (w + 1) : ℝ) := by positivity
   linarith
 
-/-- Selecting a channel `i` of maximum multiplicity at time slot `t` maximizes the channel
-activity probability over all channels `j : F`. -/
+/-- Maximum-multiplicity optimality (`main.tex:759-763`): selecting a channel `i` of maximum
+multiplicity at time slot `t` maximizes the channel activity probability over all channels `j : F`.
+-/
 theorem activeChannelProb_max_of_forall_channelMultiplicity_le {v : ℕ} {F : Type*} [DecidableEq F]
     {S : Finset (Fin v → F)} (w : ℕ) {t : Fin v} {i : F}
     (hmax : ∀ j : F, channelMultiplicity S t j ≤ channelMultiplicity S t i) (j : F) :
@@ -257,7 +265,7 @@ theorem activeChannelProb_max_of_forall_channelMultiplicity_le {v : ℕ} {F : Ty
       activeChannelProb S.card w (channelMultiplicity S t i) :=
   activeChannelProb_mono S.card w (hmax j)
 
-/-- Second jamming mitigation requirement: at every time slot `t`, all frequency channels in `F`
+/-- Mitigation `M2` (`main.tex:769-773`): at every time slot `t`, all frequency channels in `F`
 appear with equal multiplicity across `S`. -/
 def MitigationM2 {v : ℕ} {F : Type*} [DecidableEq F] (S : Finset (Fin v → F)) : Prop :=
   ∀ (t : Fin v) (f₁ f₂ : F), channelMultiplicity S t f₁ = channelMultiplicity S t f₂
@@ -314,7 +322,7 @@ theorem transitionMultiplicity_apply {v : ℕ} {F : Type*} [DecidableEq F]
     transitionMultiplicity S t₁ t₂ f₁ f₂ =
       (S.filter fun X ↦ X t₁ = f₁ ∧ X t₂ = f₂).card := by rfl
 
-/-- Third jamming mitigation requirement: conditioned on using channel `i` at time slot `t`, all
+/-- Mitigation `M3` (`main.tex:780-785`): conditioned on using channel `i` at time slot `t`, all
 channels `j` at the next time slot `t + 1` occur with equal multiplicity. -/
 def MitigationM3 {v : ℕ} {F : Type*} [DecidableEq F] (S : Finset (Fin v → F)) : Prop :=
   ∀ (t : ℕ) (ht : t + 1 < v) (i j₁ j₂ : F),
@@ -334,7 +342,8 @@ theorem mitigationM3_iff {v : ℕ} {F : Type*} [DecidableEq F] {S : Finset (Fin 
         transitionMultiplicity S ⟨t, by omega⟩ ⟨t + 1, ht⟩ i j₁ =
           transitionMultiplicity S ⟨t, by omega⟩ ⟨t + 1, ht⟩ i j₂ := by rfl
 
-/-- Every orthogonal array `S` of strength `t' ≥ 1` (`t' ≤ v`) satisfies `MitigationM2`. -/
+/-- Every Definition 4.7 orthogonal array `S` (`main.tex:793-800`) of strength `t' ≥ 1`
+(`t' ≤ v`) satisfies `MitigationM2` (`main.tex:787-791`). -/
 theorem mitigationM2_of_isOrthogonalArray {v : ℕ} {F : Type*} [Finite F] [DecidableEq F]
     {S : Finset (Fin v → F)} {t' μ : ℕ} (hOA : S.IsOrthogonalArray t' μ)
     (ht1 : 1 ≤ t') (ht : t' ≤ v) :
@@ -345,7 +354,8 @@ theorem mitigationM2_of_isOrthogonalArray {v : ℕ} {F : Type*} [Finite F] [Deci
   rw [channelMultiplicity_apply, channelMultiplicity_apply,
     hOA.card_filter_eval_eq ht1 ht_fin t f₁, hOA.card_filter_eval_eq ht1 ht_fin t f₂]
 
-/-- Every orthogonal array `S` of strength `t' ≥ 2` (`t' ≤ v`) satisfies `MitigationM3`. -/
+/-- Every Definition 4.7 orthogonal array `S` (`main.tex:793-800`) of strength `t' ≥ 2`
+(`t' ≤ v`) satisfies `MitigationM3` (`main.tex:787-791`). -/
 theorem mitigationM3_of_isOrthogonalArray {v : ℕ} {F : Type*} [Finite F] [DecidableEq F]
     {S : Finset (Fin v → F)} {t' μ : ℕ} (hOA : S.IsOrthogonalArray t' μ)
     (ht2 : 2 ≤ t') (ht : t' ≤ v) :
@@ -361,8 +371,29 @@ theorem mitigationM3_of_isOrthogonalArray {v : ℕ} {F : Type*} [Finite F] [Deci
     hOA.card_filter_eval_pair_eq ht2 ht_fin hne i j₁,
     hOA.card_filter_eval_pair_eq ht2 ht_fin hne i j₂]
 
-/-- Equivalence between a canonical index-`1` matrix orthogonal array `OA₁(m ^ t', v, m, t')`
-and the `(v, m ^ t', m; v - t' + 1)`-MDS frequency hopping code property of its row set
+/-- Strength reduction (`main.tex:802-803`): any orthogonal array `OA_μ(k, v, m, t')` with
+`1 ≤ t' ≤ v` is also an orthogonal array `OA_{μ * m}(k, v, m, t' - 1)`. -/
+theorem isOrthogonalArray_pred_of_isOrthogonalArray {v m t' μ : ℕ}
+    {F : Type*} [Fintype F]
+    {S : Finset (Fin v → F)} (hOA : S.IsOrthogonalArray t' μ)
+    (hm_card : Fintype.card F = m) (ht1 : 1 ≤ t') (ht : t' ≤ v) :
+    S.IsOrthogonalArray (t' - 1) (μ * m) := by
+  have hmono := hOA.mono_strength (u := t' - 1) (Nat.sub_le t' 1) (by simpa using ht)
+  have hexp : t' - (t' - 1) = 1 := by omega
+  simpa [hm_card, hexp] using hmono
+
+/-- Scheme size identity (`main.tex:802-803`): an orthogonal array `OA_μ(k, v, m, t')` (`t' ≤ v`)
+over an `m`-channel alphabet satisfies `k = μ * m ^ t'`. -/
+theorem card_eq_mul_pow_of_isOrthogonalArray {v m t' μ : ℕ}
+    {F : Type*} [Fintype F]
+    {S : Finset (Fin v → F)} (hOA : S.IsOrthogonalArray t' μ)
+    (hm_card : Fintype.card F = m) (ht : t' ≤ v) :
+    S.card = μ * m ^ t' := by
+  simpa [hm_card] using hOA.card_eq (by simpa using ht)
+
+/-- Equivalence (`main.tex:841-843`) between a canonical index-`1` matrix orthogonal array
+`OA₁(m ^ t', v, m, t')` (Definition 4.7, `main.tex:793-800`) and the
+`(v, m ^ t', m; v - t' + 1)`-MDS frequency hopping code property of its row set
 `Finset.univ.image A`. -/
 theorem matrix_isOrthogonalArray_one_iff_isFHSCode_mds
     {v m t' : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
@@ -397,7 +428,7 @@ theorem matrix_isOrthogonalArray_one_iff_isFHSCode_mds
     simpa using hd
 
 /-- A canonical index-`1` matrix orthogonal array `OA₁(m ^ t', v, m, t')` yields a
-`(v, m ^ t', m; v - t' + 1)`-MDS frequency hopping code. -/
+`(v, m ^ t', m; v - t' + 1)`-MDS frequency hopping code (`main.tex:841-843`). -/
 theorem isFHSCode_mds_of_matrix_isOrthogonalArray_one
     {v m t' : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
     {A : Matrix (Fin (m ^ t')) (Fin v) F}
@@ -406,7 +437,8 @@ theorem isFHSCode_mds_of_matrix_isOrthogonalArray_one
     IsFHSCode v (m ^ t') m (v - t' + 1) (Finset.univ.image A) :=
   (matrix_isOrthogonalArray_one_iff_isFHSCode_mds hm_card hm ht1 ht).mp hOA
 
-/-- Scheme-level equivalence between an index-`1` orthogonal array of strength `t'` and a
+/-- Scheme-level equivalence (`main.tex:841-843`) between an index-`1` orthogonal array
+`OA₁(m ^ t', v, m, t')` (Definition 4.7, `main.tex:793-800`) and a
 `(v, m ^ t', m; v - t' + 1)`-MDS frequency hopping code. -/
 theorem isOrthogonalArray_one_iff_isFHSCode_mds
     {v m t' : ℕ} {F : Type*} [Fintype F] [DecidableEq F]

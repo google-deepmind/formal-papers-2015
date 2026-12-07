@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Johan Kok, Susanth C., Sunny Joseph
-   Kalayathankal, "A Study on Linear Jaco Graphs", arXiv:1506.06538 (v2),
-   https://arxiv.org/abs/1506.06538v2. Original paper copyright (c) 2015 the author(s), licensed
+   Kalayathankal, "A Study on Linear Jaco Graphs", arXiv:1506.06538 (v1),
+   https://arxiv.org/abs/1506.06538v1. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -20,7 +20,7 @@ import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 # Linear Function Recovery, Maximum Out-Neighbors, and `m = 0` Clique Unions
 
 This module formalizes Section 3.1 of Kok, Susanth, and Kalayathankal, *A Study on Linear Jaco
-Graphs* (`arXiv:1506.06538v2`, `Linear_Function_Jaco__V2.tex`), covering simultaneous linear
+Graphs* (`arXiv:1506.06538v1`, `Linear_Function_Jaco__V2.tex`), covering simultaneous linear
 parameter recovery, the minimal two-saturated order `J_{f(2)+1}(f)`, maximum out-neighbor index
 differences (Proposition 3.9), `f`-related linear Jaco graphs, exact characterization and
 disjoint clique union isomorphism for `m = 0`, Illustration 3, complete-graph characterization,
@@ -58,7 +58,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-- `Linear_Function_Jaco__V2.tex` (`arXiv:1506.06538v2`),
+- `Linear_Function_Jaco__V2.tex` (`arXiv:1506.06538v1`),
   Section 3.1 (lines 265–288):
   - **Simultaneous equations & `J_{f(2)+1}(f)`**: `recover_linearFun_params`,
     `smallest_two_saturated_order`, `not_two_saturated_of_lt`.

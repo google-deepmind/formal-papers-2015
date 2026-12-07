@@ -1,15 +1,17 @@
-# On the Curling Number of Certain Graphs (`arXiv:1506.00813v1`)
+# On the Curling Number of Certain Graphs (`arXiv:1506.00813v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of *On the Curling Number of Certain Graphs* by Johan Kok, Sudev Naduvath, and
-Chithra Sudev (`arXiv:1506.00813v1`), verified under standard Lean axioms (`propext`,
+Chithra Sudev (`arXiv:1506.00813v2`), verified under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
 The notes below record mathematical statement discrepancies identified while formalizing
 Johan Kok, Sudev Naduvath, and Chithra Sudev, *On the Curling Number of Certain Graphs*,
-`arXiv:1506.00813v1` (`main.tex`). Every item below applies to the
-compiled text of `arXiv:1506.00813v1` under the paper's standing assumption that graphs are finite,
+`arXiv:1506.00813v2` (`main.tex`). Every item below applies to the
+compiled text of `arXiv:1506.00813v2` under the paper's standing assumption that graphs are finite,
 simple, and connected, and is paired with both a compiling counterexample and a sharp repaired
 statement in `Papers.arxiv_1506_00813`.
 
@@ -21,7 +23,7 @@ numbering.)*
 
 ### 1. Curling Index Formula for $\mathrm{ic}(G) \ge 3$ (`Theorem 2.6`, `main.tex` lines 131–147; `Illustration 3.2`, lines 434–448 and 459)
 
-- **Compiled statement (`arXiv:1506.00813v1`)**: Theorem 2.6 states that the
+- **Compiled statement (`arXiv:1506.00813v2`)**: Theorem 2.6 states that the
   number of curling subsequences $\vartheta(G)$ of a simple connected graph $G$ is $1$ if
   $\mathrm{ic}(G) = 1$ and $\mathrm{ic}(G) + \mathrm{ic}(G)!$ otherwise. Rows $18 \le n \le 25$ of
   the Jaco-graph table in Illustration 3.2 (`main.tex` lines 434–448) apply this
@@ -63,7 +65,7 @@ numbering.)*
 
 ### 2. Small-Order Thresholds for Wheel and Ladder Examples and the Moore Bound for General Cages (`Section 2.1`, `main.tex` lines 221–232)
 
-- **Compiled text (`arXiv:1506.00813v1`)**:
+- **Compiled text (`arXiv:1506.00813v2`)**:
   1. Item 5 (`main.tex` line 221) writes the degree sequence of the wheel graph
      $W_n = C_{n-1} + K_1$ as $(n-1)^1 \circ (3)^{n-1}$ and concludes
      $\mathrm{cn}(W_n) = \mathrm{cn}^c(W_n) = n - 1$.
@@ -112,7 +114,7 @@ numbering.)*
 
 ### 3. Boundary Multiplicity Conditions in Single-Edge Deletion (`Theorem 2.22`, `main.tex` lines 350–366)
 
-- **Compiled statement (`arXiv:1506.00813v1`)**: For a graph $G$ with strictly decreasing distinct
+- **Compiled statement (`arXiv:1506.00813v2`)**: For a graph $G$ with strictly decreasing distinct
   degrees $(d_1)^{t_1} \circ \dots \circ (d_l)^{t_l}$ and adjacent vertices $u, v$ of degree $d_j$
   with $t_j = t^*_j + 2 \ge 2$, Theorem 2.22 asserts $\mathrm{cn}^c(G - uv) \ge \mathrm{cn}^c(G)$ if
   $t^*_j \ge t_{j+1}$ and $\mathrm{cn}^c(G - uv) < \mathrm{cn}^c(G)$ if $t^*_j < t_{j+1}$.
@@ -147,7 +149,7 @@ numbering.)*
 
 ### 4. Rasta Graph Compound Curling Numbers and Maximal Summand Sets (`Theorem 2.15`, `Lemma 2.17`, `Corollary 2.18`, `Illustration 2.19`, `Corollary 2.20`, `main.tex` lines 286–337)
 
-- **Compiled statements (`arXiv:1506.00813v1`)**:
+- **Compiled statements (`arXiv:1506.00813v2`)**:
   1. Theorem 2.15 (`main.tex` lines 286–297) writes $\mathrm{cn}^c(G^{(l)}) =
      \prod_{i=1, i \ne 3}^l t_i$ (for $l \ne 3$) and $\mathrm{cn}^c(G^{(3)}) = t_2(t_1 + t_3)$.
   2. Lemma 2.17 (`main.tex` lines 307–312) states that for $n \ge 3$, the
@@ -197,7 +199,7 @@ numbering.)*
 
 ### 5. Hyperfactorial Quotient Formula for Set-Graphs (`Proposition 4.5`, `main.tex` lines 510–515)
 
-- **Compiled statement (`arXiv:1506.00813v1`)**: Proposition 4.5 states that for the set-graph
+- **Compiled statement (`arXiv:1506.00813v2`)**: Proposition 4.5 states that for the set-graph
   $G = G_{A^{(n)}}$ on a non-empty $n$-element set,
   $\mathrm{cn}^c(G) = \frac{1}{(n!)^{n+1}} \left(\prod_{i=1}^n i^i\right)^2 - 1$.
 - **Note**: By Theorem 4.4, $\mathrm{cn}^c(G_{A^{(n)}}) = \prod_{i=1}^n \binom{n}{i}$, while
@@ -223,7 +225,7 @@ numbering.)*
 - **Title**: *On the Curling Number of Certain Graphs*
 - **Author(s)**: Johan Kok, Sudev Naduvath, Chithra Sudev
 - **Copyright**: Copyright © 2015 Johan Kok, Sudev Naduvath, Chithra Sudev (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1506.00813 (`arXiv:1506.00813v1`); arXiv math.CO (2015)
+- **Source**: https://arxiv.org/abs/1506.00813 (`arXiv:1506.00813v2`); arXiv math.CO (2015)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -231,11 +233,11 @@ numbering.)*
 ## Mathematical Scope
 
 This formalization covers all definitions, illustrations, lemmas, propositions, theorems, and
-corollaries in Sections 1–4 of `arXiv:1506.00813v1` under standard Lean axioms, with zero custom
+corollaries in Sections 1–4 of `arXiv:1506.00813v2` under standard Lean axioms, with zero custom
 axioms and zero external pillar assumptions. Section 5 of the paper consists solely of three open
 research problems (`Problem 5.1`–`5.3`) posed for future work rather than theorem claims.
 
-Where a statement in `arXiv:1506.00813v1` omits an arithmetic boundary condition, degree-collision
+Where a statement in `arXiv:1506.00813v2` omits an arithmetic boundary condition, degree-collision
 branch, Moore-graph existence condition, or partial subsequence interleaving, the formalization
 provides both a compiling counterexample on simple finite connected graphs and the sharp repaired
 theorem; see `## Formalization Notes` for details.

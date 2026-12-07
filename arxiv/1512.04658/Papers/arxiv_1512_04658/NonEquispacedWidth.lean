@@ -28,7 +28,7 @@ import Papers.arxiv_1512_04658.TruncationPeeling
 
 Localized Gaussian supremum bounds and fixed-point localization radius for non-equispaced concave
 sequences on quasi-uniform designs in Sabyasachi Chatterjee, *"An Improved Global Risk Bound in
-Concave Regression"* ([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658), Remark 3.2):
+Concave Regression"* ([arXiv:1512.04658v3](https://arxiv.org/abs/1512.04658), Remark 3.2):
 
 1. `gaussSupFunNonEquispaced`: localized Gaussian width over `nonEquispacedConcaveCone x`.
 2. `gaussSupFunNonEquispaced_le_of_monotone` and `gaussSupFunNonEquispaced_le_of_antitone`:
@@ -40,7 +40,7 @@ Concave Regression"* ([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658), Re
 
 ## Source correspondence
 
-Anchored to `conv7.tex` (`arXiv:1512.04658v1`, Remark 3.2, line 455, extending Proposition 3.1
+Anchored to `conv7.tex` (`arXiv:1512.04658v3`, Remark 3.2, line 455, extending Proposition 3.1
 and Subsection 3.2).
 -/
 

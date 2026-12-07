@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,32 +22,34 @@ Formalizes matrices over complete commutative semirings, the symmetric monoidal 
 functor `Mat`, the cardinality transformation `# : MatS ⟶ Mat`, and the compositional steady-state
 matrix transformation `Stst : DS ⟶ Mat` from Sections 2.5–2.6 and 4.1–4.4 of David I. Spivak,
 *The steady states of coupled dynamical systems compose according to matrix arithmetic*
-(`arXiv:1512.00802v1`), proved under standard Lean axioms.
+(`arXiv:1512.00802v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
-- `Papers.«arxiv-1512.00802».CompleteCommSemiring`, `instCompleteCommSemiringENat`,
+- `Papers.arxiv_1512_00802.CompleteCommSemiring`, `instCompleteCommSemiringENat`,
   `instCompleteCommSemiringENNReal`, `enat_card_sigma`
-- `Papers.«arxiv-1512.00802».PortMatrix`, `PortMatrix.unit`, `PortMatrix.par`, `PortMatrix.wire`,
+- `Papers.arxiv_1512_00802.PortMatrix`, `PortMatrix.unit`, `PortMatrix.par`, `PortMatrix.wire`,
   `PortMatrix.partialTrace`, `PortMatrix.par_eq_kronecker`,
   `PortMatrix.partialTrace_eq_partialTraceLeft`, `PortMatrix.serial_works`,
   `PortMatrix.trace_works`
-- `Papers.«arxiv-1512.00802».MatFunctor`, `instLaxMonoidalMatFunctor`, `instLaxBraidedMatFunctor`
-- `Papers.«arxiv-1512.00802».cardMatS`, `instIsMonoidalCardMatS`,
-  `Papers.«arxiv-1512.00802».DiscreteSystem.steadyStatePortMatrix`, `ststDS`,
+- `Papers.arxiv_1512_00802.MatFunctor`, `instLaxMonoidalMatFunctor`, `instLaxBraidedMatFunctor`
+- `Papers.arxiv_1512_00802.cardMatS`, `instIsMonoidalCardMatS`,
+  `Papers.arxiv_1512_00802.DiscreteSystem.steadyStatePortMatrix`, `ststDS`,
   `ststSetDS_comp_cardMatS`, `instIsMonoidalStstDS`
 
 ## Source correspondence
 
-- `sec:Mat` (`DS--Invariant.tex:877-910`): `CompleteCommSemiring`, `ENat`/`ENNReal` instances,
-  infinity arithmetic.
-- `eqn:def_trace` (`1113-1116`), `def:Mat_box` (`1743-1748`), `def:Mat_parallel` (`1813-1820`),
-  `def:Mat_wiring` (`1969-1977`), `ex:serial_works` (`1979-2032`), `ex:trace_works` (`2034-2063`),
-  `thm:Mat_sym_mon_func` (`2067-2118`): `PortMatrix`, `partialTrace`, `serial_works`,
+- Section 2.5 (`DS--Invariant.tex:877-910`): `CompleteCommSemiring`, `ENat`/`ENNReal`
+  instances, infinity arithmetic.
+- Definition 2.22 (`888-892`), Eq. (8) (`1113-1116`), Definition 4.5 (`1743-1748`),
+  Definition 4.10 (`1813-1820`), Definition 4.21 (`1969-1977`),
+  Example 4.22 (`1979-2032`), Example 4.23 (`2034-2063`),
+  Theorem 4.24 (`2067-2118`): `PortMatrix`, `partialTrace`, `serial_works`,
   `trace_works`, `MatFunctor`.
-- `def:discrete_to_matrix` (`1122-1130`), `def:steady_states_matrix` (`2192-2200`),
-  `thm:stst_compositional` (`2202-2242`), `thm:steady_states_matrix_sets` (`2360-2378`): `ststDS`,
-  `cardMatS`, `ststSetDS_comp_cardMatS`.
+- Definition 2.28 (`1122-1130`), Definition 4.28
+  (`2192-2200`), Theorem 4.29 (`2202-2242`),
+  Theorem 4.40 (`2360-2378`): `ststDS`, `cardMatS`,
+  `ststSetDS_comp_cardMatS`.
 
 ## Formalization notes
 
@@ -62,9 +64,9 @@ open CategoryTheory CategoryTheory.MonoidalCategory
 
 universe r w
 
-/-! ### 1. Complete Commutative Semirings (`sec:Mat`) -/
+/-! ### 1. Complete Commutative Semirings (Section 2.5) -/
 
-/-- A complete commutative semiring (`sec:Mat`, `DS--Invariant.tex:881-892`): a commutative
+/-- A complete commutative semiring (Section 2.5, `DS--Invariant.tex:881-892`): a commutative
 semiring `R : Type r` equipped with an infinitary summation `sSum` over arbitrary index types
 `ι : Type w` satisfying empty, singleton, reindexing, partition (sigma), distributivity, and
 finite-sum laws. -/
@@ -120,7 +122,7 @@ lemma sSum_fiber_equiv {ι κ : Type w} (e : ι ≃ κ) (j : κ) (f : ι → R) 
 
 end CompleteCommSemiring
 
-/-- `ENNReal` (`ℝ≥0∞`) is a complete commutative semiring via `tsum` (`sec:Mat`). -/
+/-- `ENNReal` (`ℝ≥0∞`) is a complete commutative semiring via `tsum` (Section 2.5). -/
 noncomputable instance instCompleteCommSemiringENNReal :
     CompleteCommSemiring.{0, w} ENNReal where
   sSum f := ∑' i, f i
@@ -173,7 +175,7 @@ private lemma enat_toENNReal_iSup_sum {ι : Type w} (f : ι → ENat) :
   exact map_sum ENat.toENNRealRingHom f s
 
 /-- `ENat` (`ℕ∞`) is a complete commutative semiring via supremum of finite partial sums
-(`sec:Mat`). -/
+(Section 2.5). -/
 noncomputable instance instCompleteCommSemiringENat :
     CompleteCommSemiring.{0, w} ENat where
   sSum f := ⨆ s : Finset _, ∑ i ∈ s, f i
@@ -338,16 +340,19 @@ theorem enat_card_sigma {ι : Type w} (β : ι → Type w) :
 
 /-! ### 2. Port Matrices, Parallel Composition, Wiring, and Partial Trace -/
 
-/-- An `(X.inVal, X.outVal)`-matrix with entries in `R` (`def:Mat_box`). -/
+/-- An `(X.inVal, X.outVal)`-matrix with entries in `R`
+(Definitions 2.22, 4.5). -/
 abbrev PortMatrix (R : Type r) (X : Box (Type w)) : Type (max w r) :=
   X.inVal × X.outVal → R
 
 namespace PortMatrix
 
-/-- The unit port matrix on the closed box `□`, with unique entry `1`. -/
+/-- The unit port matrix on the closed box `□`, with unique entry `1`
+(Definition 4.10). -/
 def unit {R : Type r} [One R] : PortMatrix R (Box.closed (Type w)) := fun _ ↦ 1
 
-/-- Parallel composition (Kronecker product) `M₁ ⊗ M₂` of port matrices (`def:Mat_parallel`). -/
+/-- Parallel composition (Kronecker product) `M₁ ⊗ M₂` of port matrices
+(Definition 4.10, Eq. (17)). -/
 def par {R : Type r} [Mul R] {X₁ X₂ : Box (Type w)}
     (M₁ : PortMatrix R X₁) (M₂ : PortMatrix R X₂) : PortMatrix R (X₁.par X₂) :=
   fun p ↦
@@ -355,7 +360,7 @@ def par {R : Type r} [Mul R] {X₁ X₂ : Box (Type w)}
       M₂ ((X₁.parInEquiv X₂ p.1).2, (X₁.parOutEquiv X₂ p.2).2)
 
 /-- Wiring application `Mat(φ)(M)` of a wiring diagram `φ : X ⟶ Y` to a port matrix `M`
-(`def:Mat_wiring`). -/
+(Definition 4.21, Eq. (23)). -/
 def wire {R : Type r} [CompleteCommSemiring.{r, w} R] {X Y : Box (Type w)}
     (φ : X ⟶ Y) (M : PortMatrix R X) : PortMatrix R Y :=
   fun p ↦
@@ -400,7 +405,8 @@ lemma ofSingle_apply {R : Type r} {A B : Type w} (M : A × B → R)
     ofSingle M (i, j) = M (typeProdSingleEquiv A i, typeProdSingleEquiv B j) := by rfl
 
 /-- Agreement of parallel composition `PortMatrix.par` with Mathlib's Kronecker product
-`Matrix.kroneckerMap (· * ·)` (`def:Mat_parallel`). -/
+`Matrix.kroneckerMap (· * ·)` (Definition 4.10,
+Eq. (17)). -/
 theorem par_eq_kronecker {R : Type r} [Mul R] {X₁ X₂ : Box (Type w)}
     (M₁ : PortMatrix R X₁) (M₂ : PortMatrix R X₂)
     (i : (X₁.par X₂).inVal) (j : (X₁.par X₂).outVal) :
@@ -443,7 +449,7 @@ theorem wire_id {R : Type r} [CompleteCommSemiring.{r, w} R] {X : Box (Type w)}
   exact wire_of_bijection (𝟙 X) M id (Equiv.refl X.outVal)
     (fun i k ↦ vinp_id X (i, k)) (fun k ↦ voutp_id X k) i j
 
-/-- Composition law for matrix wiring (`thm:Mat_sym_mon_func`):
+/-- Composition law for matrix wiring (Theorem 4.24):
 `(M.wire φ).wire ψ = M.wire (φ ≫ ψ)`. -/
 theorem wire_comp {R : Type r} [CompleteCommSemiring.{r, w} R] {X Y Z : Box (Type w)}
     (φ : X ⟶ Y) (ψ : Y ⟶ Z) (M : PortMatrix R X) :
@@ -479,7 +485,7 @@ theorem wire_comp {R : Type r} [CompleteCommSemiring.{r, w} R] {X Y Z : Box (Typ
             M (vinp (φ ≫ ψ) (i, k.1), k.1)) :=
         CompleteCommSemiring.sSum_equiv e _
 
-/-- Parallel compatibility for matrix wiring (`thm:Mat_sym_mon_func`):
+/-- Parallel compatibility for matrix wiring (Theorem 4.24):
 `(M₁.par M₂).wire (WiringDiagram.par φ₁ φ₂) = (M₁.wire φ₁).par (M₂.wire φ₂)`. -/
 theorem wire_par {R : Type r} [CompleteCommSemiring.{r, w} R]
     {X₁ Y₁ X₂ Y₂ : Box (Type w)} (φ₁ : X₁ ⟶ Y₁) (φ₂ : X₂ ⟶ Y₂)
@@ -521,9 +527,10 @@ theorem wire_par {R : Type r} [CompleteCommSemiring.{r, w} R]
     rw [par_apply, hvin']; rfl
   rw [hfun, CompleteCommSemiring.sSum_equiv]
 
-/-! #### Partial trace (`eqn:def_trace`) and bridge to `Matrix.partialTraceLeft` -/
+/-! #### Partial trace (Eq. (8)) and bridge to `Matrix.partialTraceLeft` -/
 
-/-- The `K`-partial trace `Tr^K_{I, J}(M)` of a `(K × I) × (K × J)`-matrix (`eqn:def_trace`). -/
+/-- The `K`-partial trace `Tr^K_{I, J}(M)` of a `(K × I) × (K × J)`-matrix
+(Eq. (8)). -/
 def partialTrace {R : Type r} [CompleteCommSemiring.{r, w} R] {K I J : Type w}
     (M : (K × I) × (K × J) → R) : I × J → R :=
   fun p ↦ CompleteCommSemiring.sSum (fun k : K ↦ M ((k, p.1), (k, p.2)))
@@ -533,17 +540,18 @@ lemma partialTrace_apply {R : Type r} [CompleteCommSemiring.{r, w} R] {K I J : T
     (M : (K × I) × (K × J) → R) (i : I) (j : J) :
     partialTrace M (i, j) = CompleteCommSemiring.sSum (fun k : K ↦ M ((k, i), (k, j))) := by rfl
 
-/-- Bridge to `Matrix.partialTraceLeft` on finite square block matrices (`eqn:def_trace`). -/
+/-- Bridge to `Matrix.partialTraceLeft` on finite square block matrices
+(Eq. (8)). -/
 theorem partialTrace_eq_partialTraceLeft {R : Type r} [CompleteCommSemiring.{r, w} R]
     {K I : Type w} [Fintype K] (Y : Matrix (K × I) (K × I) R) (i j : I) :
     partialTrace (fun p : (K × I) × (K × I) ↦ Y p.1 p.2) (i, j) =
       Matrix.partialTraceLeft Y i j := by
   rw [partialTrace_apply, CompleteCommSemiring.sSum_eq_finset_sum, Matrix.partialTraceLeft_apply]
 
-/-! #### Serial composition (`ex:serial_works`) and feedback partial trace (`ex:trace_works`) -/
+/-! #### Serial composition (Example 4.22) and feedback partial trace (Example 4.23) -/
 
 /-- The serial composition wiring diagram `(Box.ofSingle I J) ⊞ (Box.ofSingle J K) ⟶
-Box.ofSingle I K` (`ex:serial_works`). -/
+Box.ofSingle I K` (Example 4.22). -/
 def serialWiring (I J K : Type w) :
     (Box.ofSingle I J).par (Box.ofSingle J K) ⟶ Box.ofSingle I K :=
   WiringDiagram.mkHom
@@ -582,8 +590,8 @@ lemma voutp_serialWiring {I J K : Type w}
       exact TypedFinSetHom.of_apply _ _ p) rfl
   exact h.trans (by rw [Box.parOutEquiv_apply_snd, TypedFinSet.eq_singlePort K p]; rfl)
 
-/-- Example (`ex:serial_works`): wiring the parallel product `M₁ ⊗ M₂` along `serialWiring`
-recovers the usual matrix product `∑_{j ∈ J} M₁(i, j) * M₂(j, k)`. -/
+/-- Example 4.22: wiring the parallel product `M₁ ⊗ M₂` along
+`serialWiring` recovers the usual matrix product `∑_{j ∈ J} M₁(i, j) * M₂(j, k)`. -/
 theorem serial_works {R : Type r} [CompleteCommSemiring.{r, w} R] {I J K : Type w}
     (M₁ : I × J → R) (M₂ : J × K → R) (i : I) (k : K) :
     (((ofSingle M₁).par (ofSingle M₂)).wire (serialWiring I J K))
@@ -619,7 +627,8 @@ theorem serial_works_eq_matrix_mul {R : Type r} [CompleteCommSemiring.{r, w} R]
   rw [serial_works, CompleteCommSemiring.sSum_eq_finset_sum, Matrix.mul_apply]
 
 /-- The feedback wiring diagram `(Box.ofSingle K K) ⊞ (Box.ofSingle I J) ⟶ Box.ofSingle I J`
-connecting the `K`-output port back to the `K`-input port (`ex:trace_works`). -/
+connecting the `K`-output port back to the `K`-input port
+(Example 4.23). -/
 def feedbackWiring (K I J : Type w) :
     (Box.ofSingle K K).par (Box.ofSingle I J) ⟶ Box.ofSingle I J :=
   WiringDiagram.mkHom
@@ -658,8 +667,8 @@ lemma voutp_feedbackWiring {K I J : Type w}
       exact TypedFinSetHom.of_apply _ _ p) rfl
   exact h.trans (by rw [Box.parOutEquiv_apply_snd, TypedFinSet.eq_singlePort J p]; rfl)
 
-/-- Example (`ex:trace_works`): wiring a `(K × I, K × J)`-port matrix along `feedbackWiring`
-recovers the `K`-partial trace `partialTrace`. -/
+/-- Example 4.23: wiring a `(K × I, K × J)`-port matrix along
+`feedbackWiring` recovers the `K`-partial trace `partialTrace`. -/
 theorem trace_works {R : Type r} [CompleteCommSemiring.{r, w} R] {K I J : Type w}
     (M : (K × I) × (K × J) → R) (i : I) (j : J) :
     let Mbox : PortMatrix R ((Box.ofSingle K K).par (Box.ofSingle I J)) :=
@@ -798,7 +807,7 @@ private lemma wire_braiding {R : Type r} [CompleteCommSemiring.{r, w} R]
 end PortMatrix
 
 /-- The symmetric monoidal matrix functor `Mat_R : Box (Type w) ⥤ Type (max (w + 1) r)`
-(`thm:Mat_sym_mon_func`). -/
+(Theorem 4.24). -/
 @[expose] def MatFunctor (R : Type r) [CompleteCommSemiring.{r, w} R] :
     Box (Type w) ⥤ Type (max (w + 1) r) where
   obj X := ULift.{w + 1} (PortMatrix R X)
@@ -822,7 +831,7 @@ lemma MatFunctor_map (R : Type r) [CompleteCommSemiring.{r, w} R]
     (MatFunctor.{r, w} R).map φ = ↾fun M : ULift.{w + 1} (PortMatrix R X) ↦
       ULift.up (M.down.wire φ) := rfl
 
-/-- Lax monoidal structure on `MatFunctor` (`thm:Mat_sym_mon_func`). -/
+/-- Lax monoidal structure on `MatFunctor` (Theorem 4.24). -/
 instance instLaxMonoidalMatFunctor (R : Type r) [CompleteCommSemiring.{r, w} R] :
     (MatFunctor.{r, w} R).LaxMonoidal where
   ε := ↾fun _ ↦ ULift.up PortMatrix.unit
@@ -861,8 +870,8 @@ lemma laxMonoidal_MatFunctor_μ (R : Type r) [CompleteCommSemiring.{r, w} R]
       ↾fun p : ULift.{w + 1} (PortMatrix R X₁) × ULift.{w + 1} (PortMatrix R X₂) ↦
         ULift.up (p.1.down.par p.2.down) := by rfl
 
-/-- Theorem (`thm:Mat_sym_mon_func`): `Mat_R : Box (Type w) ⥤ Type (max (w + 1) r)` is a
-symmetric monoidal (lax braided) functor. -/
+/-- Theorem 4.24: `Mat_R : Box (Type w) ⥤ Type (max (w + 1) r)`
+is a symmetric monoidal (lax braided) functor. -/
 instance instLaxBraidedMatFunctor (R : Type r) [CompleteCommSemiring.{r, w} R] :
     (MatFunctor.{r, w} R).LaxBraided where
   braided X Y := by
@@ -870,7 +879,7 @@ instance instLaxBraidedMatFunctor (R : Type r) [CompleteCommSemiring.{r, w} R] :
     rintro ⟨⟨M₁⟩, ⟨M₂⟩⟩
     exact congrArg ULift.up (PortMatrix.wire_braiding M₁ M₂)
 
-/-! ### 3. Cardinality Transformation `# : MatS ⟶ Mat` (`thm:steady_states_matrix_sets`) -/
+/-! ### 3. Cardinality Transformation `# : MatS ⟶ Mat` (Theorem 4.40) -/
 
 namespace SetMatrix
 
@@ -900,7 +909,8 @@ lemma cardPortMatrix_wire {X Y : Box (Type w)} (φ : X ⟶ Y) (M : SetMatrix X) 
 
 end SetMatrix
 
-/-- Cardinality map `MatSQuot X → ULift (PortMatrix ENat X)` (`thm:steady_states_matrix_sets`). -/
+/-- Cardinality map `MatSQuot X → ULift (PortMatrix ENat X)`
+(Theorem 4.40). -/
 noncomputable def cardMatSMap {X : Box (Type w)} (m : MatSQuot X) :
     ULift.{w + 1} (PortMatrix ENat X) :=
   ULift.up fun p ↦ m.encard p.1 p.2
@@ -913,7 +923,7 @@ lemma cardMatSMap_mk {X : Box (Type w)} (M : SetMatrix X) :
   exact MatSQuot.encard_mk M i j
 
 /-- Natural transformation `# : MatSFunctor ⟶ MatFunctor ENat` taking entrywise cardinalities
-(`thm:steady_states_matrix_sets`). -/
+(Theorem 4.40). -/
 noncomputable def cardMatS : MatSFunctor.{w} ⟶ MatFunctor.{0, w} ENat where
   app _ := ↾cardMatSMap
   naturality _ _ φ := by
@@ -951,7 +961,7 @@ private lemma matSQuot_unit_eq : MatSQuot.unit.{w} = MatSQuot.mk SetMatrix.unit.
   rw [hdu, ststSetDSMap_mk] at h1
   exact h1.symm.trans (MatSQuot.sound DiscreteSystem.steadyStateMatrixUnitIso.symm)
 
-/-- Theorem (`thm:steady_states_matrix_sets`, `# : MatS → Mat` part):
+/-- Theorem 4.40 (`# : MatS → Mat` part):
 `cardMatS : MatSFunctor ⟶ MatFunctor ENat` is a monoidal natural transformation. -/
 instance instIsMonoidalCardMatS : NatTrans.IsMonoidal cardMatS.{w} where
   unit := by
@@ -971,12 +981,12 @@ instance instIsMonoidalCardMatS : NatTrans.IsMonoidal cardMatS.{w} where
     rw [MatSQuot.par_mk, cardMatSMap_mk, cardMatSMap_mk, cardMatSMap_mk]
     exact congrArg ULift.up (SetMatrix.cardPortMatrix_par M₁ M₂)
 
-/-! ### 4. Steady-State Matrices for Discrete Systems (`thm:stst_compositional`) -/
+/-! ### 4. Steady-State Matrices for Discrete Systems (Theorem 4.29) -/
 
 namespace DiscreteSystem
 
 /-- Steady-state port matrix `Stst(F) : PortMatrix ENat X` of a discrete system `F`
-(`def:discrete_to_matrix`, `def:steady_states_matrix`). -/
+(Definition 2.28, Definition 4.28, Eq. (24)). -/
 noncomputable def steadyStatePortMatrix {X : Box (Type w)} (F : DiscreteSystem X) :
     PortMatrix ENat X :=
   fun p ↦ F.steadyStateCount p.1 p.2
@@ -999,6 +1009,8 @@ lemma steadyStatePortMatrix_unit :
     ← ENat.card_congr (steadyStateMatrixUnitIso.equiv i j),
     ← SetMatrix.cardPortMatrix_apply, SetMatrix.cardPortMatrix_unit]
 
+/-- Parallel compositionality of discrete steady-state port matrices
+(Theorem 4.29). -/
 lemma steadyStatePortMatrix_par {X₁ X₂ : Box (Type w)}
     (F₁ : DiscreteSystem X₁) (F₂ : DiscreteSystem X₂) :
     (F₁.par F₂).steadyStatePortMatrix =
@@ -1009,6 +1021,8 @@ lemma steadyStatePortMatrix_par {X₁ X₂ : Box (Type w)}
     ← SetMatrix.cardPortMatrix_apply, SetMatrix.cardPortMatrix_par,
     steadyStatePortMatrix_eq_cardPortMatrix, steadyStatePortMatrix_eq_cardPortMatrix]
 
+/-- Wiring compositionality of discrete steady-state port matrices
+(Theorem 4.29). -/
 lemma steadyStatePortMatrix_wire {X Y : Box (Type w)} (φ : X ⟶ Y) (F : DiscreteSystem X) :
     (F.wire φ).steadyStatePortMatrix = F.steadyStatePortMatrix.wire φ := by
   funext ⟨i, j⟩
@@ -1031,7 +1045,7 @@ lemma DSQuot.steadyStatePortMatrix_mk {X : Box (Type w)} (F : DiscreteSystem X) 
   exact DSQuot.steadyStateCount_mk F i j
 
 /-- Natural transformation `Stst : DSFunctor ⟶ MatFunctor ENat` sending each discrete dynamical
-system to its steady-state count matrix (`thm:stst_compositional`). -/
+system to its steady-state count matrix (Section 1.1, Definition 2.28; Theorem 4.29). -/
 noncomputable def ststDS : DSFunctor.{w} ⟶ MatFunctor.{0, w} ENat where
   app _ := ↾fun q ↦ ULift.up q.steadyStatePortMatrix
   naturality _ _ φ := by
@@ -1046,8 +1060,8 @@ noncomputable def ststDS : DSFunctor.{w} ⟶ MatFunctor.{0, w} ENat where
 lemma ststDS_app (X : Box (Type w)) :
     ststDS.{w}.app X = ↾fun q : DSQuot X ↦ ULift.up q.steadyStatePortMatrix := by rfl
 
-/-- Theorem (`thm:steady_states_matrix_sets`): the commuting triangle `StstS ≫ # = Stst`
-of monoidal natural transformations. -/
+/-- Theorem 4.40: the commuting triangle
+`StstS ≫ # = Stst` of monoidal natural transformations. -/
 theorem ststSetDS_comp_cardMatS :
     ststSetDS.{w} ≫ cardMatS.{w} = ststDS.{w} := by
   ext X q
@@ -1057,8 +1071,8 @@ theorem ststSetDS_comp_cardMatS :
   funext ⟨i, j⟩
   exact MatSQuot.encard_ststSetDS q i j
 
-/-- Theorem (`thm:stst_compositional`): `ststDS : DSFunctor ⟶ MatFunctor ENat` is a monoidal
-natural transformation. -/
+/-- Theorem 4.29: `ststDS : DSFunctor ⟶ MatFunctor ENat` is a
+monoidal natural transformation. -/
 instance instIsMonoidalStstDS : NatTrans.IsMonoidal ststDS.{w} := by
   rw [← ststSetDS_comp_cardMatS]
   infer_instance

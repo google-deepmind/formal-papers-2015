@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Johan Kok, Susanth C., Sunny Joseph
-   Kalayathankal, "A Study on Linear Jaco Graphs", arXiv:1506.06538 (v2),
-   https://arxiv.org/abs/1506.06538v2. Original paper copyright (c) 2015 the author(s), licensed
+   Kalayathankal, "A Study on Linear Jaco Graphs", arXiv:1506.06538 (v1),
+   https://arxiv.org/abs/1506.06538v1. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -19,7 +19,7 @@ import Mathlib.Order.Interval.Finset.Nat
 # Root Linear Jaco Digraphs and the Jaco Sequence
 
 This module formalizes Section 1 of Kok, Susanth, and Kalayathankal, *A Study on Linear Jaco
-Graphs* (`arXiv:1506.06538v2`, `Linear_Function_Jaco__V2.tex`), constructing the infinite
+Graphs* (`arXiv:1506.06538v1`, `Linear_Function_Jaco__V2.tex`), constructing the infinite
 `(m, c)`-root linear Jaco digraph `rootJacoDigraph m c : Digraph ℕ+`, its recursively defined
 in-degree and out-degree sequences `jacoInDeg` and `rootJacoOutDeg`, the Jaco sequence `jacoSeq`
 and its literal published counterpart `jacoSeqPaper`, and their structural identities in Lean with
@@ -44,7 +44,7 @@ standard axioms.
 
 ## Source correspondence
 
-- `Linear_Function_Jaco__V2.tex` (`arXiv:1506.06538v2`), Section 1:
+- `Linear_Function_Jaco__V2.tex` (`arXiv:1506.06538v1`), Section 1:
   - **Definition 1.1 & Properties (a)–(d)**: `linearFun`, `jacoInDeg`, `rootJacoDigraph`,
     `rootJacoDigraph_adj_iff_inDegree_ncard`, `rootJacoDigraph_inNeighborSet`,
     `rootJacoDigraph_outNeighborSet`, `rootJaco_totalDegree_eq`.

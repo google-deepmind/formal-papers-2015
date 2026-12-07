@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Xiankun Ren, "Periodic measures are dense in
 invariant measures for residually finite amenable group actions with specification",
-arXiv:1509.09202 (v1), https://arxiv.org/abs/1509.09202. Original paper copyright (c) 2015
+arXiv:1509.09202 (v2), https://arxiv.org/abs/1509.09202. Original paper copyright (c) 2015
 Xiankun Ren, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Section 5).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -30,7 +30,7 @@ import TauCeti.MeasureTheory.Group.Foelner.Int
 /-!
 # Preliminaries on Amenable Groups, Quasi-Tilings, Mean Ergodicity, and Residual Finiteness
 
-Formalization of Sections 2.1 and 2.2 of Xiankun Ren (`arXiv:1509.09202v1`): Følner-sequence
+Formalization of Sections 2.1 and 2.2 of Xiankun Ren (`arXiv:1509.09202v2`): Følner-sequence
 characterizations of countable discrete amenability, Ornstein–Weiss $\varepsilon$-quasi-tiling, the
 $L^1(\mu)$ Mean Ergodic Theorem, and left Følner sequences of right-coset fundamental domains.
 

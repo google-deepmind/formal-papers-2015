@@ -20,7 +20,7 @@ import PaperLib.Statistics.Nonparametric.ConvexProjection
 
 Localized empirical-process decomposition and dyadic excursion peeling for fixed-mode concave
 sequences around a nondecreasing concave reference sequence in Sabyasachi Chatterjee, *"An Improved
-Global Risk Bound in Concave Regression"* ([arXiv:1512.04658v1](https://arxiv.org/abs/1512.04658)):
+Global Risk Bound in Concave Regression"* ([arXiv:1512.04658v3](https://arxiv.org/abs/1512.04658)):
 
 1. **Truncated three-piece candidate set and midpoint centering**: the clamped candidate set
    `truncatedCandidateSet` (`A'`) around `θstar` with coordinate bounds
@@ -62,7 +62,7 @@ Global Risk Bound in Concave Regression"* ([arXiv:1512.04658v1](https://arxiv.or
 
 ## Source correspondence
 
-Anchored to Subsection 3.2 of `conv7.tex` (`arXiv:1512.04658v1`):
+Anchored to Subsection 3.2 of `conv7.tex` (`arXiv:1512.04658v3`):
 - Proof of Lemma 3.5 (`conv7.tex` lines 559--663, Eq. (3.5), and Figure 1):
   `truncatedCandidateSet`, `truncateSeq_mem_truncatedCandidateSet`,
   `truncatedCandidateSet_subset_shift_boundedThreePieceConcaveCone`,

@@ -1,5 +1,7 @@
 # On entire $f$-maximal graphs in the Lorentzian product $\mathbb{G}^n\times\mathbb{R}_1$
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of H. V. Q. An, D. V. Cuong, N. T. M. Duyen, D. T. Hieu, and T. L. Nam, *On entire $f$-maximal graphs in the Lorentzian product $\mathbb{G}^n\times\mathbb{R}_1$*, `arXiv:1512.05129` (`BP_in_Lorentzian__product_revise2.tex`, updated `2016-12-28`).
 
 ## Formalization Notes
@@ -35,7 +37,7 @@ All citations refer strictly to the compiled source `BP_in_Lorentzian__product_r
 - **Title**: *On entire $f$-maximal graphs in the Lorentzian product $\mathbb{G}^n\times\mathbb{R}_1$* (arXiv metadata title: *Entire $f$-maximal graphs in the lorentzian product $\Bbb G^n\times\Bbb R_1$*)
 - **Author(s)**: H. V. Q. An, D. V. Cuong, N. T. M. Duyen, D. T. Hieu, T. L. Nam
 - **Copyright**: Copyright © 2015 H. V. Q. An, D. V. Cuong, N. T. M. Duyen, D. T. Hieu, T. L. Nam (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1512.05129 (`arXiv:1512.05129`, updated `2016-12-28`); arXiv math.DG (2015)
+- **Source**: https://arxiv.org/abs/1512.05129 (`arXiv:1512.05129v5`, updated `2016-12-28`); arXiv math.DG (2015)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

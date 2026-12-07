@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1511.09129"
-  description: "Lean 4 formalization of \"Linear spectral transformations for multivariate orthogonal polynomials and multispectral Toda hierarchies\" (arXiv:1511.09129v1)."
+  description: "Lean 4 formalization of \"Linear spectral transformations for multivariate orthogonal polynomials and multispectral Toda hierarchies\" (arXiv:1511.09129v5)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1511.09129"
     source_category: "arxiv"
     arxiv: "1511.09129"
-    arxiv_version: "v1"
+    arxiv_version: "v5"
     submitted_date: "2015-11-29"
     venue: "arXiv math.CA (2015)"
 

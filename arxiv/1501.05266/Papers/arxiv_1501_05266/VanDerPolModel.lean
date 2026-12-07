@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soumya Kundu, Marian Anghel, "A
    Sum-of-Squares approach to the Stability and Control of Interconnected Systems using Vector
-   Lyapunov Functions", arXiv:1501.05266v1, https://arxiv.org/abs/1501.05266v1. Public domain
+   Lyapunov Functions", arXiv:1501.05266v2, https://arxiv.org/abs/1501.05266v2. Public domain
    dedication under CC Public Domain (https://creativecommons.org/licenses/publicdomain/),
    provided without warranties. Modifications: formalized in Lean 4; no endorsement by the
    original authors is implied. See README.md.
@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 Formalizes the nine-oscillator Van der Pol network model, isolated oscillator stability and
 region-of-attraction certification, seven-subsystem decomposition, exact subsystem `S_2` dynamics,
-and printed decentralized feedback controllers (`arXiv:1501.05266v1`, `acc_v7.tex`,
+and printed decentralized feedback controllers (`arXiv:1501.05266v2`, `acc_v7.tex`,
 Sections II–VI) under standard Lean axioms.
 
 ## Main declarations

@@ -37,35 +37,37 @@ frequency hopping sequences and frequency hopping schemes.
   sum identities over all cyclic shifts.
 * `Papers.arxiv_1508_02570.lempel_greenberger_bound_one`,
   `Papers.arxiv_1508_02570.lempel_greenberger_bound_one_ceil`: Lempel-Greenberger lower bound on
-  maximum out-of-phase Hamming auto-correlation.
+  maximum out-of-phase Hamming auto-correlation (Lemma 2.3, Equation (2), `main.tex:192-197`).
 * `Papers.arxiv_1508_02570.lempel_greenberger_bound_two`: Lempel-Greenberger lower bound on
   combined pairwise correlation for sequence pairs of length `p ^ n - 1` over alphabets of size
-  `p ^ i`.
+  `p ^ i` (from v1; retained alongside the v2 results).
 * `Papers.arxiv_1508_02570.peng_fan_alphabet_pos`,
   `Papers.arxiv_1508_02570.peng_fan_bound_real`,
   `Papers.arxiv_1508_02570.peng_fan_bound`: Peng-Fan lower bound on the maximum periodic Hamming
-  correlation of a `(v, k, m)`-frequency hopping scheme.
+  correlation of a `(v, k, m)`-frequency hopping scheme (Lemma 2.4, Equation (4),
+  `main.tex:214-221`).
 * `Papers.arxiv_1508_02570.IsLGOptimalSeq`, `Papers.arxiv_1508_02570.IsLGOptimalPair`,
   `Papers.arxiv_1508_02570.IsPengFanOptimal`,
   `Papers.arxiv_1508_02570.peng_fan_bound_one_eq_lempel_greenberger_ceil`,
   `Papers.arxiv_1508_02570.isPengFanOptimal_singleton_iff_isLGOptimalSeq`,
   `Papers.arxiv_1508_02570.peng_fan_bound_two_eq_lempel_greenberger_two`,
-  `Papers.arxiv_1508_02570.isPengFanOptimal_pair_iff_isLGOptimalPair`: optimality predicates and
-  the reduction of Peng-Fan optimality at `k = 1` and `k = 2` to Lempel-Greenberger optimality,
-  together with concrete optimal frequency hopping witnesses over `ZMod 3` and `ZMod 2`.
+  `Papers.arxiv_1508_02570.isPengFanOptimal_pair_iff_isLGOptimalPair`: optimality predicates
+  (`main.tex:223-226`) and the reduction of Peng-Fan optimality at `k = 1` and `k = 2` to
+  Lempel-Greenberger optimality, together with concrete optimal frequency hopping witnesses over
+  `ZMod 3` and `ZMod 2`.
 
 ## Source correspondence
 
 * Mwawi M. Nyirenda, Siaw-Lynn Ng, and Keith M. Martin, *A Combinatorial Model of Interference
-  in Frequency Hopping Schemes*, `arXiv:1508.02570v1`
-  (`archive.tex`, lines 131–173): Section 2.2, Lemma 2.3
-  (`\label{Lempellemma1}`, equation `\label{Lempelbound1}`), Lemma 2.4 (`\label{Lempellemma2}`,
-  equation `\label{Lempelbound2}`), Lemma 2.5 (`\label{Pengfanlemma1}`, equation
-  `\label{PengFanBound2}`), and optimality definitions and reductions on lines 170–171.
+  in Frequency Hopping Schemes*, `arXiv:1508.02570v1` (`main.tex`, lines 192–226): Section 2.2,
+  Lemma 2.3 (Equation (2), `main.tex:192-197`), Lemma 2.4 (Equation (4), `main.tex:214-221`), and
+  optimality definitions (`main.tex:223-226`).
 
 ## Formalization notes
 
-None.
+* `lempel_greenberger_bound_two`, `IsLGOptimalPair`, and the `k = 2` Peng-Fan optimality reduction
+  correspond to the second Lempel-Greenberger bound present in the earlier `v1` preprint revision
+  (omitted in `v2`) and are retained here as proved companions.
 
 ## Axiom footprint
 
@@ -236,9 +238,10 @@ private lemma lempel_greenberger_bound_one_int {v m : ℕ} {F : Type*} [Fintype 
     ring
   linarith
 
-/-- First Lempel-Greenberger bound: for every sequence `X` of length `v ≥ 2` over a finite
-alphabet `F` of cardinality `m ≥ 1`, with `r = v % m`, the maximum out-of-phase auto-correlation
-satisfies `((v - r) * (v + r - m)) / (m * (v - 1)) ≤ maxAutoCorr X`. -/
+/-- Lemma 2.3, Equation (2) (`main.tex:192-197`), first Lempel-Greenberger bound: for every
+sequence `X` of length `v ≥ 2` over a finite alphabet `F` of cardinality `m ≥ 1`, with `r = v % m`,
+the maximum out-of-phase auto-correlation satisfies
+`((v - r) * (v + r - m)) / (m * (v - 1)) ≤ maxAutoCorr X`. -/
 theorem lempel_greenberger_bound_one {v m : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
     (hv : 2 ≤ v) (hm : 1 ≤ m) (hF : Fintype.card F = m) (X : Fin v → F) :
     (((v : ℝ) - (v % m : ℕ)) * ((v : ℝ) + (v % m : ℕ) - m)) / ((m : ℝ) * ((v : ℝ) - 1)) ≤
@@ -521,8 +524,9 @@ theorem peng_fan_alphabet_pos {v k m : ℕ} {F : Type*} [Fintype F]
     · omega
   exact hS.one_le_alphabet_of_pos hv1 hk1
 
-/-- Real-valued Peng-Fan lower bound on the maximum periodic Hamming correlation `maxSetCorr S` of
-a `(v, k, m)`-frequency hopping scheme with `2 ≤ v * k`. -/
+/-- Real-valued Peng-Fan lower bound (Lemma 2.4, Equation (4), `main.tex:214-221`) on the maximum
+periodic Hamming correlation `maxSetCorr S` of a `(v, k, m)`-frequency hopping scheme with
+`2 ≤ v * k`. -/
 theorem peng_fan_bound_real {v k m : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
     {S : Finset (Fin v → F)} (hS : IsFHS v k m S) (hvk : 2 ≤ v * k) :
     let I := (v * k) / m
@@ -548,8 +552,8 @@ theorem peng_fan_bound_real {v k m : ℕ} {F : Type*} [Fintype F] [DecidableEq F
   rw [div_le_iff₀ hden_pos]
   linarith
 
-/-- Integer ceiling Peng-Fan lower bound on `maxSetCorr S` for a `(v, k, m)`-frequency hopping
-scheme with `2 ≤ v * k`. -/
+/-- Lemma 2.4, Equation (4) (`main.tex:214-221`): integer ceiling Peng-Fan lower bound on
+`maxSetCorr S` for a `(v, k, m)`-frequency hopping scheme with `2 ≤ v * k`. -/
 theorem peng_fan_bound {v k m : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
     {S : Finset (Fin v → F)} (hS : IsFHS v k m S) (hvk : 2 ≤ v * k) :
     let I := (v * k) / m
@@ -559,8 +563,8 @@ theorem peng_fan_bound {v k m : ℕ} {F : Type*} [Fintype F] [DecidableEq F]
 
 /-! ### Optimality Predicates and Special-Case Reductions -/
 
-/-- Optimality of a single frequency hopping sequence `X` with respect to the Lempel-Greenberger
-auto-correlation bound over a frequency library of size `m`. -/
+/-- Section 2.2 (`main.tex:223-224`): optimality of a single frequency hopping sequence `X` with
+respect to the Lempel-Greenberger auto-correlation bound over a frequency library of size `m`. -/
 def IsLGOptimalSeq {v : ℕ} (m : ℕ) {F : Type*} [Fintype F] [DecidableEq F]
     (X : Fin v → F) : Prop :=
   Fintype.card F = m ∧
@@ -601,7 +605,8 @@ theorem isLGOptimalPair_iff {v p n i : ℕ} {F : Type*} [Fintype F] [DecidableEq
     IsLGOptimalPair p n i X Y ↔
       Fintype.card F = p ^ i ∧ maxPairCorr X Y = p ^ (n - i) := by rfl
 
-/-- Optimality of a `(v, k, m)`-frequency hopping scheme `S` with respect to the Peng-Fan bound. -/
+/-- Section 2.2 (`main.tex:225-226`): optimality of a `(v, k, m)`-frequency hopping scheme `S`
+with respect to the Peng-Fan bound. -/
 def IsPengFanOptimal (v k m : ℕ) {F : Type*} [Fintype F] [DecidableEq F]
     (S : Finset (Fin v → F)) : Prop :=
   let I := (v * k) / m

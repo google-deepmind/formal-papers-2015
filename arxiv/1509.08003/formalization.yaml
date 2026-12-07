@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1509.08003"
     source_category: "arxiv"
     arxiv: "1509.08003"
+    arxiv_version: "v2"
     language: "en"
     note: "arXiv:1509.08003 (revised 2015-09-26), open-access under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)."
 

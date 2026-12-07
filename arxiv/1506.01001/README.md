@@ -1,5 +1,7 @@
 # Linear Types Can Change the Blockchain (`arXiv:1506.01001`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Lucius Gregory Meredith, *"Linear Types Can Change the Blockchain"* (`arXiv:1506.01001`), built on `Cslib.Logics.LinearLogic.CLL.Basic`, `Cslib.Foundations.Relation.Termination`, and `Mathlib`, proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 (`v4.36.0`) formalization of Lucius Gregory Meredith, *"Linear Types Can 
 - **Title**: *Linear Types Can Change the Blockchain*
 - **Author(s)**: Lucius Gregory Meredith
 - **Copyright**: Copyright © 2015 Lucius Gregory Meredith (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1506.01001 (`arXiv:1506.01001`)
+- **Source**: https://arxiv.org/abs/1506.01001 (`arXiv:1506.01001v1`)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

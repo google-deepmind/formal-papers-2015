@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Johan Kok, Susanth C., Sunny Joseph
-   Kalayathankal, "A Study on Linear Jaco Graphs", arXiv:1506.06538 (v2),
-   https://arxiv.org/abs/1506.06538v2. Original paper copyright (c) 2015 the author(s), licensed
+   Kalayathankal, "A Study on Linear Jaco Graphs", arXiv:1506.06538 (v1),
+   https://arxiv.org/abs/1506.06538v1. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -20,7 +20,7 @@ import Mathlib.Order.Interval.Finset.Nat
 # Finite Linear Jaco Graphs, Jaconian Vertices, and Hope Subgraphs
 
 This module formalizes Section 2 of Kok, Susanth, and Kalayathankal, *A Study on Linear Jaco
-Graphs* (`arXiv:1506.06538v2`, `Linear_Function_Jaco__V2.tex`), constructing the finite
+Graphs* (`arXiv:1506.06538v1`, `Linear_Function_Jaco__V2.tex`), constructing the finite
 `(m, c)`-linear Jaco digraph `finiteJacoDigraph m c n : Digraph (Fin n)` and its underlying
 simple graph `finiteJacoGraph m c n : SimpleGraph (Fin n)`, deriving exact in-degree, out-degree,
 and simple-graph degree formulas, defining the Jaconian set `jaconianSet`, prime Jaconian vertex
@@ -61,7 +61,7 @@ illustrations, and extremal theorems under standard Lean axioms.
 
 ## Source correspondence
 
-- `Linear_Function_Jaco__V2.tex` (`arXiv:1506.06538v2`), Section 2:
+- `Linear_Function_Jaco__V2.tex` (`arXiv:1506.06538v1`), Section 2:
   - **Definition 2.1**: `finiteJacoDigraph`, `finiteJacoGraph`, `finiteJacoDigraph_iso_induce`,
     `finiteJacoDigraph_adj_iff`, `finiteJacoGraph_degree_le`.
   - **Definition 2.2**: `jaconianSet`.
@@ -86,13 +86,13 @@ illustrations, and extremal theorems under standard Lean axioms.
 ## Formalization Notes
 
 See `Papers/arxiv-1506.06538/README.md` (`## Formalization Notes`) for full discussion.
-1. Proposition 2.2 (`arXiv:1506.06538v2`, lines 128–135) states its prime Jaconian and Jaconian-set
+1. Proposition 2.2 (`arXiv:1506.06538v1`, lines 128–135) states its prime Jaconian and Jaconian-set
    claims for `J_{f(i)}(f(x))` (`1 ≤ i ≤ f(1)`), whereas its proof shifts to `J_{f(i)+1}(f(x))`.
    On `J_{f(1)}(f(x))`, the vertex `v_{f(1)+1}` lies outside the vertex set, and for
    `f(x) = x + 1` (`m = 1, c = 1`) at `i = 2`, `J_{f(2)}(f) = J_3(x + 1)` is `K_3` with prime
    Jaconian vertex `v_1` rather than `v_2` (`erratum_prop22_counterexample`). The repaired
    statement holds on `J_{f(i)+1}(f(x))` (`prop22_repaired`).
-2. The remark after Proposition 2.5 (`arXiv:1506.06538v2`, line 161) states that when the maximum
+2. The remark after Proposition 2.5 (`arXiv:1506.06538v1`, line 161) states that when the maximum
    degree increases from `n` to `n + 1`, it increases by `m`. In fact `Δ(J_{n+1}(f(x)))` always
    equals `Δ(J_n(f(x)))` or `Δ(J_n(f(x))) + 1` (`maxDegree_succ_eq_or_eq_add_one`); for
    `f(x) = 2x` (`m = 2, c = 0`), `Δ(J_3(2x)) = 2` increases to `Δ(J_4(2x)) = 3 ≠ 2 + 2`

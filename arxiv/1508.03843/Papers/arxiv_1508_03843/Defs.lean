@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marko A. Rodriguez, "The Gremlin Graph
-   Traversal Machine and Language", arXiv:1508.03843, https://arxiv.org/abs/1508.03843, DOI:
+   Traversal Machine and Language", arXiv:1508.03843v1, https://arxiv.org/abs/1508.03843v1, DOI:
    https://doi.org/10.1145/2815072.2815073. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -22,7 +22,7 @@ import Mathlib.Data.Finset.Card
 # Core Gremlin Graph Traversal Machine Definitions
 
 This module formalizes Section 2 of Marko A. Rodriguez, *The Gremlin Graph Traversal Machine and
-Language* (`arXiv:1508.03843`):
+Language* (`arXiv:1508.03843v1`):
 
 * Section 2.1 (`main.tex:51-54`): Multi-relational, attributed digraphs `PropertyGraph` with
   disjoint object domain `GraphObj` separating vertices, edges, and property values.
@@ -184,7 +184,8 @@ variable {V E K P : Type*}
 theorem vertexProp_setVertexProp_self [DecidableEq V] [DecidableEq K]
     (G : PropertyGraph V E K P) (v : V) (k : K) (p : P) :
     (G.setVertexProp v k p).vertexProp v k = some p := by
-  simp [setVertexProp, vertexProp]
+  change (if v = v ∧ k = k then some p else G.vertexProp v k) = some p
+  simp
 
 theorem vertexProp_setVertexProp_of_ne [DecidableEq V] [DecidableEq K]
     (G : PropertyGraph V E K P) {v w : V} {k k' : K} (p : P) (h : w ≠ v ∨ k' ≠ k) :
@@ -198,20 +199,19 @@ theorem vertexProp_setVertexProp_of_ne [DecidableEq V] [DecidableEq K]
 @[simp]
 theorem edgeProp_setVertexProp [DecidableEq V] [DecidableEq K]
     (G : PropertyGraph V E K P) (v : V) (k k' : K) (p : P) (e : E) :
-    (G.setVertexProp v k p).edgeProp e k' = G.edgeProp e k' := by
-  simp [setVertexProp, edgeProp]
+    (G.setVertexProp v k p).edgeProp e k' = G.edgeProp e k' := rfl
 
 @[simp]
 theorem edgeProp_setEdgeProp_self [DecidableEq E] [DecidableEq K]
     (G : PropertyGraph V E K P) (e : E) (k : K) (p : P) :
     (G.setEdgeProp e k p).edgeProp e k = some p := by
-  simp [setEdgeProp, edgeProp]
+  change (if e = e ∧ k = k then some p else G.edgeProp e k) = some p
+  simp
 
 @[simp]
 theorem vertexProp_setEdgeProp [DecidableEq E] [DecidableEq K]
     (G : PropertyGraph V E K P) (e : E) (k k' : K) (p : P) (v : V) :
-    (G.setEdgeProp e k p).vertexProp v k' = G.vertexProp v k' := by
-  simp [setEdgeProp, vertexProp]
+    (G.setEdgeProp e k p).vertexProp v k' = G.vertexProp v k' := rfl
 
 @[simp]
 theorem edges_setVertexProp [DecidableEq V] [DecidableEq K]
@@ -234,7 +234,9 @@ theorem dst_setVertexProp [DecidableEq V] [DecidableEq K]
     (G.setVertexProp v k p).dst = G.dst := rfl
 
 theorem mem_outAdj_iff (G : PropertyGraph V E K P) (u v : V) :
-    G.OutAdj u v ↔ ∃ e ∈ G.edges, G.src e = u ∧ G.dst e = v := Iff.rfl
+    G.OutAdj u v ↔ ∃ e ∈ G.edges, G.src e = u ∧ G.dst e = v := by
+  cases G
+  exact Iff.rfl
 
 @[simp]
 theorem vertexProp_setVertexProp [DecidableEq V] [DecidableEq K]
@@ -280,6 +282,7 @@ theorem edgeProp_dropEdge (G : PropertyGraph V E K P) (e e' : E) (k : K) :
 @[simp]
 theorem mem_edges_dropEdge (G : PropertyGraph V E K P) (e e' : E) :
     e' ∈ (G.dropEdge e).edges ↔ e' ∈ G.edges ∧ e' ≠ e := by
+  cases G
   simp [dropEdge]
 
 @[simp]
@@ -311,11 +314,13 @@ theorem edgeProp_addEdge [DecidableEq E] (G : PropertyGraph V E K P)
 @[simp]
 theorem mem_edges_addEdge [DecidableEq E] (G : PropertyGraph V E K P) (e e' : E) (u v : V) :
     e' ∈ (G.addEdge e u v).edges ↔ e' = e ∨ e' ∈ G.edges := by
+  cases G
   simp [addEdge]
 
 /-- Removing two edges commutes. -/
 theorem dropEdge_comm (G : PropertyGraph V E K P) (e₁ e₂ : E) :
     (G.dropEdge e₁).dropEdge e₂ = (G.dropEdge e₂).dropEdge e₁ := by
+  cases G
   ext x k
   · rfl
   · simp only [dropEdge, Set.mem_sdiff, Set.mem_singleton_iff]
@@ -328,6 +333,7 @@ theorem dropEdge_comm (G : PropertyGraph V E K P) (e₁ e₂ : E) :
 theorem addEdge_comm [DecidableEq E] (G : PropertyGraph V E K P) {e₁ e₂ : E} (hne : e₁ ≠ e₂)
     (u₁ v₁ u₂ v₂ : V) :
     (G.addEdge e₁ u₁ v₁).addEdge e₂ u₂ v₂ = (G.addEdge e₂ u₂ v₂).addEdge e₁ u₁ v₁ := by
+  cases G
   ext x k
   · simp only [addEdge, Set.mem_insert_iff]
     tauto
@@ -583,12 +589,14 @@ theorem resultMultiset_nil : resultMultiset ([] : List (Traverser U Ψ L S)) = 0
 /-- Result multiset of a single traverser `t` is `β(t)` copies of `μ(t)`. -/
 theorem resultMultiset_singleton (t : Traverser U Ψ L S) :
     resultMultiset [t] = Multiset.replicate t.bulk.val t.loc := by
+  cases t
   simp [resultMultiset]
 
 /-- Result multiset of `t :: T`. -/
 @[simp]
 theorem resultMultiset_cons (t : Traverser U Ψ L S) (T : List (Traverser U Ψ L S)) :
     resultMultiset (t :: T) = Multiset.replicate t.bulk.val t.loc + resultMultiset T := by
+  cases t
   simp [resultMultiset]
 
 /-- Result multiset is additive under traverser-list concatenation. -/
@@ -607,6 +615,7 @@ theorem totalBulk_nil : totalBulk ([] : List (Traverser U Ψ L S)) = 0 := rfl
 @[simp]
 theorem totalBulk_cons (t : Traverser U Ψ L S) (T : List (Traverser U Ψ L S)) :
     totalBulk (t :: T) = t.bulk.val + totalBulk T := by
+  cases t
   simp [totalBulk]
 
 /-- Total bulk is additive under concatenation. -/

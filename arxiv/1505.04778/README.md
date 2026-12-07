@@ -1,5 +1,7 @@
 # On the Tightness of an SDP Relaxation of $k$-Means (`arXiv:1505.04778v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Takayuki Iguchi, Dustin G. Mixon, Jesse Peterson, and Soledad Villar,
 *On the tightness of an SDP relaxation of $k$-means* (`arXiv:1505.04778v1`), built on Mathlib,
 TauCeti, and PaperLib under standard Lean axioms (`propext`, `Classical.choice`,

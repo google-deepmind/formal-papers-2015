@@ -1,6 +1,0 @@
-✔ [2/5] Built Axioms (2.9s)
-✔ [4/5] Built Axioms:c.o (1.9s)
-✔ [5/5] Built axioms:exe (1.9s)
-duplicate-declarations: checked 1 local modules and 7313 dependency modules; no duplicate declarations.
-axioms: audited 76 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).
-axioms-used: ["propext","Classical.choice","Quot.sound","PaperLib.Complex.HardySobolevSpace.korenblum_closed_ideals"]

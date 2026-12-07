@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted from: Floris van Doorn, "Propositional Calculus in Coq",
-   arXiv:1503.08744 (v1), https://arxiv.org/abs/1503.08744.
+   arXiv:1503.08744 (v2), https://arxiv.org/abs/1503.08744.
    Copyright (c) 2015 Floris van Doorn, licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/,
    https://creativecommons.org/licenses/by/3.0/legalcode), provided without
@@ -19,7 +19,7 @@ public import PaperLib.Logic.Intuitionistic.Lindenbaum
 
 Formalization of basic propositional syntax helpers, Boolean valuation semantics, and
 context-sharing classical natural deduction (`Nc`) from Floris van Doorn's *Propositional Calculus
-in Coq* (`arXiv:1503.08744v1`, Section 2 and `a_base` / `b_soundness`).
+in Coq* (`arXiv:1503.08744v2`, Section 2 and `a_base` / `b_soundness`).
 
 Propositional formulas with primitive variables, falsum, conjunction, disjunction, and implication
 (with negation $\neg A \coloneqq A \to \bot$ and verum $\top \coloneqq \neg \bot$) are represented

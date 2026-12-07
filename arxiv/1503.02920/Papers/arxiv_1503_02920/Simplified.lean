@@ -833,6 +833,45 @@ assigns `true` to each variable whose corresponding set index appears in `C`. -/
   decide (x ∈ (C.filter (fun i => decide (i < F.distinctVars.length))).map
     (fun i => F.distinctVars.getD i 0))
 
+/-- Explicit association-list representation of `assignmentOfCover F C`, suitable for multi-tape
+Turing machine output. -/
+@[expose] def assignmentListOfCover (F : CNF ℕ) (C : List ℕ) : List (ℕ × Bool) :=
+  let chosen := (C.filter (fun i => decide (i < F.distinctVars.length))).map
+    (fun i => F.distinctVars.getD i 0)
+  F.distinctVars.map (fun x => (x, decide (x ∈ chosen)))
+
+theorem evalAssoc_assignmentListOfCover (F : CNF ℕ) (C : List ℕ) (x : ℕ) :
+    evalAssoc (assignmentListOfCover F C) x = assignmentOfCover F C x := by
+  unfold evalAssoc evalPartial assignmentListOfCover assignmentOfCover
+  set chosen := (C.filter (fun i => decide (i < F.distinctVars.length))).map
+    (fun i => F.distinctVars.getD i 0)
+  have hfind : ∀ (l : List ℕ),
+      ((l.map (fun y => (y, decide (y ∈ chosen)))).find? (fun p => decide (p.1 = x))).map Prod.snd =
+        if x ∈ l then some (decide (x ∈ chosen)) else none := fun l => by
+    induction l with
+    | nil => simp
+    | cons y ys ih =>
+      rw [List.map_cons, List.find?_cons]
+      by_cases hy : y = x
+      · subst hy; simp
+      · rw [decide_eq_false hy]
+        change Option.map Prod.snd
+            (List.find? (fun p => decide (p.1 = x))
+              (List.map (fun y => (y, decide (y ∈ chosen))) ys)) =
+          if x ∈ y :: ys then some (decide (x ∈ chosen)) else none
+        rw [ih]
+        by_cases hmem : x ∈ ys <;> simp [hmem, Ne.symm hy]
+  rw [hfind F.distinctVars]
+  by_cases hx : x ∈ F.distinctVars
+  · simp [hx]
+  · simp only [hx, ↓reduceIte, Option.getD_none]
+    symm
+    rw [decide_eq_false_iff_not, List.mem_map]
+    rintro ⟨i, hi, rfl⟩
+    have hilt : i < F.distinctVars.length := decide_eq_true_eq.mp (List.mem_filter.mp hi).2
+    rw [List.getD_eq_getElem _ _ hilt] at hx
+    exact hx (List.getElem_mem hilt)
+
 theorem toSetSystem_ground_length {F : CNF ℕ} (hS : IsSimplified F) :
     (toSetSystem F).ground.length = F.length - F.numVars := by
   simp only [toSetSystem, List.length_range]
@@ -1181,6 +1220,16 @@ theorem lemma_chennew {F : CNF ℕ} (hS : IsSimplified F) {C : List ℕ}
     obtain ⟨σ, hσ⟩ := exists_optimal_assignment F
     rw [← hσ]; exact satCount_le_length σ F
   omega
+
+/-- Association-list version of Lemma `chennew`: `evalAssoc (assignmentListOfCover F C)` is an
+optimal assignment for `F`. -/
+theorem lemma_chennew_assoc {F : CNF ℕ} (hS : IsSimplified F) {C : List ℕ}
+    (hcov : (toSetSystem F).isCoverList C = true) (hmin : C.length = (toSetSystem F).optCoverSize) :
+    IsOptimalAssignment F (evalAssoc (assignmentListOfCover F C)) := by
+  have hopt := lemma_chennew hS hcov hmin
+  rw [isOptimalAssignment_iff] at hopt ⊢
+  rw [← hopt]
+  exact satCount_congr fun v _ => evalAssoc_assignmentListOfCover F C v
 
 /-- Finset version of Lemma `chennew` directly on `Cslib.Complexity.SetSystem.IsCover`. -/
 theorem lemma_chennew_finset {F : CNF ℕ} (hS : IsSimplified F)

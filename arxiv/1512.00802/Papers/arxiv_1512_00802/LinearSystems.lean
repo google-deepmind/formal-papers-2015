@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,9 +22,9 @@ public import Papers.arxiv_1512_00802.WiringDepProd
 /-!
 # Open Linear Dynamical Systems and Symmetric Monoidal Wiring Functor
 
-Formalizes Section 2.3 (`sec:LDS`) and Chapter 4 linear-system material of David I. Spivak,
+Formalizes Section 2.3 and Chapter 4 linear-system material of David I. Spivak,
 *The steady states of coupled dynamical systems compose according to matrix arithmetic*
-(`arXiv:1512.00802v1`), proved under standard Lean axioms:
+(`arXiv:1512.00802v2`), proved under standard Lean axioms:
 
 1. **Finite-dimensional real port spaces** (`linCarrier`, `linBoxIn`, `linBoxOut`,
    `parInLinearEquiv`, `parOutLinearEquiv`, `closedInLinearEquiv`, `closedOutLinearEquiv`,
@@ -39,7 +39,7 @@ Formalizes Section 2.3 (`sec:LDS`) and Chapter 4 linear-system material of David
    `vinp_lin_eq_add`, `wireDerivIn_comp`, `wireDerivMid_comp`, `wireDerivOut_comp`):
    the three linear maps `(Φ^in, Φ^mid, Φ^out)` induced by `φ : X ⟶ Y`, the linearity
    decomposition of `vinp`, 0-1 matrix characterization in port-adapted bases, and the chain-rule
-   composition identities (`lemma:derivative_comp_wd`).
+   composition identities (Lemma 4.16).
 4. **Unit, parallel composition, and wiring** (`LinearSystem.unit`, `LinearSystem.par`,
    `LinearSystem.wire`, `wire_id`, `wire_comp`, `wire_par`): direct-sum parallel composition,
    wiring application, and strict functoriality and parallel compatibility.
@@ -50,35 +50,35 @@ Formalizes Section 2.3 (`sec:LDS`) and Chapter 4 linear-system material of David
 
 ## Main declarations
 
-- `Papers.«arxiv-1512.00802».linCarrier`, `Papers.«arxiv-1512.00802».linBoxIn`,
-  `Papers.«arxiv-1512.00802».linBoxOut`
-- `Papers.«arxiv-1512.00802».LinearSystem`, `Papers.«arxiv-1512.00802».LinearSystem.ofSingle`,
-  `Papers.«arxiv-1512.00802».LinearSystem.blockMatrix`
-- `Papers.«arxiv-1512.00802».wireDerivIn`, `Papers.«arxiv-1512.00802».wireDerivMid`,
-  `Papers.«arxiv-1512.00802».wireDerivOut`
-- `Papers.«arxiv-1512.00802».wireDerivIn_comp`, `Papers.«arxiv-1512.00802».wireDerivMid_comp`,
-  `Papers.«arxiv-1512.00802».wireDerivOut_comp`
-- `Papers.«arxiv-1512.00802».LinearSystem.par`, `Papers.«arxiv-1512.00802».LinearSystem.wire`
-- `Papers.«arxiv-1512.00802».LinearSystem.wire_id`,
-  `Papers.«arxiv-1512.00802».LinearSystem.wire_comp`,
-  `Papers.«arxiv-1512.00802».LinearSystem.wire_par`
-- `Papers.«arxiv-1512.00802».LinearSystem.Iso`, `Papers.«arxiv-1512.00802».LSQuot`
-- `Papers.«arxiv-1512.00802».LSFunctor`, `Papers.«arxiv-1512.00802».instLaxMonoidalLSFunctor`,
-  `Papers.«arxiv-1512.00802».instLaxBraidedLSFunctor`
+- `Papers.arxiv_1512_00802.linCarrier`, `Papers.arxiv_1512_00802.linBoxIn`,
+  `Papers.arxiv_1512_00802.linBoxOut`
+- `Papers.arxiv_1512_00802.LinearSystem`, `Papers.arxiv_1512_00802.LinearSystem.ofSingle`,
+  `Papers.arxiv_1512_00802.LinearSystem.blockMatrix`
+- `Papers.arxiv_1512_00802.wireDerivIn`, `Papers.arxiv_1512_00802.wireDerivMid`,
+  `Papers.arxiv_1512_00802.wireDerivOut`
+- `Papers.arxiv_1512_00802.wireDerivIn_comp`, `Papers.arxiv_1512_00802.wireDerivMid_comp`,
+  `Papers.arxiv_1512_00802.wireDerivOut_comp`
+- `Papers.arxiv_1512_00802.LinearSystem.par`, `Papers.arxiv_1512_00802.LinearSystem.wire`
+- `Papers.arxiv_1512_00802.LinearSystem.wire_id`,
+  `Papers.arxiv_1512_00802.LinearSystem.wire_comp`,
+  `Papers.arxiv_1512_00802.LinearSystem.wire_par`
+- `Papers.arxiv_1512_00802.LinearSystem.Iso`, `Papers.arxiv_1512_00802.LSQuot`
+- `Papers.arxiv_1512_00802.LSFunctor`, `Papers.arxiv_1512_00802.instLaxMonoidalLSFunctor`,
+  `Papers.arxiv_1512_00802.instLaxBraidedLSFunctor`
 
 ## Source correspondence
 
-- `\label{def:LDS}`, `\label{def:LS_box}` (`DS--Invariant.tex:718-735`, `1716-1731`):
+- Definition 2.15, Definition 4.3 (`DS--Invariant.tex:718-735`, `1716-1731`):
   `LinearSystem`, `LinearSystem.ofSingle`, `LinearSystem.blockMatrix`.
-- `\label{def:LDS_parallel}` (`DS--Invariant.tex:1781-1790`): `LinearSystem.unit`,
+- Definition 4.8 (`DS--Invariant.tex:1781-1790`): `LinearSystem.unit`,
   `LinearSystem.par`.
-- `\label{def:derivative_wd}` (`DS--Invariant.tex:1897-1909`): `wireDerivIn`, `wireDerivMid`,
+- Definition 4.15 (`DS--Invariant.tex:1897-1909`): `wireDerivIn`, `wireDerivMid`,
   `wireDerivOut`, `vinp_lin_eq_add`, `wireDerivIn_toMatrix_mem_zero_one`,
   `wireDerivMid_toMatrix_mem_zero_one`, `wireDerivOut_toMatrix_mem_zero_one`.
-- `\label{lemma:derivative_comp_wd}` (`DS--Invariant.tex:1911-1923`): `wireDerivIn_comp`,
+- Lemma 4.16 (`DS--Invariant.tex:1911-1923`): `wireDerivIn_comp`,
   `wireDerivMid_comp`, `wireDerivOut_comp`.
-- `\label{def:LS_wiring}` (`DS--Invariant.tex:1925-1934`): `LinearSystem.wire`.
-- `\label{thm:LS_sym_mon_func}` (`DS--Invariant.tex:1936-1944`): `LinearSystem.wire_id`,
+- Definition 4.17 (`DS--Invariant.tex:1925-1934`): `LinearSystem.wire`.
+- Theorem 4.18 (`DS--Invariant.tex:1936-1944`): `LinearSystem.wire_id`,
   `LinearSystem.wire_comp`, `LinearSystem.wire_par`, `LSFunctor`,
   `instLaxMonoidalLSFunctor`, `instLaxBraidedLSFunctor`.
 
@@ -270,10 +270,10 @@ private def prodPUnitLinearEquiv (V : Type w) [AddCommGroup V] [Module ℝ V] :
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-! ### 2. Open Linear Dynamical Systems and Block Matrices (`def:LDS`, `def:LS_box`) -/
+/-! ### 2. Open Linear Dynamical Systems and Block Matrices (Definitions 2.15, 4.3) -/
 
 /-- An open linear dynamical system `(S, inMap, midMap, outMap)` inhabiting a `Lin`-box `X`
-(`def:LDS`, `def:LS_box`). -/
+(Definitions 2.15, 4.3). -/
 structure LinearSystem (X : Box (FGModuleCat.{w} ℝ)) where
   /-- The finite-dimensional real state space `S`. -/
   State : FGModuleCat.{w} ℝ
@@ -292,7 +292,8 @@ private lemma mk_eq_mk {X : Box (FGModuleCat.{w} ℝ)} {S : FGModuleCat.{w} ℝ}
     LinearSystem.mk S in₁ mid₁ out₁ = LinearSystem.mk S in₂ mid₂ out₂ := by
   subst hIn; subst hMid; subst hOut; rfl
 
-/-- Construct an `(A, B)`-linear dynamical system on `Box.ofSingle A B` (`def:LDS`). -/
+/-- Construct an `(A, B)`-linear dynamical system on `Box.ofSingle A B`
+(Definition 2.15). -/
 @[expose] def ofSingle {A B : FGModuleCat.{w} ℝ} (S : FGModuleCat.{w} ℝ)
     (inM : A →ₗ[ℝ] S) (midM : S →ₗ[ℝ] S) (outM : S →ₗ[ℝ] B) :
     LinearSystem (Box.ofSingle A B) where
@@ -323,7 +324,7 @@ variable (bOut : Module.Basis ιOut ℝ (linBoxOut X))
 variable (bS : Module.Basis ιS ℝ M.State)
 
 /-- The `(n + ℓ) × (n + k)` block-matrix representation `[[M^mid, M^in], [M^out, 0]]` of `M`
-with respect to chosen bases `bIn`, `bOut`, and `bS` (`def:LDS`). -/
+with respect to chosen bases `bIn`, `bOut`, and `bS` (Definition 2.15). -/
 noncomputable def blockMatrix : Matrix (ιS ⊕ ιOut) (ιS ⊕ ιIn) ℝ :=
   Matrix.fromBlocks
     (LinearMap.toMatrix bS bS M.midMap)
@@ -380,7 +381,7 @@ end BlockMatrix
 
 end LinearSystem
 
-/-! ### 3. Derivative of a Wiring Diagram (`def:derivative_wd`, `lemma:derivative_comp_wd`) -/
+/-! ### 3. Derivative of a Wiring Diagram (Definition 4.15) -/
 
 section WiringDerivative
 
@@ -465,17 +466,17 @@ def vinpLinearMap {X Y : Box (FGModuleCat.{w} ℝ)} (φ : X ⟶ Y) :
       exact cast_smul_lin ht r _
 
 /-- Input derivative `Φ^in = ∂_{Y^in} v_in(φ) : linBoxIn Y →ₗ[ℝ] linBoxIn X`
-(`def:derivative_wd`). -/
+(Definition 4.15, Eq. (20)). -/
 def wireDerivIn {X Y : Box (FGModuleCat.{w} ℝ)} (φ : X ⟶ Y) : linBoxIn Y →ₗ[ℝ] linBoxIn X :=
   (vinpLinearMap φ).comp (LinearMap.inl ℝ (linBoxIn Y) (linBoxOut X))
 
 /-- Feedback derivative `Φ^mid = ∂_{X^out} v_in(φ) : linBoxOut X →ₗ[ℝ] linBoxIn X`
-(`def:derivative_wd`). -/
+(Definition 4.15, Eq. (20)). -/
 def wireDerivMid {X Y : Box (FGModuleCat.{w} ℝ)} (φ : X ⟶ Y) : linBoxOut X →ₗ[ℝ] linBoxIn X :=
   (vinpLinearMap φ).comp (LinearMap.inr ℝ (linBoxIn Y) (linBoxOut X))
 
 /-- Output derivative `Φ^out = ∂_{X^out} v_out(φ) : linBoxOut X →ₗ[ℝ] linBoxOut Y`
-(`def:derivative_wd`). -/
+(Definition 4.15, Eq. (20)). -/
 def wireDerivOut {X Y : Box (FGModuleCat.{w} ℝ)} (φ : X ⟶ Y) : linBoxOut X →ₗ[ℝ] linBoxOut Y where
   toFun x := voutp (WiringDiagram.map linCarrier φ) x
   map_add' x₁ x₂ := by
@@ -677,8 +678,8 @@ theorem wireDerivOut_id (X : Box (FGModuleCat.{w} ℝ)) : wireDerivOut (𝟙 X) 
     (Box.mapFunctor linCarrier).map_id X
   simp [hmap]
 
-/-- Chain rule for wiring diagram derivatives (`lemma:derivative_comp_wd`), input component:
-`Φ^in(φ ≫ ψ) = Φ^in(φ) ∘ Φ^in(ψ)`. -/
+/-- Chain rule for wiring diagram derivatives (Lemma 4.16),
+input component: `Φ^in(φ ≫ ψ) = Φ^in(φ) ∘ Φ^in(ψ)`. -/
 @[simp]
 theorem wireDerivIn_comp {X Y Z : Box (FGModuleCat.{w} ℝ)} (φ : X ⟶ Y) (ψ : Y ⟶ Z) :
     wireDerivIn (φ ≫ ψ) = (wireDerivIn φ).comp (wireDerivIn ψ) := by
@@ -689,8 +690,8 @@ theorem wireDerivIn_comp {X Y Z : Box (FGModuleCat.{w} ℝ)} (φ : X ⟶ Y) (ψ 
   have hv0 : voutp (WiringDiagram.map linCarrier φ) 0 = 0 := map_zero (wireDerivOut φ)
   simp only [wireDerivIn_apply, LinearMap.comp_apply, hmap, vinp_comp, hv0]
 
-/-- Chain rule for wiring diagram derivatives (`lemma:derivative_comp_wd`), feedback component:
-`Φ^mid(φ ≫ ψ) = Φ^mid(φ) + Φ^in(φ) ∘ Φ^mid(ψ) ∘ Φ^out(φ)`. -/
+/-- Chain rule for wiring diagram derivatives (Lemma 4.16),
+feedback component: `Φ^mid(φ ≫ ψ) = Φ^mid(φ) + Φ^in(φ) ∘ Φ^mid(ψ) ∘ Φ^out(φ)`. -/
 theorem wireDerivMid_comp {X Y Z : Box (FGModuleCat.{w} ℝ)} (φ : X ⟶ Y) (ψ : Y ⟶ Z) :
     wireDerivMid (φ ≫ ψ) =
       wireDerivMid φ + (wireDerivIn φ).comp ((wireDerivMid ψ).comp (wireDerivOut φ)) := by
@@ -701,8 +702,8 @@ theorem wireDerivMid_comp {X Y Z : Box (FGModuleCat.{w} ℝ)} (φ : X ⟶ Y) (ψ
   rw [wireDerivMid_apply, hmap, vinp_comp, vinp_lin_eq_add, add_comm]
   rfl
 
-/-- Chain rule for wiring diagram derivatives (`lemma:derivative_comp_wd`), output component:
-`Φ^out(φ ≫ ψ) = Φ^out(ψ) ∘ Φ^out(φ)`. -/
+/-- Chain rule for wiring diagram derivatives (Lemma 4.16),
+output component: `Φ^out(φ ≫ ψ) = Φ^out(ψ) ∘ Φ^out(φ)`. -/
 @[simp]
 theorem wireDerivOut_comp {X Y Z : Box (FGModuleCat.{w} ℝ)} (φ : X ⟶ Y) (ψ : Y ⟶ Z) :
     wireDerivOut (φ ≫ ψ) = (wireDerivOut ψ).comp (wireDerivOut φ) := by
@@ -938,11 +939,12 @@ private lemma wireDerivOut_braiding_hom {X Y : Box (FGModuleCat.{w} ℝ)}
 
 end WiringDerivative
 
-/-! ### 4. Unit, Parallel Composition, and Wiring (`def:LDS_parallel`, `def:LS_wiring`) -/
+/-! ### 4. Unit, Parallel Composition, and Wiring (Definitions 4.8, 4.17) -/
 
 namespace LinearSystem
 
-/-- The trivial zero-dimensional linear system on the closed box `□`. -/
+/-- The trivial zero-dimensional linear system on the closed box `□`
+(Definition 4.8). -/
 @[expose] noncomputable def unit : LinearSystem (Box.closed (FGModuleCat.{w} ℝ)) where
   State := FGModuleCat.of ℝ PUnit.{w + 1}
   inMap := 0
@@ -954,7 +956,7 @@ namespace LinearSystem
 @[simp] lemma unit_outMap : (unit.{w}).outMap = 0 := rfl
 
 /-- Parallel composition `M₁ ⊕ M₂` of linear systems by direct sum of state spaces and linear
-maps (`def:LDS_parallel`). -/
+maps (Definition 4.8). -/
 @[expose] noncomputable def par {X₁ X₂ : Box (FGModuleCat.{w} ℝ)}
     (M₁ : LinearSystem X₁) (M₂ : LinearSystem X₂) : LinearSystem (X₁.par X₂) where
   State := FGModuleCat.of ℝ (M₁.State × M₂.State)
@@ -977,7 +979,7 @@ maps (`def:LDS_parallel`). -/
       (parOutLinearEquiv X₁ X₂).symm.toLinearMap.comp (LinearMap.prodMap M₁.outMap M₂.outMap) := rfl
 
 /-- Wiring application `LS(φ)(M)` of a linear wiring diagram `φ : X ⟶ Y` to a linear system
-`M` on `X` (`def:LS_wiring`). -/
+`M` on `X` (Definition 4.17, Eq. (21)). -/
 @[expose] def wire {X Y : Box (FGModuleCat.{w} ℝ)} (φ : X ⟶ Y) (M : LinearSystem X) :
     LinearSystem Y where
   State := M.State
@@ -1000,7 +1002,7 @@ theorem wire_id {X : Box (FGModuleCat.{w} ℝ)} (M : LinearSystem X) : M.wire (�
   cases M with | mk S inM midM outM => refine mk_eq_mk ?_ ?_ ?_ <;> simp
 
 /-- Strict composition law for wiring linear systems:
-`(M.wire φ).wire ψ = M.wire (φ ≫ ψ)` (`thm:LS_sym_mon_func`). -/
+`(M.wire φ).wire ψ = M.wire (φ ≫ ψ)` (Theorem 4.18). -/
 theorem wire_comp {X Y Z : Box (FGModuleCat.{w} ℝ)} (φ : X ⟶ Y) (ψ : Y ⟶ Z)
     (M : LinearSystem X) : (M.wire φ).wire ψ = M.wire (φ ≫ ψ) := by
   refine mk_eq_mk ?_ ?_ ?_
@@ -1017,7 +1019,7 @@ theorem wire_comp {X Y Z : Box (FGModuleCat.{w} ℝ)} (φ : X ⟶ Y) (ψ : Y ⟶
     change wireDerivOut ψ (wireDerivOut φ (M.outMap s)) = wireDerivOut (φ ≫ ψ) (M.outMap s)
     rw [wireDerivOut_comp]; rfl
 
-/-- Strict parallel compatibility for wiring linear systems:
+/-- Strict parallel compatibility for wiring linear systems (Theorem 4.18):
 `(M₁.par M₂).wire (WiringDiagram.par φ₁ φ₂) = (M₁.wire φ₁).par (M₂.wire φ₂)`. -/
 theorem wire_par {X₁ Y₁ X₂ Y₂ : Box (FGModuleCat.{w} ℝ)}
     (φ₁ : X₁ ⟶ Y₁) (φ₂ : X₂ ⟶ Y₂) (M₁ : LinearSystem X₁) (M₂ : LinearSystem X₂) :
@@ -1267,7 +1269,7 @@ def isoSetoid (X : Box (FGModuleCat.{w} ℝ)) : Setoid (LinearSystem X) where
 
 end LinearSystem
 
-/-! ### 6. Quotient by Isomorphism and Symmetric Monoidal Functor `LS` (`thm:LS_sym_mon_func`) -/
+/-! ### 6. Quotient by Isomorphism and Symmetric Monoidal Functor `LS` (Theorem 4.18) -/
 
 /-- The type of isomorphism classes of open linear dynamical systems on a `Lin`-box `X`. -/
 def LSQuot (X : Box (FGModuleCat.{w} ℝ)) : Type (w + 1) :=
@@ -1338,7 +1340,7 @@ end LSQuot
 
 /-- The functor `LS : Box (FGModuleCat ℝ) ⥤ Type (w + 1)` sending each `Lin`-box to its
 isomorphism classes of open linear dynamical systems and each wiring diagram to its wiring
-action (`thm:LS_sym_mon_func`). -/
+action (Theorem 4.18). -/
 @[expose] noncomputable def LSFunctor : Box (FGModuleCat.{w} ℝ) ⥤ Type (w + 1) where
   obj := LSQuot
   map φ := ↾LSQuot.wire φ
@@ -1351,7 +1353,7 @@ action (`thm:LS_sym_mon_func`). -/
     (LSFunctor.{w}).map φ = ↾LSQuot.wire φ := rfl
 
 /-- Lax monoidal structure on `LSFunctor` given by `LSQuot.unit` and parallel composition
-`LSQuot.par` (`thm:LS_sym_mon_func`). -/
+`LSQuot.par` (Theorem 4.18). -/
 noncomputable instance instLaxMonoidalLSFunctor : (LSFunctor.{w}).LaxMonoidal where
   ε := ↾fun _ : PUnit.{w + 2} ↦ LSQuot.unit
   μ X Y := ↾fun p : LSQuot X × LSQuot Y ↦ LSQuot.par p.1 p.2
@@ -1383,7 +1385,8 @@ noncomputable instance instLaxMonoidalLSFunctor : (LSFunctor.{w}).LaxMonoidal wh
     change LSQuot.mk M = LSQuot.mk ((M.par LinearSystem.unit).wire (ρ_ X).hom)
     exact LSQuot.mk_eq_iff.mpr ⟨(LinearSystem.isoRightUnit M).symm⟩
 
-/-- Lax braided (symmetric monoidal) structure on `LSFunctor` (`thm:LS_sym_mon_func`). -/
+/-- Lax braided (symmetric monoidal) structure on `LSFunctor`
+(Theorem 4.18). -/
 noncomputable instance instLaxBraidedLSFunctor : (LSFunctor.{w}).LaxBraided where
   braided X Y := by
     ext ⟨q₁, q₂⟩

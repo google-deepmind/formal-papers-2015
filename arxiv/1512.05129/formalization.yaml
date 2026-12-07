@@ -27,6 +27,7 @@ sources:
     url: "https://arxiv.org/abs/1512.05129"
     source_category: "arxiv"
     arxiv: "1512.05129"
+    arxiv_version: "v5"
     submitted_date: "2015-12-16"
     updated_date: "2016-12-28"
 

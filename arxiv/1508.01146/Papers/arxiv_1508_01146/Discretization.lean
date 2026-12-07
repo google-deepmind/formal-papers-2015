@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Michael E. Beyer, "Minimizing the CDF Path
    Length: A Novel Perspective on Uniformity and Uncertainty of Bounded Distributions",
-   arXiv:1508.01146 (v1), https://arxiv.org/abs/1508.01146. Original paper copyright (c) 2015
+   arXiv:1508.01146 (v2), https://arxiv.org/abs/1508.01146. Original paper copyright (c) 2015
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ import Mathlib.Topology.MetricSpace.Basic
 
 This module formalizes the uniform-partition discretization of `[a, b]` and the numerical
 approximation properties of shortest-path distributions (SPDs) from Section 4 of
-`arXiv:1508.01146v1`.
+`arXiv:1508.01146v2`.
 
 ## Main results
 
@@ -47,7 +47,7 @@ approximation properties of shortest-path distributions (SPDs) from Section 4 of
 
 ## Source correspondence
 
-* `SPDLaTeX.tex` (`arXiv:1508.01146v1`), Section 4 (`SPDLaTeX.tex:174-218`):
+* `SPDLaTeX.tex` (`arXiv:1508.01146v2`), Section 4 (`SPDLaTeX.tex:174-218`):
   - Partition geometry (`x_i`, `p_i`, `Δ_i`, `SPDLaTeX.tex:176`): `gridStep_pos` through
     `Ico_eq_biUnion_gridNode`.
   - Monomial quadrature weights (Eq. (4) `eqn:M`, `SPDLaTeX.tex:179-183`):

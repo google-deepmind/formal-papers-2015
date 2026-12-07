@@ -29,7 +29,7 @@ and the monotonicity, log-convexity, sharp two-sided inequalities, all-order cla
 and counterexamples for the $q$-gamma power ratio
 $\Gamma_q(ax)^\alpha / \Gamma_q(bx)^\beta$ from Sections 1 and 3 of Khaled Mehrez,
 *"Logarithmically completely monotontic functions related the $q-$gamma and the $q-$digamma
-functions with applications"* (`arXiv:1511.07156v1`).
+functions with applications"* (`arXiv:1511.07156v2`).
 
 ## Main declarations
 
@@ -74,9 +74,9 @@ functions with applications"* (`arXiv:1511.07156v1`).
 
 ## Source correspondence
 
-* Section 1 (`main.tex`, `arXiv:1511.07156v1`, lines 134, 138):
+* Section 1 (`main.tex`, `arXiv:1511.07156v2`, lines 134, 138):
   `strictlyCompletelyMonotoneOn_deriv_qDigamma`.
-* Section 3 (`main.tex`, `arXiv:1511.07156v1`, lines 190–194, Eq. (10)):
+* Section 3 (`main.tex`, `arXiv:1511.07156v2`, lines 190–194, Eq. (10)):
   `qGammaRatio`, `logCompletelyMonotoneOn_qGammaRatio_one_iff`.
 * Section 3, Theorem 1 (lines 197–251):
   repaired first- and second-order statements `antitoneOn_qGammaRatio`,
@@ -96,7 +96,7 @@ functions with applications"* (`arXiv:1511.07156v1`).
 
 ## Formalization notes
 
-In `arXiv:1511.07156v1`, the proof of Theorem 1 (line 248) applies Alzer's
+In `arXiv:1511.07156v2`, the proof of Theorem 1 (line 248) applies Alzer's
 monotonicity lemma (Lemma 1) for the classical polygamma functions $x \mapsto x^n |\psi^{(n)}(x)|$
 to the $q$-polygamma functions $\psi_q^{(n)}$. While $y \mapsto y \psi_q'(y)$ is strictly
 decreasing on $(0, \infty)$ for $0 < q < 1$ (giving antitonicity and log-convexity of

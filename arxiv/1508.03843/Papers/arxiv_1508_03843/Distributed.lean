@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marko A. Rodriguez, "The Gremlin Graph
-   Traversal Machine and Language", arXiv:1508.03843, https://arxiv.org/abs/1508.03843, DOI:
+   Traversal Machine and Language", arXiv:1508.03843v1, https://arxiv.org/abs/1508.03843v1, DOI:
    https://doi.org/10.1145/2815072.2815073. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -24,7 +24,7 @@ import Mathlib.Data.Multiset.Filter
 # Distributed BSP Execution, Lossless Bulking, and Lattice Path Growth
 
 This module formalizes Section 5 of Marko A. Rodriguez, *The Gremlin Graph Traversal Machine and
-Language* (`arXiv:1508.03843`, `main.tex:491-519`):
+Language* (`arXiv:1508.03843v1`, `main.tex:491-519`):
 
 * Vertex partitioning and bulk synchronous parallel (BSP) execution (`main.tex:493-496`),
   proving that distributed step-and-route execution produces the exact same global traverser
@@ -94,7 +94,8 @@ theorem aggregatePartitions_bspRound [Fintype M] [DecidableEq M] (part : U → M
     aggregatePartitions (bspRound part step state) = (aggregatePartitions state).bind step := by
   unfold aggregatePartitions bspRound
   rw [Finset.sum_comm]
-  simp only [sum_routeToMachines]
+  simp only [sum_routeToMachines part]
+  change (∑ m : M, (state m).bind step) = (∑ m : M, state m).bind step
   induction (Finset.univ : Finset M) using Finset.induction_on with
   | empty => simp
   | insert m s hm ih =>
@@ -111,7 +112,7 @@ theorem aggregatePartitions_bspRound_iterate [Fintype M] [DecidableEq M] (part :
   | zero => simp [aggregatePartitions_routeToMachines]
   | succ k ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
-      aggregatePartitions_bspRound, ih]
+      aggregatePartitions_bspRound part step, ih]
 
 end BSP
 
@@ -187,6 +188,7 @@ theorem weightedKeyMultiset_nil :
 theorem weightedKeyMultiset_cons (t : Traverser U Ψ L S) (T : List (Traverser U Ψ L S)) :
     weightedKeyMultiset (t :: T) =
       Multiset.replicate t.bulk.val t.key + weightedKeyMultiset T := by
+  cases t
   simp [weightedKeyMultiset]
 
 @[simp]

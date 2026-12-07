@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marko A. Rodriguez, "The Gremlin Graph
-   Traversal Machine and Language", arXiv:1508.03843, https://arxiv.org/abs/1508.03843, DOI:
+   Traversal Machine and Language", arXiv:1508.03843v1, https://arxiv.org/abs/1508.03843v1, DOI:
    https://doi.org/10.1145/2815072.2815073. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -16,7 +16,7 @@ public import Papers.arxiv_1508_03843.TuringComplete
 # Universal Gremlin Machine (`main.tex:593-637`)
 
 This module formalizes Section 6.2 of Marko A. Rodriguez, *The Gremlin Graph Traversal Machine
-and Language* (`arXiv:1508.03843`, `main.tex:593-637`):
+and Language* (`arXiv:1508.03843v1`, `main.tex:593-637`):
 
 * Encoding both the traversal `Ψ` and the traverser set `T` inside the same `PropertyGraph` `G`
   (`UGMVertex`, `UGMEdge`, `UGMKey`, `UGMOp`, `UGMVal`, `UGMGraph`).
@@ -526,25 +526,29 @@ theorem tm5StepOp_readSym {Q Γ : Type*} (M : TuringMachine5 Q Γ) [DecidablePre
 theorem tm5StepOp_doWrite {Q Γ : Type*} (M : TuringMachine5 Q Γ) [DecidablePred (· ∈ M.halt)]
     {q : Q} (hq : q ∉ M.halt) (γ : Γ) :
     tm5StepOp M (.doWrite q γ) = .opProperty (M.delta q hq γ).2.1 := by
-  simp [tm5StepOp, hq]
+  unfold tm5StepOp
+  simp [(hq : q ∉ M.halt)]
 
 @[simp]
 theorem tm5StepOp_doMove_left {Q Γ : Type*} (M : TuringMachine5 Q Γ) [DecidablePred (· ∈ M.halt)]
     {q : Q} (hq : q ∉ M.halt) {γ : Γ} (hdir : (M.delta q hq γ).2.2 = .left) :
     tm5StepOp M (.doMove q γ) = .opIn := by
-  simp [tm5StepOp, hq, hdir]
+  unfold tm5StepOp
+  simp [(hq : q ∉ M.halt), hdir]
 
 @[simp]
 theorem tm5StepOp_doMove_right {Q Γ : Type*} (M : TuringMachine5 Q Γ) [DecidablePred (· ∈ M.halt)]
     {q : Q} (hq : q ∉ M.halt) {γ : Γ} (hdir : (M.delta q hq γ).2.2 = .right) :
     tm5StepOp M (.doMove q γ) = .opOut := by
-  simp [tm5StepOp, hq, hdir]
+  unfold tm5StepOp
+  simp [(hq : q ∉ M.halt), hdir]
 
 @[simp]
 theorem tm5StepOp_doSack {Q Γ : Type*} (M : TuringMachine5 Q Γ) [DecidablePred (· ∈ M.halt)]
     {q : Q} (hq : q ∉ M.halt) (γ : Γ) :
     tm5StepOp M (.doSack q γ) = .opWriteSack (M.delta q hq γ).1 := by
-  simp [tm5StepOp, hq]
+  unfold tm5StepOp
+  simp [(hq : q ∉ M.halt)]
 
 @[simp]
 theorem tm5StepOp_doLoop {Q Γ : Type*} (M : TuringMachine5 Q Γ) [DecidablePred (· ∈ M.halt)] :
@@ -1130,7 +1134,9 @@ theorem ugmHalted_encodeTM5_iff {Q Γ : Type*} (M : TuringMachine5 Q Γ)
     [DecidablePred (· ∈ M.halt)] (tid pid loops : ℕ) (pc : Option (TM5StepNode Q Γ))
     (c : TM5Cfg Q Γ) :
     UGMHalted (encodeTM5InGraph M tid pid loops pc c) tid ↔ pc = none := by
-  simp only [UGMHalted, encodeTM5InGraph, Set.mem_ofPred_eq, true_and]
+  change (∀ s, UGMEdge.psiEdge tid s ∉ (encodeTM5InGraph M tid pid loops pc c).edges) ↔
+    pc = none
+  simp only [encodeTM5InGraph, Set.mem_ofPred_eq, true_and]
   cases pc with
   | none => simp
   | some s =>

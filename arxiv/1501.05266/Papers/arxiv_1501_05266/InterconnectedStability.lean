@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soumya Kundu, Marian Anghel, "A
    Sum-of-Squares approach to the Stability and Control of Interconnected Systems using Vector
-   Lyapunov Functions", arXiv:1501.05266v1, https://arxiv.org/abs/1501.05266v1. Public domain
+   Lyapunov Functions", arXiv:1501.05266v2, https://arxiv.org/abs/1501.05266v2. Public domain
    dedication under CC Public Domain (https://creativecommons.org/licenses/publicdomain/),
    provided without warranties. Modifications: formalized in Lean 4; no endorsement by the
    original authors is implied. See README.md.
@@ -31,7 +31,7 @@ import TauCeti.Analysis.ODE.GlobalSolution
 
 Formalizes interconnected polynomial system decomposition, initial subsystem Lyapunov
 certification, asymptotic stability equivalence, vector Lyapunov stability, SOS reduction via
-Putinar's Positivstellensatz, and iterative persistence (`arXiv:1501.05266v1`, `acc_v7.tex`,
+Putinar's Positivstellensatz, and iterative persistence (`arXiv:1501.05266v2`, `acc_v7.tex`,
 Sections III–IV and Appendix A) under standard Lean axioms.
 
 ## Main declarations

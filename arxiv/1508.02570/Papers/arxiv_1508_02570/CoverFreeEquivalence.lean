@@ -29,26 +29,30 @@ import Mathlib.Tactic.Ring
 # Cover-Free Codes as Frequency Hopping Schemes
 
 This module formalizes the equivalence between `(w, α)`-cover-free codes and frequency hopping
-schemes with worst-case `w`-throughput strictly exceeding `α`, together with the weight-one code
-construction, the Staddon-Stinson-Wei minimum-distance cover-free criterion and its throughput
-corollary, and the Reed-Solomon cover-free frequency hopping construction.
+schemes with worst-case `w`-throughput strictly exceeding `α` (Theorem 4.3, `main.tex:648-650`),
+together with the Staddon-Stinson-Wei minimum-distance cover-free criterion (Theorem 4.4,
+`main.tex:677-679`), its throughput corollary (Corollary 4.5, `main.tex:683-687`), the
+Reed-Solomon cover-free frequency hopping construction (Example 4.6, `main.tex:689-695`), and the
+constant-weight-one code construction from v1.
 
 ## Main declarations
 
 * `Papers.arxiv_1508_02570.card_coordAgreement_eq_hammingGroupCorr`,
   `Papers.arxiv_1508_02570.isCoverFreeCode_iff_hammingGroupCorr_lt`: exact identity between
   coordinate agreement cardinality `|I(X, U)|` and Hamming group correlation `G(X, U)`, and the
-  resulting characterization of `Finset.IsCoverFreeCode`.
+  resulting characterization of `Finset.IsCoverFreeCode` (Definition 4.2, Equation (12),
+  `main.tex:626-639`).
 * `Papers.arxiv_1508_02570.isCoverFreeCode_one_iff_of_isFHSCode`,
   `Papers.arxiv_1508_02570.isCoverFreeCode_one_sub_one_div_of_isFHSCode`,
   `Papers.arxiv_1508_02570.worstSchemeThroughput_one_of_isFHSCode`,
   `Papers.arxiv_1508_02570.not_isCoverFreeCode_one_minDist_div_of_isFHSCode`,
   `Papers.arxiv_1508_02570.counterexample_line328_not_cfc_at_minDist_div`: sharp `w = 1`
   cover-free threshold `α < d / v` and worst-case `1`-throughput `d / v` for `(v, k, m; d)`-codes
-  with `2 ≤ k`, together with boundary failure at `α = d / v` and a concrete binary counterexample.
+  with `2 ≤ k`, together with boundary failure at `α = d / v` (`main.tex:672`) and a concrete
+  binary counterexample.
 * `Papers.arxiv_1508_02570.isCoverFreeCode_iff_lt_worstSchemeThroughput`: equivalence between
   `(w, α)`-cover-free codes and `(v, k, m)`-frequency hopping schemes with worst-case
-  `w`-throughput strictly greater than `α`.
+  `w`-throughput strictly greater than `α` (Theorem 4.3, `main.tex:648-650`).
 * `Papers.arxiv_1508_02570.weightOneFHS`, `Papers.arxiv_1508_02570.card_weightOneFHS`,
   `Papers.arxiv_1508_02570.isFHS_weightOneFHS`,
   `Papers.arxiv_1508_02570.isCoverFreeCode_weightOneFHS`,
@@ -57,13 +61,15 @@ corollary, and the Reed-Solomon cover-free frequency hopping construction.
   `Papers.arxiv_1508_02570.one_div_le_worstSchemeThroughput_weightOneFHS`,
   `Papers.arxiv_1508_02570.worstSchemeThroughput_weightOneFHS_eq_one_div`,
   `Papers.arxiv_1508_02570.worstSchemeThroughput_weightOneFHS_eq_one_div_of_two_le`:
-  constant-weight-one frequency hopping scheme of size `v * (m - 1)`, its `(w, 0)`-cover-freeness,
-  and its exact worst-case `w`-throughput `1 / v` whenever `2 ≤ w < v * (m - 1)` (over any alphabet
-  size, including `m = 2`) or `3 ≤ m` and `1 ≤ w < v * (m - 1)`.
+  constant-weight-one frequency hopping scheme of size `v * (m - 1)` (from v1), its
+  `(w, 0)`-cover-freeness, and its exact worst-case `w`-throughput `1 / v` whenever
+  `2 ≤ w < v * (m - 1)` (over any alphabet size, including `m = 2`) or `3 ≤ m` and
+  `1 ≤ w < v * (m - 1)`.
 * `Papers.arxiv_1508_02570.isCoverFreeCode_of_isFHSCode_hammingMinDist_gt`,
   `Papers.arxiv_1508_02570.lt_worstSchemeThroughput_of_isFHSCode_hammingMinDist_gt`:
-  minimum-distance sufficiency `d > v * (1 - 1 / w ^ 2)` for `(w, 1 - 1 / w)`-cover-freeness and
-  worst-case `w`-throughput exceeding `1 - 1 / w`.
+  minimum-distance sufficiency `d > v * (1 - 1 / w ^ 2)` for `(w, 1 - 1 / w)`-cover-freeness
+  (Theorem 4.4, `main.tex:677-679`) and worst-case `w`-throughput exceeding `1 - 1 / w`
+  (Corollary 4.5, `main.tex:683-687`).
 * `Papers.arxiv_1508_02570.reedSolomonFHS`,
   `Papers.arxiv_1508_02570.isFHSCode_reedSolomonFHS_ceil_div_sq`,
   `Papers.arxiv_1508_02570.isCoverFreeCode_reedSolomonFHS_ceil_div_sq`,
@@ -72,37 +78,39 @@ corollary, and the Reed-Solomon cover-free frequency hopping construction.
   `Papers.arxiv_1508_02570.exists_reedSolomonFHS_ceil_div_sq`,
   `Papers.arxiv_1508_02570.counterexample_reedSolomonFHS_ceil_div_w`,
   `Papers.arxiv_1508_02570.exists_isFHSCode_coverFree_throughput_witness`: Reed-Solomon frequency
-  hopping construction at degree bound `⌈v / w ^ 2⌉₊`, an explicit counterexample over `ZMod 5`
-  to the un-squared degree bound `⌈v / w⌉₊`, and a ternary repetition witness.
+  hopping construction at degree bound `⌈v / w ^ 2⌉₊` (Example 4.6, `main.tex:689-695`), an
+  explicit counterexample over `ZMod 5` to the un-squared degree bound `⌈v / w⌉₊`, and a ternary
+  repetition witness.
 
 ## Source correspondence
 
 * Mwawi M. Nyirenda, Siaw-Lynn Ng, and Keith M. Martin, *A Combinatorial Model of Interference
-  in Frequency Hopping Schemes*, `arXiv:1508.02570v1`
-  (`archive.tex`, lines 313–364): Section 4,
-  Section 4.1 Definition 4.1 (`\label{defCFC1}`, equation `\label{CFCs}`) and line 328 note, and
-  Section 4.2 Theorem 4.2, Example 4.3 (lines 343–344), Theorem 4.4, Corollary 4.5, and Example
-  4.6 (lines 357–363).
+  in Frequency Hopping Schemes*, `arXiv:1508.02570v1` (`main.tex`, lines 624–695): Section 4,
+  Definition 4.2 (Equation (12), `main.tex:626-639`), the `(1, d / v)` note (`main.tex:672`),
+  Theorem 4.3 (`main.tex:648-650`), Theorem 4.4 (`main.tex:677-679`), Corollary 4.5
+  (`main.tex:683-687`), and Example 4.6 (`main.tex:689-695`).
 
 ## Formalization notes
 
-* On line 328 of `archive.tex` (`arXiv:1508.02570v1`), the note
-  states that a `(v, k, m; d)`-code is a `(1, d / v)`-cover-free code. Under Definition 4.1
-  (line 325), `(w, α)`-cover-freeness requires strict inequality `|I(Z, S')| < (1 - α) * v`, while
-  any pair of distinct codewords at minimum Hamming distance `d` satisfies
-  `|I(Z, {Y})| = v - d = (1 - d / v) * v`. For `2 ≤ k`, a `(v, k, m; d)`-code is `(1, α)`-cover-free
-  if and only if `α < d / v` (in particular at `α = (d - 1) / v`), has worst-case `1`-throughput
-  `d / v`, and is never `(1, d / v)`-cover-free
+* On line 672 of `main.tex` (`arXiv:1508.02570v1`), the note states that a `(v, k, m; d)`-code is
+  a `(1, d / v)`-cover-free code. Under Definition 4.2 (`main.tex:630-638`),
+  `(w, α)`-cover-freeness requires strict inequality `|I(Z, S')| < (1 - α) * v`, while any pair of
+  distinct codewords at minimum Hamming distance `d` satisfies
+  `|I(Z, {Y})| = v - d = (1 - d / v) * v`. For `2 ≤ k`, a `(v, k, m; d)`-code is
+  `(1, α)`-cover-free if and only if `α < d / v` (in particular at `α = (d - 1) / v`), has
+  worst-case `1`-throughput `d / v`, and is never `(1, d / v)`-cover-free
   (`not_isCoverFreeCode_one_minDist_div_of_isFHSCode`,
   `counterexample_line328_not_cfc_at_minDist_div`).
-* On lines 360–362 of `archive.tex` (`arXiv:1508.02570v1`), the
-  Reed-Solomon example writes the polynomial degree bound as `deg f < ⌈v / w⌉` while stating code
-  cardinality `m ^ ⌈v / w ^ 2⌉` and `(w, 1 - 1 / w)`-cover-freeness. At `v = 4`, `w = 2`, `m = 5`
-  over `ZMod 5`, `deg f < ⌈4 / 2⌉ = 2` produces `25 ≠ 5 ^ ⌈4 / 4⌉` codewords and fails to be
+* In Example 4.6 (`main.tex:691-694`, `arXiv:1508.02570v1`), the Reed-Solomon example writes the
+  polynomial degree bound as `deg f < ⌈v / w⌉` while stating code cardinality `m ^ ⌈v / w ^ 2⌉`
+  and `(w, 1 - 1 / w)`-cover-freeness. At `v = 4`, `w = 2`, `m = 5` over `ZMod 5`,
+  `deg f < ⌈4 / 2⌉ = 2` produces `25 ≠ 5 ^ ⌈4 / 4⌉` codewords and fails to be
   `(2, 1 / 2)`-cover-free (`counterexample_reedSolomonFHS_ceil_div_w`). Using the matching degree
   bound `deg f < ⌈v / w ^ 2⌉` yields a `(v, m ^ ⌈v / w ^ 2⌉, m; v - ⌈v / w ^ 2⌉ + 1)`-code that is
   `(w, 1 - 1 / w)`-cover-free (`isFHSCode_reedSolomonFHS_ceil_div_sq`,
   `isCoverFreeCode_reedSolomonFHS_ceil_div_sq`).
+* `weightOneFHS` and its throughput results correspond to the constant-weight-one example present in
+  the earlier `v1` preprint revision (omitted in `v2`) and are retained here as proved companions.
 
 ## Axiom footprint
 
@@ -121,15 +129,15 @@ open PaperLib
 
 /-! ### Cover-Free Coordinate Agreement and Hamming Group Correlation -/
 
-/-- The cardinality of the coordinate agreement set `Finset.coordAgreement X U` equals the Hamming
-group correlation `hammingGroupCorr X U`. -/
+/-- Definition 4.2, Equation (12) (`main.tex:626-639`): the cardinality of the coordinate agreement
+set `Finset.coordAgreement X U` equals the Hamming group correlation `hammingGroupCorr X U`. -/
 theorem card_coordAgreement_eq_hammingGroupCorr {v : ℕ} {F : Type*} [DecidableEq F]
     (X : Fin v → F) (U : Finset (Fin v → F)) :
     (Finset.coordAgreement X U).card = hammingGroupCorr X U := by
   rw [Finset.coordAgreement_def, hammingGroupCorr_apply]
 
-/-- Characterization of `(w, α)`-cover-free codes on `Fin v → F` in terms of the Hamming group
-correlation `hammingGroupCorr Z U`. -/
+/-- Definition 4.2 (`main.tex:626-639`): characterization of `(w, α)`-cover-free codes on
+`Fin v → F` in terms of the Hamming group correlation `hammingGroupCorr Z U`. -/
 theorem isCoverFreeCode_iff_hammingGroupCorr_lt {v : ℕ} {F : Type*} [DecidableEq F]
     {S : Finset (Fin v → F)} {w : ℕ} {α : ℝ} :
     S.IsCoverFreeCode w α ↔
@@ -215,7 +223,7 @@ theorem not_isCoverFreeCode_one_minDist_div_of_isFHSCode {v k m d : ℕ}
   exact lt_irrefl _
 
 /-- Explicit binary `(3, 2, 2; 2)`-code `{![0, 0, 0], ![1, 1, 0]}` over `ZMod 2` demonstrating
-that a `(v, k, m; d)`-code need not be `(1, d / v)`-cover-free. -/
+that a `(v, k, m; d)`-code need not be `(1, d / v)`-cover-free (`main.tex:672`). -/
 theorem counterexample_line328_not_cfc_at_minDist_div :
     IsFHSCode 3 2 2 2 ({![0, 0, 0], ![1, 1, 0]} : Finset (Fin 3 → ZMod 2)) ∧
       ¬ ({![0, 0, 0], ![1, 1, 0]} : Finset (Fin 3 → ZMod 2)).IsCoverFreeCode 1
@@ -242,9 +250,9 @@ theorem counterexample_line328_not_cfc_at_minDist_div :
 
 /-! ### Equivalence of Cover-Free Codes and Worst-Case FHS Throughput -/
 
-/-- Equivalence between cover-free codes and frequency hopping throughput: for a `(v, k, m)`-FHS
-`S` with `1 ≤ v` and `w < k`, `S` is a `(w, α)`-cover-free code if and only if its worst-case
-`w`-throughput `worstSchemeThroughput w S` is strictly greater than `α`. -/
+/-- Theorem 4.3 (`main.tex:648-650`), equivalence between cover-free codes and frequency hopping
+throughput: for a `(v, k, m)`-FHS `S` with `1 ≤ v` and `w < k`, `S` is a `(w, α)`-cover-free code
+if and only if its worst-case `w`-throughput `worstSchemeThroughput w S` strictly exceeds `α`. -/
 theorem isCoverFreeCode_iff_lt_worstSchemeThroughput {v k m w : ℕ} {α : ℝ}
     {F : Type*} [Fintype F] [DecidableEq F] {S : Finset (Fin v → F)}
     (hS : IsFHS v k m S) (hv : 1 ≤ v) (hw : w < k) :
@@ -581,8 +589,9 @@ theorem worstSchemeThroughput_weightOneFHS_eq_one_div_of_two_le {v w : ℕ} {F :
 
 /-! ### Minimum-Distance Cover-Free Criterion and Throughput Corollary -/
 
-/-- Staddon-Stinson-Wei minimum-distance theorem for `(v, k, m; d)`-codes: if `1 ≤ w` and
-`v * (1 - 1 / w ^ 2) < d`, then `S` is a `(w, 1 - 1 / w)`-cover-free code. -/
+/-- Theorem 4.4 (`main.tex:677-679`), Staddon-Stinson-Wei minimum-distance theorem for
+`(v, k, m; d)`-codes: if `1 ≤ w` and `v * (1 - 1 / w ^ 2) < d`, then `S` is a `(w, 1 - 1 / w)`-
+cover-free code. -/
 theorem isCoverFreeCode_of_isFHSCode_hammingMinDist_gt {v k m d w : ℕ}
     {F : Type*} [Fintype F] [DecidableEq F] {S : Finset (Fin v → F)}
     (hS : IsFHSCode v k m d S) (hw : 1 ≤ w)
@@ -591,9 +600,9 @@ theorem isCoverFreeCode_of_isFHSCode_hammingMinDist_gt {v k m d w : ℕ}
   apply Finset.isCoverFreeCode_of_hammingMinDist_gt hw
   simpa [Fintype.card_fin, hS.hammingMinDist_eq] using hd
 
-/-- Throughput corollary of the minimum-distance cover-free theorem: a `(v, k, m; d)`-code `S`
-with `1 ≤ v`, `1 ≤ w < k`, and `v * (1 - 1 / w ^ 2) < d` has worst-case `w`-throughput strictly
-greater than `1 - 1 / w`. -/
+/-- Corollary 4.5 (`main.tex:683-687`), throughput corollary of Theorem 4.4: a `(v, k, m; d)`-code
+`S` with `1 ≤ v`, `1 ≤ w < k`, and `v * (1 - 1 / w ^ 2) < d` has worst-case `w`-throughput
+strictly greater than `1 - 1 / w`. -/
 theorem lt_worstSchemeThroughput_of_isFHSCode_hammingMinDist_gt {v k m d w : ℕ}
     {F : Type*} [Fintype F] [DecidableEq F] {S : Finset (Fin v → F)}
     (hS : IsFHSCode v k m d S) (hv : 1 ≤ v) (hw1 : 1 ≤ w) (hwk : w < k)
@@ -604,8 +613,9 @@ theorem lt_worstSchemeThroughput_of_isFHSCode_hammingMinDist_gt {v k m d w : ℕ
 
 /-! ### Reed-Solomon Cover-Free Frequency Hopping Scheme and Degree-Bound Counterexample -/
 
-/-- The Reed-Solomon frequency hopping scheme `reedSolomonFHS α degBound` of length `v` over a
-finite field `F`, defined as the finite set of codewords in `TauCeti.reedSolomonCode α degBound`. -/
+/-- Example 4.6 (`main.tex:689-695`): the Reed-Solomon frequency hopping scheme
+`reedSolomonFHS α degBound` of length `v` over a finite field `F`, defined as the finite set of
+codewords in `TauCeti.reedSolomonCode α degBound`. -/
 noncomputable def reedSolomonFHS {v : ℕ} {F : Type*} [Field F] [Fintype F]
     (α : Fin v → F) (degBound : ℕ) : Finset (Fin v → F) :=
   (Set.toFinite (TauCeti.reedSolomonCode α degBound : Set (Fin v → F))).toFinset
@@ -698,8 +708,9 @@ theorem isFHSCode_reedSolomonFHS_ceil_div_sq {v m w : ℕ} {F : Type*}
   obtain ⟨ht1, htv, _⟩ := ceil_div_sq_bounds hv hw
   exact isFHSCode_reedSolomonFHS hF hα ht1 htv
 
-/-- With degree bound `⌈v / w ^ 2⌉₊`, `reedSolomonFHS α ⌈v / w ^ 2⌉₊` is a `(w, 1 - 1 / w)`-cover
-free code whenever `2 ≤ v`, `2 ≤ w`, and `α : Fin v → F` is injective. -/
+/-- Example 4.6 (`main.tex:689-695`): with degree bound `⌈v / w ^ 2⌉₊`,
+`reedSolomonFHS α ⌈v / w ^ 2⌉₊` is a `(w, 1 - 1 / w)`-cover-free code whenever `2 ≤ v`, `2 ≤ w`,
+and `α : Fin v → F` is injective. -/
 theorem isCoverFreeCode_reedSolomonFHS_ceil_div_sq {v w : ℕ} {F : Type*}
     [Field F] [Fintype F] (hv : 2 ≤ v) (hw : 2 ≤ w)
     {α : Fin v → F} (hα : Function.Injective α) :
@@ -757,8 +768,9 @@ counterexample without leaking a global instance. -/
 local instance instFactPrimeFive : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
 
 /-- Explicit counterexample over `ZMod 5` (`m = 5`, `v = 4`, `w = 2`, evaluation locus
-`α i = (i : ZMod 5)`) showing that the un-squared Reed-Solomon degree bound `⌈v / w⌉₊ = 2` yields
-`25 ≠ 5 ^ ⌈4 / 2 ^ 2⌉₊` codewords and fails to be `(2, 1 - 1 / 2)`-cover-free. -/
+`α i = (i : ZMod 5)`) showing that the un-squared Reed-Solomon degree bound `⌈v / w⌉₊ = 2` in
+Example 4.6 (`main.tex:691-694`) yields `25 ≠ 5 ^ ⌈4 / 2 ^ 2⌉₊` codewords and fails to be
+`(2, 1 - 1 / 2)`-cover-free. -/
 theorem counterexample_reedSolomonFHS_ceil_div_w :
     let α : Fin 4 → ZMod 5 := fun i ↦ (i.1 : ZMod 5)
     IsPrimePow 5 ∧

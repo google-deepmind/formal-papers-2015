@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soumya Kundu, Marian Anghel, "A
    Sum-of-Squares approach to the Stability and Control of Interconnected Systems using Vector
-   Lyapunov Functions", arXiv:1501.05266v1, https://arxiv.org/abs/1501.05266v1. Public domain
+   Lyapunov Functions", arXiv:1501.05266v2, https://arxiv.org/abs/1501.05266v2. Public domain
    dedication under CC Public Domain (https://creativecommons.org/licenses/publicdomain/),
    provided without warranties. Modifications: formalized in Lean 4; no endorsement by the
    original authors is implied. See README.md.
@@ -22,7 +22,7 @@ decentralized-control carriers of Section V (`DecentralizedControl`), defines th
 region-of-attraction estimate $\mathcal{R}_A^0$, and establishes the quadratic subsystem Lyapunov
 polynomials, sum-of-squares bounds, Archimedean sublevel certificates, initial SOS Lyapunov
 conditions, and oscillator-level Lie-derivative decomposition for all seven subsystems of the
-nine-oscillator Van der Pol network (`arXiv:1501.05266v1`, `acc_v7.tex`, Sections III–VI) under
+nine-oscillator Van der Pol network (`arXiv:1501.05266v2`, `acc_v7.tex`, Sections III–VI) under
 standard Lean axioms.
 
 ## Main declarations

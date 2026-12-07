@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Xiankun Ren, "Periodic measures are dense in
 invariant measures for residually finite amenable group actions with specification",
-arXiv:1509.09202 (v1), https://arxiv.org/abs/1509.09202. Original paper copyright (c) 2015
+arXiv:1509.09202 (v2), https://arxiv.org/abs/1509.09202. Original paper copyright (c) 2015
 Xiankun Ren, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Section 5).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ import Mathlib.Topology.Sequences
 
 Complete formalization of Section 4 and Theorem 1.2 of Xiankun Ren,
 *"Periodic measures are dense in invariant measures for residually finite amenable group actions
-with specification"* (`arXiv:1509.09202v1`):
+with specification"* (`arXiv:1509.09202v2`):
 
 1. **Pontryagin duality identification**: $\Gamma$-equivariant topological group homeomorphism
    between $X_f = \widehat{\mathbb{Z}\Gamma / \mathbb{Z}\Gamma f}$ (`AlgebraicPontryaginDual f`)
@@ -67,7 +67,7 @@ with specification"* (`arXiv:1509.09202v1`):
 
 ## Source correspondence
 
-Corresponds to `arXiv:1509.09202v1`: Section 1, Theorem 1.2
+Corresponds to `arXiv:1509.09202v2`: Section 1, Theorem 1.2
 (`hasGroupSpecification_algebraicSubshift`, `hasGroupSpecification_algebraicPontryaginDual`); and
 Section 4 (`algebraicPontryaginDualHomeomorph`), Lemma 4.1 (`homomorphicCoding_surjective`),
 Eqs. (10) and (12) (`exists_shadowing_patch_algebraicSubshift`), Lemma 4.2
@@ -76,7 +76,7 @@ Eqs. (13)–(16).
 
 ## Formalization notes
 
-Minor typographical slips in the Section 4 proofs of `arXiv:1509.09202v1` are normalized: in the
+Minor typographical slips in the Section 4 proofs of `arXiv:1509.09202v2` are normalized: in the
 proof of Lemma 4.1, $v = r_f(w)$ is printed as $v = r_f(v)$; in the tail bound for $W_2$ and
 Eq. (10), $\sum_{t \in \Gamma \setminus W_2} |(f^{-1})_t| < \frac{\varepsilon_1}{2\|f\|_1}$ is
 printed with $W_2^{-1}$, $\|(f^*)^{-1}\|_1$, and $f_t$; and Eqs. (13)–(14) swap $F_i^{-1}$,

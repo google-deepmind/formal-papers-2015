@@ -25,7 +25,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 This module constructs the Lie-theoretic, manifold, and analytic infrastructure for the
 four-dimensional solvable geometries studied in Songbo Hou, *Quasi-convergence of the Ricci flow
-on locally homogeneous closed 4-manifolds* (`arXiv:1501.00793v1`), proved with standard Lean
+on locally homogeneous closed 4-manifolds* (`arXiv:1501.00793v2`), proved with standard Lean
 axioms:
 
 1. **Unimodular 4D solvable semidirect-product Lie groups `ℝ³ ⋊ ℝ` (classes A1–A6)**:

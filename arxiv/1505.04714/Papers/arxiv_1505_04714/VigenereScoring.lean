@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ian Taylor, "Alan M. Turing: The
-   Applications of Probability to Cryptography", arXiv:1505.04714 (v1),
+   Applications of Probability to Cryptography", arXiv:1505.04714 (v2),
    https://arxiv.org/abs/1505.04714. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -16,7 +16,7 @@ public import Mathlib.Data.ZMod.Basic
 # Vigenère Key Scoring by Bayes' Factor Principle
 
 Formalizes Chapter 2, Section 2.1 (*Vigenère*) of Alan M. Turing's
-*The Applications of Probability to Cryptography* (`arXiv:1505.04714v1`):
+*The Applications of Probability to Cryptography* (`arXiv:1505.04714v2`):
 
 - Polyalphabetic Vigenère encryption and decryption over `ZMod 26`, and equivalence with
   Turing's 1-indexed alphabet convention (`A = 1, ..., Z = 26 ≡ 0`, where

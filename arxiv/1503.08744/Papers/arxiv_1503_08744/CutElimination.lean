@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted from: Floris van Doorn, "Propositional Calculus in Coq",
-   arXiv:1503.08744 (v1), https://arxiv.org/abs/1503.08744.
+   arXiv:1503.08744 (v2), https://arxiv.org/abs/1503.08744.
    Copyright (c) 2015 Floris van Doorn, licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/,
    https://creativecommons.org/licenses/by/3.0/legalcode), provided without
@@ -21,7 +21,7 @@ Formalization of the cut-free sequent calculus with atomic axiom rule (`Gcf`), s
 (`Validates`, `SequentModels`), formula/sequent connective counts (`size`, `sizel`, `sizes`),
 soundness of `G`, completeness of `Gcf` by induction on connective size (`gcf_complete_induction`),
 and cut elimination (`cut_elimination`) from Floris van Doorn's *Propositional Calculus in Coq*
-(`arXiv:1503.08744v1`, Section 5 and `f_cut_elimination`).
+(`arXiv:1503.08744v2`, Section 5 and `f_cut_elimination`).
 
 ## Main declarations
 

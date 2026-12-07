@@ -1,10 +1,12 @@
 # The Steady States of Coupled Dynamical Systems Compose According to Matrix Arithmetic
 
-Lean 4 formalization of David I. Spivak, *"The steady states of coupled dynamical systems compose according to matrix arithmetic"*, [`arXiv:1512.00802v1`](https://arxiv.org/abs/1512.00802v1) (`math.DS` / `math.CT`, CC BY 4.0; submitted 2015-12-02, sole revision `v1`, arXiv metadata updated 2016-02-23).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of David I. Spivak, *"The steady states of coupled dynamical systems compose according to matrix arithmetic"*, [`arXiv:1512.00802v2`](https://arxiv.org/abs/1512.00802v2) (`math.DS` / `math.CT`, CC BY 4.0; submitted 2015-12-02, sole revision `v1`, arXiv metadata updated 2016-02-23).
 
 All declarations live strictly in `namespace Papers.arxiv_1512_00802`, build with zero `sorry`s under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), and use zero external megatheorem axioms.
 
-> **Important scope & verification note:** Every compiled definition, lemma, proposition, theorem, corollary, construction, remark, and example in `arXiv:1512.00802v1` is faithfully formalized. In **Corollary 4.32**, the unconditioned statement over arbitrary uncountable output port spaces is refuted (`Papers.arxiv_1512_00802.cor_stst_compositional_MS_uncountable_counterexample`, with standing-hypothesis non-vacuity `Papers.arxiv_1512_00802.nonvacuity_cor_stst_compositional_MS`), and the sharp repaired theorem under countable output fibers and countable-port `CSMeas` boxes (`MeasurableSystem.steadyStatePortMatrix_wire_of_countable_fiber`, `ststMSCountable`, `instIsMonoidalStstMSCountable`) is proved; all downstream results (including **Corollary 4.33**) are formalized unconditionally. See [Formalization Notes](#formalization-notes) below.
+> **Important scope & verification note:** Every compiled definition, lemma, proposition, theorem, corollary, construction, remark, and example in `arXiv:1512.00802v2` is faithfully formalized. In **Corollary 4.32**, the unconditioned statement over arbitrary uncountable output port spaces is refuted (`Papers.arxiv_1512_00802.cor_stst_compositional_MS_uncountable_counterexample`, with standing-hypothesis non-vacuity `Papers.arxiv_1512_00802.nonvacuity_cor_stst_compositional_MS`), and the sharp repaired theorem under countable output fibers and countable-port `CSMeas` boxes (`MeasurableSystem.steadyStatePortMatrix_wire_of_countable_fiber`, `ststMSCountable`, `instIsMonoidalStstMSCountable`) is proved; all downstream results (including **Corollary 4.33**) are formalized unconditionally. See [Formalization Notes](#formalization-notes) below.
 
 ## Modules
 
@@ -32,9 +34,9 @@ Lean module root: `Papers.arxiv_1512_00802`
 
 ## Source Correspondence
 
-Every compiled numbered item, unnumbered statement, remark, construction, and example in `arXiv:1512.00802v1` (compiled `memoir` chapter.item numbering) is mapped below:
+Every compiled numbered item, unnumbered statement, remark, construction, and example in `arXiv:1512.00802v2` (compiled `memoir` chapter.item numbering) is mapped below:
 
-| Source Item (`arXiv:1512.00802v1`) | Lean 4 Declaration(s) (`Papers.arxiv_1512_00802.*`) |
+| Source Item (`arXiv:1512.00802v2`) | Lean 4 Declaration(s) (`Papers.arxiv_1512_00802.*`) |
 | :--- | :--- |
 | Section 1.1, unnumbered Theorem (compositional `Stst_X`) | Instantiated by `ststDS`, `ststCS`, `ststSetDS`, `ststSetCS`, `ststMSCountable`, `stLinNatTrans` |
 | Definitions 2.1, 2.4 | `DiscreteSystem`, `DiscreteSystem.ofSingle`, `DiscreteSystem.steadyStateSet`, `steadyStateCount` |
@@ -44,12 +46,12 @@ Every compiled numbered item, unnumbered statement, remark, construction, and ex
 | Definition 2.11; Proposition 2.12 (1)–(5) | `CSMeasCat`, `CSMeasHom`, `countablySeparated_of_secondCountable_t2`, `countablySeparated_{prod,pi}`, `measurableSet_{singleton,diagonal,fixedPoints}_of_countablySeparated` |
 | Definition 2.13; Remark 2.14 | `MeasurableSystem`, `MeasurableSystem.ofSingle`, `boxOfCountable`, `discreteTopology_countable_borel`, `DiscreteSystem.toMeasurableSystem`, `steadyStateMeasure_toMeasurableSystem`, `DiscreteSystem.toMeasurableSystemWireIso` |
 | Definition 2.15; Example 2.16 | `LinearSystem`, `LinearSystem.ofSingle`, `LinearSystem.blockMatrix`, `exSerial_linear_{maps,blockMatrix}` |
-| Section 2.4; Eq. (2.4); Definition 2.17; Example 2.18 | `EucObj`, `EucHom`, `ParamVectorField`, `paramVectorFieldEquiv`, `ContinuousSystem`, `exSerial_continuous_*` |
+| Section 2.4; Eqs. (6)–(7); Definition 2.17; Example 2.18 | `EucObj`, `EucHom`, `ParamVectorField`, `paramVectorFieldEquiv`, `ContinuousSystem`, `exSerial_continuous_*` |
 | Construction 2.19; Definition 2.20; Remark 2.21 | `ContinuousSystem.eulerApprox`, `ContinuousSystem.steadyStateSet`, `steadyStateCount_le_one_of_injective`, `steadyStateCount_ofSingle_id_le_one` |
 | Section 2.5; Definition 2.22; Remark 2.23; Examples 2.24–2.27 | `CompleteCommSemiring`, `PortMatrix`, `exSerial_Mat`, `exParallel_mat`, `exSplitting_mat_{after,before}`, `exTrace_mat_{partialTrace,wire}` |
 | Definition 2.28; Example 2.29 | `DiscreteSystem.steadyStatePortMatrix`, `exDiscreteSys12*`, `ex_series_DS_matrix_counts_not_transposed` |
 | Definition 3.1; Example 3.2; Definition 3.3; Lemma 3.4; Example 3.5 | `TypedFinSet`, `TypedFinSetHom`, `depProdFunctor`, `depProdZeroIso`, `depProdSumIso`, `TypeProd`, `exTFS*` |
-| Definition 3.6; Remark 3.7; Definition 3.8; Example 3.9; Definition 3.10; Remark 3.11; Lemma 3.12 | `Box`, `WiringDiagram`, `instSymmetricCategoryBox`, `vinp`, `voutp`, `vinp_comp`, `voutp_comp`, `catVin_comp`, `catVout_comp`, `exWD_*` |
+| Definition 3.6; Remark 3.7; Definition 3.8; Example 3.9; Definition 3.10; Remark 3.11; Lemma 3.12 | `Box`, `WiringDiagram`, `instSymmetricCategoryBox`, `vinp`, `voutp`, `vinp_comp`, `voutp_comp`, `catVin_comp`, `catVout_comp`, `exWDBox*`, `exWDPhi`, `exWD_phi_*` |
 | Definitions 4.1–4.5 | `DiscreteSystem`, `MeasurableSystem`, `LinearSystem`, `ContinuousSystem`, `PortMatrix` |
 | Definition 4.6; Remark 4.7; Definitions 4.8–4.10 | `*.par`, `*.unit` in `DiscreteSystems`, `MeasurableSystems`, `LinearSystems`, `ContinuousSystems`, `PortMatrices` |
 | Definition 4.11; Theorem 4.12 | `DiscreteSystem.wire`, `DSQuot`, `DSFunctor`, `instLaxMonoidalDSFunctor`, `instLaxBraidedDSFunctor` |
@@ -64,28 +66,30 @@ Every compiled numbered item, unnumbered statement, remark, construction, and ex
 | Definition 4.34; Remark 4.35; Definitions 4.36–4.37; Theorem 4.38 | `SetMatrix`, `SetMatrix.par`, `SetMatrix.wire`, `MatSQuot`, `MatSFunctor`, `instLaxBraidedMatSFunctor` |
 | Definition 4.39; Theorem 4.40; Example 4.41 | `ststSetDS`, `instIsMonoidalStstSetDS`, `cardMatS`, `instIsMonoidalCardMatS`, `ststSetDS_comp_cardMatS`, `ststSetCS`, `instIsMonoidalStstSetCS`, `ststSetCS_comp_cardMatS`, `exSeries_DS_setMatrix` |
 | Example 4.42; Definition 4.43; Theorem 4.44; Definition 4.45; Example 4.46; Theorem 4.47 | `SliceSetMatrix`, `MatSQFunctor`, `instLaxBraidedMatSQFunctor`, `ContinuousSystem.linearizationAt`, `ContinuousSystem.ststLinearization`, `stLinNatTrans`, `instIsMonoidalStLinNatTrans`, `stLinMap_forget`, `sysExX`, `sysExY`, `sysExX_linearizationAt_*`, `sysExY_linearizationAt_*`, `stLinMap_sysExY_eq_wire` |
-| Section 4.5 (Eq. (4.14) through layer analysis) | `boxW`, `boxX`, `boxY`, `boxZ`, `sysW`, `sysX`, `sysY`, `sysX6`, `sysWX6Y`, `sysZ`, `extendedWD_eq_serialWD_comp_feedbackWD`, `steadyStateSet_sysZ_*`, `steadyStateCount_sysZ_*`, `sysZ_{readout,update}_mkZ`, `mem_steadyStateSet_sysZ_*` |
+| Section 4.5 (Eq. (30) through layer analysis) | `boxW`, `boxX`, `boxY`, `boxZ`, `sysW`, `sysX`, `sysY`, `sysX6`, `sysWX6Y`, `sysZ`, `extendedWD_eq_serialWD_comp_feedbackWD`, `steadyStateSet_sysZ_*`, `steadyStateCount_sysZ_*`, `sysZ_{readout,update}_mkZ`, `mem_steadyStateSet_sysZ_*` |
 | Non-vacuity witnesses for local structures/hypotheses | `nonvacuity_{discreteSystem,measurableSystem,linearSystem,continuousSystem,portMatrix,setMatrix,sliceSetMatrix}` (`Examples.lean`), `nonvacuity_cor_stst_compositional_MS` (`SourceNotes.lean`) |
 
 ## Formalization Notes
 
-1. **Uncountable output fibers in Corollary 4.32 (`arXiv:1512.00802v1`):**
+1. **Uncountable output fibers in Corollary 4.32 (`arXiv:1512.00802v2`):**
    Over arbitrary countably-separated measurable spaces (`CSMeasCat`), the unconditioned equality `Stst(MS(φ)(F)) = Mat(φ)(Stst(F))` fails when an output fiber `v_out(φ)⁻¹(j)` is uncountable because countable σ-additivity of a measure does not apply to uncountable disjoint unions (`∑_{k ∈ ℝ} μ({k}) = 0 ≠ μ(ℝ) = ∞` for Lebesgue measure on `ℝ`, and similarly `0 ≠ 1` for Lebesgue measure restricted to `[0, 1]`). This is verified under standard Lean axioms in `Papers.arxiv_1512_00802.cor_stst_compositional_MS_uncountable_counterexample` together with the standing-hypothesis non-vacuity witness `Papers.arxiv_1512_00802.nonvacuity_cor_stst_compositional_MS`. Under the sharp condition that output fibers of `φ` are countable (`MeasurableSystem.steadyStatePortMatrix_wire_of_countable_fiber`) — and globally on the subcategory `CountableCSMeas` of countable-port `CSMeasCat` boxes (`CountableCSMeas`, `ststMSCountable`, `instIsMonoidalStstMSCountable`) — the theorem holds and is proved in full (`MeasurableSteadyStates.lean`).
-2. **`[SFinite]` hypothesis on measurable system measures in Definition 2.11, Remark 4.7, and Theorem 4.14 (`arXiv:1512.00802v1`):**
-   Parallel composition (Remark 4.7, Theorem 4.14) requires well-defined, associative, symmetric product measures `μ₁ × μ₂`. Without σ-/s-finiteness, countably-separated spaces (Definition 2.11) admit non-s-finite measures such as counting measure on `ℝ` (`Papers.arxiv_1512_00802.count_real_not_sfinite`), for which Tonelli/Fubini swap symmetry fails on `Set.diagonal ℝ` and `Set.Icc 0 1 ×ˢ Set.univ` (`Papers.arxiv_1512_00802.non_sfinite_prod_measure_asymmetry`) and product measures fail uniqueness on measurable rectangles (`Papers.arxiv_1512_00802.non_sfinite_prod_measure_non_uniqueness`). `MeasurableSystem` accordingly requires `[MeasureTheory.SFinite measure]`, which holds for all σ-finite spaces (Lebesgue, Dirac, and counting measure on countable sets).
-3. **Transposed summary prose in Example 2.29 (`arXiv:1512.00802v1`):**
+2. **`[SFinite]` hypothesis on measurable system measures in Definition 2.13, Remark 4.7, and Theorem 4.14 (`arXiv:1512.00802v2`):**
+   Parallel composition (Remark 4.7, Theorem 4.14) requires well-defined, associative, symmetric product measures `μ₁ × μ₂`. Without σ-/s-finiteness, countably-separated spaces (Definition 2.11) admit non-s-finite measures such as counting measure on `ℝ` (`Papers.arxiv_1512_00802.count_real_not_sfinite`), for which Tonelli/Fubini iterated-integral symmetry fails on `Set.diagonal ℝ` (`Papers.arxiv_1512_00802.non_sfinite_prod_measure_asymmetry`) and product measures fail uniqueness on measurable rectangles (`Papers.arxiv_1512_00802.non_sfinite_prod_measure_non_uniqueness`). `MeasurableSystem` accordingly requires `[MeasureTheory.SFinite measure]`, which holds for all σ-finite spaces (Lebesgue, Dirac, and counting measure on countable sets).
+3. **Transposed summary prose in Example 2.29 (`arXiv:1512.00802v2`):**
    The matrix multiplication in Example 2.29 gives `[[1, 0], [4, 0]]` (`(T, Up) = 1`, `(T, Down) = 0`, `(F, Up) = 4`, `(F, Down) = 0`, agreeing with the set-matrix table in Example 4.41), whereas the concluding prose sentence swaps rows and columns ("4 steady states that output 'Down' ... 0 steady states when input 'F'"). Verified in `Papers.arxiv_1512_00802.ex_series_DS_matrix_counts_not_transposed` and `exSeries_DS_setMatrix`.
-4. **Omitted readout condition in Example 4.46 (`arXiv:1512.00802v1`):**
+4. **Omitted readout condition in Example 4.46 (`arXiv:1512.00802v2`):**
    The prose formula `N_{a,b} = {s ∈ ℝ | -s + a = 0}` omits the readout constraint `s = b` required by Definition 2.20; for `(a, b) = (0, 1)`, `0 ∉ N(0, 1)` and `N(0, 1) = ∅`, formalized in `Papers.arxiv_1512_00802.stlin_example_N_omits_readout` and `mem_steadyStateSet_sysExY`.
-5. **Minor typographical discrepancies in Section 4.5 (`arXiv:1512.00802v1`):**
+5. **Minor typographical discrepancies in Section 4.5 (`arXiv:1512.00802v2`):**
    (a) The `StstS(x)^6` table prints `{3333333}` (7 digits) instead of the 6-layer state `333333` (`extended_example_sysX6_FF_six_digits`); (b) the final trace table heading prints `StstS(x)=` instead of `StstS(z)=` (`extended_example_sysZ_distinct_from_sysX6`); (c) the concluding paragraph lists `'a111223p'` as a steady state of `z` on input `T`, whereas the 4th `x`-layer in state `2` outputs `F`, driving the 5th `x`-layer from `2` to `3` (`sysZ_update_a111223p`, `not_mem_steadyStateSet_sysZ_a111223p`, `extended_example_sysZ_a111223p_not_steadyState`).
+6. **Isometric symmetry quotient for measurable Euler approximation in Remark 4.27 (`DS--Invariant.tex:2180-2184`, `arXiv:1512.00802v2`):**
+   Remark 4.27 equips each Euclidean state space with its canonical volume-form measure (Lebesgue `volume`). Because arbitrary linear equivalences (`≃ₗ[ℝ]`, used in `CSFunctor`) rescale Lebesgue `volume` by `|det|⁻¹` (`Papers.arxiv_1512_00802.eulerApproxMS_scaling_not_measurePreserving`), `appxMSNatTrans` (`instIsMonoidalAppxMSNatTrans`) is formalized on `CSIsoFunctor` (continuous systems modulo `LinearIsometryEquiv`, which preserves the Euclidean volume form).
 
 All remaining claims, including Corollary 4.33 and every downstream result, are formalized unconditionally without omissions.
 
 ## Source & Attribution
 
-- **Source paper:** David I. Spivak, *"The steady states of coupled dynamical systems compose according to matrix arithmetic"*, [`arXiv:1512.00802v1`](https://arxiv.org/abs/1512.00802v1) (`https://arxiv.org/abs/1512.00802v1`; submitted 2015-12-02, sole revision `v1`, arXiv metadata record updated 2016-02-23).
+- **Source paper:** David I. Spivak, *"The steady states of coupled dynamical systems compose according to matrix arithmetic"*, [`arXiv:1512.00802v2`](https://arxiv.org/abs/1512.00802v2) (`https://arxiv.org/abs/1512.00802v2`; submitted 2015-12-02, sole revision `v1`, arXiv metadata record updated 2016-02-23).
 - **Original copyright & license:** Original work copyright (c) 2015 the author(s), licensed under the Creative Commons Attribution 4.0 International License ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); full legal text at [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Disclaimer of warranties (CC BY 4.0 §5):** The original work and this adapted work are offered as-is and as-available, without representations or warranties of any kind (express, implied, statutory, or otherwise).
-- **Attribution & modifications (adapted work):** This Lean 4 formalization is an AI-generated adapted work translating the definitions, theorems, examples, and proofs of `arXiv:1512.00802v1` into Lean 4.
+- **Attribution & modifications (adapted work):** This Lean 4 formalization is an AI-generated adapted work translating the definitions, theorems, examples, and proofs of `arXiv:1512.00802v2` into Lean 4.
 - **Non-endorsement:** The original author has not reviewed or endorsed this formalization; no endorsement by the original author is implied.

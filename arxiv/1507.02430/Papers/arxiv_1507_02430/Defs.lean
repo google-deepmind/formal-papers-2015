@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tran Duc-Anh, "On the non-existence of
-   limit E-Brody curves", arXiv:1507.02430 (v2), https://arxiv.org/abs/1507.02430. Public domain
+   limit E-Brody curves", arXiv:1507.02430 (v4), https://arxiv.org/abs/1507.02430. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -27,7 +27,7 @@ import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
 
 Foundational complex-manifold, Hermitian-metric, length-function, and normal-family definitions and
 theorems under standard Lean axioms for Tran Duc-Anh, *On the non-existence of limit E-Brody
-curves* (`arXiv:1507.02430v2`, Section 1).
+curves* (`arXiv:1507.02430v4`, Section 1).
 
 All geometric definitions work over an arbitrary boundaryless complex model
 `I : ModelWithCorners ℂ EX HX` `[I.Boundaryless]` without restricting `HX = EX`, supporting product

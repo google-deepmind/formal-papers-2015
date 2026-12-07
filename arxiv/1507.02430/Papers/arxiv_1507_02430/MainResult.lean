@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tran Duc-Anh, "On the non-existence of
-   limit E-Brody curves", arXiv:1507.02430 (v2), https://arxiv.org/abs/1507.02430. Public domain
+   limit E-Brody curves", arXiv:1507.02430 (v4), https://arxiv.org/abs/1507.02430. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -23,7 +23,7 @@ import TauCeti.Geometry.Symplectic.Manifold.Flat
 # Non-Existence of Limit $E$-Brody Curves on Products, $\mathbb{C}^n$, and $(\mathbb{C}^\ast)^2$
 
 This module formalizes the main non-existence theorems for limit $E$-Brody curves from Tran
-Duc-Anh, *On the non-existence of limit E-Brody curves* (`arXiv:1507.02430v2`), unconditionally in
+Duc-Anh, *On the non-existence of limit E-Brody curves* (`arXiv:1507.02430v4`), unconditionally in
 standard Lean axioms:
 
 1. **Slope growth and biholomorphism invariance for length functions**:
@@ -90,7 +90,7 @@ standard Lean axioms:
 
 ## Source correspondence
 
-In `main.tex` (`arXiv:1507.02430v2`):
+In `main.tex` (`arXiv:1507.02430v4`):
 
 * Section 1, Theorem 1 (lines 55–57):
   `not_isLengthLimitType_complexSpace`, `not_isELimitType_complexSpace`.

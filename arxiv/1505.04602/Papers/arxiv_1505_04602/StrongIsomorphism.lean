@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Shamik Ghosh, Raibatak Sen Gupta, and M. K. Sen,
 "An introduction to coding sequences of graphs", arXiv:1505.04602 (2015-05-18),
-https://arxiv.org/abs/1505.04602v1. Copyright © 2015 Shamik Ghosh, Raibatak Sen Gupta, and M. K.
+https://arxiv.org/abs/1505.04602v4. Copyright © 2015 Shamik Ghosh, Raibatak Sen Gupta, and M. K.
 Sen.
 Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/ (legalcode:
@@ -18,7 +18,7 @@ public import Papers.arxiv_1505_04602.GraphCharacterizations
 # Strong Isomorphism of Simple Segment Binary Matroids and Graph Isomorphism
 
 Formalization of Section 3 of Shamik Ghosh, Raibatak Sen Gupta, and M. K. Sen, *An introduction to
-coding sequences of graphs* (`arXiv:1505.04602v1`), in Lean 4 under standard Lean axioms.
+coding sequences of graphs* (`arXiv:1505.04602v4`), in Lean 4 under standard Lean axioms.
 Ordinary binary matroid isomorphism between $M[\beta(G, n)]$ and $M[\beta(H, n)]$ does not imply
 $G \cong H$ (as witnessed by $K_{1, 3}$ and $P_4$ on $4$ vertices); requiring a
 $\mathbb{Z}_2$-linear automorphism of $\mathbb{Z}_2^{n - 1}$ to preserve $C(n - 1)$ while

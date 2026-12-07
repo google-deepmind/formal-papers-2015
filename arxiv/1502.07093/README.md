@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1502.07093`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Title**: *A Note on the Gutman Index of Jaco Graphs*
 - **Authors**: Johan Kok, Susanth C, and Sunny Joseph Kalayathankal
 - **Source**: [`arXiv:1502.07093v2`](https://arxiv.org/abs/1502.07093v2) (initial arXiv posting `2015-02-25`, `v2` updated `2015-11-24`; 2015 LaTeX source `main.tex`, citing June 2015 `[7]`)

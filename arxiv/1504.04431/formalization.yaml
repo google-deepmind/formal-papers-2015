@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1504.04431"
-  description: "Lean 4 formalization of \"Classification of Real Solvable Lie Algebras Whose Simply Connected Lie Groups Have Only Zero or Maximal Dimensional Coadjoint Orbits\" (arXiv:1504.04431v1)."
+  description: "Lean 4 formalization of \"Classification of Real Solvable Lie Algebras Whose Simply Connected Lie Groups Have Only Zero or Maximal Dimensional Coadjoint Orbits\" (arXiv:1504.04431v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -27,7 +27,7 @@ sources:
     url: "https://arxiv.org/abs/1504.04431"
     source_category: "arxiv"
     arxiv: "1504.04431"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2015-04-16"
     updated_date: "2015-05-07"
 

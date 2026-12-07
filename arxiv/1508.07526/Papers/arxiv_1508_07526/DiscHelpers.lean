@@ -27,7 +27,7 @@ Reusable boundary-permutation (`hasBoundaryDiscDrawing_swap_last`,
 `hasBoundaryDiscDrawing_swap_first`), affine closed-disc rescaling, two-segment path separation,
 trigonometric/Euclidean disc-separation identities, and the base `K₄` (`⊤ : SimpleGraph (Fin 4)`)
 4-criticality (`completeGraph4_isEdgeChromaticCritical`) and closed-disc planar drawing theorems
-for `arXiv:1508.07526v1`.
+for `arXiv:1508.07526v2`.
 -/
 
 public section

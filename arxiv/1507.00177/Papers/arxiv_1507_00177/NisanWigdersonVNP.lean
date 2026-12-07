@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mrinal Kumar, Ramprasad Saptharishi, "An
    exponential lower bound for homogeneous depth-5 circuits over finite fields",
-   arXiv:1507.00177, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
+   arXiv:1507.00177v1, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -28,9 +28,9 @@ import Papers.arxiv_1507_00177.NisanWigdersonDerivatives
 # Explicit Nisan--Wigderson polynomial family in `VNP`
 
 This module constructs the single field-independent Nisan--Wigderson polynomial family
-`nwFamily K` of Section 5.1 of Kumar and Saptharishi (arXiv:1507.00177) with parameters
-$m = 2^r = \Theta(d^2)$ (`nwFieldSize d`) and $e = \lfloor d / r \rfloor$ (`nwDegBound d`)
-satisfying $2^d / m \le m^e \le 2^d$, and proves unconditionally under standard Lean axioms that
+`nwFamily K` of Section 6.1 (Definition 2.1 and Theorem 1.1) of Kumar and Saptharishi
+(`arXiv:1507.00177v1`) with parameters $m = 2^r = \Theta(d^2)$ (`nwFieldSize d`) and
+$e = \lfloor d / r \rfloor$ (`nwDegBound d`) satisfying $2^d / m \le m^e \le 2^d$, and proves
 `nwFamily K ∈ Cslib.Circuits.Arithmetic.VNP K` over every commutative ring `K`
 (`nwFamily_mem_VNP`).
 
@@ -202,7 +202,7 @@ noncomputable def nwPolyFin (K : Type u) [CommSemiring K] (d : ℕ) :
   let _ : Fintype (GaloisField 2 (nwFieldBitLen d)) := nwFieldFintype d
   MvPolynomial.rename (nwVarEquiv d).symm (nwPoly K (nwEvalPts d) (nwDegBound d))
 
-/-- The fixed explicit Nisan--Wigderson polynomial family `nwFamily K` of Section 5.1. -/
+/-- The fixed explicit Nisan--Wigderson polynomial family `nwFamily K` of Section 6.1. -/
 @[expose] noncomputable def nwFamily (K : Type u) [CommSemiring K] : PolynomialFamily K where
   vars d := d * nwFieldSize d
   poly d := nwPolyFin K d
@@ -217,9 +217,10 @@ theorem nwFamily_poly (K : Type u) [CommSemiring K] (d : ℕ) :
 
 /-- Expressing `nwPolyFin K d` as a renaming of `nwPoly`. -/
 theorem nwPolyFin_eq_rename (K : Type u) [CommSemiring K] (d : ℕ) :
-    let _ : Fintype (GaloisField 2 (nwFieldBitLen d)) := nwFieldFintype d
     nwPolyFin K d =
-      MvPolynomial.rename (nwVarEquiv d).symm (nwPoly K (nwEvalPts d) (nwDegBound d)) := by rfl
+      MvPolynomial.rename (nwVarEquiv d).symm
+        (@nwPoly K _ (GaloisField 2 (nwFieldBitLen d)) _ (nwFieldFintype d) d
+          (nwEvalPts d) (nwDegBound d)) := by rfl
 
 /-- `nwPolyFin K d` is homogeneous of degree `d`. -/
 theorem isHomogeneous_nwPolyFin (K : Type u) [CommSemiring K] (d : ℕ) :

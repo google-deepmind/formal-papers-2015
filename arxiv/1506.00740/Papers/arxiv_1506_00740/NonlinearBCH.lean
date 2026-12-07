@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ryan Gabrys, Han Mao Kiah, Olgica
-   Milenkovic, "Asymmetric Lee Distance Codes for DNA-Based Storage", arXiv:1506.00740 (v1),
+   Milenkovic, "Asymmetric Lee Distance Codes for DNA-Based Storage", arXiv:1506.00740 (v5),
    https://arxiv.org/abs/1506.00740. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -31,7 +31,7 @@ import Mathlib.Tactic.Ring
 # Nonlinear BCH-Variant and General-`λ` Asymmetric Lee Distance Codes
 
 This module formalizes the remaining non-linear code constructions from Section 6
-of Gabrys–Kiah–Milenkovic (`arXiv:1506.00740v1`):
+of Gabrys–Kiah–Milenkovic (`arXiv:1506.00740v5`):
 
 1. **Quaternary symbol map (`phi4Sym`, `phi4`)**: embeds `𝔽_2 × 𝔽_2` into `{0, 1, 2, 3}` and
    bounds coordinatewise differences by `aldCoord 1`.

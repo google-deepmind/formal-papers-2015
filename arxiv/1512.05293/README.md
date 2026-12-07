@@ -1,5 +1,7 @@
 # On Generalized Multi Poly-Euler and Multi Poly-Bernoulli Polynomials (`arXiv:1512.05293v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All items below refer to `main.tex` (`arXiv:1512.05293v1`). Every discrepancy has been repaired in the main formalization modules under standard Lean axioms, and compiling counterexamples on the paper's genuine carriers with valid parameters $a, b, c > 0$, $ab \ne 1$, and $r \ge 2$ are formalized in `Papers/arxiv_1512_05293/Errata.lean`.

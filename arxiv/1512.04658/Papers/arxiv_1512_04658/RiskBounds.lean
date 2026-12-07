@@ -21,7 +21,7 @@ public import Papers.arxiv_1512_04658.GaussianWidth
 # Global High-Probability and Expected Risk Bounds in Concave Regression
 
 This module formalizes the main equispaced risk bounds of Sabyasachi Chatterjee,
-*"An Improved Global Risk Bound in Concave Regression"* (`arXiv:1512.04658v1`,
+*"An Improved Global Risk Bound in Concave Regression"* (`arXiv:1512.04658v3`,
 Sections 2, 3.1, and 4; see `Papers.arxiv_1512_04658.NonEquispacedCone` and
 `Papers.arxiv_1512_04658.NonEquispacedRisk` for the full Remark 3.2 extension to non-equispaced
 designs):

@@ -24,7 +24,8 @@ sources:
     year: 2015
     url: "https://arxiv.org/abs/1507.03819"
     source_category: "arxiv"
-    arxiv: "1507.03819v1"
+    arxiv: "1507.03819"
+    arxiv_version: "v1"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."
 

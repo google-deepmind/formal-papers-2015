@@ -1,16 +1,18 @@
 # A Sum-of-Squares Approach to the Stability and Control of Interconnected Systems using Vector Lyapunov Functions
 
-Lean 4 formalization of Soumya Kundu and Marian Anghel, *"A Sum-of-Squares approach to the Stability and Control of Interconnected Systems using Vector Lyapunov Functions"*, `arXiv:1501.05266v1` (submitted 2015-01-21). All declarations in `Papers/arxiv_1501_05266/` reside in `namespace Papers.arxiv_1501_05266` and are exported through `Papers/arxiv_1501_05266.lean`.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Soumya Kundu and Marian Anghel, *"A Sum-of-Squares approach to the Stability and Control of Interconnected Systems using Vector Lyapunov Functions"*, `arXiv:1501.05266v2` (submitted 2015-01-21). All declarations in `Papers/arxiv_1501_05266/` reside in `namespace Papers.arxiv_1501_05266` and are exported through `Papers/arxiv_1501_05266.lean`.
 
 ## Formalization Notes
 
-The notes below record three mathematical statement discrepancies identified while formalizing Soumya Kundu and Marian Anghel, *"A Sum-of-Squares approach to the Stability and Control of Interconnected Systems using Vector Lyapunov Functions"*, `arXiv:1501.05266v1` (`acc_v7.tex`). For each item, we cite the compiled LaTeX location, explain the discrepancy, identify a verified Lean 4 counterexample satisfying the paper's standing assumptions, and point to the amended theorem statements in `namespace Papers.arxiv_1501_05266`.
+The notes below record three mathematical statement discrepancies identified while formalizing Soumya Kundu and Marian Anghel, *"A Sum-of-Squares approach to the Stability and Control of Interconnected Systems using Vector Lyapunov Functions"*, `arXiv:1501.05266v2` (`acc_v7.tex`). For each item, we cite the compiled LaTeX location, explain the discrepancy, identify a verified Lean 4 counterexample satisfying the paper's standing assumptions, and point to the amended theorem statements in `namespace Papers.arxiv_1501_05266`.
 
 ---
 
 ### 1. Compactness of Initial Subsystem Lyapunov Sublevel Sets in Sections III–IV and Lemma 1
 
-- **Compiled source locations (`arXiv:1501.05266v1`, `acc_v7.tex`)**:
+- **Compiled source locations (`arXiv:1501.05266v2`, `acc_v7.tex`)**:
   - Section III, Eqs. (11a)–(11b) and (12) (lines 278–296): characterizes subsystem Lyapunov functions via local sum-of-squares (SOS) conditions on `\mathcal{D}_i = {x_i ∈ ℝ^{n_i} | p_i(x_i) ≤ β_i}` and translates asymptotic stability into `\forall i, \lim_{t \to +\infty} V_i(x_i(t)) = 0`.
   - Section IV-A, Lemma 1 and Eqs. (14a)–(14b) (lines 322–331), Appendix A (lines 643–678), and Putinar SOS translation in Eqs. (15)–(16) (lines 337–345): concludes asymptotic stability of the interconnected system on `\mathcal{D} = {x ∈ ℝ^n | \forall i, V_i(x_i) ≤ ε_i^0}` (invoking `\bar{r}_i^1 := \sup_{x ∈ \mathcal{D}_i^1} \dot{V}_i(x) < 0` in Eq. (30b), line 658, and Eq. (12), line 677) and translates Eqs. (14a)–(14b) via Theorem 2 without assuming compactness of the sublevel sets `{x_i ∈ ℝ^{n_i} | V_i(x_i) ≤ ε_i^0}` (or global radial unboundedness of `V_i`).
 - **Mathematical analysis**:
@@ -29,7 +31,7 @@ The notes below record three mathematical statement discrepancies identified whi
 
 ### 2. Non-Strict Sum-of-Squares Conditions vs. Strict Dissipation in Sections IV-A and V
 
-- **Compiled source locations (`arXiv:1501.05266v1`, `acc_v7.tex`)**:
+- **Compiled source locations (`arXiv:1501.05266v2`, `acc_v7.tex`)**:
   - Section IV-A, Eqs. (16) and (17a)–(17b) (lines 340–356): states that Putinar's Positivstellensatz translates the strict annular inequality `\dot{V}_i(x) < 0` on `\mathcal{D}_i^k` (Eqs. (14a)–(14b)) into the equivalent SOS membership
     `-\nabla V_i^T (f_i + g_i) - \sigma_{i0}^k (V_i - \epsilon_i^{k+1}) - \sum_{j \in \mathcal{N}_i} \sigma_{ij}^k (\epsilon_j^k - V_j) \in \Sigma_{\bar{n}_i}`.
   - Section V, Eqs. (19)–(20) and Step 3 (lines 383–395): similarly translates strict boundary dissipation `\nabla V_i^T (f_i + g_i + F_i^k) < 0` on `{V_i = \epsilon_i^k, V_j ≤ \epsilon_j^k \forall j \in \mathcal{N}_i \setminus \{i\}}` into the non-strict SOS identity Eq. (20) without a positive scalar margin, and applies Eq. (16) to the controlled dynamics in Step 3.
@@ -48,7 +50,7 @@ The notes below record three mathematical statement discrepancies identified whi
 
 ### 3. Positive Limit Sublevel Sets vs. Origin Lyapunov Stability in Lemma 1, Footnote 5
 
-- **Compiled source location (`arXiv:1501.05266v1`, `acc_v7.tex`)**:
+- **Compiled source location (`arXiv:1501.05266v2`, `acc_v7.tex`)**:
   - Section IV-A, Lemma 1, Footnote 5 (line 330): states *"If the limit condition does not hold, we can only guarantee stability in the sense of Lyapunov [20], [1]."*
 - **Mathematical analysis**:
   When each strictly decreasing sequence `\epsilon_i^k` converges to a positive limit `\epsilon_i^\infty = \lim_{k \to +\infty} \epsilon_i^k > 0`, the annular negativity hypothesis `\dot{V}_i(x) < 0` on `\mathcal{D}_i^k` constrains the vector field only where `\epsilon_i^{k+1} ≤ V_i(x_i) ≤ \epsilon_i^k` (hence only in the region `{V_i(x_i) > \epsilon_i^\infty}`) and places no sign restriction on `\dot{V}_i` inside the open core `{\forall i, V_i(x_i) < \epsilon_i^\infty}`. Trajectories starting in `\mathcal{D}` remain forward-invariant in `\mathcal{D}` and converge toward the limit sublevel set `{x | \forall i, V_i(x_i) ≤ \epsilon_i^\infty}`, but cross-couplings `g_i(x)` can destabilize the origin inside that core so that Lyapunov stability of `x = 0` fails.
@@ -63,7 +65,7 @@ The notes below record three mathematical statement discrepancies identified whi
 - **Title**: *A Sum-of-Squares approach to the Stability and Control of Interconnected Systems using Vector Lyapunov Functions*
 - **Author(s)**: Soumya Kundu, Marian Anghel
 - **Copyright**: Dedicated to the public domain under Creative Commons Public Domain Dedication and Certification.
-- **Source**: https://arxiv.org/abs/1501.05266v1 (`arXiv:1501.05266v1`, submitted 2015-01-21); arXiv math.DS, math.OC (2015)
+- **Source**: https://arxiv.org/abs/1501.05266v2 (`arXiv:1501.05266v2`, submitted 2015-01-21); arXiv math.DS, math.OC (2015)
 - **Source Paper License**: Creative Commons Public Domain Dedication and Certification (https://creativecommons.org/licenses/publicdomain/)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (see https://creativecommons.org/licenses/publicdomain/).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

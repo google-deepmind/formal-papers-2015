@@ -1,13 +1,15 @@
-# Formalization of `arXiv:1511.07156v1`
+# Formalization of `arXiv:1511.07156v2`
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Khaled Mehrez, *"Logarithmically completely monotontic functions related
-the $q-$gamma and the $q-$digamma functions with applications"* (`arXiv:1511.07156v1`, 2015-11-23),
+the $q-$gamma and the $q-$digamma functions with applications"* (`arXiv:1511.07156v2`, 2015-11-23),
 proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
 All references below refer to the compiled LaTeX source `main.tex`
-(`arXiv:1511.07156v1`, 2015-11-23).
+(`arXiv:1511.07156v2`, 2015-11-23).
 
 ### 1. Theorem 1 (Section 3, lines 197–251): All-Order vs. First- and Second-Order Monotonicity for $0 < q < 1$
 
@@ -117,7 +119,7 @@ All references below refer to the compiled LaTeX source `main.tex`
 - **Title**: *Logarithmically completely monotontic functions related the $q-$gamma and the $q-$digamma functions with applications*
 - **Author(s)**: Khaled Mehrez
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/1511.07156 (`arXiv:1511.07156v1`); arXiv math.CA (2015)
+- **Source**: https://arxiv.org/abs/1511.07156 (`arXiv:1511.07156v2`); arXiv math.CA (2015)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -125,7 +127,7 @@ All references below refer to the compiled LaTeX source `main.tex`
 ## Scope & Axiom Footprint
 
 - Every formalizable definition, lemma, theorem, corollary, and remark in the compiled LaTeX source
-  (`main.tex`, `arXiv:1511.07156v1`) is formalized inside
+  (`main.tex`, `arXiv:1511.07156v2`) is formalized inside
   `namespace Papers.arxiv_1511_07156` under standard Lean axioms (`propext`, `Classical.choice`,
   `Quot.sound`).
 - Four mathematical discrepancies in the preprint (all-order logarithmic complete monotonicity of

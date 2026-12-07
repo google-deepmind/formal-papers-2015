@@ -1,7 +1,9 @@
 # On the Non-Existence of Limit $E$-Brody Curves
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Tran Duc-Anh, *On the non-existence of limit E-Brody curves*
-(`arXiv:1507.02430v2`, 2015). Every definition, lemma, and theorem in the preprint is formalized
+(`arXiv:1507.02430v4`, 2015). Every definition, lemma, and theorem in the preprint is formalized
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero additional
 axioms or conditional hypotheses.
 
@@ -10,7 +12,7 @@ axioms or conditional hypotheses.
 - **Title**: *On the non-existence of limit E-Brody curves*
 - **Author(s)**: Tran Duc-Anh
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/1507.02430 (`arXiv:1507.02430v2`); arXiv math.CV (submitted 2015-07-09, revised 2015-11-15)
+- **Source**: https://arxiv.org/abs/1507.02430 (`arXiv:1507.02430v4`); arXiv math.CV (submitted 2015-07-09, revised 2015-11-15)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -26,7 +28,7 @@ family on a domain $\Delta \subset \mathbb{C}$ containing no compactly divergent
 Zalcman rescaling $f_j(p_j + \rho_j \xi)$ converging uniformly on compact subsets of $\mathbb{C}$
 to a non-constant $E$-Brody curve.
 
-Tran Duc-Anh (`arXiv:1507.02430v2`) gives a direct analytic proof of non-existence of limit
+Tran Duc-Anh (`arXiv:1507.02430v4`) gives a direct analytic proof of non-existence of limit
 $E$-Brody curves on product manifolds $\mathbb{C} \times X$ and $\mathbb{C}^\ast \times X$ whenever
 $X$ admits a non-constant entire holomorphic curve $f : \mathbb{C} \to X$:
 

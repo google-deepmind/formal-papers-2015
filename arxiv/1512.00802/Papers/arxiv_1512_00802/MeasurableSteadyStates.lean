@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,28 +17,28 @@ public import Papers.arxiv_1512_00802.PortMatrices
 # Steady-State Measure Matrices for Measurable Dynamical Systems
 
 Formalizes the steady-state measure transformation `Stst : MS ⟶ Mat_{ℝ≥0∞}` from Section 4.3
-(`cor:stst_compositional_MS`) of David I. Spivak, *The steady states of coupled dynamical systems
-compose according to matrix arithmetic* (`arXiv:1512.00802v1`), proved under standard Lean axioms.
+(Corollary 4.32) of David I. Spivak, *The steady states of coupled dynamical systems
+compose according to matrix arithmetic* (`arXiv:1512.00802v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
-- `Papers.«arxiv-1512.00802».MeasurableSystem.steadyStatePortMatrix`
-- `Papers.«arxiv-1512.00802».MeasurableSystem.steadyStatePortMatrix_unit`
-- `Papers.«arxiv-1512.00802».MeasurableSystem.steadyStatePortMatrix_unit_wire`
-- `Papers.«arxiv-1512.00802».MeasurableSystem.steadyStatePortMatrix_par`
-- `Papers.«arxiv-1512.00802».MeasurableSystem.steadyStatePortMatrix_par_wire`
-- `Papers.«arxiv-1512.00802».MeasurableSystem.steadyStatePortMatrix_wire_of_countable_fiber`
-- `Papers.«arxiv-1512.00802».MSQuot.steadyStatePortMatrix`
-- `Papers.«arxiv-1512.00802».CountableCSMeas`,
-  `Papers.«arxiv-1512.00802».countable_csMeasBoxOut_of_countable`
-- `Papers.«arxiv-1512.00802».MSCountableFunctor`,
-  `Papers.«arxiv-1512.00802».MatCountableFunctor`
-- `Papers.«arxiv-1512.00802».ststMSCountable`,
-  `Papers.«arxiv-1512.00802».instIsMonoidalStstMSCountable`
+- `Papers.arxiv_1512_00802.MeasurableSystem.steadyStatePortMatrix`
+- `Papers.arxiv_1512_00802.MeasurableSystem.steadyStatePortMatrix_unit`
+- `Papers.arxiv_1512_00802.MeasurableSystem.steadyStatePortMatrix_unit_wire`
+- `Papers.arxiv_1512_00802.MeasurableSystem.steadyStatePortMatrix_par`
+- `Papers.arxiv_1512_00802.MeasurableSystem.steadyStatePortMatrix_par_wire`
+- `Papers.arxiv_1512_00802.MeasurableSystem.steadyStatePortMatrix_wire_of_countable_fiber`
+- `Papers.arxiv_1512_00802.MSQuot.steadyStatePortMatrix`
+- `Papers.arxiv_1512_00802.CountableCSMeas`,
+  `Papers.arxiv_1512_00802.countable_csMeasBoxOut_of_countable`
+- `Papers.arxiv_1512_00802.MSCountableFunctor`,
+  `Papers.arxiv_1512_00802.MatCountableFunctor`
+- `Papers.arxiv_1512_00802.ststMSCountable`,
+  `Papers.arxiv_1512_00802.instIsMonoidalStstMSCountable`
 
 ## Source correspondence
 
-- `\label{cor:stst_compositional_MS}` (`DS--Invariant.tex:2259-2279`):
+- Definition 4.31, Corollary 4.32 (`DS--Invariant.tex:2259-2279`):
   `MeasurableSystem.steadyStatePortMatrix`, `steadyStatePortMatrix_unit`,
   `steadyStatePortMatrix_unit_wire`, `steadyStatePortMatrix_par`,
   `steadyStatePortMatrix_par_wire`, `steadyStatePortMatrix_wire_of_countable_fiber`,
@@ -47,7 +47,7 @@ compose according to matrix arithmetic* (`arXiv:1512.00802v1`), proved under sta
 
 ## Formalization notes
 
-In `cor:stst_compositional_MS` (`DS--Invariant.tex:2270-2279`), the unconditioned statement over
+In Corollary 4.32 (`DS--Invariant.tex:2270-2279`), the unconditioned statement over
 arbitrary uncountable port spaces fails because σ-additivity of a measure does not apply to
 uncountable disjoint unions of fibers. Here we prove the sharp repaired form under countable
 output fibers (`steadyStatePortMatrix_wire_of_countable_fiber`) and package the monoidal natural
@@ -62,7 +62,7 @@ open CategoryTheory CategoryTheory.MonoidalCategory MeasureTheory
 
 universe w
 
-/-! ### Steady-State Measure Matrices for Measurable Systems (`cor:stst_compositional_MS`) -/
+/-! ### Steady-State Measure Matrices for Measurable Systems (Corollary 4.32) -/
 
 section MapParIsoAction
 
@@ -278,7 +278,7 @@ end MapParIsoAction
 namespace MeasurableSystem
 
 /-- Steady-state measure matrix `Stst(F) : PortMatrix ENNReal (X.map csMeasCarrier)` of a
-measurable system `F` (`DS--Invariant.tex:2259-2268`). -/
+measurable system `F` (Definition 4.31, `DS--Invariant.tex:2259-2268`). -/
 noncomputable def steadyStatePortMatrix {X : Box CSMeasCat.{w}} (F : MeasurableSystem X) :
     PortMatrix ENNReal (X.map csMeasCarrier) :=
   fun p ↦ F.steadyStateMeasure p.1 p.2
@@ -443,8 +443,9 @@ theorem steadyStatePortMatrix_par_wire {X₁ X₂ : Box CSMeasCat.{w}}
   rw [PortMatrix.par_apply, steadyStatePortMatrix_par]
   simp [csMeasMapParInFun, csMeasMapParOutEquiv]
 
-/-- Sharp repaired wiring law for `cor:stst_compositional_MS`: whenever every output fiber of
-`φ : X ⟶ Y` is countable, wiring commutes with taking steady-state measure matrices. -/
+/-- Sharp repaired wiring law for Corollary 4.32: whenever
+every output fiber of `φ : X ⟶ Y` is countable, wiring commutes with taking steady-state measure
+matrices. -/
 theorem steadyStatePortMatrix_wire_of_countable_fiber {X Y : Box CSMeasCat.{w}}
     (φ : X ⟶ Y) (F : MeasurableSystem X)
     (hcount : ∀ j : csMeasBoxOut Y,
@@ -544,7 +545,7 @@ noncomputable abbrev MatCountableFunctor : Box CountableCSMeas.{w} ⥤ Type (w +
 
 /-- Natural transformation `ststMSCountable : MSCountableFunctor ⟶ MatCountableFunctor` sending
 each measurable system on a countable-port box to its steady-state measure matrix
-(`cor:stst_compositional_MS`, sharp countable-port form). -/
+(Corollary 4.32, sharp countable-port form). -/
 noncomputable def ststMSCountable :
     MSCountableFunctor.{w} ⟶ MatCountableFunctor.{w} where
   app _ := ↾fun q ↦ ULift.up q.steadyStatePortMatrix
@@ -567,7 +568,7 @@ lemma ststMSCountable_app (X : Box CountableCSMeas.{w}) :
     ststMSCountable.{w}.app X = ↾fun q : MSQuot (X.map Subtype.val) ↦
       ULift.up q.steadyStatePortMatrix := by rfl
 
-/-- Corollary (`cor:stst_compositional_MS`, sharp repaired form): on countable-port
+/-- Corollary 4.32 (sharp repaired form): on countable-port
 `CSMeasCat` boxes, `ststMSCountable : MSCountableFunctor ⟶ MatCountableFunctor` is a monoidal
 natural transformation. -/
 instance instIsMonoidalStstMSCountable : NatTrans.IsMonoidal ststMSCountable.{w} where

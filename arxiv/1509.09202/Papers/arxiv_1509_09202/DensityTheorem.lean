@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Xiankun Ren, "Periodic measures are dense in
 invariant measures for residually finite amenable group actions with specification",
-arXiv:1509.09202 (v1), https://arxiv.org/abs/1509.09202. Original paper copyright (c) 2015
+arXiv:1509.09202 (v2), https://arxiv.org/abs/1509.09202. Original paper copyright (c) 2015
 Xiankun Ren, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode, Section 5).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -35,7 +35,7 @@ Weak-$^*$ density of periodic-orbit probability measures and Baire residuality o
 probability measures for actions of infinite countable residually finite amenable groups with the
 specification property, formalizing Section 3 and the first main theorem of Xiankun Ren,
 *"Periodic measures are dense in invariant measures for residually finite amenable group actions
-with specification"* (`arXiv:1509.09202v1`):
+with specification"* (`arXiv:1509.09202v2`):
 
 1. **Specification separation on fundamental domains**: shrunk tiles inside a right-coset
    fundamental domain `Q` of a normal subgroup `H ◁ G` automatically satisfy the nontrivial-coset
@@ -81,7 +81,7 @@ with specification"* (`arXiv:1509.09202v1`):
 
 ## Source correspondence
 
-Corresponds to `arXiv:1509.09202v1`:
+Corresponds to `arXiv:1509.09202v2`:
 - Section 1, Theorem 1.1: `dense_periodicInvariantProbMeasures_of_hasFoelnerSets`,
   `dense_periodicInvariantProbMeasures`,
   `invariantProbMeasures_subset_closure_periodicProbMeasures`,

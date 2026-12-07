@@ -1,8 +1,10 @@
-# Lean 4 Formalization of *Paper On Statistics Of Repetitions* (`arXiv:1505.04715v1`)
+# Lean 4 Formalization of *Paper On Statistics Of Repetitions* (`arXiv:1505.04715v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 This directory contains a complete Lean 4 formalization of Alan M. Turing's declassified Second World
 War manuscript *Paper On Statistics Of Repetitions* (UK National Archives reference HW 25/38,
-typeset by Ian Taylor as `arXiv:1505.04715v1`).
+typeset by Ian Taylor as `arXiv:1505.04715v2`).
 
 All definitions, theorems, counterexamples, and repairs are proved entirely under **standard Lean
 axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero additional axioms or `sorry`s.
@@ -82,7 +84,7 @@ All definitions and theorems in this formalization depend only on **standard Lea
 - **Title**: *Alan M. Turing: Paper on Statistics of Repetitions* (*Paper On Statistics Of Repetitions*)
 - **Author(s)**: Alan M. Turing (underlying UK National Archives manuscript HW 25/38); typeset and submitted to arXiv by Ian Taylor
 - **Copyright**: Dedicated to the public domain under Creative Commons Public Domain Dedication and Certification (original Crown copyright expired).
-- **Source**: https://arxiv.org/abs/1505.04715 (`arXiv:1505.04715v1`); arXiv math.HO (2015)
+- **Source**: https://arxiv.org/abs/1505.04715 (`arXiv:1505.04715v2`); arXiv math.HO (2015)
 - **Source Paper License**: Creative Commons Public Domain Dedication and Certification (https://creativecommons.org/licenses/publicdomain/)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (see https://creativecommons.org/licenses/publicdomain/).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -90,13 +92,13 @@ All definitions and theorems in this formalization depend only on **standard Lea
 ## Formalization Notes
 
 These notes record statement discrepancies and explicit finite-circle hypotheses clarified when
-formalizing `main.tex` (`arXiv:1505.04715v1`, Alan M. Turing's *Paper On Statistics Of
+formalizing `main.tex` (`arXiv:1505.04715v2`, Alan M. Turing's *Paper On Statistics Of
 Repetitions*, typeset from UK National Archives HW 25/38 by Ian Taylor), together with formal
 counterexamples and repairs proved under standard Lean axioms.
 
 ### 1. Wrong-comparison ratio formula (`main.tex:67–70`, Turing Script page II)
 
-**Compiled statement (`main.tex:67–70`, `arXiv:1505.04715v1`):**
+**Compiled statement (`main.tex:67–70`, `arXiv:1505.04715v2`):**
 For a repetition figure of overlap $L$ with $R$ repeated letters under uniform ("hatted") 26-letter
 encipherment keys, the typeset text prints
 $$\frac{\text{Number of relevant wrong comparisons}}{\text{Total number of wrong comparisons}}
@@ -134,7 +136,7 @@ $$\frac{26}{25} \left(\frac{25}{26}\right)^{L + 1 - \sum (r + 1) k_r}
 
 ### 2. Aperiodicity hypothesis for finite-circle repeat expansion and urn card counts (`main.tex:120–123, 142–149`, Turing Script pages V–VI)
 
-**Compiled statements (`main.tex:120–123, 142–149`, `arXiv:1505.04715v1`):**
+**Compiled statements (`main.tex:120–123, 142–149`, `arXiv:1505.04715v2`):**
 For circular comparisons on a text of length $N$ written around a circle (`main.tex:105–108`),
 Turing expresses the apparent $r$-gramme count $M_r$ in terms of actual repeat counts $N_m$ as
 $$M_r = N_r + 2 N_{r+1} + 3 N_{r+2} + \dotsc$$

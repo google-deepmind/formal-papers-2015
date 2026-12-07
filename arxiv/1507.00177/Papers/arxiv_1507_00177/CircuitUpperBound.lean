@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mrinal Kumar, Ramprasad Saptharishi, "An
    exponential lower bound for homogeneous depth-5 circuits over finite fields",
-   arXiv:1507.00177, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
+   arXiv:1507.00177v1, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -11,7 +11,6 @@ module
 -/
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Papers.arxiv_1507_00177.BinomialEstimates
 public import Papers.arxiv_1507_00177.Multilinearization
 
 import Cslib.Probability.PMF
@@ -24,24 +23,22 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Rank
+import Papers.arxiv_1507_00177.BinomialEstimates
 
 /-!
 # Complexity-measure upper bound for depth-5 circuits over finite fields
 
-This module formalizes Section 3 of Kumar and Saptharishi (arXiv:1507.00177):
-* Lemma `lem:low-rank-to-low-degree`: over a finite field $\mathbb{F}_q$, any product of affine
-  linear forms of rank at most $\tau$ (and every partial derivative thereof) agrees on
-  $\mathbb{F}_q^n$ with a polynomial of total degree at most $(q - 1) \tau$.
-* Observation `obs:high multiplicity zeros`: a product term of rank at least $r$ vanishes with
-  multiplicity at most $(1 - \delta) r / q$ on at most an $\exp(-\delta^2 r / (2 q))$ fraction
-  of $\mathbb{F}_q^n$.
-* Corollary `cor:corollarywp`: compiling counterexample to the literal inequality `<` at
-  `main.tex:295`, and the repaired union bound under `2^(3√d/100) ≤ exp(τ/(8q))`.
-* Claim `clm:internal 1`: pruning high-rank terms preserves $\Gamma_{k,\ell,S}$ away from the bad
-  set.
-* Claim `clm:internal 2`, Lemma `lem:upper-bound-circuit`, and Remark `ref:remk-nonhomogeneous`:
-  upper bounds on $\Gamma_{k,\ell,S}(C)$ for depth-5 circuits of formal degree $\le 2d$ or
-  level-2 product fan-in $\le M$.
+This module formalizes Section 4 of Kumar and Saptharishi (`arXiv:1507.00177v1`):
+* Lemma 4.3: over a finite field $\mathbb{F}_q$, any product of affine linear forms of rank at
+  most $\tau$ (and every partial derivative thereof) agrees on $\mathbb{F}_q^n$ with a polynomial
+  of total degree at most $(q - 1) \tau$.
+* Observation 4.5: a product term of rank at least $r$ vanishes with multiplicity at most
+  $(1 - \delta) r / q$ on at most an $\exp(-\delta^2 r / (2 q))$ fraction of $\mathbb{F}_q^n$.
+* Corollary 4.6: compiling counterexample to the literal inequality `<` at `main.tex:292-301`, and
+  the repaired union bound under `2^(3√d/100) ≤ exp(τ/(8q))`.
+* Claim 4.9: pruning high-rank terms preserves $\Gamma_{k,\ell,S}$ away from the bad set.
+* Claim 4.10, Lemma 4.8, and Remark 4.11: upper bounds on $\Gamma_{k,\ell,S}(C)$ for depth-5
+  circuits of formal degree $\le 2d$ or level-2 product fan-in $\le M$.
 -/
 
 public section
@@ -50,7 +47,7 @@ namespace Papers.arxiv_1507_00177
 
 open MvPolynomial Finset
 
-/-! ### Low-rank terms agree with low-degree polynomials (`lem:low-rank-to-low-degree`) -/
+/-! ### Low-rank terms agree with low-degree polynomials (Lemma 4.3) -/
 
 section LowRankToLowDegree
 
@@ -103,8 +100,8 @@ private theorem totalDegree_aeval_le_of_le_one {τ : Type*} [CommSemiring K]
     exact (MvPolynomial.totalDegree_pow _ _).trans (by simpa using Nat.mul_le_mul_left (μ j) (hB j))
   exact hprod.trans (MvPolynomial.le_totalDegree hμ)
 
-/-- **Lemma `lem:low-rank-to-low-degree`**: over a finite field `K` of cardinality `q`, any product
-of affine linear forms of rank at most `τ` agrees everywhere on `σ → K` with a polynomial of total
+/-- **Lemma 4.3** (`main.tex:244-247`): over a finite field `K` of cardinality `q`, any product of
+affine linear forms of rank at most `τ` agrees everywhere on `σ → K` with a polynomial of total
 degree at most `(q - 1) * τ`. -/
 theorem exists_totalDegree_le_eval_eq_of_rank_le [Field K] [Fintype K] [Fintype σ]
     (T : AffineProdTerm K σ) {τ : ℕ} (hrank : T.rank ≤ τ) :
@@ -356,7 +353,7 @@ theorem agreesWithLowDegDerivs_prune_middlePoly [Field K] [Fintype K] [Fintype �
 
 end LowRankToLowDegree
 
-/-! ### High-rank terms vanish with high multiplicity (`obs:high multiplicity zeros`) -/
+/-! ### High-rank terms vanish with high multiplicity (Observation 4.5) -/
 
 section HighRankMultiplicity
 
@@ -516,9 +513,9 @@ private theorem pi_uniform_toOuterMeasure_toReal [Field K] [Fintype K] (r : ℕ)
     ENNReal.toReal_mul, ENNReal.toReal_natCast, ENNReal.toReal_inv, ENNReal.toReal_natCast,
     div_eq_mul_inv]
 
-/-- **Observation `obs:high multiplicity zeros`**: if `T` is an `AffineProdTerm` of rank at least
-`r` over a finite field `K` of size `q`, then for every `δ ≥ 0`, at most an
-`exp(-δ^2 * r / (2 * q))` fraction of points `a ∈ K^σ` have `mult(T, a) ≤ (1 - δ) * r / q`. -/
+/-- **Observation 4.5** (`main.tex:273-279`): if `T` is an `AffineProdTerm` of rank at least `r`
+over a finite field `K` of size `q`, then for every `δ ≥ 0`, at most an `exp(-δ^2 * r / (2 * q))`
+fraction of points `a ∈ K^σ` have `mult(T, a) ≤ (1 - δ) * r / q`. -/
 theorem card_hasLowPointMult_le_of_rank_ge [Field K] [Fintype K] [Fintype σ] [DecidableEq σ]
     (T : AffineProdTerm K σ) {r : ℕ} (hr : r ≤ T.rank) {δ : ℝ} (hδ : 0 ≤ δ) :
     ((lowPointMultPoints T.polynomial ((1 - δ) * (r : ℝ) / (Fintype.card K : ℝ))).card : ℝ) /
@@ -629,7 +626,10 @@ theorem card_hasLowPointMult_le_of_rank_ge [Field K] [Fintype K] [Fintype σ] [D
 theorem mem_badPoints_iff [Field K] [Fintype K] [Fintype σ] [DecidableEq σ]
     (c : DepthFiveCircuit K σ) (τ : ℕ) (B : ℝ) (a : σ → K) :
     a ∈ badPoints c τ B ↔ ∃ i ∈ c.highRankTerms τ, HasLowPointMult (c.lowerPoly i) a B := by
-  classical simp [badPoints]
+  classical
+  change a ∈ Finset.univ.filter (fun x =>
+    ∃ i ∈ c.highRankTerms τ, HasLowPointMult (c.lowerPoly i) x B) ↔ _
+  simp
 
 /-- Union bound for `badPoints` at threshold `τ / (2 * q)`. -/
 theorem card_badPoints_le [Field K] [Fintype K] [Fintype σ] [DecidableEq σ]
@@ -679,7 +679,7 @@ theorem card_badPoints_le [Field K] [Fintype K] [Fintype σ] [DecidableEq σ]
     _ = (c.lower : ℝ) * Real.exp (-((τ : ℝ) / (8 * (q : ℝ)))) * (Fintype.card (σ → K) : ℝ) := by
         ring
 
-/-- **Counterexample to the literal inequality in Corollary `cor:corollarywp`** (`main.tex:295`),
+/-- **Counterexample to the literal inequality in Corollary 4.6** (`main.tex:292-301`),
 which reverses `<` in $\exp(\tau/(8q)) < 2^{\sqrt{d}/50}$: over any field `K` of size `2`,
 `d = 40000`, `τ = 1`, the term `x₀ x₁` has size `3 ≤ 4`, `exp(1/16) < 16`, yet bad fraction
 `≥ 1/4 > 1/16 = 2^(-√d/50)`. -/
@@ -783,9 +783,9 @@ theorem cor_corollarywp_literal_counterexample (K : Type*) [Field K] [Fintype K]
       exact_mod_cast hcard_ge
     linarith
 
-/-- **Repaired Corollary `cor:corollarywp`**: under the corrected lower bound
-$2^{3\sqrt{d}/100} \le \exp(\tau / (8 q))$ and $\mathrm{size}(C) \le 2^{\sqrt{d}/100}$,
-we have $|\mathcal{E}(C)| \le 2^{-\sqrt{d}/50} \cdot q^n$. -/
+/-- **Repaired Corollary 4.6** (`main.tex:292-301`): under the corrected lower bound
+$2^{3\sqrt{d}/100} \le \exp(\tau / (8 q))$ and $\mathrm{size}(C) \le 2^{\sqrt{d}/100}$, we have
+$|\mathcal{E}(C)| \le 2^{-\sqrt{d}/50} \cdot q^n$. -/
 theorem card_badPoints_le_of_exp_ge [Field K] [Fintype K] [Fintype σ] [DecidableEq σ]
     (c : DepthFiveCircuit K σ) {d τ : ℕ}
     (hsize : (c.size : ℝ) ≤ (2 : ℝ) ^ (Real.sqrt (d : ℝ) / 100))
@@ -813,8 +813,7 @@ theorem card_badPoints_le_of_exp_ge [Field K] [Fintype K] [Fintype σ] [Decidabl
 
 end HighRankMultiplicity
 
-/-! ### Pruning (`clm:internal 1`) and complexity upper bound (`clm:internal 2`,
-`lem:upper-bound-circuit`, `ref:remk-nonhomogeneous`) -/
+/-! ### Pruning (Claim 4.9) and complexity upper bound (Claim 4.10, Lemma 4.8, Remark 4.11) -/
 
 section CircuitUpperBound
 
@@ -850,9 +849,9 @@ private theorem vanishesWithMult_sum [CommSemiring K] {ι : Type*} (s : Finset �
     exact vanishesWithMult_add (hf x (Finset.mem_insert_self x s))
       (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
-/-- **Claim `clm:internal 1`**: if every point of `S` lies outside `badPoints c τ (k : ℝ)` (so
-every high-rank term vanishes with multiplicity `> k` on `S`), then pruning high-rank terms does
-not change the complexity measure of any upper product gate `c.upperPoly t`. -/
+/-- **Claim 4.9** (`main.tex:353-355`): if every point of `S` lies outside `badPoints c τ (k : ℝ)`
+(so every high-rank term vanishes with multiplicity `> k` on `S`), then pruning high-rank terms
+does not change the complexity measure of any upper product gate `c.upperPoly t`. -/
 theorem evalShiftedPartialMeasure_prune_eq [Field K] [Fintype K] [Fintype σ] [DecidableEq σ]
     (c : DepthFiveCircuit K σ) {τ k l : ℕ} {S : Finset (σ → K)}
     (hS : Disjoint S (badPoints c τ (k : ℝ))) (t : Fin c.upper) :
@@ -904,8 +903,8 @@ theorem evalShiftedPartialMeasure_prune_eq [Field K] [Fintype K] [Fintype σ] [D
       exact ⟨_, ⟨μ, α, hμ, rfl⟩, hgen μ α⟩
   rw [evalShiftedPartialMeasure_eq, evalShiftedPartialMeasure_eq, heq_sub]
 
-/-- **Factor-merging lemma** (first half of Claim `clm:internal 2`): given `u` factors `F i` with
-formal degree bounds `degs i` summing to `≤ D`, where every factor satisfies
+/-- **Factor-merging lemma** (first half of Claim 4.10): given `u` factors `F i` with formal
+degree bounds `degs i` summing to `≤ D`, where every factor satisfies
 `AgreesWithLowDegDerivs ((q-1)*τ)` whenever `degs i > τ` and `totalDegree ≤ degs i` whenever
 `degs i ≤ τ`, we can merge pairs of factors with `degs ≤ τ/2` to rewrite `∏ F` as a product of
 `M ≤ 2*D/τ + 1` factors, each satisfying `AgreesWithLowDegDerivs ((q-1)*τ)`. -/
@@ -1331,9 +1330,10 @@ private theorem card_multilinSetsLe_le_mul_choose (σ : Type*) [Fintype σ] {t :
   refine (sum_choose_le_mul_choose (by omega)).trans ?_
   exact Nat.mul_le_mul_right _ (by omega)
 
-/-- **Claim `clm:internal 2`**: for any active upper product gate `t` (`c.outCoeff t ≠ 0`) of a
-circuit of formal degree `≤ 2 * d`, after pruning high-rank terms we have
-`Γ_{k,ℓ,S}((c.prune τ).upperPoly t) ≤ choose (4d/τ + 1) k * (n + 1) * choose n (l + k * τ * q)`. -/
+/-- **Claim 4.10** (`main.tex:356-359`): for any active upper product gate `t` (`c.outCoeff t ≠ 0`)
+of a circuit of formal degree `≤ 2 * d`, after pruning high-rank terms we have
+`Γ_{k,ℓ,S}((c.prune τ).upperPoly t) ≤ choose (4d/τ + 1) k * (n + 1) * choose n (l + k * τ * q)`.
+-/
 theorem evalShiftedPartialMeasure_prune_upperPoly_le [Field K] [Fintype K] [Fintype σ]
     (c : DepthFiveCircuit K σ) {d τ k l : ℕ} (hτ : 0 < τ)
     (hdeg : c.HasFormalDegreeLe (2 * d))
@@ -1386,10 +1386,9 @@ theorem evalShiftedPartialMeasure_prune_upperPoly_le [Field K] [Fintype K] [Fint
     _ = (4 * d / τ + 1).choose k * (Fintype.card σ + 1) *
           (Fintype.card σ).choose (l + k * τ * Fintype.card K) := by ring
 
-/-- **Lemma `lem:upper-bound-circuit`**: for a depth-5 circuit `c` of formal degree `≤ 2 * d` over
-`𝔽_q`, if `S ⊆ (center + {0, 1}^σ) \ badPoints c τ k`, `k ≤ 4d/τ + 1`, and
-`l + k * τ * q ≤ n / 2`, then
-`Γ_{k,ℓ,S}(c) ≤ c.size * choose (4d/τ + 1) k * (n + 1) * choose n (l + k * τ * q)`. -/
+/-- **Lemma 4.8** (`main.tex:335-340`): for a depth-5 circuit `c` of formal degree `≤ 2 * d` over
+`𝔽_q`, if `S ⊆ (center + {0, 1}^σ) \ badPoints c τ k`, `k ≤ 4d/τ + 1`, and `l + k * τ * q ≤ n / 2`,
+then `Γ_{k,ℓ,S}(c) ≤ c.size * choose (4d/τ + 1) k * (n + 1) * choose n (l + k * τ * q)`. -/
 theorem evalShiftedPartialMeasure_circuit_le [Field K] [Fintype K] [Fintype σ] [DecidableEq σ]
     (c : DepthFiveCircuit K σ) {d τ k l : ℕ} (hτ : 0 < τ)
     (hdeg : c.HasFormalDegreeLe (2 * d))
@@ -1428,9 +1427,9 @@ theorem evalShiftedPartialMeasure_circuit_le [Field K] [Fintype K] [Fintype σ] 
     _ = c.size * (4 * d / τ + 1).choose k * (Fintype.card σ + 1) *
           (Fintype.card σ).choose (l + k * τ * Fintype.card K) := by ring
 
-/-- **Remark `ref:remk-nonhomogeneous`**: for a (possibly non-homogeneous) depth-5 circuit `c`
-whose level-2 product fan-ins are all at most `M` (`c.HasUpperArityLe M`), without any formal-degree
-assumption, we have
+/-- **Remark 4.11** (`main.tex:416-427`): for a (possibly non-homogeneous) depth-5 circuit `c`
+whose level-2 product fan-ins are all at most `M` (`c.HasUpperArityLe M`), without any
+formal-degree assumption, we have
 `Γ_{k,ℓ,S}(c) ≤ c.size * choose M k * (n + 1) * choose n (l + k * τ * q)`. -/
 theorem evalShiftedPartialMeasure_circuit_le_of_upperArityLe [Field K] [Fintype K] [Fintype σ]
     [DecidableEq σ] (c : DepthFiveCircuit K σ) {M τ k l : ℕ}

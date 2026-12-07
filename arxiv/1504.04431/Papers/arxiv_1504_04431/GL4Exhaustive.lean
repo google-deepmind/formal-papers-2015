@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Le Anh Vu, Ha Van Hieu, Nguyen Anh Tuan,
    Cao Tran Tu Hai, Nguyen Thi Mong Tuyen, "Classification of Real Solvable Lie Algebras Whose
    Simply Connected Lie Groups Have Only Zero or Maximal Dimensional Coadjoint Orbits",
-   arXiv:1504.04431 (v1), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
+   arXiv:1504.04431 (v2), https://arxiv.org/abs/1504.04431. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -24,7 +24,7 @@ This module proves under standard Lean axioms the exhaustive classification theo
 `exists_isPropSimilar_fin_four` for invertible $4 \times 4$ real matrices up to proportional
 similarity: every $A \in \mathrm{GL}_4(\mathbb{R})$ is proportionally similar to at least one
 matrix in the union of the fourteen families `InPaperMD54MatrixList` from Proposition 3.4(4.1--4.14)
-of `arXiv:1504.04431v1` and the five omitted invertible real Jordan families
+of `arXiv:1504.04431v2` and the five omitted invertible real Jordan families
 `InOmittedMD54MatrixList` established in `Papers.arxiv_1504_04431.GL4Classification`.
 
 The proof factors the degree-$4$ real characteristic polynomial $\chi_A \in \mathbb{R}[X]$ into
@@ -54,7 +54,7 @@ monic linear factors and monic irreducible quadratic factors over $\mathbb{R}$:
 
 See `Papers.arxiv_1504_04431.GL4Classification` and `README.md` (`## Formalization Notes`) for the
 five invertible real Jordan families in `InOmittedMD54MatrixList` absent from Proposition 3.4 of
-`arXiv:1504.04431v1`.
+`arXiv:1504.04431v2`.
 -/
 
 @[expose] public section

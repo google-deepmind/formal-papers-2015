@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ryan Gabrys, Han Mao Kiah, Olgica
-   Milenkovic, "Asymmetric Lee Distance Codes for DNA-Based Storage", arXiv:1506.00740 (v1),
+   Milenkovic, "Asymmetric Lee Distance Codes for DNA-Based Storage", arXiv:1506.00740 (v5),
    https://arxiv.org/abs/1506.00740. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Asymmetric Lee Distance Ball and Sphere Volumes and Monotonicity
 
 This module formalizes the remaining Section 2 results of Gabrys–Kiah–Milenkovic
-(`arXiv:1506.00740v1`):
+(`arXiv:1506.00740v5`):
 
 1. **Symmetry group action (`aldSymmApply`)**: coordinate permutations and bit-pair
    complementation preserve `aldDist` and `hammingDist` (`w(a; b)`), act transitively on weight

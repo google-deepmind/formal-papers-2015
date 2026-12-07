@@ -27,34 +27,47 @@ import Mathlib.Tactic.Ring
 /-!
 # Hamming Group Correlation and Unjammed Throughput Measures
 
-This module formalizes Hamming group correlation `G(X, U)` and the individual, subset, and
-scheme-level average and worst-case `w`-throughput measures for frequency hopping schemes under
-group-wise mutual interference.
+This module formalizes Hamming group correlation `G(X, U)`, the correlation upper bound
+`G(X, U) ≤ w * H_m(S)`, and the individual, subset, and scheme-level worst-case and average
+`w`-throughput measures for frequency hopping schemes under group-wise mutual interference.
 
 ## Main declarations
 
 * `Papers.arxiv_1508_02570.hammingGroupCorr`: number of time slots in which sequence `X` collides
-  with at least one interfering sequence in `U`.
+  with at least one interfering sequence in `U` (Definition 3.1, Equation (5), `main.tex:354-365`).
+* `Papers.arxiv_1508_02570.hammingGroupCorr_le_mul_maxSetCorr`: upper bound `G(X, U) ≤ w * H_m(S)`
+  (Lemma 3.2, `main.tex:373-377`).
 * `Papers.arxiv_1508_02570.seqThroughput`, `Papers.arxiv_1508_02570.avgSeqThroughput`,
   `Papers.arxiv_1508_02570.avgSubsetThroughput`, `Papers.arxiv_1508_02570.avgSchemeThroughput`:
-  individual sequence throughput `1 - G(X, U) / v` and average `w`-throughput measures, together
-  with `avgSchemeThroughput_eq_avg_avgSeqThroughput`.
+  individual sequence throughput `1 - G(X, U) / v` (Definition 3.3, Equation (6),
+  `main.tex:395-407`) and average `w`-throughput measures (from v1), together with
+  `avgSchemeThroughput_eq_avg_avgSeqThroughput`.
 * `Papers.arxiv_1508_02570.worstSeqThroughput`,
   `Papers.arxiv_1508_02570.worstSubsetThroughput`,
-  `Papers.arxiv_1508_02570.worstSchemeThroughput`: worst-case `w`-throughput measures, order
-  characterizations, `worstSchemeThroughput_eq_sInf_worstSeqThroughput`, and
+  `Papers.arxiv_1508_02570.worstSchemeThroughput`: worst-case `w`-throughput measures
+  (Definitions 3.4–3.6, Equations (7) and (9), `main.tex:417-459`), order characterizations,
+  `worstSchemeThroughput_le_worstSeqThroughput` (Lemma 3.7, `main.tex:466-469`),
+  `one_sub_mul_maxSetCorr_div_le_worstSchemeThroughput` (Lemma 3.8, Equation (10),
+  `main.tex:497-503`), `one_sub_mul_maxSetCorr_div_le_worstSeqThroughput` (`main.tex:511-512`),
+  `worstSchemeThroughput_eq_sInf_worstSeqThroughput`, and
   `worstSchemeThroughput_le_avgSchemeThroughput`.
 
 ## Source correspondence
 
 * Mwawi M. Nyirenda, Siaw-Lynn Ng, and Keith M. Martin, *A Combinatorial Model of Interference
-  in Frequency Hopping Schemes*, `arXiv:1508.02570v1`
-  (`archive.tex`, lines 191–271): Section 3.1,
-  Definitions 3.1–3.8.
+  in Frequency Hopping Schemes*, `arXiv:1508.02570v1` (`main.tex`, lines 354–513): Section 3.1,
+  Definition 3.1 (Equation (5), `main.tex:354-365`), Lemma 3.2 (`main.tex:373-377`),
+  Definitions 3.3–3.6 (Equations (6), (7), (9), `main.tex:395-459`), Lemma 3.7
+  (`main.tex:466-469`), and Lemma 3.8 (Equation (10), `main.tex:497-512`).
 
 ## Formalization notes
 
-None.
+* `hammingGroupCorr` formalizes the prose definition of Definition 3.1 (`main.tex:358-359`),
+  counting distinct time slots `t : Fin v` with `∃ Y ∈ U, X t = Y t` rather than the literal
+  symbol-comprehension notation `{x_t | ...}` in Equation (5) (`main.tex:361-363`).
+* `avgSeqThroughput`, `avgSubsetThroughput`, `avgSchemeThroughput`, and their comparison lemmas
+  correspond to average `w`-throughput definitions present in the earlier `v1` preprint revision
+  and are retained alongside the `v2` results.
 
 ## Axiom footprint
 
@@ -67,8 +80,9 @@ namespace Papers.arxiv_1508_02570
 
 /-! ### Hamming Group Correlation and Unjammed Throughput -/
 
-/-- Hamming group correlation `G(X, U)`: the number of time slots `t : Fin v` at which sequence
-`X` uses the same frequency channel as at least one interfering sequence `Y ∈ U`. -/
+/-- Definition 3.1, Equation (5) (`main.tex:354-365`): Hamming group correlation `G(X, U)`, the
+number of time slots `t : Fin v` at which sequence `X` uses the same frequency channel as at least
+one interfering sequence `Y ∈ U`. -/
 def hammingGroupCorr {v : ℕ} {F : Type*} [DecidableEq F]
     (X : Fin v → F) (U : Finset (Fin v → F)) : ℕ :=
   (Finset.univ.filter fun t : Fin v ↦ ∃ Y ∈ U, X t = Y t).card
@@ -143,8 +157,40 @@ theorem hammingGroupCorr_union_le {v : ℕ} {F : Type*} [DecidableEq F]
     · exact Or.inr ⟨Y, hY, hXY⟩
   exact le_trans (Finset.card_le_card hsub) (Finset.card_union_le _ _)
 
-/-- Rate of successful transmission `1 - G(X, U) / v` of sequence `X` in the presence of
-interfering sequences `U`. -/
+/-- Lemma 3.2 (`main.tex:373-377`): for any `X ∈ S` and `U ⊆ S.erase X` of size `w`, the Hamming
+group correlation satisfies `G(X, U) ≤ w * H_m(S)`. -/
+theorem hammingGroupCorr_le_mul_maxSetCorr {v w : ℕ} {F : Type*} [DecidableEq F]
+    {S : Finset (Fin v → F)} {X : Fin v → F} {U : Finset (Fin v → F)}
+    (hX : X ∈ S) (hU : U ⊆ S.erase X) (hUw : U.card = w) :
+    hammingGroupCorr X U ≤ w * maxSetCorr S := by
+  have hfilter :
+      Finset.univ.filter (fun t : Fin v ↦ ∃ Y ∈ U, X t = Y t) =
+        U.biUnion (fun Y ↦ Finset.univ.filter fun t : Fin v ↦ X t = Y t) := by
+    ext t
+    simp
+  have hle_sum :
+      hammingGroupCorr X U ≤ ∑ Y ∈ U, periodicHammingCorr X Y 0 := by
+    rw [hammingGroupCorr_apply, hfilter]
+    refine le_trans Finset.card_biUnion_le ?_
+    refine Finset.sum_le_sum fun Y _ ↦ ?_
+    simp [periodicHammingCorr_apply]
+  have hterm : ∀ Y ∈ U, periodicHammingCorr X Y 0 ≤ maxSetCorr S := by
+    intro Y hYU
+    have hY_erase : Y ∈ S.erase X := hU hYU
+    have hY : Y ∈ S := (Finset.mem_erase.mp hY_erase).2
+    have hXY : X ≠ Y := (Finset.mem_erase.mp hY_erase).1.symm
+    rcases Nat.eq_zero_or_pos v with rfl | hv
+    · have := periodicHammingCorr_le_length X Y 0
+      omega
+    · exact le_trans (periodicHammingCorr_le_maxCrossCorr X Y hv)
+        (maxCrossCorr_le_maxSetCorr hX hY hXY)
+  calc
+    hammingGroupCorr X U ≤ ∑ Y ∈ U, periodicHammingCorr X Y 0 := hle_sum
+    _ ≤ ∑ _Y ∈ U, maxSetCorr S := Finset.sum_le_sum hterm
+    _ = w * maxSetCorr S := by simp [hUw]
+
+/-- Definition 3.3, Equation (6) (`main.tex:395-407`): rate of successful transmission
+`ρ_w(X, U) = 1 - G(X, U) / v` of sequence `X` in the presence of interfering sequences `U`. -/
 noncomputable def seqThroughput {v : ℕ} {F : Type*} [DecidableEq F]
     (X : Fin v → F) (U : Finset (Fin v → F)) : ℝ :=
   1 - (hammingGroupCorr X U : ℝ) / v
@@ -254,7 +300,8 @@ theorem avgSchemeThroughput_apply {v : ℕ} {F : Type*} [DecidableEq F]
       (1 / (S.card.choose (w + 1) : ℝ)) *
         ∑ V ∈ S.powersetCard (w + 1), avgSubsetThroughput w V := by rfl
 
-/-- Worst-case `w`-throughput of a sequence `X` over `w`-subsets of `S.erase X`. -/
+/-- Definition 3.4, Equation (7) (`main.tex:417-424`): worst-case `w`-throughput `ρ̂_w(X, S)` of a
+sequence `X` over `w`-subsets of `S.erase X`. -/
 noncomputable def worstSeqThroughput {v : ℕ} {F : Type*} [DecidableEq F]
     (w : ℕ) (X : Fin v → F) (S : Finset (Fin v → F)) : ℝ :=
   sInf (seqThroughput X '' ((S.erase X).powersetCard w : Set (Finset (Fin v → F))))
@@ -270,7 +317,8 @@ theorem worstSeqThroughput_apply {v : ℕ} {F : Type*} [DecidableEq F]
     worstSeqThroughput w X S =
       sInf (seqThroughput X '' ((S.erase X).powersetCard w : Set (Finset (Fin v → F)))) := by rfl
 
-/-- Worst-case `w`-throughput among active sequences in a subset `V`. -/
+/-- Definition 3.5 (`main.tex:433-445`): worst-case `w`-throughput `ρ̂_w(V)` among active sequences
+in a subset `V`. -/
 noncomputable def worstSubsetThroughput {v : ℕ} {F : Type*} [DecidableEq F]
     (V : Finset (Fin v → F)) : ℝ :=
   sInf ((fun X ↦ seqThroughput X (V.erase X)) '' (V : Set (Fin v → F)))
@@ -285,7 +333,8 @@ theorem worstSubsetThroughput_apply {v : ℕ} {F : Type*} [DecidableEq F]
     worstSubsetThroughput V =
       sInf ((fun X ↦ seqThroughput X (V.erase X)) '' (V : Set (Fin v → F))) := by rfl
 
-/-- Worst-case `w`-throughput of a frequency hopping scheme `S` over all `(w + 1)`-subsets. -/
+/-- Definition 3.6, Equation (9) (`main.tex:449-459`): worst-case `w`-throughput `ρ̂_w(S)` of a
+frequency hopping scheme `S` over all `(w + 1)`-subsets. -/
 noncomputable def worstSchemeThroughput {v : ℕ} {F : Type*} [DecidableEq F]
     (w : ℕ) (S : Finset (Fin v → F)) : ℝ :=
   sInf (worstSubsetThroughput '' (S.powersetCard (w + 1) : Set (Finset (Fin v → F))))
@@ -612,5 +661,49 @@ theorem worstSchemeThroughput_le_one {v : ℕ} {F : Type*} [DecidableEq F]
     Finset.mem_sdiff.mpr ⟨(Finset.mem_powersetCard.mp hV).1 hX, Finset.notMem_erase X V⟩
   exact le_trans ((le_worstSchemeThroughput_iff hw).mp le_rfl (V.erase X) hU X hXV)
     (seqThroughput_le_one X (V.erase X))
+
+/-- Lemma 3.7 (`main.tex:466-469`): for any `X ∈ S` and `w < S.card`, the scheme worst-case
+`w`-throughput never exceeds the sequence worst-case `w`-throughput `worstSeqThroughput w X S`. -/
+theorem worstSchemeThroughput_le_worstSeqThroughput {v : ℕ} {F : Type*} [DecidableEq F]
+    {w : ℕ} {S : Finset (Fin v → F)} (hw : w < S.card) {X : Fin v → F} (hX : X ∈ S) :
+    worstSchemeThroughput w S ≤ worstSeqThroughput w X S := by
+  rw [le_worstSeqThroughput_iff hX hw]
+  intro U hU
+  rcases Finset.mem_powersetCard.mp hU with ⟨hU_sub, hU_card⟩
+  have hUS : U ⊆ S := le_trans hU_sub (Finset.erase_subset X S)
+  have hXU : X ∉ U := fun h ↦ (Finset.mem_erase.mp (hU_sub h)).1 rfl
+  have hmem : U ∈ S.powersetCard w := Finset.mem_powersetCard.mpr ⟨hUS, hU_card⟩
+  have hdiff : X ∈ S \ U := Finset.mem_sdiff.mpr ⟨hX, hXU⟩
+  exact (le_worstSchemeThroughput_iff hw).mp le_rfl U hmem X hdiff
+
+/-- Lemma 3.8, Equation (10) (`main.tex:497-503`): lower bound on scheme worst-case `w`-throughput
+in terms of the maximum periodic Hamming correlation `H_m(S)`: `1 - w * H_m(S) / v ≤ ρ̂_w(S)`. -/
+theorem one_sub_mul_maxSetCorr_div_le_worstSchemeThroughput {v : ℕ} {F : Type*} [DecidableEq F]
+    {w : ℕ} {S : Finset (Fin v → F)} (hw : w < S.card) :
+    1 - (w : ℝ) * (maxSetCorr S : ℝ) / v ≤ worstSchemeThroughput w S := by
+  rw [le_worstSchemeThroughput_iff hw]
+  intro U hU X hX
+  rcases Finset.mem_powersetCard.mp hU with ⟨hUS, hU_card⟩
+  rcases Finset.mem_sdiff.mp hX with ⟨hXS, hXU⟩
+  have hU_erase : U ⊆ S.erase X := by
+    intro Y hY
+    exact Finset.mem_erase.mpr ⟨fun hYX ↦ hXU (hYX ▸ hY), hUS hY⟩
+  have hle : hammingGroupCorr X U ≤ w * maxSetCorr S :=
+    hammingGroupCorr_le_mul_maxSetCorr hXS hU_erase hU_card
+  have hle_real : (hammingGroupCorr X U : ℝ) ≤ (w : ℝ) * (maxSetCorr S : ℝ) := by
+    exact_mod_cast hle
+  rw [seqThroughput_apply]
+  have hv_nonneg : (0 : ℝ) ≤ v := Nat.cast_nonneg v
+  have hdiv : (hammingGroupCorr X U : ℝ) / v ≤ (w : ℝ) * (maxSetCorr S : ℝ) / v :=
+    div_le_div_of_nonneg_right hle_real hv_nonneg
+  linarith
+
+/-- Remark following Lemma 3.8 (`main.tex:511-512`): lower bound on sequence worst-case
+`w`-throughput `1 - w * H_m(S) / v ≤ ρ̂_w(X, S)` for any `X ∈ S` and `w < S.card`. -/
+theorem one_sub_mul_maxSetCorr_div_le_worstSeqThroughput {v : ℕ} {F : Type*} [DecidableEq F]
+    {w : ℕ} {S : Finset (Fin v → F)} (hw : w < S.card) {X : Fin v → F} (hX : X ∈ S) :
+    1 - (w : ℝ) * (maxSetCorr S : ℝ) / v ≤ worstSeqThroughput w X S :=
+  le_trans (one_sub_mul_maxSetCorr_div_le_worstSchemeThroughput hw)
+    (worstSchemeThroughput_le_worstSeqThroughput hw hX)
 
 end Papers.arxiv_1508_02570

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mrinal Kumar, Ramprasad Saptharishi, "An
    exponential lower bound for homogeneous depth-5 circuits over finite fields",
-   arXiv:1507.00177, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
+   arXiv:1507.00177v1, https://arxiv.org/abs/1507.00177. Original paper copyright (c) 2015 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,19 +19,19 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Papers.arxiv_1507_00177.BinomialEstimates
 
 /-!
 # Goldilocks projection and universal-field depth-5 lower bounds
 
-This module completes Section 5.1 of Kumar and Saptharishi (arXiv:1507.00177):
-* `exists_goldilocks_projection_nw`: **Lemma `lem:goldilocks-projection`**, showing that a
-  $\{0, 1\}$-projection of the fixed polynomial `nwFamily K` falls into the Goldilocks Zone with
-  constant slack `2`.
+This module completes Section 6.1 of Kumar and Saptharishi (`arXiv:1507.00177v1`):
+* `exists_goldilocks_projection_nw`: **Lemma 6.3**, showing that a $\{0, 1\}$-projection of the
+  fixed polynomial `nwFamily K` falls into the Goldilocks Zone with constant slack `2`.
 * `nwFamily_depthFive_size_gt` and `nwFamily_homogeneous_depthFive_size_gt` (for the canonical
-  upstream `Cslib.Circuits.DepthFive.Circuit`): **Theorem `thm:mainthm-all fields`**, proving that
-  `nwFamily K ∈ VNP K` requires homogeneous depth-5 circuit size `> 2 ^ (√d / 200)` over every
-  fixed finite field `K`.
-* `nwFamily_depthFive_nonhom_size_gt`: **Theorem `thm:mainthm-nonhom`**, proving the same
+  upstream `Cslib.Circuits.DepthFive.Circuit`): **Theorem 1.1** (restated as Theorem 6.4), proving
+  that `nwFamily K ∈ VNP K` requires homogeneous depth-5 circuit size `> 2 ^ (√d / 200)` over
+  every fixed finite field `K`.
+* `nwFamily_depthFive_nonhom_size_gt`: **Theorem 1.2** (restated as Theorem 6.5), proving the same
   `> 2 ^ (√d / 200)` lower bound for (possibly non-homogeneous) depth-5 circuits of upper product
   fan-in `O(√d)`.
 * `goldilocksParams_nonempty_witness` and `depthFiveCircuit_nonempty_witness`: unconditional
@@ -44,16 +44,15 @@ namespace Papers.arxiv_1507_00177
 
 open MvPolynomial Finset Real Cslib.Circuits.Arithmetic
 
-/-! ### Goldilocks projection (`lem:goldilocks-projection`) and universal-field theorems -/
+/-! ### Goldilocks projection (Lemma 6.3) and universal-field theorems -/
 
 section GoldilocksProjection
 
-/-- **Lemma `lem:goldilocks-projection`** (`main.tex:648`): given `NW_{d, m, e}` with
-`2^d / C₀ ≤ m^e ≤ C₀ * 2^d`, `k`, and `ε ∈ (0, 1/4]` satisfying the first Goldilocks constraint
-`m^k ≥ (1 + ε)^(2*(d - k))` and `C₀ * 2^k ≤ (1 + ε)^(d - k)`, there exists
-`d' ∈ [d - 5/2 * (log C₀ + k log m) - 1, d]` such that `{d', m, e, k, ε}` falls in the
-Goldilocks Zone with constant slack `2`, and `NW_{d', m, e}` is a `{0, 1}`-projection of
-`NW_{d, m, e}`. -/
+/-- **Lemma 6.3** (`main.tex:648-654`): given `NW_{d, m, e}` with `2^d / C₀ ≤ m^e ≤ C₀ * 2^d`,
+`k`, and `ε ∈ (0, 1/4]` satisfying the first Goldilocks constraint `m^k ≥ (1 + ε)^(2*(d - k))` and
+`C₀ * 2^k ≤ (1 + ε)^(d - k)`, there exists `d' ∈ [d - 5/2 * (log C₀ + k log m) - 1, d]` such that
+`{d', m, e, k, ε}` falls in the Goldilocks Zone with constant slack `2`, and `NW_{d', m, e}` is a
+`{0, 1}`-projection of `NW_{d, m, e}`. -/
 theorem exists_goldilocks_projection_nw {K E : Type*} [CommSemiring K]
     [Field E] [Fintype E]
     {d m e k : ℕ} {eps C₀ : ℝ}
@@ -511,8 +510,8 @@ private theorem nwFamily_goldilocks_params {q D₁ d : ℕ} (hq2 : 2 ≤ q)
   exact ⟨hr4, hm_le2, hke, heps_pos, heps_le, hk_lo_d, hk_hi_d, hlogm_pos, hgold1, hupper_slack,
     hdrop_small, hdrop_safe⟩
 
-/-- Unified internal driver for **Theorems `thm:mainthm-all fields` and `thm:mainthm-nonhom`** on
-the fixed `VNP` family `nwFamily K`: for every fixed finite field `K` and upper-arity multiplier
+/-- Unified internal driver for **Theorem 1.1** (Theorem 6.4) and **Theorem 1.2** (Theorem 6.5)
+on the fixed `VNP` family `nwFamily K`: for every fixed finite field `K` and upper-arity multiplier
 `C ≥ 1`, there is `D₀` such that for all `d ≥ D₀`, every depth-5 circuit over `K` computing
 `(nwFamily K).poly d` with either formal degree `≤ d` (when `C ≥ 17`) or upper product fan-in
 `≤ C * √d` has size strictly greater than `2 ^ (√d / 200)`. -/
@@ -683,11 +682,11 @@ private theorem nwFamily_depthFive_size_gt_driver [Field K] [Finite K] (C : ℕ)
       exact_mod_cast this
     exact lt_of_le_of_lt hpow_step (lt_of_lt_of_le hup hup_le)
 
-/-- **Theorem `thm:mainthm-all fields`** (`main.tex:120, 671`): the fixed explicit family
-`nwFamily K` lies in `VNP` (by `nwFamily_mem_VNP`), has degree `d` and `O(d^3)` variables, and
-for every fixed finite field `K`, every homogeneous (formal degree `≤ d`) depth-5 circuit over `K`
-computing `(nwFamily K).poly d` for sufficiently large `d` has size strictly greater than
-`2 ^ (√d / 200)`. -/
+/-- **Theorem 1.1** (`main.tex:95-97`, restated as Theorem 6.4 at `main.tex:671-673`): the fixed
+explicit family `nwFamily K` lies in `VNP` (by `nwFamily_mem_VNP`), has degree `d` and `O(d^3)`
+variables, and for every fixed finite field `K`, every homogeneous (formal degree `≤ d`) depth-5
+circuit over `K` computing `(nwFamily K).poly d` for sufficiently large `d` has size strictly
+greater than `2 ^ (√d / 200)`. -/
 theorem nwFamily_depthFive_size_gt [Field K] [Finite K] :
     (nwFamily K) ∈ VNP K ∧
     ∃ D₀ : ℕ, ∀ d ≥ D₀, ∀ (c : DepthFiveCircuit K (Fin ((nwFamily K).vars d))),
@@ -698,9 +697,10 @@ theorem nwFamily_depthFive_size_gt [Field K] [Finite K] :
   obtain ⟨D₀, hD₀⟩ := nwFamily_depthFive_size_gt_driver (K := K) 17 (by norm_num)
   exact ⟨D₀, fun d hd c hcomp hdeg => hD₀ d hd c hcomp (Or.inl ⟨le_rfl, hdeg⟩)⟩
 
-/-- **Theorem `thm:mainthm-all fields` for `Cslib.Circuits.DepthFive.Circuit`**: direct lower bound
-on the canonical upstream homogeneous depth-5 circuit model `Cslib.Circuits.DepthFive.Circuit`
-computing `(nwFamily K).poly d` of degree `d`. -/
+/-- **Theorem 1.1** (`main.tex:95-97`, restated as Theorem 6.4 at `main.tex:671-673`) for
+`Cslib.Circuits.DepthFive.Circuit`: direct lower bound on the canonical upstream homogeneous
+depth-5 circuit model `Cslib.Circuits.DepthFive.Circuit` computing `(nwFamily K).poly d` of
+degree `d`. -/
 theorem nwFamily_homogeneous_depthFive_size_gt [Field K] [Finite K] :
     (nwFamily K) ∈ VNP K ∧
     ∃ D₀ : ℕ, ∀ d ≥ D₀, ∀ (c : Cslib.Circuits.DepthFive.Circuit K (Fin ((nwFamily K).vars d))),
@@ -716,10 +716,10 @@ theorem nwFamily_homogeneous_depthFive_size_gt [Field K] [Finite K] :
       rwa [hcdeg] at hdeg)
   rwa [DepthFiveCircuit.ofHomogeneous_size] at h
 
-/-- **Theorem `thm:mainthm-nonhom`** (`main.tex:137, 688`): for every fixed finite field `K` and
-every constant `C ≥ 1`, there is `D₀` such that for all `d ≥ D₀`, every (possibly non-homogeneous)
-depth-5 circuit over `K` with upper product fan-in at most `C * √d` computing `(nwFamily K).poly d`
-has size strictly greater than `2 ^ (√d / 200)`. -/
+/-- **Theorem 1.2** (`main.tex:104-106`, restated as Theorem 6.5 at `main.tex:688-694`): for every
+fixed finite field `K` and every constant `C ≥ 1`, there is `D₀` such that for all `d ≥ D₀`, every
+(possibly non-homogeneous) depth-5 circuit over `K` with upper product fan-in at most `C * √d`
+computing `(nwFamily K).poly d` has size strictly greater than `2 ^ (√d / 200)`. -/
 theorem nwFamily_depthFive_nonhom_size_gt [Field K] [Finite K] (C : ℕ) (hC : 1 ≤ C) :
     (nwFamily K) ∈ VNP K ∧
     ∃ D₀ : ℕ, ∀ d ≥ D₀, ∀ (c : DepthFiveCircuit K (Fin ((nwFamily K).vars d))) (M : ℕ),

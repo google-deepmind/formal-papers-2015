@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alan M. Turing (typeset by Ian Taylor),
-   "Paper On Statistics Of Repetitions", arXiv:1505.04715 (v1),
+   "Paper On Statistics Of Repetitions", arXiv:1505.04715 (v2),
    https://arxiv.org/abs/1505.04715. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 # Posterior Odds, Log-Odds Weights, and Overlap-Zero Discrepancy
 
 This module formalizes the concluding odds and log-odds scoring formulas of Alan M. Turing's
-*Paper On Statistics Of Repetitions* (`arXiv:1505.04715v1`, pp. VII–VIII), proved under standard
+*Paper On Statistics Of Repetitions* (`arXiv:1505.04715v2`, pp. VII–VIII), proved under standard
 Lean axioms:
 
 1. **Draw and comparison probabilities**: the i.i.d. urn draw probability `cardsDrawProb` of a
@@ -434,7 +434,7 @@ theorem posteriorOdds_apply (lam : ℝ) (α : ℕ → ℝ) (L : ℕ) (k : ℕ �
     posteriorOdds lam α L k = lam * (rightComparisonProb α L k / wrongComparisonProb L k) := by
   rfl
 
-/-- **Turing's Posterior Odds Formula** (`arXiv:1505.04715v1`, p. VII):
+/-- **Turing's Posterior Odds Formula** (`arXiv:1505.04715v2`, p. VII):
 `q = lam * (25 * (1 + ∑ r α_r) / 26) * (26 A / 25)^(L + 1 - ∑ (r + 1) k_r)`
 times `∏ (26^(r + 1) α_r / 25)^k_r`. -/
 theorem posteriorOdds_eq (lam : ℝ) (α : ℕ → ℝ) (L : ℕ) (k : ℕ →₀ ℕ) :
@@ -495,7 +495,7 @@ theorem posteriorOdds_pos {lam : ℝ} {α : ℕ → ℝ} {L : ℕ} {k : ℕ →�
   have hwrong : 0 < wrongComparisonProb L k := wrongComparisonProb_pos L k
   positivity
 
-/-- The log-odds weight `μ_r` assigned to each `r`-gramme repeat (`arXiv:1505.04715v1`, p. VII):
+/-- The log-odds weight `μ_r` assigned to each `r`-gramme repeat (`arXiv:1505.04715v2`, p. VII):
 `μ_r = log (α_r * 26^(r + 1) / 25) - (r + 1) * log (26 A / 25)`. -/
 noncomputable def weightMu (α : ℕ → ℝ) (r : ℕ) : ℝ :=
   Real.log (α r * (26 : ℝ) ^ (r + 1) / 25) - ((r + 1 : ℕ) : ℝ) * Real.log (26 * noRepeatProb α / 25)
@@ -515,7 +515,7 @@ theorem weightMu_apply (α : ℕ → ℝ) (r : ℕ) :
         ((r + 1 : ℕ) : ℝ) * Real.log (26 * noRepeatProb α / 25) := by
   rfl
 
-/-- The per-letter overlap penalty `ν = log (25 / (26 A))` (`arXiv:1505.04715v1`, p. VII). -/
+/-- The per-letter overlap penalty `ν = log (25 / (26 A))` (`arXiv:1505.04715v2`, p. VII). -/
 noncomputable def weightNu (α : ℕ → ℝ) : ℝ :=
   Real.log (25 / (26 * noRepeatProb α))
 
@@ -531,7 +531,7 @@ theorem weightNu_apply (α : ℕ → ℝ) :
   rfl
 
 /-- The constant end-effect discrepancy `log [(1 - ∑ α_r)(1 + ∑ r α_r)]` appearing in Turing's
-asymptotic log-odds formula (`arXiv:1505.04715v1`, pp. VII–VIII). -/
+asymptotic log-odds formula (`arXiv:1505.04715v2`, pp. VII–VIII). -/
 noncomputable def overlapZeroDiscrepancy (α : ℕ → ℝ) : ℝ :=
   Real.log (noRepeatProb α * meanCardLength α)
 
@@ -546,7 +546,7 @@ theorem overlapZeroDiscrepancy_apply (α : ℕ → ℝ) :
     overlapZeroDiscrepancy α = Real.log (noRepeatProb α * meanCardLength α) := by
   rfl
 
-/-- **Turing's Log-Odds Formula** (`arXiv:1505.04715v1`, p. VII):
+/-- **Turing's Log-Odds Formula** (`arXiv:1505.04715v2`, p. VII):
 `log q = log lam + ∑ μ_r k_r - ν L + log [(1 - ∑ α_r)(1 + ∑ r α_r)]`. -/
 theorem log_posteriorOdds_eq {lam : ℝ} {α : ℕ → ℝ} {L : ℕ} {k : ℕ →₀ ℕ}
     (hlam : 0 < lam) (hα : IsUrnDistribution α) (hk : IsAdmissibleFigure L k)
@@ -644,7 +644,7 @@ theorem log_26_div_25_lt_two_div_fiftyOne_add :
   linarith
 
 /-- Quantitative two-sided error bound justifying Turing's approximation
-`ν = log (25 / (26 A)) ≈ ∑ α_r - 2 / 51` (`arXiv:1505.04715v1`, p. VII): letting `S = ∑' r, α r`,
+`ν = log (25 / (26 A)) ≈ ∑ α_r - 2 / 51` (`arXiv:1505.04715v2`, p. VII): letting `S = ∑' r, α r`,
 the error satisfies `-6 / 10^6 < ν - (S - 2 / 51) < S^2 / (1 - S)`. -/
 theorem weightNu_approx_bounds {α : ℕ → ℝ} (hα : IsUrnDistribution α) :
     -(6 / 10 ^ 6 : ℝ) < weightNu α - ((∑' r, α r) - 2 / 51) ∧
@@ -687,7 +687,7 @@ theorem abs_weightNu_sub_approx_le {α : ℕ → ℝ} (hα : IsUrnDistribution �
   rw [abs_le]
   constructor <;> linarith
 
-/-- **Overlap-Zero Discrepancy** (`arXiv:1505.04715v1`, p. VIII): at overlap `L = 0` with no
+/-- **Overlap-Zero Discrepancy** (`arXiv:1505.04715v2`, p. VIII): at overlap `L = 0` with no
 repeats (`k = 0`), Turing's asymptotic log-odds formula evaluates to
 `log lam + log [(1 - ∑ α_r)(1 + ∑ r α_r)]`, differing from `log lam` by
 `overlapZeroDiscrepancy α`. -/

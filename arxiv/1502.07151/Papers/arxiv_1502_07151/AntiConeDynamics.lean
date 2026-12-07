@@ -36,7 +36,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 # Self-Adjoint Extensions and Quantum Dynamics on an Anti-Cone (Sections 5 & 5.1)
 
 This module formalizes Section 5 (introduction) and Section 5.1 (Eqs. (34)–(55)) of Silva,
-Ulhoa, Andrade, Filgueiras, and Amorin (`arXiv:1502.07151v1`):
+Ulhoa, Andrade, Filgueiras, and Amorin (`arXiv:1502.07151v2`):
 
 1. **Liouville equivalence & Weyl limit-point/limit-circle threshold (Eq. (34), `:547-594`)**:
    - Unitary conjugation of `radialBesselPreOp` by `U f(r) = √r f(r)`

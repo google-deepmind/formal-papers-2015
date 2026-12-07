@@ -921,4 +921,130 @@ theorem computableInPolyTime_branchStep :
     (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat)))
   fun_prop
 
+/-! ### Certified polynomial-time B-Rules 7–14 -/
+
+/-- Certified **Lemma `br7` (B-Rule 7)**: `bRule7Step` runs in polynomial time and witnesses
+`lemma_br7`. -/
+theorem lemma_br7_polyTime :
+    ComputableInPolyTime (fun p : CNF ℕ × ℕ => bRule7Step p.1 p.2)
+      (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat))) ∧
+    (∀ {F : CNF ℕ} (_hF : IsR1to6Irreducible F) (_hb1 : NoBRule1 F) (_hb2 : NoBRule2 F)
+        (_hb3 : NoBRule3 F) (_hb5 : NoBRule5 F) {z : Literal ℕ} (_hz : IsIJLiteral F z 2 2)
+        (_hu : [z.negate] ∈ F) (k : ℕ),
+      ∃ bs, bRule7Step F k = some bs ∧ ChildrenBounded F bs ∧
+        ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2]) :=
+  ⟨computableInPolyTime_bRule7Step, fun {_F} hF hb1 hb2 hb3 hb5 {_z} hz hu k =>
+    lemma_br7 hF hb1 hb2 hb3 hb5 hz hu k⟩
+
+/-- Certified **Lemma `br8` (B-Rule 8)**: `bRule8Step` runs in polynomial time and witnesses
+`lemma_br8`. -/
+theorem lemma_br8_polyTime :
+    ComputableInPolyTime (fun p : CNF ℕ × ℕ => bRule8Step p.1 p.2)
+      (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat))) ∧
+    (∀ {F : CNF ℕ} (_hF : IsR1to6Irreducible F) (_hb1 : NoBRule1 F) (_hb2 : NoBRule2 F)
+        (_hb3 : NoBRule3 F) (_hb5 : NoBRule5 F) {z y₁ y₂ : Literal ℕ} {c₁ c₂ : Clause ℕ}
+        {rest : CNF ℕ} (_hz : IsIJLiteral F z 2 2) (_hperm : F.Perm (c₁ :: c₂ :: rest))
+        (_hzc1 : z ∈ c₁) (_hzc2 : z ∈ c₂) (_hy1 : y₁ ∈ c₁) (_hy1_neg : litOcc F y₁.negate = 1)
+        (_hy2 : y₂ ∈ c₂) (_hy2_ne : y₂ ≠ z) (_hy2_22 : IsIJLiteral F y₂ 2 2) (k : ℕ),
+      ∃ bs, bRule8Step F k = some bs ∧ ChildrenBounded F bs ∧
+        ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2]) :=
+  ⟨computableInPolyTime_bRule8Step,
+    fun {_F} hF hb1 hb2 hb3 hb5 {_z _y₁ _y₂ _c₁ _c₂ _rest} hz hp hz1 hz2 hy1 hy1n hy2 hne h22 k =>
+      lemma_br8 hF hb1 hb2 hb3 hb5 hz hp hz1 hz2 hy1 hy1n hy2 hne h22 k⟩
+
+/-- Certified **Lemma `br9` (B-Rule 9)**: `bRule9Step` runs in polynomial time and witnesses
+`lemma_br9`. -/
+theorem lemma_br9_polyTime :
+    ComputableInPolyTime (fun p : CNF ℕ × ℕ => bRule9Step p.1 p.2)
+      (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat))) ∧
+    (∀ {F : CNF ℕ} (_hF : IsR1to6Irreducible F) (_hb5 : NoBRule5 F) (_hb7 : NoBRule7 F)
+        {z : Literal ℕ} (_hev : IsEvened F z) {c : Clause ℕ} (_hc : c ∈ F) (_hzc : z ∈ c)
+        (_hlen : c.length = 2) (k : ℕ),
+      ∃ bs, bRule9Step F k = some bs ∧ ChildrenBounded F bs ∧
+        ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2]) :=
+  ⟨computableInPolyTime_bRule9Step, fun {_F} hF hb5 hb7 {_z} hev {_c} hc hzc hlen k =>
+    lemma_br9 hF hb5 hb7 hev hc hzc hlen k⟩
+
+/-- Certified **Lemma `br10` (B-Rule 10)**: `bRule10Step` runs in polynomial time and witnesses
+`lemma_br10`. -/
+theorem lemma_br10_polyTime :
+    ComputableInPolyTime (fun p : CNF ℕ × ℕ => bRule10Step p.1 p.2)
+      (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat))) ∧
+    (∀ {F : CNF ℕ} (_hF : IsIrreducible F) (_hb1 : NoBRule1 F) (_hb2 : NoBRule2 F)
+        (_hb3 : NoBRule3 F) (_hb4 : NoBRule4 F) (_hb5 : NoBRule5 F) (_hb6 : NoBRule6 F)
+        (_hb7 : NoBRule7 F) (_hb8 : NoBRule8 F) (_hb9 : NoBRule9 F)
+        {c : Clause ℕ} (_hc : c ∈ F) (_hlen : c.length = 2) (k : ℕ),
+      ∃ bs, bRule10Step F k = some bs ∧ ChildrenBounded F bs ∧
+        ValidBranching F k bs [8, 4, 2] ∧ NotInferior [8, 4, 2] [3, 2]) :=
+  ⟨computableInPolyTime_bRule10Step,
+    fun {_F} hF hb1 hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 {_c} hc hlen k =>
+      lemma_br10 hF hb1 hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 hc hlen k⟩
+
+/-- Certified **Lemma `br11` (B-Rule 11)**: `bRule11Step` runs in polynomial time and witnesses
+`lemma_br11`. -/
+theorem lemma_br11_polyTime :
+    ComputableInPolyTime (fun p : CNF ℕ × ℕ => bRule11Step p.1 p.2)
+      (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat))) ∧
+    (∀ {F : CNF ℕ} (_hF : IsIrreducible F) (_hb1 : NoBRule1 F) (_hb2 : NoBRule2 F)
+        (_hb3 : NoBRule3 F) (_hb5 : NoBRule5 F) (_hb6 : NoBRule6 F) (_hb7 : NoBRule7 F)
+        (_hb8 : NoBRule8 F) (_hb10 : NoBRule10 F) {z y : Literal ℕ} {c : Clause ℕ}
+        (_hz : IsIJLiteral F z 2 2) (_hc : c ∈ F) (_hzc : z ∈ c) (_hyc : y ∈ c) (_hy_ne : y ≠ z)
+        (_hsk : IsSkewed F y) (k : ℕ),
+      ∃ bs, bRule11Step F k = some bs ∧ ChildrenBounded F bs ∧
+        ValidBranching F k bs [6, 5, 2] ∧ NotInferior [6, 5, 2] [3, 2]) :=
+  ⟨computableInPolyTime_bRule11Step,
+    fun {_F} hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb10 {_z _y _c} hz hc hzc hyc hne hsk k =>
+      lemma_br11 hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb10 hz hc hzc hyc hne hsk k⟩
+
+/-- Certified **Lemma `br12` (B-Rule 12)**: `bRule12Step` runs in polynomial time and witnesses
+`lemma_br12`. -/
+theorem lemma_br12_polyTime :
+    ComputableInPolyTime (fun p : CNF ℕ × ℕ => bRule12Step p.1 p.2)
+      (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat))) ∧
+    (∀ {F : CNF ℕ} (_hF : IsIrreducible F) (_hb1 : NoBRule1 F) (_hb2 : NoBRule2 F)
+        (_hb3 : NoBRule3 F) (_hb5 : NoBRule5 F) (_hb6 : NoBRule6 F) (_hb7 : NoBRule7 F)
+        (_hb8 : NoBRule8 F) (_hb11 : NoBRule11 F) {z y₁ y₂ : Literal ℕ} {c₁ c₂ c₃ : Clause ℕ}
+        {rest : CNF ℕ} (_hz : IsIJLiteral F z 2 2) (_hperm : F.Perm (c₁ :: c₂ :: rest))
+        (_hzc1 : z ∈ c₁) (_hzc2 : z ∈ c₂) (_hy1 : y₁ ∈ c₁) (_hy1_ne : y₁ ≠ z)
+        (_hy2 : y₂ ∈ c₂) (_hy2_ne : y₂ ≠ z) (_hc3 : c₃ ∈ F) (_hy1_3 : y₁ ∈ c₃)
+        (_hy2n_3 : y₂.negate ∈ c₃) (k : ℕ),
+      ∃ bs, bRule12Step F k = some bs ∧ ChildrenBounded F bs ∧
+        ValidBranching F k bs [3, 2] ∧ NotInferior [3, 2] [3, 2]) :=
+  ⟨computableInPolyTime_bRule12Step,
+    fun {_F} hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb11 {_z _y₁ _y₂ _c₁ _c₂ _c₃ _rest}
+        hz hp hz1 hz2 hy1 h1n hy2 h2n hc3 hy13 hy23 k =>
+      lemma_br12 hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb11 hz hp hz1 hz2 hy1 h1n hy2 h2n
+        hc3 hy13 hy23 k⟩
+
+/-- Certified **Lemma `br13` (B-Rule 13)**: `bRule13Step` runs in polynomial time and witnesses
+`lemma_br13`, including the intermediate `(10, 10, 6, 6, 5, 5)` branching vector bound. -/
+theorem lemma_br13_polyTime :
+    ComputableInPolyTime (fun p : CNF ℕ × ℕ => bRule13Step p.1 p.2)
+      (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat))) ∧
+    (∀ {F : CNF ℕ} (_hF : IsIrreducible F) (_hb1 : NoBRule1 F) (_hb2 : NoBRule2 F)
+        (_hb3 : NoBRule3 F) (_hb5 : NoBRule5 F) (_hb6 : NoBRule6 F) (_hb7 : NoBRule7 F)
+        (_hb8 : NoBRule8 F) (_hb10 : NoBRule10 F) (_hb11 : NoBRule11 F) (_hb12 : NoBRule12 F)
+        {z : Literal ℕ} (_hz : IsIJLiteral F z 2 2) (k : ℕ),
+      ∃ bs vec, bRule13Step F k = some bs ∧ ChildrenBounded F bs ∧
+        ValidBranching F k bs vec ∧
+        NotInferior vec [10, 10, 6, 6, 5, 5] ∧
+        NotInferior [10, 10, 6, 6, 5, 5] [3, 2] ∧
+        NotInferior vec [3, 2]) :=
+  ⟨computableInPolyTime_bRule13Step,
+    fun {_F} hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb10 hb11 hb12 {_z} hz k =>
+      lemma_br13 hF hb1 hb2 hb3 hb5 hb6 hb7 hb8 hb10 hb11 hb12 hz k⟩
+
+/-- Certified **Lemma `br14` (B-Rule 14)**: `bRule14Step` runs in polynomial time and witnesses
+`lemma_br14`. -/
+theorem lemma_br14_polyTime :
+    ComputableInPolyTime (fun p : CNF ℕ × ℕ => bRule14Step p.1 p.2)
+      (encPair encCNF encNat) (encOption (encList (encPair encCNF encNat))) ∧
+    (∀ {F : CNF ℕ} (_hF : IsR1to6Irreducible F) (_hb1 : NoBRule1 F) (_hb2 : NoBRule2 F)
+        (_hb3 : NoBRule3 F) (_hb4 : NoBRule4 F) (_hb13 : NoBRule13 F)
+        {c : Clause ℕ} (_hc : c ∈ F) (_hlen : c.length = 3) (k : ℕ),
+      ∃ bs, bRule14Step F k = some bs ∧ ChildrenBounded F bs ∧
+        ValidBranching F k bs [5, 4, 3] ∧ NotInferior [5, 4, 3] [3, 2]) :=
+  ⟨computableInPolyTime_bRule14Step, fun {_F} hF hb1 hb2 hb3 hb4 hb13 {_c} hc hlen k =>
+    lemma_br14 hF hb1 hb2 hb3 hb4 hb13 hc hlen k⟩
+
 end Papers.arxiv_1503_02920

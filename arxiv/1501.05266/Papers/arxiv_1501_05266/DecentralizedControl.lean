@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soumya Kundu, Marian Anghel, "A
    Sum-of-Squares approach to the Stability and Control of Interconnected Systems using Vector
-   Lyapunov Functions", arXiv:1501.05266v1, https://arxiv.org/abs/1501.05266v1. Public domain
+   Lyapunov Functions", arXiv:1501.05266v2, https://arxiv.org/abs/1501.05266v2. Public domain
    dedication under CC Public Domain (https://creativecommons.org/licenses/publicdomain/),
    provided without warranties. Modifications: formalized in Lean 4; no endorsement by the
    original authors is implied. See README.md.
@@ -23,7 +23,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 
 Formalizes decentralized control design and closed-loop stabilization from Section V of Kundu and
 Anghel ("A Sum-of-Squares approach to the Stability and Control of Interconnected Systems using
-Vector Lyapunov Functions", `arXiv:1501.05266v1`) under standard Lean axioms.
+Vector Lyapunov Functions", `arXiv:1501.05266v2`) under standard Lean axioms.
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ Vector Lyapunov Functions", `arXiv:1501.05266v1`) under standard Lean axioms.
 ## Source correspondence & Formalization Notes
 
 Corresponds to Section V ("Decentralized Control", Eqs. (18)–(21), lines 370–408) of
-`arXiv:1501.05266v1`: active set $\mathcal{U}^k$ (Eq. (18)), neighborhood reduction, strict
+`arXiv:1501.05266v2`: active set $\mathcal{U}^k$ (Eq. (18)), neighborhood reduction, strict
 control inequality (Eq. (19), `IsControlStrictFeasible`), Putinar SOS certificate (Eq. (20),
 `IsControlSOSFeasible`), Step-3 iteration, and closed-loop asymptotic stability (Eq. (21)).
 Non-strict SOS (Eq. (20)) certifies non-positivity rather than strict decrease; see

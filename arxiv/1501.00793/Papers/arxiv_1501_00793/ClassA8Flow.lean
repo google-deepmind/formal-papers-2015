@@ -20,7 +20,7 @@ public import Papers.arxiv_1501_00793.UnimodularLieGroups4D
 This module formalizes the left-invariant Ricci flow ODE system, conservation laws, global
 forward existence, and canonical smooth flow on the 4-dimensional unimodular oscillator Lie group
 `GroupA8` (`U3I2`) from Section 9.1 of Songbo Hou, *"Quasi-convergence of the Ricci flow on
-locally homogeneous closed 4-manifolds"* (`arXiv:1501.00793v1`).
+locally homogeneous closed 4-manifolds"* (`arXiv:1501.00793v2`).
 
 ## Main declarations
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: David I. Spivak, "The steady states of
-   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v1),
+   coupled dynamical systems compose according to matrix arithmetic", arXiv:1512.00802 (v2),
    https://arxiv.org/abs/1512.00802. Original paper copyright (c) 2015 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_1512_00802.DiscreteSystems
 
 Formalizes the matrices-of-sets wiring-diagram algebra `MatS` and the steady-state-set monoidal
 natural transformation `StstS : DS ⟶ MatS` from Section 4.4.3 of David I. Spivak, *The steady
-states of coupled dynamical systems compose according to matrix arithmetic* (`arXiv:1512.00802v1`),
+states of coupled dynamical systems compose according to matrix arithmetic* (`arXiv:1512.00802v2`),
 under standard Lean axioms:
 
 1. **Matrices of sets** (`SetMatrix`, `SetMatrix.unit`, `SetMatrix.par`, `SetMatrix.wire`,
@@ -33,25 +33,25 @@ under standard Lean axioms:
 
 ## Main declarations
 
-- `Papers.«arxiv-1512.00802».SetMatrix`, `Papers.«arxiv-1512.00802».SetMatrix.unit`,
-  `Papers.«arxiv-1512.00802».SetMatrix.par`, `Papers.«arxiv-1512.00802».SetMatrix.wire`
-- `Papers.«arxiv-1512.00802».SetMatrix.Iso`
-- `Papers.«arxiv-1512.00802».MatSQuot`, `Papers.«arxiv-1512.00802».MatSFunctor`
-- `Papers.«arxiv-1512.00802».instLaxMonoidalMatSFunctor`
-- `Papers.«arxiv-1512.00802».instLaxBraidedMatSFunctor`
-- `Papers.«arxiv-1512.00802».DiscreteSystem.steadyStateMatrix`
-- `Papers.«arxiv-1512.00802».ststSetDS`, `Papers.«arxiv-1512.00802».instIsMonoidalStstSetDS`
+- `Papers.arxiv_1512_00802.SetMatrix`, `Papers.arxiv_1512_00802.SetMatrix.unit`,
+  `Papers.arxiv_1512_00802.SetMatrix.par`, `Papers.arxiv_1512_00802.SetMatrix.wire`
+- `Papers.arxiv_1512_00802.SetMatrix.Iso`
+- `Papers.arxiv_1512_00802.MatSQuot`, `Papers.arxiv_1512_00802.MatSFunctor`
+- `Papers.arxiv_1512_00802.instLaxMonoidalMatSFunctor`
+- `Papers.arxiv_1512_00802.instLaxBraidedMatSFunctor`
+- `Papers.arxiv_1512_00802.DiscreteSystem.steadyStateMatrix`
+- `Papers.arxiv_1512_00802.ststSetDS`, `Papers.arxiv_1512_00802.instIsMonoidalStstSetDS`
 
 ## Source correspondence
 
-- `\label{def:Lambda_box}` (`DS--Invariant.tex:2306-2313`): `SetMatrix`.
-- `\label{eqn:Mat_sets_parallel}` (`DS--Invariant.tex:2321-2327`): `SetMatrix.par`.
-- `\label{def:Lambda_wiring}` (`DS--Invariant.tex:2329-2337`): `SetMatrix.wire`.
-- `\label{thm:Mat_sets_sym_mon_func}` (`DS--Invariant.tex:2339-2348`): `MatSFunctor`,
+- Definition 4.34 (`DS--Invariant.tex:2306-2313`): `SetMatrix`.
+- Definition 4.36 (`DS--Invariant.tex:2321-2327`): `SetMatrix.par`.
+- Definition 4.37 (`DS--Invariant.tex:2329-2337`): `SetMatrix.wire`.
+- Theorem 4.38 (`DS--Invariant.tex:2339-2348`): `MatSFunctor`,
   `instLaxMonoidalMatSFunctor`, `instLaxBraidedMatSFunctor`.
-- `\label{def:steady_states_matrix_sets}` (`DS--Invariant.tex:2350-2358`):
+- Definition 4.39 (`DS--Invariant.tex:2350-2358`):
   `DiscreteSystem.steadyStateMatrix`.
-- `\label{thm:steady_states_matrix_sets}` (`DS--Invariant.tex:2360-2378`, `DS → MatS` part):
+- Theorem 4.40 (`DS--Invariant.tex:2360-2378`, `DS → MatS` part):
   `ststSetDS`, `instIsMonoidalStstSetDS`, `MatSQuot.encard_ststSetDS`.
 
 ## Formalization notes
@@ -69,23 +69,26 @@ universe u v w
 
 /-! ### 1. Matrices of Sets (`MatS`) -/
 
-/-- A `(X.inVal, X.outVal)`-matrix of sets (`def:Lambda_box`). -/
+/-- A `(X.inVal, X.outVal)`-matrix of sets (Definition 4.34). -/
 abbrev SetMatrix (X : Box (Type w)) : Type (w + 1) :=
   X.inVal × X.outVal → Type w
 
 namespace SetMatrix
 
-/-- The unit matrix of sets on the closed box `□`, assigning `PUnit` to the unique pair. -/
+/-- The unit matrix of sets on the closed box `□`, assigning `PUnit` to the unique pair
+(Definition 4.36). -/
 @[expose] def unit : SetMatrix (Box.closed (Type w)) :=
   fun _ ↦ PUnit.{w + 1}
 
-/-- Parallel composition `M₁ × M₂` of matrices of sets (`eqn:Mat_sets_parallel`). -/
+/-- Parallel composition `M₁ × M₂` of matrices of sets
+(Definition 4.36). -/
 @[expose] def par {X₁ X₂ : Box (Type w)} (M₁ : SetMatrix X₁) (M₂ : SetMatrix X₂) :
     SetMatrix (X₁.par X₂) :=
   fun p ↦ M₁ ((X₁.parInEquiv X₂ p.1).1, (X₁.parOutEquiv X₂ p.2).1) ×
     M₂ ((X₁.parInEquiv X₂ p.1).2, (X₁.parOutEquiv X₂ p.2).2)
 
-/-- Application of a wiring diagram `φ : X ⟶ Y` to a matrix of sets (`def:Lambda_wiring`). -/
+/-- Application of a wiring diagram `φ : X ⟶ Y` to a matrix of sets
+(Definition 4.37, Eq. (26)). -/
 @[expose] def wire {X Y : Box (Type w)} (φ : X ⟶ Y) (M : SetMatrix X) : SetMatrix Y :=
   fun p ↦ Σ k : {k : X.outVal // voutp φ k = p.2}, M (vinp φ (p.1, k.1), k.1)
 
@@ -190,8 +193,7 @@ lemma refl_equiv {X : Box (Type w)} (M : SetMatrix X) (i : X.inVal) (j : X.outVa
 @[simp]
 lemma symm_equiv {X : Box (Type w)} {M₁ M₂ : SetMatrix X} (e : Iso M₁ M₂)
     (i : X.inVal) (j : X.outVal) :
-    e.symm.equiv i j = (e.equiv i j).symm := by
-  rfl
+    e.symm.equiv i j = (e.equiv i j).symm := by rfl
 
 @[simp]
 lemma trans_equiv {X : Box (Type w)} {M₁ M₂ M₃ : SetMatrix X}
@@ -201,8 +203,7 @@ lemma trans_equiv {X : Box (Type w)} {M₁ M₂ M₃ : SetMatrix X}
 
 lemma wire_equiv_apply {X Y : Box (Type w)} (φ : X ⟶ Y) {M₁ M₂ : SetMatrix X} (e : Iso M₁ M₂)
     (i : Y.inVal) (j : Y.outVal) (s : (M₁.wire φ) (i, j)) :
-    (e.wire φ).equiv i j s = ⟨s.1, e.equiv (vinp φ (i, s.1.1)) s.1.1 s.2⟩ := by
-  rfl
+    (e.wire φ).equiv i j s = ⟨s.1, e.equiv (vinp φ (i, s.1.1)) s.1.1 s.2⟩ := by rfl
 
 end Iso
 
@@ -566,11 +567,15 @@ lemma encard_mk {X : Box (Type w)} (M : SetMatrix X) (i : X.inVal) (j : X.outVal
 lemma wire_id {X : Box (Type w)} (m : MatSQuot X) : wire (𝟙 X) m = m :=
   Quotient.inductionOn m fun M ↦ sound (SetMatrix.wireIdIso M)
 
+/-- Composition compatibility of wiring on `MatSQuot`
+(Theorem 4.38). -/
 @[simp]
 lemma wire_comp {X Y Z : Box (Type w)} (φ : X ⟶ Y) (ψ : Y ⟶ Z) (m : MatSQuot X) :
     wire (φ ≫ ψ) m = wire ψ (wire φ m) :=
   Quotient.inductionOn m fun M ↦ (sound (SetMatrix.wireCompIso φ ψ M)).symm
 
+/-- Parallel compatibility of wiring on `MatSQuot`
+(Theorem 4.38). -/
 @[simp]
 lemma wire_par {X₁ Y₁ X₂ Y₂ : Box (Type w)} (φ₁ : X₁ ⟶ Y₁) (φ₂ : X₂ ⟶ Y₂)
     (m₁ : MatSQuot X₁) (m₂ : MatSQuot X₂) :
@@ -580,7 +585,7 @@ lemma wire_par {X₁ Y₁ X₂ Y₂ : Box (Type w)} (φ₁ : X₁ ⟶ Y₁) (φ�
 end MatSQuot
 
 /-- The matrices-of-sets functor `MatS : Box (Type w) ⥤ Type (w + 1)`
-(`thm:Mat_sets_sym_mon_func`). -/
+(Theorem 4.38). -/
 @[expose] def MatSFunctor : Box (Type w) ⥤ Type (w + 1) where
   obj X := MatSQuot X
   map φ := ↾(MatSQuot.wire φ)
@@ -588,15 +593,15 @@ end MatSQuot
   map_comp φ ψ := by ext m; exact MatSQuot.wire_comp φ ψ m
 
 @[simp]
-lemma MatSFunctor_obj (X : Box (Type w)) : MatSFunctor.{w}.obj X = MatSQuot X := by
-  rfl
+lemma MatSFunctor_obj (X : Box (Type w)) : MatSFunctor.{w}.obj X = MatSQuot X := by rfl
 
 @[simp]
 lemma MatSFunctor_map {X Y : Box (Type w)} (φ : X ⟶ Y) :
     MatSFunctor.{w}.map φ = ↾(MatSQuot.wire φ) := by
   rfl
 
-/-- Lax monoidal structure on `MatSFunctor` (`thm:Mat_sets_sym_mon_func`). -/
+/-- Lax monoidal structure on `MatSFunctor`
+(Theorem 4.38). -/
 instance instLaxMonoidalMatSFunctor : (MatSFunctor.{w}).LaxMonoidal where
   ε := ↾(fun _ ↦ MatSQuot.unit.{w})
   μ _ _ := ↾(fun p ↦ p.1.par p.2)
@@ -632,8 +637,8 @@ lemma laxMonoidal_MatSFunctor_μ (X₁ X₂ : Box (Type w)) :
       ↾(fun p : MatSQuot X₁ × MatSQuot X₂ ↦ p.1.par p.2) := by
   rfl
 
-/-- Theorem (`thm:Mat_sets_sym_mon_func`): `MatS : Box (Type w) ⥤ Type (w + 1)` is a symmetric
-monoidal (lax braided) functor. -/
+/-- Theorem 4.38: `MatS : Box (Type w) ⥤ Type (w + 1)`
+is a symmetric monoidal (lax braided) functor. -/
 instance instLaxBraidedMatSFunctor : (MatSFunctor.{w}).LaxBraided where
   braided X Y := by
     ext ⟨m₁, m₂⟩
@@ -645,7 +650,8 @@ instance instLaxBraidedMatSFunctor : (MatSFunctor.{w}).LaxBraided where
 namespace DiscreteSystem
 
 /-- Matrix of steady state-sets `StstS(F)` of a discrete dynamical system `F`
-(`def:steady_states_matrix_sets`). -/
+(Definition 4.39,
+Eq. (27)). -/
 @[expose] def steadyStateMatrix {X : Box (Type w)} (F : DiscreteSystem X) : SetMatrix X :=
   fun p ↦ ↥(F.steadyStateSet p.1 p.2)
 
@@ -728,7 +734,9 @@ def steadyStateMatrixParIso {X₁ X₂ : Box (Type w)}
 
 end DiscreteSystem
 
-/-- Steady-state set matrix map `DSQuot X → MatSQuot X` (`def:steady_states_matrix_sets`). -/
+/-- Steady-state set matrix map `DSQuot X → MatSQuot X`
+(Definition 4.39,
+Eq. (27)). -/
 def ststSetDSMap {X : Box (Type w)} : DSQuot X → MatSQuot X :=
   DSQuot.lift (fun F ↦ MatSQuot.mk F.steadyStateMatrix)
     fun _ _ ⟨e⟩ ↦ MatSQuot.sound e.steadyStateMatrixIso
@@ -739,7 +747,7 @@ lemma ststSetDSMap_mk {X : Box (Type w)} (F : DiscreteSystem X) :
   DSQuot.lift_mk _ _ F
 
 /-- Natural transformation `StstS : DSFunctor ⟶ MatSFunctor` sending each discrete dynamical system
-to its matrix of steady state-sets (`thm:steady_states_matrix_sets`). -/
+to its matrix of steady state-sets (Theorem 4.40). -/
 def ststSetDS : DSFunctor.{w} ⟶ MatSFunctor.{w} where
   app _ := ↾ststSetDSMap
   naturality _ _ φ := by
@@ -752,8 +760,7 @@ def ststSetDS : DSFunctor.{w} ⟶ MatSFunctor.{w} where
 
 @[simp]
 lemma ststSetDS_app (X : Box (Type w)) :
-    ststSetDS.{w}.app X = ↾ststSetDSMap := by
-  rfl
+    ststSetDS.{w}.app X = ↾ststSetDSMap := by rfl
 
 private lemma dsQuot_unit_eq : DSQuot.unit.{w} = DSQuot.mk DiscreteSystem.unit.{w} := by
   have hlu := Functor.LaxMonoidal.left_unitality DSFunctor.{w} (Box.closed (Type w))
@@ -772,7 +779,7 @@ private lemma dsQuot_unit_eq : DSQuot.unit.{w} = DSQuot.mk DiscreteSystem.unit.{
       readout_eq := fun _ ↦ funext fun p ↦ TypedFinSet.emptyElim p
       update_eq := fun _ _ ↦ rfl }
 
-/-- Theorem (`thm:steady_states_matrix_sets`, `DS → MatS` part):
+/-- Theorem 4.40 (`DS → MatS` part):
 `ststSetDS : DSFunctor ⟶ MatSFunctor` is a monoidal natural transformation. -/
 instance instIsMonoidalStstSetDS : NatTrans.IsMonoidal ststSetDS.{w} where
   unit := by

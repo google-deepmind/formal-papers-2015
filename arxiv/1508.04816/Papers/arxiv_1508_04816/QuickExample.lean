@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Richard Tanburn, Emile Okada,
    Nikesh S. Dattani, "Reducing multi-qubit interactions in adiabatic quantum computation.
    Part 1: The "deduc-reduc" method and its application to quantum factorization of numbers",
-   arXiv:1508.04816 (v1), https://arxiv.org/abs/1508.04816. Public domain dedication under
+   arXiv:1508.04816 (v2), https://arxiv.org/abs/1508.04816. Public domain dedication under
    CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties
    (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See README.md.
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Quick Example of the Deduc-Reduc Method
 
-Formalization of Section II and Section II.A of Tanburn, Okada, and Dattani (`arXiv:1508.04816v1`),
+Formalization of Section II and Section II.A of Tanburn, Okada, and Dattani (`arXiv:1508.04816v2`),
 *Reducing multi-qubit interactions in adiabatic quantum computation. Part 1: The "deduc-reduc"
 method and its application to quantum factorization of numbers*, under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
