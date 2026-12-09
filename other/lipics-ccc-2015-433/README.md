@@ -4,7 +4,7 @@
 
 Lean 4 formalization of Nicola Galesi, Pavel Pudlák, and Neil Thapen, *"The Space Complexity of Cutting Planes Refutations"*, 30th Computational Complexity Conference (CCC 2015), LIPIcs Vol. 33, pp. 433–447, DOI: https://doi.org/10.4230/LIPIcs.CCC.2015.433.
 
-Every compiled definition, lemma, proposition, theorem, and corollary from Sections 2–6 of the paper is formalized inside `namespace Papers.lipics_ccc_2015_433` on canonical `PaperLib.Logic.ProofComplexity.CuttingPlanesCalculus` and `PaperLib.Logic.ProofTheory.Resolution.Basic` carriers.
+Every compiled definition, lemma, proposition, theorem, and corollary from Sections 2–6 of the paper is formalized inside `namespace Papers.lipics_ccc_2015_433` on canonical `Papers.lipics_ccc_2015_433.Prerequisites.Logic.ProofComplexity.CuttingPlanesCalculus` and `PaperLib.Logic.ProofTheory.Resolution.Basic` carriers.
 
 ## Source & Attribution
 

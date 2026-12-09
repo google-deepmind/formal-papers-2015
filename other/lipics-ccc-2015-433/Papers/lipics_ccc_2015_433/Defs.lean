@@ -10,7 +10,7 @@ module
    original authors is implied. See README.md.
 -/
 
-public import PaperLib.Logic.ProofComplexity.CuttingPlanesCalculus
+public import Papers.lipics_ccc_2015_433.Prerequisites.Logic.ProofComplexity.CuttingPlanesCalculus
 public import PaperLib.Logic.ProofTheory.Resolution.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Card
