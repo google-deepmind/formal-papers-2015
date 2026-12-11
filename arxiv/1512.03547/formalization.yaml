@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1512.03547"
+  description: "Lean 4 formalization of the mathematical core of Babai's Graph Isomorphism in Quasipolynomial Time (arXiv:1512.03547v2): twins and symmetrical sets (§2.4, with a repaired Corollary 2.4.13 and counterexample), classical coherent configurations (§2.5), hypergraphs and skeletons (§2.6), Luks's algebraic framework and Cameron-to-Johnson (§3), colored partitions and binomial inequalities (§5, with a repaired Lemma 5.2.1), Design Lemma and Local Guides (§6), Johnson resilience, Split-or-Johnson reductions, and Local-to-Global Symmetry (§7), alternating quotients, Unaffected Stabilizer Theorem, and Main Structure Theorem (§8), algebraic Top Action characterizations (§9), LocalCertificates and AggregateCertificates (§10), and the quasipolynomial recurrence with logical GI/CI-to-SI reductions (§1.1, §12)."
+  authors:
+    - "Formal Papers Contributor"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Graph Isomorphism in Quasipolynomial Time"
+    authors:
+      - "László Babai"
+    id: "arxiv:1512.03547"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2015
+    url: "https://arxiv.org/abs/1512.03547"
+    source_category: "arxiv"
+    arxiv: "1512.03547"
+    arxiv_version: "v2"
+    submitted_date: "2015-12-11"
+    updated_date: "2016-01-19"
+
+classification:
+  arxiv:
+    - "cs.DS"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"

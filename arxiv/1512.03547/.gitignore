@@ -1,0 +1,21 @@
+# Lake build artifacts and dependency checkouts
+/.lake/
+*.olean
+*.olean.server
+*.olean.private
+*.ilean
+*.trace
+*.hash
+*.tmp
+
+# PRs must NEVER commit raw manuscript source files (staged locally only)
+/.source/
+/source/
+
+# Scratch / disallowed files
+PROGRESS.md
+Papers/*/PROGRESS.md
+ERRATA*.md
+Papers/*/ERRATA*.md
+__pycache__/
+*.pyc
