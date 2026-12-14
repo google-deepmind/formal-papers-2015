@@ -11,6 +11,7 @@ module
 -/
 
 public import Papers.arxiv_1512_03547.CoherentConfig
+public import Papers.arxiv_1512_03547.DesignLemma
 public import Papers.arxiv_1512_03547.Digraph
 public import Papers.arxiv_1512_03547.Hypergraph
 public import Papers.arxiv_1512_03547.JohnsonResilience
@@ -49,6 +50,9 @@ non-degenerate examples:
 - `fullnessCert_hyps`: `G = Perm (Fin 9)` acting on `Fin 10` fixing `9`, with the non-constant
   `Bool`-valued string `i ↦ decide (i.val < 9)`, certifies fullness of `{i | i.val < 9}`.
 - `quasipoly_hyps`: the non-constant function `n ↦ n` is quasipolynomially bounded.
+- `kDimWLSystem_hyps`: the strict linear order `v 0 < v 1` on `Fin 4` (`k = 2`) with the discrete
+  2-skeleton `discreteCC` instantiates `KDimWLSystem 2 strictOrderRel` and satisfies the joint
+  hypotheses of `thm_design` at `α = 3 / 4`.
 -/
 
 public section
@@ -303,5 +307,127 @@ theorem quasipoly_hyps : IsQuasipolyBounded (fun n : ℕ ↦ (n : ℝ)) := by
   refine ⟨1, 1, zero_lt_one, zero_lt_one, fun n hn ↦ ?_⟩
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr (by omega)
   simp [Real.exp_log hn_pos]
+
+/-- The discrete pair coloring `(x, y)` on `Fin 4`. -/
+@[expose] def discreteColor (x y : Fin 4) : Fin 4 × Fin 4 := (x, y)
+
+/-- The discrete classical coherent configuration on `Fin 4`. -/
+def discreteCC : ClassicalCC (Fin 4) (Fin 4 × Fin 4) where
+  color := discreteColor
+  inv p := (p.2, p.1)
+  p i j k := if i.1 = k.1 ∧ i.2 = j.1 ∧ j.2 = k.2 then 1 else 0
+  surj i := ⟨i.1, i.2, rfl⟩
+  diag_sep x y z h := by
+    rcases Prod.ext_iff.mp h with ⟨h1, h2⟩
+    exact h1.symm.trans h2
+  color_swap _ _ := rfl
+  coherent x y i j := by
+    change _ = if i.1 = x ∧ i.2 = j.1 ∧ j.2 = y then 1 else 0
+    split_ifs with h
+    · rcases h with ⟨hx, hij, hy⟩
+      have hfilt : (univ.filter fun z : Fin 4 ↦
+          discreteColor x z = i ∧ discreteColor z y = j) = {i.2} := by
+        ext z
+        simp only [mem_filter, mem_univ, true_and, mem_singleton, discreteColor, Prod.ext_iff]
+        exact ⟨fun ⟨⟨_, hz⟩, _⟩ ↦ hz, fun hz ↦ ⟨⟨hx.symm, hz⟩, ⟨hz.trans hij, hy.symm⟩⟩⟩
+      rw [hfilt, card_singleton]
+    · have hfilt : (univ.filter fun z : Fin 4 ↦
+          discreteColor x z = i ∧ discreteColor z y = j) = ∅ := by
+        rw [filter_eq_empty_iff]
+        intro z _ ⟨h1, h2⟩
+        apply h
+        rcases Prod.ext_iff.mp h1 with ⟨rfl, rfl⟩
+        rcases Prod.ext_iff.mp h2 with ⟨hij, rfl⟩
+        exact ⟨rfl, hij, rfl⟩
+      rw [hfilt, card_empty]
+
+/-- The strict linear order `v 0 < v 1` on `Fin 4`. -/
+def strictOrderRel : Unit → Set (Fin 2 → Fin 4) := fun _ ↦ {v | v 0 < v 1}
+
+private theorem strictOrderRel_aut_eq_one {g : Perm (Fin 4)}
+    (hg : g ∈ relAut strictOrderRel) : g = 1 := by
+  have hlt : ∀ a b : Fin 4, g a < g b ↔ a < b := by
+    intro a b
+    have := (mem_relAut.mp hg) () ![a, b]
+    simpa [strictOrderRel, Function.comp_apply] using this
+  have hg01 : (g 0).val < (g 1).val := (hlt 0 1).mpr (by decide)
+  have hg12 : (g 1).val < (g 2).val := (hlt 1 2).mpr (by decide)
+  have hg23 : (g 2).val < (g 3).val := (hlt 2 3).mpr (by decide)
+  have h0 : g 0 = 0 := Fin.ext (by omega)
+  have h1 : g 1 = 1 := Fin.ext (by omega)
+  have h2 : g 2 = 2 := Fin.ext (by omega)
+  have h3 : g 3 = 3 := Fin.ext (by omega)
+  ext i
+  fin_cases i <;> simp [h0, h1, h2, h3]
+
+/-- Concrete `KDimWLSystem 2 strictOrderRel` instance using the discrete coherent configuration on
+`Fin 4`. -/
+def kDimWLSystemWitness : KDimWLSystem 2 strictOrderRel where
+  hk := le_rfl
+  Color _ := Fin 4 × Fin 4
+  decColor _ := inferInstance
+  skel _ := discreteCC
+  skel_invariant _ g hg := by
+    rw [strictOrderRel_aut_eq_one hg.1]
+    exact Subgroup.one_mem _
+  refines _ _ _ _ _ h := h
+  indiv_singleton _ s _ y hy := by
+    rw [ClassicalCC.vcolor_def, ClassicalCC.vcolor_def] at hy
+    exact (Prod.ext_iff.mp hy).1
+  st_aware _ _ _ _ h := by
+    rcases Prod.ext_iff.mp h with ⟨rfl, rfl⟩
+    rfl
+  witness_split x y hxy _ :=
+    ⟨∅, by simp, notMem_empty x, notMem_empty y, fun h ↦ by
+      rw [ClassicalCC.vcolor_def, ClassicalCC.vcolor_def] at h
+      exact hxy (Prod.ext_iff.mp h).1⟩
+  step_bibd_aware _ _ cC _ _ _ := by
+    have hcard : ∀ a b : Fin 4,
+        a ∈ discreteCC.vcolorClass cC → b ∈ discreteCC.vcolorClass cC → a = b := by
+      intro a b ha hb
+      rw [ClassicalCC.mem_vcolorClass, ClassicalCC.vcolor_def] at ha hb
+      exact (Prod.ext_iff.mp (ha.trans hb.symm)).1
+    refine ⟨fun u₁ hu₁ u₂ hu₂ ↦ ?_, fun u₁ hu₁ w₁ hw₁ u₂ hu₂ w₂ hw₂ _ ↦ ?_⟩
+    · obtain rfl := hcard u₁ u₂ hu₁ hu₂; rfl
+    · obtain rfl := hcard u₁ u₂ hu₁ hu₂; obtain rfl := hcard w₁ w₂ hw₁ hw₂; rfl
+  step_max_class_eq _ _ _ _ _ _ M₁ _ hM₁ _ hM₁_gt _ _ _ := by
+    exfalso
+    rcases hM₁ with ⟨c₁, rfl⟩
+    have hc_le : #(discreteCC.vcolorClass c₁) ≤ 1 := by
+      rw [card_le_one]
+      intro a ha b hb
+      rw [ClassicalCC.mem_vcolorClass, ClassicalCC.vcolor_def] at ha hb
+      exact (Prod.ext_iff.mp (ha.trans hb.symm)).1
+    simp only [Fintype.card_fin] at hM₁_gt
+    omega
+  step_digraph_aware _ _ _ _ _ y₁ z₁ y₂ z₂ _ _ _ _ hcol := by
+    rcases Prod.ext_iff.mp hcol with ⟨rfl, rfl⟩
+    rfl
+
+/-- **Non-vacuity of `KDimWLSystem` and `thm_design` joint hypotheses.** `kDimWLSystemWitness`
+instantiates `KDimWLSystem 2 strictOrderRel` on `Fin 4` with `2 * 2 ≤ 4` and relative strong
+symmetry defect `≥ 1 - 3 / 4` (every strongly symmetrical set of `relAut strictOrderRel = ⊥` has
+size `≤ 1 ≤ 3`). -/
+theorem kDimWLSystem_hyps :
+    (3 / 4 : ℝ) ≤ (3 / 4 : ℝ) ∧
+      2 * 2 ≤ Fintype.card (Fin 4) ∧
+      (∀ U : Finset (Fin 4), StronglySymmetrical (relAut strictOrderRel) U →
+        (#U : ℝ) ≤ (3 / 4 : ℝ) * (Fintype.card (Fin 4) : ℝ)) ∧
+      Nonempty (KDimWLSystem 2 strictOrderRel) := by
+  refine ⟨le_rfl, by simp, fun U hU ↦ ?_, ⟨kDimWLSystemWitness⟩⟩
+  have hU_le : #U ≤ 1 := by
+    rw [card_le_one]
+    intro a ha b hb
+    by_contra hab
+    have hswap : swap a b ∈ relAut strictOrderRel :=
+      symOn_le_iff.mp (stronglySymmetrical_iff.mp hU).2 a ha b hb hab
+    have h1 := strictOrderRel_aut_eq_one hswap
+    exact hab (by
+      have := congrArg (fun σ : Perm (Fin 4) ↦ σ a) h1
+      simpa using this.symm)
+  have hU_real : (#U : ℝ) ≤ 1 := by exact_mod_cast hU_le
+  simp only [Fintype.card_fin]
+  norm_num at *
+  linarith
 
 end Papers.arxiv_1512_03547

@@ -242,11 +242,15 @@ theorem thm_cameron_to_johnson {G : Type u} {Ω : Type v} [Group G] [MulAction G
       Nat.card Ω = (k.choose t) ^ s ∧
       s.factorial < Nat.card Ω ∧
       Real.logb 2 (Nat.card Ω : ℝ) < (k : ℝ) ∧
-      N.Normal ∧ N.index ≤ s.factorial ∧ N.index < Nat.card Ω := by
+      N.Normal ∧ N.index ≤ s.factorial ∧ N.index < Nat.card Ω ∧
+      ∃ (proj : Ω → Set.powersetCard (Fin k) t) (φ : N →* Perm (Fin k)),
+        Function.Surjective proj ∧
+        (∀ (n : N) (ω : Ω), proj (n • ω) = φ n • proj ω) ∧
+        alternatingGroup (Fin k) ≤ φ.range := by
   have hcam : IsAltProductAction G Ω := hCM G Ω (by omega) hord
   refine ⟨hcam, ?_⟩
-  obtain ⟨k, s, t, hs1, ht1, hkt, hk5, K, _, hpe⟩ := (isAltProductAction_iff G Ω).mp hcam
-  obtain ⟨eG, eΩ, _⟩ := hpe
+  obtain ⟨k, s, t, hs1, ht1, hkt, hk5, K, hK_base, hpe⟩ := (isAltProductAction_iff G Ω).mp hcam
+  obtain ⟨eG, eΩ, heq⟩ := hpe
   -- Compute `Nat.card Ω = (k.choose t) ^ s`.
   have hcardΩ : Nat.card Ω = (k.choose t) ^ s := by
     rw [Nat.card_congr eΩ, Nat.card_fun, Nat.card_eq_fintype_card (α := Fin s), Fintype.card_fin]
@@ -398,8 +402,39 @@ theorem thm_cameron_to_johnson {G : Type u} {Ω : Type v} [Group G] [MulAction G
       (Real.rpow_lt_rpow_left_iff (by exact_mod_cast (by omega : 1 < n))).mp hlt_pow
     push_cast at hlt_exp
     linarith
+  let i₀ : Fin s := ⟨0, hs1⟩
+  let proj : Ω → Set.powersetCard (Fin k) t := fun ω ↦ eΩ ω i₀
+  have hproj_surj : Function.Surjective proj := fun x ↦ ⟨eΩ.symm (fun _ ↦ x), by simp [proj]⟩
+  have hN_right : ∀ n : N, (eG n.1).1.right = 1 := fun n ↦ n.2
+  let φ : N →* Perm (Fin k) :=
+    { toFun := fun n ↦ (eG n.1).1.left i₀
+      map_one' := by simp
+      map_mul' := fun n₁ n₂ ↦ by
+        have hr : (eG n₁.1).1.right = 1 := hN_right n₁
+        have hmul : (eG (n₁ * n₂).1).1 = (eG n₁.1).1 * (eG n₂.1).1 := by
+          change (eG (n₁.1 * n₂.1)).1 = (eG n₁.1).1 * (eG n₂.1).1
+          rw [map_mul]; rfl
+        rw [hmul, SemidirectProduct.mul_left, hr, map_one, MulAut.one_apply]
+        rfl }
+  have hproj_equiv : ∀ (n : N) (ω : Ω), proj (n • ω) = φ n • proj ω := by
+    intro n ω
+    change eΩ (n.1 • ω) i₀ = (eG n.1).1.left i₀ • eΩ ω i₀
+    rw [heq n.1 ω]
+    change ((eG n.1).1 • eΩ ω) i₀ = (eG n.1).1.left i₀ • eΩ ω i₀
+    rw [TauCeti.WreathProduct.product_smul, hN_right n, inv_one, Perm.one_apply]
+  have halt_le : alternatingGroup (Fin k) ≤ φ.range := by
+    intro a ha
+    have hw : SemidirectProduct.inl (Pi.mulSingle i₀ a) ∈ K := hK_base i₀ a ha
+    let g : G := eG.symm ⟨SemidirectProduct.inl (Pi.mulSingle i₀ a), hw⟩
+    have hgN : g ∈ N := by
+      change π (eG g) = 1
+      simp only [g, eG.apply_symm_apply, π, MonoidHom.comp_apply, Subgroup.coe_subtype,
+        SemidirectProduct.rightHom_inl]
+    refine ⟨⟨g, hgN⟩, ?_⟩
+    change (eG g).1.left i₀ = a
+    simp only [g, eG.apply_symm_apply, SemidirectProduct.left_inl, Pi.mulSingle_eq_same]
   exact ⟨k, t, s, N, hs1, ht1, hkt, hk5, hcardΩ, hsfac_lt, hlogn_lt_k,
-    hN_norm, hN_idx, lt_of_le_of_lt hN_idx hsfac_lt⟩
+    hN_norm, hN_idx, lt_of_le_of_lt hN_idx hsfac_lt, proj, φ, hproj_surj, hproj_equiv, halt_le⟩
 
 /-! ### Section 1.1.2: Quasipolynomial Recurrence (`eq:recurrence0`) -/
 

@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1512.03547v2`: *Graph Isomorphism in Quasipolynomial Time*
 
+> This formalization is of [`arXiv:1512.03547v2`](https://arxiv.org/abs/1512.03547) (see [`formalization.yaml`](formalization.yaml)). Any remarks here refer only to our attempt to formalize this specific version.
+
 Standalone Lean 4 formalization of László Babai's *Graph Isomorphism in Quasipolynomial Time*
 (`arXiv:1512.03547v2`), covering both the combinatorial/coherent-configuration foundations and the
 core group-theoretic, divide-and-conquer, and quasipolynomial-recurrence results:
@@ -224,9 +226,10 @@ Non-vacuity witnesses for the theorems with custom predicates are in
    the primitivity hypothesis `IsCoatom (stabilizer G C)` explicit.
 
 8. **Scope & adjustments in `thm_cameron_to_johnson`, `cor_intact`, and `thm_aggregate`.**
-   - `thm_cameron_to_johnson` states the `IsAltProductAction` and normal-subgroup index bound
-     (`N.index ≤ s! < |Ω|`) without exposing the induced Johnson-group action on an
-     imprimitivity system, and corrects the source paper's `|G| ≥ 2^{1 + log₂ n}` typo to
+   - `thm_cameron_to_johnson` exposes the `N`-equivariant imprimitivity projection
+     `proj : Ω → Set.powersetCard (Fin k) t` and homomorphism `φ : N →* Perm (Fin k)` with
+     `alternatingGroup (Fin k) ≤ φ.range` (in addition to `IsAltProductAction` and
+     `N.index ≤ s! < |Ω|`), and corrects the source paper's `|G| ≥ 2^{1 + log₂ n}` typo to
      `|G| > n^{1 + log₂ n}`.
    - `cor_intact` states the `r`-parameterized form (`r * t ≤ ε * m`, `4 * (r + 1) ≤ m`,
      `r + t ≤ m`, `G.index < m.choose (r + 1)`) without the primitivity conclusion on `Γ`.
