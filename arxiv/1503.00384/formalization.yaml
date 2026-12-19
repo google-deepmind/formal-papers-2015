@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1503.00384"
+  description: "Lean 4 formalization of \"A Formula for the Jones-Wenzl Projections\" (arXiv:1503.00384v1)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A Formula for the Jones-Wenzl Projections"
+    authors:
+      - "Kim Morrison"
+    id: "arxiv:1503.00384"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "participated"
+    year: 2015
+    url: "https://arxiv.org/abs/1503.00384"
+    source_category: "arxiv"
+    arxiv: "1503.00384"
+    arxiv_version: "v1"
+    submitted_date: "2015-03-02"
+    updated_date: "2015-03-02"
+
+classification:
+  arxiv:
+    - "math.QA"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  scope: "Complete formalization of arXiv:1503.00384v1: Lemma 1.1, ideal generation of I_n, Lemmas 2.1-2.2, Proposition 2.3, codim J_n = n and Lemma 3.1, Propositions 3.2-3.3, Proposition 4.1, Proposition 5.1, Proposition 6.1, Lemma 6.2, the worked examples, and all three cases (Styles 1, 2, and 3) of Section 8."
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.arxiv_1503_00384.qInt_lemma"
+      file: "Papers/arxiv_1503_00384/QuantumIntegers.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.nonIdentityIdeal_eq_span_diagGenE"
+      file: "Papers/arxiv_1503_00384/DiagramAlgebra.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.IsJonesWenzl.coeff_id"
+      file: "Papers/arxiv_1503_00384/JonesWenzl.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.IsJonesWenzl.unique"
+      file: "Papers/arxiv_1503_00384/JonesWenzl.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.existsUnique_isJonesWenzl"
+      file: "Papers/arxiv_1503_00384/JonesWenzl.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.wenzl_recurrence"
+      file: "Papers/arxiv_1503_00384/JonesWenzl.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.jwDiagram_three"
+      file: "Papers/arxiv_1503_00384/JonesWenzl.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.finrank_quotient_JSubmodule"
+      file: "Papers/arxiv_1503_00384/JonesWenzl.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.jwDiagram_mul_diagGenE_mul_of_mem_JSubmodule"
+      file: "Papers/arxiv_1503_00384/JonesWenzl.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.simplified_recurrence"
+      file: "Papers/arxiv_1503_00384/JonesWenzl.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.further_simplified_recurrence"
+      file: "Papers/arxiv_1503_00384/JonesWenzl.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.jwCoeff_singleRightCup"
+      file: "Papers/arxiv_1503_00384/JonesWenzl.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.reduction_formula"
+      file: "Papers/arxiv_1503_00384/ExplicitFormula.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.explicit_formula"
+      file: "Papers/arxiv_1503_00384/ExplicitFormula.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.jwCoeff_exampleFiveEight"
+      file: "Papers/arxiv_1503_00384/ExplicitFormula.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.indexSetKMoveEquiv"
+      file: "Papers/arxiv_1503_00384/KMoves.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.kMove_formula"
+      file: "Papers/arxiv_1503_00384/KMoves.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.kMove_reflect_formula"
+      file: "Papers/arxiv_1503_00384/KMoves.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.jwCoeff_oneCapOneCup"
+      file: "Papers/arxiv_1503_00384/ThroughStrings.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.jwCoeff_oneCapOneCup_ge"
+      file: "Papers/arxiv_1503_00384/ThroughStrings.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.jwCoeff_twoCapTwoCup"
+      file: "Papers/arxiv_1503_00384/ThroughStrings.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.jwCoeff_twoCapTwoCup_style2"
+      file: "Papers/arxiv_1503_00384/ThroughStrings.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.jwCoeff_twoCapTwoCup_style1"
+      file: "Papers/arxiv_1503_00384/ThroughStrings.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.existsUnique_isJonesWenzl_ratFunc"
+      file: "Papers/arxiv_1503_00384/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.coeff_singleRightCup"
+      file: "Papers/arxiv_1503_00384/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.reduction_formula_ratFunc"
+      file: "Papers/arxiv_1503_00384/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.explicit_formula_ratFunc"
+      file: "Papers/arxiv_1503_00384/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.kMove_formula_ratFunc"
+      file: "Papers/arxiv_1503_00384/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.coeff_oneCapOneCup"
+      file: "Papers/arxiv_1503_00384/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.coeff_oneCapOneCup_ge"
+      file: "Papers/arxiv_1503_00384/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.coeff_twoCapTwoCup"
+      file: "Papers/arxiv_1503_00384/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.coeff_twoCapTwoCup_style2"
+      file: "Papers/arxiv_1503_00384/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1503_00384.coeff_twoCapTwoCup_style1"
+      file: "Papers/arxiv_1503_00384/Main.lean"
+      sorry_count: 0
+review:
+  status: "agent-reviewed"
