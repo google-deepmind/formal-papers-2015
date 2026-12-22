@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1505.04484"
+  description: "Lean 4 formalization of \"Computing annular Khovanov homology\" (arxiv:1505.04484)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Computing annular Khovanov homology"
+    authors:
+      - "Hilary Hunt"
+      - "Hannah Keese"
+      - "Anthony Licata"
+      - "Kim Morrison"
+    id: "arxiv:1505.04484"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "participated"
+    year: 2015
+    url: "https://arxiv.org/abs/1505.04484"
+    source_category: "arxiv"
+    arxiv: "1505.04484"
+    arxiv_version: "v1"
+    submitted_date: "2015-05-18"
+    updated_date: "2015-05-18"
+
+classification:
+  arxiv:
+    - "math.GT"
+    - "math.QA"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  scope: "Section 1 of arXiv:1505.04484v1 in full (the annular grading, the sl_2 action, Lemmas 1.1, 1.2 and 1.4, Corollary 1.3, Theorem 1.5 and the spectral sequence pages), with the invariance statements of Lemma 1.1 and Theorem 1.5 proved for closed braids up to conjugacy; from Section 3, the quantum degree 9 terms of Example 3.1 with the non-conjugacy of the two braids, and quantum degree 3 of the stabilized unknot example; Conjectures 4.1 and 4.2 stated as propositions with their base cases proved. Section 2 (the Mathematica implementation) and the remaining displays of Section 3 are not formalized."
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.arxiv_1505_04484.GradedFreePolyComplex.exists_iso_normalForm"
+      file: "Papers/arxiv_1505_04484/NormalForm.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.GradedFreePolyComplex.exists_homotopyEquiv_reducedNormalForm"
+      file: "Papers/arxiv_1505_04484/NormalForm.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.GradedFreePolyComplex.reducedNormalForm_unique"
+      file: "Papers/arxiv_1505_04484/Uniqueness.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.GradedFreePolyComplex.dimW_eq_of_homotopyEquiv"
+      file: "Papers/arxiv_1505_04484/Uniqueness.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.GradedFreePolyComplex.finrank_evalOneCohom_eq_sum_dimW_zero"
+      file: "Papers/arxiv_1505_04484/Specializations.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.GradedFreePolyComplex.finrank_evalZeroCohom_eq_dimW"
+      file: "Papers/arxiv_1505_04484/Specializations.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.GradedFreePolyComplex.finrank_spectralPage_eq_dimW"
+      file: "Papers/arxiv_1505_04484/SpectralSequence.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.khovanovMatrix_annular_shift"
+      file: "Papers/arxiv_1505_04484/AnnularComplex.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.annularDeformedComplex"
+      file: "Papers/arxiv_1505_04484/AnnularComplex.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.finrank_khovanovHomology_eq_sum_dimW_zero"
+      file: "Papers/arxiv_1505_04484/AnnularComplex.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.finrank_suturedAnnular_eq_dimW"
+      file: "Papers/arxiv_1505_04484/AnnularComplex.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.finrank_annularSpectralPage_eq_dimW"
+      file: "Papers/arxiv_1505_04484/AnnularComplex.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.AnnularCut.enhancedAnnularDegree_toggleHalfEdge_shift_pm_one"
+      file: "Papers/arxiv_1505_04484/PunctureShift.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.sl2E_comm_sl2F"
+      file: "Papers/arxiv_1505_04484/Sl2Action.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.dZero_comm_sl2E"
+      file: "Papers/arxiv_1505_04484/Sl2Action.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.sl2ECohom_comp_sl2FCohom_sub"
+      file: "Papers/arxiv_1505_04484/Sl2Action.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.braidAnnularDeformedComplex_homotopyEquiv_of_isConj"
+      file: "Papers/arxiv_1505_04484/BraidInvariance.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.braidDimW_eq_of_isConj"
+      file: "Papers/arxiv_1505_04484/BraidInvariance.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.example_3_1_not_homotopyEquiv"
+      file: "Papers/arxiv_1505_04484/Examples.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.example_3_1_not_isConj"
+      file: "Papers/arxiv_1505_04484/Examples.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.braidDimW_stabUnknotEx_q3_zero"
+      file: "Papers/arxiv_1505_04484/Examples.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.Conjecture_4_1"
+      file: "Papers/arxiv_1505_04484/Conjectures.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.Conjecture_4_2"
+      file: "Papers/arxiv_1505_04484/Conjectures.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.braidDimW_unknot1_zero"
+      file: "Papers/arxiv_1505_04484/Unknot.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1505_04484.braidDimW_unknot1_higher"
+      file: "Papers/arxiv_1505_04484/Unknot.lean"
+      sorry_count: 0
+
+review:
+  status: "agent-reviewed"
